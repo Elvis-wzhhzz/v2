@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN" style="--ore:#8d6e63; --depth-glow:rgba(141,110,99,0.28)">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>矿工传说 · 无限挂机</title>
+  <meta name="description" content="矿工传说 V17.3 无限挂机挖矿与平行矿野探险独立游戏"/>
+  <meta property="og:title" content="矿工传说 · 无限挂机"/>
+  <meta property="og:description" content="矿工传说 V17.3 无限挂机挖矿与平行矿野探险独立游戏"/>
+</head>
+<body>
+  <!-- Full-bleed 100vw x 100vh Three.js Interactive World -->
+  <canvas id="worldCanvas"></canvas>
+
+  <!-- Floating Indie Game HUD -->
+  <div id="indieHud"></div>
+
+  <!-- Toast Stack & Engine Modals -->
+  <div id="toasts"></div>
+  <div id="overlay">
+    <div id="modalBox">
+      <div class="modal-head">
+        <h3 id="mTitle">提示</h3>
+        <button id="mClose" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="modal-foot">
+        <button id="mCancel" type="button">取消</button>
+        <button id="mOk" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offscreen Engine DOM Sink: holds engine panes cleanly when unmounted from Left Wing / Right Wing / Bottom Dock / Modals -->
+  <div id="engineDomSink" aria-hidden="true">
+    <header>
+      <div class="logo">矿工<span id="logoUser">???</span><span>传说</span></div>
+      <div class="chips">
+        <div class="chip"><b id="hGold">50</b></div>
+        <div class="chip"><b id="hIncome">0</b></div>
+        <div class="chip"><b id="hPrestige">0</b></div>
+        <button class="chip" id="hAmberChip" type="button"><b id="hAmber">0</b></button>
+        <div class="chip"><b id="hGlobalMult">×1.00</b></div>
+        <div class="chip"><b id="hLuck">0</b></div>
+        <div class="chip wild-state-chip" data-state="none"><b id="hWildStatus">无探险者</b></div>
+      </div>
+      <button type="button" id="boneMarketBtn"><b id="boneMarketLabel">矿骨市集</b><span id="boneMarketDot"></span></button>
+      <button id="btnCloudTop" type="button"><span id="cloudTopIcon">☁️</span></button>
+      <div id="aboutWrap">
+        <button id="btnAbout" type="button"><span id="dot-about"></span></button>
+        <div id="aboutPanel">
+          <div id="verChip"><span id="verNum">v17.3</span></div>
+          <button id="btnAnnounce" type="button">公告</button>
+          <button id="btnCheckin" type="button">签到<span id="dot-checkin"></span></button>
+          <button id="btnHelp" type="button">指南</button>
+          <button id="btnLeaderboard" type="button">排行</button>
+          <button id="btnPipHud" type="button">小窗</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="mineView">
+      <div id="stage">
+        <div id="depthTitle">第 1 层 · 泥土层</div>
+        <b id="depthMult">×1</b>
+        <div id="fullWarn"></div>
+        <div id="miners"></div>
+        <div id="ground"></div>
+        <button id="btnSell" type="button"></button>
+        <button id="btnDescend" type="button"></button>
+      </div>
+    </div>
+
+    <div id="crewModuleHost">
+      <div class="crew">
+        <div class="crew-head">
+          <div class="crew-line1">
+            <span>矿工团队</span>
+            <span class="slots-info" id="crewSlots">1 / 16 格</span>
+            <span class="power-info" id="crewPower">产出效率 ×1.00</span>
+          </div>
+          <div class="crew-line2">
+            <button id="btnMergeAll" type="button"><span class="bmain">一键合成</span><small class="bsub"></small></button>
+            <button id="btnAutoCrew" type="button" style="display:none"><span class="bmain">自动填充</span><small class="bsub"></small></button>
+          </div>
+        </div>
+        <div class="crew-list" id="crewList"></div>
+        <div class="crew-actions">
+          <button id="btnRecruit" type="button"><span id="recruitMain">招募</span><small id="recruitSub"></small></button>
+          <button id="btnFill" type="button"><span id="fillMain">填满</span><small id="fillSub"></small></button>
+          <button id="btnDelSel" type="button"><span id="delMain">删除</span><small id="delSub"></small></button>
+        </div>
+        <div class="crew-hint">同等级矿工可点击或拖动合成<button type="button" class="help-dot" id="btnCrewHelp">?</button></div>
+        <div class="summary crew-stats" id="crewStats"></div>
+      </div>
+      <div class="bagwrap">
+        <div class="bagrow">
+          <span>背包 <b id="bagOre">0</b> / <span id="bagCap">4</span><span id="bagBatch"></span></span>
+          <span id="bagGoldHint"></span>
+        </div>
+        <div class="bagbar"><div class="bagfill" id="bagFill"></div></div>
+      </div>
+    </div>
+
+    <div id="wildView">
+      <div class="wild-layout">
+        <div id="wildHeadTools">
+          <button type="button" id="wildOfferingBtn" onclick="showWildOffering()">供奉清单</button>
+          <button type="button" id="wildInfoBtn" onclick="showWildInfo()">玩法说明</button>
+          <button type="button" id="wildDexBtn" onclick="showWildEncyclopedia()">矿野图鉴</button>
+        </div>
+        <section class="wild-panel wild-profile" id="wildProfile"></section>
+        <section class="wild-panel wild-collections" id="wildCollectionsPane"></section>
+        <section class="wild-panel wild-consumables" id="wildConsumablesPane"></section>
+        <section class="wild-panel wild-book-pane" id="wildBookPane"></section>
+        <section class="wild-panel wild-kit" id="wildKit"></section>
+        <section class="wild-panel wild-control" id="wildControl"></section>
+      </div>
+    </div>
+
+    <div id="tabShop"><span class="tab-ico"></span><span class="tab-txt">商店</span></div>
+    <span id="dot-equip"></span>
+    <span id="dot-bet"></span>
+    <span id="dot-ach"></span>
+
+    <!-- Normal Shop (never hidden when Singularity unlocks) -->
+    <div class="tabpane" id="pane-shop">
+      <div id="normalShop">
+        <div class="qtybar" id="qtyBar">
+          <button class="active" data-q="1" type="button">×1</button>
+          <button data-q="max" type="button">最大</button>
+        </div>
+        <div class="alldimrow">
+          <button class="buy alldimwide" id="btnAllDim" type="button"><span class="cost"></span><span class="bamt"></span></button>
+        </div>
+        <div id="shopList"></div>
+        <div class="gateline" id="gateLine"></div>
+      </div>
+    </div>
+
+    <!-- Singularity Shop + Tavern Shelf (Right Wing shared panel) -->
+    <div class="tabpane" id="pane-sing">
+      <div class="summary sing-locked-card" id="singLockedHint">
+        <div class="sing-locked-title">✦ 奇点商店尚未开启</div>
+        <div class="sing-locked-desc" id="singLockedDesc">声望达到上限后解锁奇点商店与酒馆代销货架；原矿区商店将保留在左侧，两者并行互不影响。</div>
+      </div>
+      <div class="singpane" id="singShop" style="display:none"></div>
+      <div class="tavern-shelf" id="tavernShelf" style="display:none"></div>
+    </div>
+
+    <div class="tabpane" id="pane-equip">
+      <div class="summary" id="equipSummary"></div>
+      <div class="slots" id="equipSlots"></div>
+      <div class="card locked" id="card-bagslot">
+        <div class="card-icon">🎒</div>
+        <div class="card-body">
+          <div class="card-title">永久背包格 <span class="lv" id="lv-bagslot"></span></div>
+          <div class="card-desc" id="desc-bagslot"></div>
+          <div class="prereq" id="pre-bagslot"></div>
+        </div>
+        <button class="buy" id="buy-bagslot" type="button"><span class="cost"></span><span class="bamt"></span></button>
+      </div>
+      <div class="bagsort" id="bagSort">
+        <button class="active" data-sort="rarity" type="button">稀有度</button>
+        <button data-sort="set" type="button">前缀</button>
+        <button data-sort="type" type="button">部位</button>
+      </div>
+      <div class="bagmeta"><span>背包占用 <b id="bagCount">0 / 10</b></span><span id="bagAutoHint"></span></div>
+      <div class="bagmeta">
+        <button class="bigbtn" id="btnSellAllBag" type="button"><span class="bmain"></span><small class="bsub"></small></button>
+        <button class="bigbtn" id="btnSmelt" type="button"><span class="bmain"></span><small class="bsub"></small></button>
+      </div>
+      <div class="bagmeta">
+        <button class="bigbtn" id="btnSellBelowEpic" type="button"><span class="bmain"></span><small class="bsub"></small></button>
+        <button class="bigbtn" id="btnSellBelowLegend" type="button"><span class="bmain"></span><small class="bsub"></small></button>
+      </div>
+      <div class="baggrid" id="bagGrid"></div>
+      <div id="dropFeed"></div>
+    </div>
+
+    <div class="tabpane" id="pane-gem">
+      <div class="summary" id="gemHead"></div>
+      <div class="summary" id="gemConvergeEntry" style="display:none"></div>
+      <div class="gem-auto-row" id="gemAutoRow">
+        <label class="gem-auto-sw"><input data-gem-auto="" id="gemAutoChk" type="checkbox"/><span>全自动托管</span></label>
+        <label class="gem-auto-sw"><input data-gem-shard-auto="" id="gemShardChk" type="checkbox"/><span>碎片自动合成</span></label>
+        <div class="gem-auto-ctl">
+          <span>等级限制</span>
+          <button data-gem-step="lv:-1" type="button">−</button>
+          <input data-gem-cfg="lv" id="gemLvRange" max="14" min="2" step="1" type="range" value="7"/>
+          <button data-gem-step="lv:1" type="button">+</button>
+          <b id="gemLvVal">7</b><span id="gemLvDesc">Lv.7 以下</span>
+        </div>
+        <div class="gem-auto-ctl">
+          <span>光泽差上限</span>
+          <button data-gem-step="lu:-1" type="button">−</button>
+          <input data-gem-cfg="lu" id="gemLuRange" max="8" min="0" step="1" type="range" value="8"/>
+          <button data-gem-step="lu:1" type="button">+</button>
+          <b id="gemLuVal">8</b><span id="gemLuDesc">不限制</span>
+        </div>
+        <span class="gem-auto-tip" id="gemAutoTip"></span>
+        <span class="gem-auto-lock" id="gemAutoLock" style="display:none"></span>
+      </div>
+      <div class="summary" id="gemBag"></div>
+      <div class="summary" id="gemFeed"></div>
+      <div class="summary" id="stoneBoard"></div>
+    </div>
+
+    <!-- Dedicated Gem Chess Pane (Right Wing tab) -->
+    <div class="tabpane" id="pane-chess">
+      <div id="gemChessModalBody"><div class="empty-tip">⏳ 正在加载宝石巧弈...</div></div>
+    </div>
+
+    <!-- Dedicated Bone Market Pane (Right Wing tab) -->
+    <div class="tabpane" id="pane-market">
+      <div id="boneMarketRoot"></div>
+    </div>
+
+    <div class="tabpane" id="pane-bet">
+      <div id="betPane"></div>
+    </div>
+
+    <!-- Dedicated Mine Ascension / Prestige / Returning-to-Simplicity Pane (Right Wing Mine-only tab) -->
+    <div class="tabpane" id="pane-ascend">
+      <div class="summary ascend-status-card" id="ascendStatusHint">
+        <div class="ascend-status-title">转生 · 飞升 · 返璞归真</div>
+        <div class="ascend-status-lines" id="ascendStatusLines"></div>
+      </div>
+      <div id="prestigeRow" style="display:none">
+        <button class="special" id="btnPrestige" type="button"><span class="bmain">转生</span><small class="bsub"></small></button>
+        <button class="special" id="btnKiReset" type="button" style="display:none"><span class="bmain">返璞归真</span><small class="bsub"></small></button>
+      </div>
+      <div id="ascendRow" style="display:none">
+        <button class="special" id="btnAscend" type="button"><span class="bmain">飞升</span><small class="bsub"></small></button>
+      </div>
+      <div class="summary" id="spiritBoard"></div>
+    </div>
+
+    <!-- Inline Wild Encyclopedia (Right Wing Wild-only tab) -->
+    <div class="tabpane" id="pane-wild-dex">
+      <div id="wildDexRoot"></div>
+    </div>
+
+    <!-- Achievements & Stats (accessed from Top-Right "关于" modal) -->
+    <div class="tabpane" id="pane-ach">
+      <div class="summary" id="achSummary"></div>
+      <div id="achList"></div>
+    </div>
+
+    <div class="tabpane" id="pane-stats">
+      <div class="summary" id="statsTrophies"></div>
+      <div class="summary" id="statsData"></div>
+      <div id="statsList"></div>
+    </div>
+
+    <!-- Global Settings Only -->
+    <div class="tabpane" id="pane-settings">
+      <div class="settings-group">
+        <div class="setting-row"><span>音效</span><button type="button" class="switch on" id="swSound"></button></div>
+        <div class="setting-row"><span>动画特效</span><button type="button" class="switch on" id="swAnim"></button></div>
+        <div class="setting-row"><span>简写数字 · 万/亿</span><button type="button" class="switch on" id="swNum"></button></div>
+        <div class="setting-row"><span>自动出售 · 每 3 秒整批结算</span><button type="button" class="switch" id="swAutoSell"></button></div>
+        <div class="summary">
+          <div class="setting-sub-title">兑换码</div>
+          <button type="button" class="wild-btn" id="btnRedeem">使用兑换码</button>
+          <textarea class="redeem-textarea" id="redeemBox" placeholder="输入官方兑换码" style="display:none"></textarea>
+          <div id="redeemMsg"></div>
+        </div>
+        <div class="summary settings-sys-card">
+          <div class="setting-sub-title">系统与服务</div>
+          <div class="settings-ver-row">当前版本 <b id="aboutGameVer">v17.3</b> (<span id="footVer">v17.3</span>) · <span id="footDown">—</span></div>
+          <div class="settings-quick-grid">
+            <button type="button" class="wild-btn" id="btnSettingsCloud">云端存档</button>
+            <button type="button" class="wild-btn" id="btnAboutGuide">玩家指南</button>
+            <button type="button" class="wild-btn" id="btnFeedback">意见反馈</button>
+            <button type="button" class="wild-btn" id="btnSettingsPip">小窗模式</button>
+          </div>
+        </div>
+        <div class="summary danger-zone">
+          <div class="setting-sub-title">存档管理</div>
+          <button type="button" class="wild-btn danger" id="btnResetGame">重置游戏</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legacy hidden sink placeholder kept for game-core safety -->
+    <div class="tabpane" id="pane-about-info" style="display:none"></div>
+
+    <span id="saveState"></span>
+  </div>
+
+  <!-- Core Game Engine -->
+  <script src="/js/supabase-bundle.js"></script>
+  <script src="/js/game-core.js"></script>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

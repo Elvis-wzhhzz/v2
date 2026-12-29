@@ -1,0 +1,2420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>矿工传说 · 星酌迷境 V6（Seed复现 + 战略三选一 + 1000局压测）</title>
+<style>
+:root{
+  --bg:#110d09;--panel:#1c1610;--panel2:#271e15;--line:#403427;
+  --text:#f2e8da;--dim:#a99a86;--gold:#ffcf5c;--silver:#d5e1ee;
+  --good:#7ed321;--bad:#ff5c5c;--blue:#5caeff;--purple:#c074ff;--cyan:#53dfd1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:radial-gradient(1400px 700px at 50% -120px,#312316,#0d0a07 70%) fixed;
+  color:var(--text);min-height:100vh;padding:12px;display:flex;justify-content:center;align-items:flex-start;
+}
+button{font-family:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 13px;font-size:13px;transition:transform .08s,border-color .14s,background .14s,box-shadow .14s}
+button:hover:not(:disabled){border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px rgba(255,207,92,.14)}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:linear-gradient(180deg,#ffe08a,#de9b2b);color:#372506;border:none;font-weight:800;box-shadow:0 3px 0 #955f0f}
+button.primary:hover:not(:disabled){filter:brightness(1.07);color:#372506}
+button.danger{background:#4d221f;border-color:#9b453f;color:#ffc4be}
+
+.modal-shell{
+  width:min(1440px,100%);
+  background:linear-gradient(180deg,#1d1610,#15100b);
+  border:1px solid rgba(255,207,92,.28);
+  border-radius:18px;
+  box-shadow:0 24px 70px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,220,140,.08);
+  padding:12px 15px 14px;
+  display:flex;flex-direction:column;gap:10px;
+}
+
+header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:9px;border-bottom:1px solid var(--line);flex:none}
+.logo{font-size:18px;font-weight:850;letter-spacing:.5px}.logo span{color:var(--gold)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12px;display:flex;gap:5px;align-items:center;white-space:nowrap}
+.chip b{color:var(--gold);font-size:13px}
+.chip.sil b{color:var(--silver)}
+
+/* 锁定桌面端剧场固定高，绝不因为日志变多撑长网页 */
+.theater{
+  display:grid;grid-template-columns:310px minmax(0,1fr) 340px;gap:12px;align-items:stretch;
+  height:min(680px,calc(100vh - 96px));min-height:560px;
+}
+@media(max-width:1200px){
+  .theater{height:auto;grid-template-columns:300px minmax(0,1fr)}
+  .right-col{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr;height:320px}
+}
+@media(max-width:820px){
+  .theater{grid-template-columns:1fr}
+  .right-col{grid-column:auto;grid-template-columns:1fr!important;height:auto}
+  .log-pane{height:240px}
+}
+
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+
+/* 左栏：探险者圣殿 */
+.hero-pane{background:linear-gradient(160deg,#231b13,#17110c);overflow-y:auto}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.hero-title{font-size:15.5px;font-weight:850;color:var(--gold)}
+.hp-wrap{margin-bottom:8px}
+.hp-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.hp-bar{height:12px;background:#0c0906;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.hp-fill{height:100%;background:linear-gradient(90deg,#c94b4b,#7ed321);transition:width .16s}
+.hero-kpis{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:11px;color:var(--dim)}
+.kpi b{display:block;color:var(--text);font-size:13px;margin-top:1px}
+.radar-box{background:radial-gradient(circle at 50% 48%,rgba(255,207,92,.06),rgba(0,0,0,.22));border:1px solid var(--line);border-radius:11px;padding:5px 4px 4px;margin-bottom:8px}
+.radar-svg{width:100%;max-width:255px;height:auto;display:block;margin:0 auto}
+.radar-legend{display:flex;justify-content:center;gap:12px;font-size:10px;color:var(--dim);margin-top:2px}
+.radar-legend span{display:inline-flex;align-items:center;gap:4px}
+.radar-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.hero-dims-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}
+.dim-mini{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:4px 6px;font-size:11px;position:relative;display:flex;justify-content:space-between;align-items:center}
+.dim-mini.flash{border-color:var(--good);box-shadow:0 0 10px rgba(126,211,33,.38)}
+.dim-delta{position:absolute;top:-8px;right:3px;background:#7ed321;color:#0e2104;font-size:9.5px;font-weight:900;padding:0 5px;border-radius:99px;animation:deltaPop 1.2s ease-out forwards;pointer-events:none}
+@keyframes deltaPop{0%{transform:translateY(3px) scale(.8);opacity:0}18%{opacity:1;transform:translateY(-2px)}100%{transform:translateY(-11px);opacity:0}}
+.hero-skills{display:flex;flex-wrap:wrap;gap:4px}
+.skill-tag{font-size:10.5px;padding:2px 6px;border-radius:5px;background:rgba(126,211,33,.11);border:1px solid rgba(126,211,33,.35);color:#b2eb7a;cursor:help}
+.skill-tag.env{background:rgba(92,174,255,.10);border-color:rgba(92,174,255,.35);color:#9ad0ff}
+
+/* 中栏：主交互舞台 */
+.stage-pane{position:relative;overflow-y:auto}
+.stage-body{display:flex;flex-direction:column;gap:8px;animation:stageFade .24s ease}
+@keyframes stageFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.trans-curtain{
+  position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:radial-gradient(circle at 50% 50%,rgba(45,32,16,.96),rgba(14,10,7,.98));
+  pointer-events:none;opacity:0;transition:opacity .16s ease;
+}
+.trans-curtain.show{opacity:1;pointer-events:auto}
+.trans-curtain b{font-size:21px;color:var(--gold);letter-spacing:1px}
+.trans-curtain span{font-size:13px;color:var(--dim)}
+
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stage-title{font-size:16.5px;font-weight:850;color:var(--gold)}
+.stage-sub{font-size:12px;color:var(--dim)}
+.box{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.6}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:720px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.pick-card{background:linear-gradient(160deg,#2c2218,#221a12);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s}
+.pick-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.pick-card:active{transform:scale(.98)}
+.pick-card.selected{border-color:#7ed321;box-shadow:0 0 0 2px rgba(126,211,33,.36)}
+.pick-card.camp{border-color:#7ed321;background:linear-gradient(155deg,rgba(126,211,33,.11),var(--panel2))}
+.pick-card.shop{border-color:#ffcf5c;background:linear-gradient(155deg,rgba(255,207,92,.11),var(--panel2))}
+.pick-card.boss{border-color:#ff5c5c;background:linear-gradient(155deg,rgba(255,92,92,.15),var(--panel2))}
+.pick-title{font-size:14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pick-desc{font-size:12px;color:var(--dim);line-height:1.5}
+.pick-meta{margin-top:auto;padding-top:6px;font-size:11px;color:#dcc79d;border-top:1px dashed rgba(255,255,255,.09)}
+
+/* 横向可滚动 15 节点迷雾地图 */
+.map-legend{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;padding:7px 11px;border-radius:9px;background:#16110b;border:1px solid var(--line)}
+.map-board{
+  width:100%;height:335px;overflow-x:auto;overflow-y:hidden;
+  background:#130e09;border:1px solid #4a3b2a;border-radius:13px;
+  box-shadow:inset 0 0 36px rgba(0,0,0,.65);
+  scrollbar-color:#66502d #15100b;scrollbar-width:thin;
+}
+.map-inner{
+  position:relative;width:1500px;height:320px;
+  background:
+    radial-gradient(500px 260px at 10% 50%,rgba(255,207,92,.04),transparent 70%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 100px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 64px);
+}
+.map-svg{position:absolute;inset:0;width:1500px;height:320px;pointer-events:none;z-index:1}
+.fog-curtain{
+  position:absolute;top:0;bottom:0;right:0;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,rgba(14,11,8,.80) 45px,rgba(12,10,8,.95) 115px,rgba(10,8,7,.985) 100%);
+  transition:left .45s cubic-bezier(.2,.8,.2,1);overflow:hidden;
+}
+.fog-wisp{
+  position:absolute;width:280px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(215,222,235,.13),rgba(130,140,160,.05) 55%,transparent 72%);
+  filter:blur(10px);animation:mistDrift 10s ease-in-out infinite alternate;
+}
+.fog-wisp.w1{top:10%;left:5%;animation-duration:8s}
+.fog-wisp.w2{top:48%;left:22%;animation-duration:11s;animation-delay:-3s}
+.fog-wisp.w3{top:20%;left:52%;animation-duration:10s;animation-delay:-6s}
+@keyframes mistDrift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(26px,-14px) scale(1.15)}}
+
+.map-node{
+  position:absolute;transform:translate(-50%,-50%);width:62px;height:56px;border-radius:12px;
+  border:1.5px solid var(--line);background:linear-gradient(155deg,#281f16,#1b140e);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px;
+  transition:transform .14s,border-color .14s,box-shadow .14s;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.45);
+}
+.map-node .mn-ic{font-size:18px;line-height:1}
+.map-node .mn-tx{font-size:9px;font-weight:700;white-space:nowrap;max-width:56px;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+.map-node.type-elite{border-color:rgba(192,116,255,.55);background:linear-gradient(155deg,#312144,#1d1428)}
+.map-node.type-boss{border-color:rgba(255,92,92,.65);background:linear-gradient(155deg,#431e1c,#231110);width:70px;height:64px}
+.map-node.type-shop{border-color:rgba(255,207,92,.55);background:linear-gradient(155deg,#3a2e16,#20190c)}
+.map-node.type-camp{border-color:rgba(126,211,33,.5);background:linear-gradient(155deg,#223417,#141f0e)}
+.map-node.type-event{border-color:rgba(92,174,255,.5);background:linear-gradient(155deg,#192b3d,#101b27)}
+.map-node.visited{border-color:#7ed321!important;background:linear-gradient(155deg,rgba(126,211,33,.20),#182212)!important}
+.map-node.visited .mn-tx{color:#b6ef7c}
+.map-node.current{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(255,207,92,.38),0 0 18px rgba(255,207,92,.35)!important;background:linear-gradient(155deg,#4a3614,#291d0b)!important}
+.map-node.reachable{border-color:var(--gold);cursor:pointer;animation:nodePulse 1.5s infinite;z-index:5}
+.map-node.reachable:hover{transform:translate(-50%,-50%) scale(1.1);box-shadow:0 0 20px rgba(255,207,92,.55)}
+.map-node.fog-blind{border-style:dashed;border-color:#685b4b;background:rgba(26,22,18,.92)}
+.map-node.hidden-fog{opacity:.11;border-style:dotted;pointer-events:none;z-index:2}
+@keyframes nodePulse{50%{box-shadow:0 0 16px rgba(255,207,92,.5)}}
+
+.diff-bar{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}
+.diff-pill{padding:4px 9px;border-radius:7px;font-size:11.5px;border:1px solid var(--line);background:#1b150e}
+.diff-pill.active{border-color:var(--gold);color:var(--gold);background:#382a15;font-weight:800}
+
+/* 战斗剧场 */
+.arena{
+  display:grid;grid-template-columns:1fr 86px 1fr;gap:10px;align-items:center;
+  background:radial-gradient(ellipse at 50% 60%,rgba(255,140,60,.07),transparent 65%),linear-gradient(180deg,#1a130d,#110c08);
+  border:1px solid var(--line);border-radius:14px;padding:15px 14px;position:relative;
+}
+@media(max-width:680px){.arena{grid-template-columns:1fr;gap:8px}}
+.fighter{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px;position:relative;min-height:155px;display:flex;flex-direction:column;gap:6px}
+.fighter-top{display:flex;align-items:center;gap:10px}
+.avatar{width:52px;height:52px;border-radius:12px;background:#150f09;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:30px;flex:none;transition:transform .14s}
+.avatar.lunge-r{animation:lungeR .28s ease}
+.avatar.lunge-l{animation:lungeL .28s ease}
+.avatar.hit{animation:hitShake .28s ease;border-color:var(--bad);box-shadow:0 0 14px rgba(255,92,92,.55)}
+.avatar.dodge{animation:dodgePop .34s ease;border-color:var(--cyan)}
+.avatar.stunned{filter:saturate(.45);border-color:var(--gold);animation:stunWobble .35s ease}
+@keyframes lungeR{45%{transform:translateX(20px) scale(1.1)}}
+@keyframes lungeL{45%{transform:translateX(-20px) scale(1.1)}}
+@keyframes hitShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes dodgePop{50%{transform:translateY(-10px) scale(1.08);opacity:.65}}
+@keyframes stunWobble{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.cd-bar{height:7px;background:#100c08;border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.cd-bar i{display:block;height:100%;background:linear-gradient(90deg,#5caeff,#ffcf5c);transition:width .08s linear}
+.status-tags{display:flex;gap:4px;flex-wrap:wrap;min-height:20px}
+.st-tag{font-size:10.5px;padding:1px 6px;border-radius:4px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.st-tag.good{border-color:rgba(126,211,33,.45);color:#b0ea78}
+.st-tag.bad{border-color:rgba(255,92,92,.45);color:#ff9e9e}
+.vs-col{text-align:center;font-size:12px;color:var(--dim);font-weight:800}
+.vs-col b{display:block;font-size:20px;color:var(--gold);margin-bottom:3px}
+.float-layer{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:20}
+.dmg-float{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-weight:900;font-size:15px;text-shadow:0 2px 5px #000;white-space:nowrap;animation:dmgUp 1.05s ease-out forwards}
+.dmg-float.crit{font-size:20px;color:#ffd54f}
+@keyframes dmgUp{0%{transform:translate(-50%,8px) scale(.85);opacity:0}16%{opacity:1;transform:translate(-50%,-4px) scale(1.12)}100%{transform:translate(-50%,-46px) scale(.95);opacity:0}}
+
+.cons-strip{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+.cons-chip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#1a140e;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.cons-chip.active{border-color:var(--good);background:rgba(126,211,33,.16);color:#b7f07a}
+
+/* 右栏：严格高度锁定，绝不溢出撑开页面 */
+.right-col{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;height:100%}
+.right-top{flex:0 0 285px;display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;gap:5px;margin-bottom:8px;flex:none}
+.tab{flex:1;text-align:center;padding:6px 3px;font-size:11.5px;font-weight:700;color:var(--dim)}
+.tab.active{border-color:var(--gold);color:var(--gold);background:#33281c}
+.side-scroll{flex:1;min-height:0;overflow-y:auto;padding-right:3px}
+.log-pane{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.log-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--gold);margin-bottom:6px;flex:none}
+.adv-log{flex:1 1 0;min-height:0;height:0;overflow-y:auto;background:#120e09;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px;font-size:11.5px}
+.log-line{padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.025);border-left:3px solid var(--dim);line-height:1.45;flex:none}
+.log-line.good{border-left-color:var(--good);color:#d7f2be}
+.log-line.bad{border-left-color:var(--bad);color:#ffc5c5}
+.log-line.info{border-left-color:var(--gold);color:#ffe7a8}
+.log-line.event{border-left-color:var(--blue);color:#cde6ff}
+.log-tag{display:inline-block;font-size:10px;padding:0 5px;border-radius:4px;background:rgba(255,255,255,.08);color:var(--dim);margin-right:6px}
+
+.stat-row{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:7px 9px;margin-bottom:6px}
+.stat-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800}
+.tiers{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.tier-badge{font-size:10px;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--dim);background:#18120c}
+.tier-badge.on{border-color:#7ed321;color:#9be15d;background:rgba(126,211,33,.12);font-weight:700}
+.relic-item{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:7px 9px;margin-bottom:6px;font-size:12px}
+.r-normal{color:#d8dce3}.r-rare{color:#5caeff}.r-epic{color:#c074ff}.r-legend{color:#ffb020}.r-artifact{color:#ff5c5c}
+.muted{color:var(--dim);font-size:11.5px;line-height:1.55}
+
+#toasts{position:fixed;top:14px;right:14px;display:flex;flex-direction:column;gap:7px;z-index:999;pointer-events:none;max-width:310px}
+.toast{background:#2b2117;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:9px;padding:9px 12px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.6);animation:tIn .2s ease}
+.toast small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+@keyframes tIn{from{transform:translateX(26px);opacity:0}to{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="modal-shell">
+  <header>
+    <div class="logo">🎴 星酌<span>迷境</span> V6 · 独立肉鸽剧场</div>
+    <div class="chips">
+      <div class="chip">🃏 星酌邀约 <b id="uiInvites">10</b> <button id="btnAddInvite" style="padding:2px 6px;font-size:10px">+5</button></div>
+      <div class="chip sil">🪙 银币 <b id="uiSilver">0</b></div>
+      <div class="chip">🔥 难度 <b id="uiDiff">-</b></div>
+      <div class="chip">📍 进度 <b id="uiPos">待命</b></div>
+      <div class="chip">📜 残页 <b id="uiPages">0</b></div>
+      <button id="btnSim100" style="padding:4px 9px;font-size:11.5px;border-color:#5caeff;color:#8cc8ff" title="用完整同源流程异步跑 1000 局验证">🧪 压测1000局</button>
+      <button id="btnSound" style="padding:4px 9px;font-size:11.5px">🔊 音效开</button>
+      <button id="btnAbandon" class="danger" style="display:none">🏳️ 撤离</button>
+    </div>
+  </header>
+
+  <div class="theater">
+    <aside class="pane hero-pane" id="heroPane"></aside>
+
+    <section class="pane stage-pane">
+      <div class="trans-curtain" id="transCurtain">
+        <b id="transTitle"></b>
+        <span id="transSub"></span>
+      </div>
+      <div class="stage-body" id="stageCard"></div>
+    </section>
+
+    <div class="right-col">
+      <section class="pane right-top">
+        <div class="tabs" id="sideTabs">
+          <button class="tab active" data-tab="relics">🏺 特殊物品</button>
+          <button class="tab" data-tab="bag">🎒 消耗品</button>
+          <button class="tab" data-tab="stats">📊 流派详情</button>
+          <button class="tab" data-tab="tree">🌳 秘录</button>
+        </div>
+        <div class="side-scroll" id="sideBody"></div>
+      </section>
+
+      <section class="pane log-pane">
+        <div class="log-head">
+          <span>📜 冒险日志（固定高度滚动）</span>
+          <span class="muted" id="logCount">1 条</span>
+        </div>
+        <div class="adv-log" id="advLog"></div>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="toasts"></div>
+
+<script>
+'use strict';
+
+/* ================== 音效与视觉反馈 ================== */
+let soundOn = true, actx = null;
+function beep(freq, dur, type='triangle', vol=0.035){
+  if(!soundOn) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type=type; o.frequency.value=freq; g.gain.value=vol;
+    o.connect(g); g.connect(actx.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+dur);
+    o.stop(actx.currentTime+dur);
+  }catch(e){}
+}
+function toast(title, sub='', color='#ffcf5c'){
+  const box = $('toasts'); if(!box) return;
+  const el = document.createElement('div');
+  el.className = 'toast'; el.style.borderLeftColor = color;
+  el.innerHTML = `<b>${title}</b>${sub?`<small>${sub}</small>`:''}`;
+  box.appendChild(el);
+  setTimeout(()=>{ el.style.transition='.25s'; el.style.opacity='0'; el.style.transform='translateX(20px)'; }, 2200);
+  setTimeout(()=>el.remove(), 2500);
+}
+function playTransition(title, sub, cb){
+  const cur = $('transCurtain'), tt = $('transTitle'), ts = $('transSub');
+  if(!cur){ cb(); return; }
+  tt.textContent = title; ts.textContent = sub || '';
+  cur.classList.add('show');
+  setTimeout(()=>{
+    cb();
+    setTimeout(()=>cur.classList.remove('show'), 140);
+  }, 220);
+}
+
+/* ================== 静态配置 ================== */
+const KEYS = ['str','agi','int','end','per','loy'];
+const LABEL = {str:'力量',agi:'敏捷',int:'智力',end:'耐久',per:'感知',loy:'忠诚'};
+const RNAME = {normal:'普通',rare:'稀有',epic:'史诗',legend:'传说',artifact:'至宝'};
+const RRANK = {normal:0,rare:1,epic:2,legend:3,artifact:4};
+
+const ENVIRONMENTS = [
+  {id:'sea',name:'潮汐海窟',icon:'🌊',terrain:'湿润海风：敏捷 +3，力量 -1',fx:{agi:3,str:-1}},
+  {id:'forest',name:'青橡古林',icon:'🌲',terrain:'林间清气：感知 +3，耐久 +2',fx:{per:3,end:2}},
+  {id:'storm',name:'苍穹雷墟',icon:'⚡',terrain:'静电充盈：智力 +4，忠诚 -2',fx:{int:4,loy:-2}},
+  {id:'ice',name:'极寒冰渊',icon:'🧊',terrain:'寒晶护体：耐久 +4，敏捷 -2',fx:{end:4,agi:-2}},
+  {id:'volcano',name:'地心熔炉',icon:'🌋',terrain:'炽热战意：力量 +5，耐久 -2',fx:{str:5,end:-2}},
+  {id:'desert',name:'炙沙绝域',icon:'🏜️',terrain:'烈日沙海：感知 +4，忠诚 +2',fx:{per:4,loy:2}}
+];
+
+const ARCHETYPES = [
+  {id:'guard',name:'重甲矿卫',icon:'🛡️',desc:'力量+4 / 耐久+3，开局带「木质护盾」',bonus:{str:4,end:3},silver:40,cons:'shield_rare'},
+  {id:'scout',name:'疾风斥候',icon:'💨',desc:'敏捷+4 / 感知+3，开局带「稀有医疗包」',bonus:{agi:4,per:3},silver:40,cons:'medkit_rare'},
+  {id:'mage',name:'秘术学者',icon:'🔮',desc:'智力+5 / 感知+2，开局带「灵智秘药」',bonus:{int:5,per:2},silver:40,cons:'pot_int'},
+  {id:'merchant',name:'贪婪行商',icon:'⚖️',desc:'忠诚+5 / 力量+1 / 耐久+1，开局多 45 银币',bonus:{str:1,end:1,loy:5},silver:85,cons:'medkit_rare'}
+];
+
+const DIFF_LIST = [
+  '标准试炼：无额外减益（残页收益 +0%）',
+  '1·精英增韧：全部精英怪生命 +15%',
+  '2·凶猛兽群：普通与罕见怪物攻击力 +12%',
+  '3·首领威压：各幕 Boss 生命 +20%、攻击 +10%',
+  '4·长途疲惫：跨幕回复降至 15%，篝火疗伤降至 30%',
+  '5·行囊紧缩：消耗品携带上限降至 4 格（原 6 格）',
+  '6·星砂通胀：迷境商人基础价格上浮 20%',
+  '7·负伤入局：开局仅以 85% 最大生命起步',
+  '8·灵智压制：全部敌人智力 +8（闪避与会心变难）',
+  '9·裂隙侵蚀：进入第 2/3 幕时随机一项非最高六维 -3',
+  '10·绝巅噩梦：终极 Boss 开局带 15% 护盾且攻击 +15%'
+];
+
+const THRESHOLDS = {
+  str:[
+    {lv:50,title:'50·猛击',desc:'攻击力 +15%；每第 4 击伤害 +35%'},
+    {lv:75,title:'75·重击震慑',desc:'20% 概率触发 1.4× 重击并晕眩 1.5s（Boss 0.8s）'},
+    {lv:100,title:'100·碎岳连震',desc:'重击率 32%，附加 力量×1.2 真实伤，对晕眩目标 +30% 伤'}
+  ],
+  agi:[
+    {lv:50,title:'50·迅捷',desc:'攻击间隔额外 -15%（下限降至 0.75s）'},
+    {lv:75,title:'75·撕裂流血',desc:'命中叠 1 层流血（上限10），每次受伤额外损 层数×(4+0.18敏捷)'},
+    {lv:100,title:'100·千刃残影',desc:'间隔下限 0.55s；每第 3 击连续发动 2 次打击'}
+  ],
+  int:[
+    {lv:50,title:'50·灵思',desc:'闪避率 +8%；压制会心倍率由 2.0 → 2.3 倍'},
+    {lv:75,title:'75·幻影反击',desc:'成功闪避后 65% 概率使下击 +75% 伤（最多叠 2 层）'},
+    {lv:100,title:'100·法域共鸣',desc:'闪避反击率 100%（+110% 伤）；会心附加 智力×1.0 真实伤'}
+  ],
+  end:[
+    {lv:50,title:'50·厚甲',desc:'最大生命 +20%；直接受击伤害 -12%'},
+    {lv:75,title:'75·荆棘汲血',desc:'25% 税前反伤 + 12% 攻击吸血'},
+    {lv:100,title:'100·不灭堡垒',desc:'45% 反伤 + 20% 吸血；首次生命 <35% 得 25% 护盾'}
+  ],
+  per:[
+    {lv:50,title:'50·明察',desc:'地图透视前方 1 步节点与怪物；全战斗自动先手'},
+    {lv:75,title:'75·先知趋吉',desc:'地图视野扩至前方 2 步；事件标出吉凶且正面/休息 +30%；商人首刷免费'},
+    {lv:100,title:'100·全知视野',desc:'点亮整幕完整地图；敌人前 4s 伤害 -35%；奇遇额外得 +15 银币 & +2 属性'}
+  ],
+  loy:[
+    {lv:50,title:'50·商契',desc:'银币获取 +35%；商人购物享 85 折'},
+    {lv:75,title:'75·生财之道',desc:'银币获取 +65%；商人 7 折；每次进店免费赠 1 消耗品'},
+    {lv:100,title:'100·金库霸主',desc:'商人 55 折；每持有 100 银币，全攻击伤害 +4%（最高 +80%）'}
+  ]
+};
+
+const CONSUMABLES = {
+  medkit_rare:{id:'medkit_rare',name:'稀有医疗包',icon:'🩹',rarity:'rare',cost:34,desc:'生命低于 50% 自动使用（或非战斗点击），回复 28% 生命',type:'heal',pct:0.28},
+  medkit_epic:{id:'medkit_epic',name:'史诗医疗包',icon:'🩹',rarity:'epic',cost:56,desc:'恢复 45% 最大生命',type:'heal',pct:0.45},
+  shield_rare:{id:'shield_rare',name:'木质护盾',icon:'🛡️',rarity:'rare',cost:30,desc:'战斗中抵挡 3 次攻击，每次减伤 30%',type:'shield',hits:3,reduce:0.30},
+  shield_epic:{id:'shield_epic',name:'合金护盾',icon:'🛡️',rarity:'epic',cost:54,desc:'战斗中抵挡 5 次攻击，每次减伤 45%',type:'shield',hits:5,reduce:0.45},
+  pot_str:{id:'pot_str',name:'狂暴力量剂',icon:'🧪',rarity:'rare',cost:34,desc:'战前饮用：本场力量 +14',type:'buff',stat:'str',val:14},
+  pot_agi:{id:'pot_agi',name:'疾风敏捷剂',icon:'🧪',rarity:'rare',cost:34,desc:'战前饮用：本场敏捷 +14',type:'buff',stat:'agi',val:14},
+  pot_int:{id:'pot_int',name:'灵智秘药',icon:'🧪',rarity:'rare',cost:34,desc:'战前饮用：本场智力 +14',type:'buff',stat:'int',val:14},
+  pot_end:{id:'pot_end',name:'巨岩耐久剂',icon:'🧪',rarity:'rare',cost:34,desc:'战前饮用：本场耐久 +14',type:'buff',stat:'end',val:14},
+  stun_bomb:{id:'stun_bomb',name:'震撼雷管',icon:'💣',rarity:'epic',cost:48,desc:'开场使敌人直接晕眩 3.5 秒，并击碎其初始护盾',type:'stun',sec:3.5},
+  poison_dart:{id:'poison_dart',name:'剧毒吹箭',icon:'🎯',rarity:'epic',cost:50,desc:'使敌人中毒 8 秒：每秒损失 2.5% 当前生命 + 18 点',type:'poison',sec:8},
+  hourglass:{id:'hourglass',name:'沙漏怀表',icon:'⏳',rarity:'legend',cost:70,desc:'战斗前 6 秒内，我方攻速 +35%，敌人攻速 -35%',type:'haste',sec:6},
+  vamp_fang:{id:'vamp_fang',name:'嗜血獠牙瓶',icon:'🩸',rarity:'legend',cost:68,desc:'本场战斗额外获得 22% 攻击吸血',type:'vamp',pct:0.22},
+  amulet:{id:'amulet',name:'保命护身符',icon:'🧿',rarity:'artifact',cost:95,desc:'受到致命伤害时免疫死亡并回复 30% 生命',type:'amulet'}
+};
+
+const RELICS = [
+  {id:'r_whet',name:'碎裂磨刀石',icon:'🪨',rarity:'normal',desc:'力量 +3，基础攻击额外 +10',stat:{str:3},atk:10},
+  {id:'r_feather',name:'轻羽护腕',icon:'🪶',rarity:'normal',desc:'敏捷 +3，每场首次攻击提前 50%',stat:{agi:3},firstAdv:0.5},
+  {id:'r_mono',name:'学者单片镜',icon:'🧐',rarity:'normal',desc:'智力 +3，压制会心率额外 +10%',stat:{int:3},critBonus:0.10},
+  {id:'r_sponge',name:'海绵护胸',icon:'🧽',rarity:'normal',desc:'耐久 +3，每场战斗结束恢复 8% 最大生命',stat:{end:3},winHeal:0.08},
+  {id:'r_compass',name:'铜制指南针',icon:'🧭',rarity:'normal',desc:'感知 +3，所有奇遇额外掉 +10 银币',stat:{per:3},eventBonusSilver:10},
+  {id:'r_pouch',name:'旧银钱袋',icon:'👝',rarity:'normal',desc:'忠诚 +3，每场战斗额外掉落 +12 银币',stat:{loy:3},bonusSilver:12},
+  {id:'r_arc',name:'雷纹电弧',icon:'⚡',rarity:'rare',desc:'每次闪避或触发压制会心，额外造成 26 点电击伤',dodgeOrCritDmg:26},
+  {id:'r_saw',name:'嗜血锯齿',icon:'🪚',rarity:'rare',desc:'敌人每有 1 层流血，我方对其伤害 +5%',bleedAmp:0.05},
+  {id:'r_hammer',name:'重锤核心',icon:'🔨',rarity:'rare',desc:'力量重击晕眩 +0.8 秒，对晕眩目标必定会心',stunPlus:0.8,stunCrit:true},
+  {id:'r_cloak',name:'暗影披风',icon:'🧥',rarity:'epic',desc:'闪避上限放宽至 98%；闪避时恢复 2.5% 最大生命',dodgeCap:0.98,dodgeHeal:0.025},
+  {id:'r_distill',name:'炼金蒸馏器',icon:'⚗️',rarity:'epic',desc:'使用任意消耗品时，恢复 10% 最大生命并永久获得 +1 随机属性',consBoost:true},
+  {id:'r_scale',name:'黄金天平',icon:'⚖️',rarity:'epic',desc:'每持有 100 银币，最大生命 +20、攻击 +4',silverScale:true},
+  {id:'r_prism',name:'星界棱镜',icon:'🔮',rarity:'legend',desc:'当前最高的两项属性，每点额外提供 +0.25 攻击与 +1.2 生命',top2Scale:true},
+  {id:'r_treeheart',name:'不灭树心',icon:'💚',rarity:'legend',desc:'反伤伤害的 50% 也会为你回复生命',thornsHeal:0.5},
+  {id:'r_dice',name:'命运骰子',icon:'🎲',rarity:'artifact',desc:'所有六维流派阈值要求降低 5 点（45/70/95 即可触发）！',threshMinus:5},
+  {id:'r_volcano',name:'火种残片',icon:'🔥',rarity:'artifact',desc:'对可闪避怪物的闪避率下限提升至 10%（无法闪避巨龙）',minDodge:0.10},
+  {id:'r_contract',name:'血金契约',icon:'📜',rarity:'rare',desc:'战斗银币获取 +40%，但每次战斗获得银币时损失 3% 当前生命（忠诚 ≥ 75 免疫反噬）',contract:true},
+  {id:'r_bounty',name:'猎王悬赏令',icon:'🎯',rarity:'epic',desc:'击败精英或首领后额外获得 55 银币与随机 +2 属性',bounty:true},
+  {id:'r_bell',name:'裂隙钟铃',icon:'🔔',rarity:'artifact',desc:'击败第 3 幕 Boss 后，可选择敲响钟铃加赛挑战「裂隙巨龙」！',dragonBell:true}
+];
+
+const RELIC_SYNERGIES = [
+  {id:'syn_molten',name:'🔥 熔火共鸣',req:['r_volcano','r_whet'],desc:'攻击附加敌方 2% 最大生命灼烧真伤，击杀敌人额外回复 8% 最大生命'},
+  {id:'syn_thunder',name:'⚡ 雷霆共鸣',req:['r_arc','r_prism'],desc:'成功闪避后下一次攻击必定压制会心，且电弧电击伤翻倍至 52 点'},
+  {id:'syn_trade',name:'⚖️ 商道共鸣',req:['r_pouch','r_scale'],desc:'每通过 10 步节点获得 40 银币分红，且商人每次进店免费额外赠送 1 次刷新'}
+];
+
+/* 怪物基础数据（校准智力区间防开局白嫖高闪避；首领明确携带 isBoss / bossAct） */
+const MONSTER_POOLS = {
+  common:[
+    {name:'泡沫蟹',icon:'🦀',hp:215,atk:16,intv:2.3,int:28,skill:'护壳：前 2 次受击减伤 20%',first2Red:0.2},
+    {name:'青橡果鼠',icon:'🐿️',hp:205,atk:18,intv:2.1,int:30,skill:'囤粮：半血后回血 8%',lowHeal:0.08},
+    {name:'静电气泡兽',icon:'🫧',hp:245,atk:15,intv:2.4,int:29,skill:'厚实：开局获得 10% 护盾',startShield:0.10},
+    {name:'沙丘跳鼠',icon:'🐭',hp:195,atk:19,intv:2.0,int:33,skill:'扬沙：首次命中延缓玩家下次攻击 20%',firstSlow:0.2}
+  ],
+  rare:[
+    {name:'彩冠海蛇',icon:'🐍',hp:580,atk:44,intv:2.4,int:42,skill:'潮毒：首击附带玩家 4% 最大生命伤',firstHpPct:0.04},
+    {name:'避雷铁像',icon:'🗿',hp:660,atk:40,intv:2.3,int:40,skill:'蓄雷：每第 3 击伤害 +40%',every3Mul:1.4},
+    {name:'蜃影沙狐',icon:'🦊',hp:530,atk:42,intv:1.95,int:50,skill:'迷沙：高智力，被其命中未闪避时叠伤 +8%',stackAtk:0.08},
+    {name:'寒冰圣诞树',icon:'🎄',hp:690,atk:34,intv:2.5,int:40,skill:'反刺：每次受击 35% 概率反弹 12 点伤害',thorns:{chance:0.35,dmg:12}}
+  ],
+  elite:[
+    {name:'旋涡巨章',icon:'🐙',hp:1150,atk:60,intv:1.95,int:54,skill:'缠绕：每 6 秒延缓我方 18% 攻速，持续 3s',periodicSlow:true},
+    {name:'磁暴堡垒',icon:'🛡️',hp:1360,atk:55,intv:2.1,int:52,skill:'护壁：每 8 秒获得 10% 护盾，有盾时减伤 20%',periodicShield:0.10},
+    {name:'霜刃狼王',icon:'🐺',hp:1080,atk:64,intv:1.78,int:58,skill:'狂袭：每第 3 击连咬 2 下；半血攻速 +15%',multi3:true},
+    {name:'暴风铁偶',icon:'🤖',hp:1260,atk:52,intv:2.0,int:54,skill:'棘甲：受击 40% 概率反弹 18 点伤害',thorns:{chance:0.40,dmg:18}}
+  ],
+  boss1:{name:'潮痕守卫·赤枝',icon:'🦞',isBoss:true,bossAct:1,hp:960,atk:42,intv:2.0,int:44,skill:'珊瑚壁垒：半血获得 15% 护盾并每 3 击 +25% 伤',lowShield:0.15,every3Mul:1.25},
+  boss2:{name:'百环荒鹿',icon:'🦌',isBoss:true,bossAct:2,hp:2150,atk:72,intv:1.85,int:62,skill:'百环践踏：每第 3 击 +35% 伤，半血恢复 10% 生命',every3Mul:1.35,lowHeal:0.10},
+  boss3:[
+    {name:'九霄雷尊·烬霆',icon:'🐲',isBoss:true,bossAct:3,hp:3550,atk:104,intv:1.7,int:82,skill:'雷光灵动：带有 16% 闪避率；每第 3 击 +35% 伤',bossDodge:0.16,every3Mul:1.35},
+    {name:'地核熔王·伊格尼尔',icon:'🌋',isBoss:true,bossAct:3,hp:3750,atk:98,intv:1.72,int:78,skill:'地热共振：受击有 30% 概率反震 20 点余烬伤（会心不反）',bossThermal:20},
+    {name:'永冻冰皇·赫里姆',icon:'👑',isBoss:true,bossAct:3,hp:3600,atk:101,intv:1.7,int:84,skill:'永冻共鸣：开场获得 14% 冰盾，半血再凝 14% 冰盾',startShield:0.14,lowShield:0.14}
+  ],
+  dragon:{name:'裂隙远古巨龙',icon:'🐉',isBoss:true,bossAct:4,hp:4800,atk:120,intv:1.65,int:98,undodgeable:true,skill:'龙威：完全废除闪避判定（无法被闪避），每第 4 击吐息 1.5 倍伤',every4Mul:1.5}
+};
+
+const ACT_BLESSINGS = [
+  {id:'b_vital',title:'🌿 古林生机赐福',desc:'立即恢复 45% 最大生命，且全六维属性各 +2',fn:r=>{ healPlayer(r,0.45); KEYS.forEach(k=>addStat(r,k,2)); }},
+  {id:'b_wealth',title:'🪙 星矿丰饶契约',desc:'立即获得 90 银币，下幕商人刷新次数额外 +1',fn:r=>{ r.silver+=90; syncMaxHp(r); r.extraShopRefresh=(r.extraShopRefresh||0)+1; }},
+  {id:'b_forge',title:'🏺 远古秘宝馈赠',desc:'失去 15% 当前生命，随机获得 1 件史诗或传说特殊物品',fn:r=>{ r.hp=Math.max(1,Math.round(r.hp*0.85)); giveRandomRelic(r,['epic','legend']); }}
+];
+
+const EVENTS = [
+  {
+    title:'🗿 古老石像的供奉坛',
+    desc:'林间有一座半埋在泥土里的石像，基座似乎压着一袋旧币，而供盘里摆着微光药水。',
+    good:'正',
+    choices:[
+      {label:'🙏 虔诚整理石像（随机属性 +2 与 25 银币）',fn:r=>{
+        const mul = r.perMul, g1 = Math.round(2*mul), sil = Math.round(25*mul), k=pick(KEYS);
+        addStat(r, k, g1); r.silver += sil;
+        return `石像底座自动弹开，获得 ${LABEL[k]} +${g1} 与 ${sil} 银币！`;
+      }},
+      {label:'💰 直接搜刮钱袋（忠诚 ≥ 45 无伤得 55 银币）',fn:r=>{
+        if(effStat(r,'loy')>=45){ r.silver+=55; return '你熟练地摸清暗扣，安全顺走 55 银币！'; }
+        const dmg = Math.round(r.maxHp*0.12); r.hp=Math.max(1,r.hp-dmg); r.silver+=45;
+        return `机关夹了你一下损失 ${dmg} HP，但还是抢到 45 银币。`;
+      }},
+      {label:'🧪 只拿走供盘上的随机消耗品',fn:r=>{
+        const c = giveRandomCons(r,'rare'); return `你悄然拿走了「${c.name}」，安然离开。`;
+      }}
+    ]
+  },
+  {
+    title:'⚒️ 废弃秘境熔炉',
+    desc:'一座尚有余温的古代锻造台静静冒着火星，旁边的工具箱里躺着几块奇异矿核。',
+    good:'正',
+    choices:[
+      {label:'🔥 吸收炉火锻体（力量 +2、耐久 +2，损失 10% 当前生命）',fn:r=>{
+        const dmg = Math.round(r.hp*0.10); r.hp=Math.max(1,r.hp-dmg);
+        addStat(r,'str',2); addStat(r,'end',2);
+        return `承受 ${dmg} 点灼伤后体魄大涨：力量 +2，耐久 +2！`;
+      }},
+      {label:'🏺 翻找熔炉暗格（花费 38 银币换 1 件稀有以上特殊物品）',needSilver:38,fn:r=>{
+        r.silver-=38; const rel=giveRandomRelic(r,['rare','epic']);
+        return `花费 38 银币撬开暗格，获得特殊物品「${rel.name}」！`;
+      }},
+      {label:'🚶 借火暖身休息（恢复 25% 最大生命）',fn:r=>{
+        const h=healPlayer(r,0.25); return `你烤火休整片刻，恢复 ${h} 点生命。`;
+      }}
+    ]
+  },
+  {
+    title:'🌀 错位星象泉眼',
+    desc:'泉水倒映出的不是你的脸，而是六颗旋转的星辰。饮下泉水或许会重塑潜能。',
+    good:'险',
+    choices:[
+      {label:'💧 饮下星辰泉（随机两项属性各 +3，另一项 -2）',fn:r=>{
+        const k1=pick(KEYS), k2=pick(KEYS.filter(k=>k!==k1)), k3=pick(KEYS.filter(k=>k!==k1&&k!==k2));
+        addStat(r,k1,3); addStat(r,k2,3); addStat(r,k3,-2);
+        return `${LABEL[k1]} +3，${LABEL[k2]} +3，${LABEL[k3]} -2。`;
+      }},
+      {label:'🧿 捞取泉底遗物（智力 ≥ 48 安全取得，否则受 15% 生命惩罚）',fn:r=>{
+        const rel=giveRandomRelic(r,['epic','legend']);
+        if(effStat(r,'int')>=48) return `你以精神力牵引出「${rel.name}」，毫发无伤！`;
+        const dmg=Math.round(r.maxHp*0.15); r.hp=Math.max(1,r.hp-dmg);
+        return `泉水反噬损失 ${dmg} HP，但带出了「${rel.name}」！`;
+      }},
+      {label:'🧪 装一瓶当补给带走',fn:r=>{
+        const c=giveRandomCons(r,'epic'); return `装满了一瓶「${c.name}」。`;
+      }}
+    ]
+  },
+  {
+    title:'🃏 流浪秘境赌徒',
+    desc:'一个蒙面人蹲在路边摆开三只骰盅：“敢不敢用 35 银币博一把星酌秘宝？”',
+    good:'险',
+    choices:[
+      {label:'🎲 押 35 银币！（60% 赢 80 银币+随机属性+2，40% 血本无归）',needSilver:35,fn:r=>{
+        r.silver-=35;
+        if(Math.random()<(effStat(r,'per')>=65?0.72:0.60)){
+          r.silver+=80; const k=pick(KEYS); addStat(r,k,2);
+          return `大胜！赢回 80 银币，${LABEL[k]} +2！`;
+        }
+        return '骰盅揭开竟是空的，35 银币打水漂……';
+      }},
+      {label:'🔍 识破老千！（需要感知 ≥ 55，白拿 45 银币）',needStat:['per',55],fn:r=>{
+        r.silver+=45; return '你一眼看穿磁石暗扣，吓得赌徒留下 45 银币溜走！';
+      }},
+      {label:'👋 不理他，顺手捡个路上小道具',fn:r=>{
+        const c=giveRandomCons(r,'rare'); return `路边草丛拾得「${c.name}」。`;
+      }}
+    ]
+  }
+];
+
+const TREE_DEFS = [
+  {id:'str',name:'战意刻痕',icon:'⚔️',max:10,base:20,step:15,desc:'每局初始力量 +1'},
+  {id:'agi',name:'疾步刻痕',icon:'💨',max:10,base:20,step:15,desc:'每局初始敏捷 +1'},
+  {id:'int',name:'睿智刻痕',icon:'🔮',max:10,base:20,step:15,desc:'每局初始智力 +1'},
+  {id:'end',name:'磐石刻痕',icon:'🛡️',max:10,base:20,step:15,desc:'每局初始耐久 +1'},
+  {id:'per',name:'灵觉刻痕',icon:'👁️',max:10,base:20,step:15,desc:'每局初始感知 +1'},
+  {id:'loy',name:'同心刻痕',icon:'⚖️',max:10,base:20,step:15,desc:'每局初始忠诚 +1'},
+  {id:'silver',name:'行囊拓荒',icon:'🪙',max:5,base:30,step:25,desc:'每级开局初始银币 +12'},
+  {id:'luck',name:'星酌鉴宝',icon:'✨',max:5,base:35,step:30,desc:'每级提升高阶特殊物品权值；Lv.3 开局流派多 1 次刷新'}
+];
+
+/* ================== 持久化 & Seeded PRNG ================== */
+const SIM_KEY = 'minerRogueSim_v6';
+const ACTIVE_KEY = 'minerRogueSim_active_v6';
+let meta = {
+  schema: 2, invites: 10, pages: 120, runs: 0, wins: 0,
+  ascUnlocked: {guard:0,scout:0,mage:0,merchant:0},
+  tree: {str:0,agi:0,int:0,end:0,per:0,loy:0,silver:0,luck:0}
+};
+try {
+  const saved = JSON.parse(localStorage.getItem(SIM_KEY)||'null');
+  if(saved && typeof saved === 'object'){
+    meta = Object.assign({}, meta, saved);
+    meta.ascUnlocked = Object.assign({guard:0,scout:0,mage:0,merchant:0}, saved.ascUnlocked||{});
+    meta.tree = Object.assign({str:0,agi:0,int:0,end:0,per:0,loy:0,silver:0,luck:0}, saved.tree||{});
+  }
+} catch(e){}
+function saveMeta(){ try{ localStorage.setItem(SIM_KEY, JSON.stringify(meta)); }catch(e){} }
+
+function strToSeed(str){
+  let h = 2166136261 >>> 0;
+  const s = String(str||'MINER');
+  for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function makeSeedStr(){
+  const d = new Date();
+  return 'ROG-' + d.getFullYear().toString().slice(-2) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
+}
+function attachRng(r){
+  const fn = mulberry32(strToSeed(r.seed));
+  const skip = Math.max(0, Number(r.rngCalls)||0);
+  for(let i=0;i<skip;i++) fn();
+  r._rng = ()=>{ r.rngCalls = (r.rngCalls||0)+1; return fn(); };
+}
+function saveActiveRun(){
+  if(!run || run.headless) return;
+  try{
+    if(run.phase === 'end'){ localStorage.removeItem(ACTIVE_KEY); return; }
+    const snap = Object.assign({}, run);
+    delete snap._rng;
+    // 若在战斗播放中被刷新，安全回滚到战斗开始前等待状态，避免半途丢失帧
+    if(snap.phase === 'battle' && snap.battleData && snap.battleData.playing){
+      snap.battleData = Object.assign({}, snap.battleData, {playing:false, frames:[], playIdx:0});
+    }
+    localStorage.setItem(ACTIVE_KEY, JSON.stringify(snap));
+  }catch(e){}
+}
+function loadSavedRun(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(ACTIVE_KEY)||'null');
+    if(!raw || !raw.seed || raw.phase==='end') return null;
+    attachRng(raw);
+    return raw;
+  }catch(e){ return null; }
+}
+function clearActiveRun(){ try{ localStorage.removeItem(ACTIVE_KEY); }catch(e){} }
+
+let run = null, sideTab = 'relics', battleTimer = null, setupState = null, statFlashes = {}, simReport = null;
+
+/* ================== 核心工具（统一接入 Seed RNG） ================== */
+const $ = id => document.getElementById(id);
+const rRand = (r) => (r && typeof r._rng === 'function') ? r._rng() : Math.random();
+const pick = (arr, r) => arr[Math.floor(rRand(r||run)*arr.length)];
+const randInt = (a,b,r) => a + Math.floor(rRand(r||run)*(b-a+1));
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+
+function hasRelic(r, id){ return !!(r && r.relics.some(x=>x.id===id)); }
+function threshDelta(r){ return hasRelic(r,'r_dice') ? 5 : 0; }
+function effStat(r, k, extra){
+  if(!r) return 30;
+  return Math.max(1, (r.stats[k]||30) + (r.env&&r.env.fx[k]?r.env.fx[k]:0) + (extra&&extra[k]?extra[k]:0));
+}
+function hasTier(r, k, lv){ return effStat(r,k) >= (lv - threshDelta(r)); }
+function bagCap(r){ return (r && r.diff >= 5) ? 4 : 6; }
+
+function pushLog(text, cls='info', tag=''){
+  if(!run || run.headless) return;
+  const stepTag = tag || `第${run.act}幕-${Math.max(1,run.mapData.curCol+1)}步`;
+  run.advLogs.unshift({tag:stepTag, text, cls});
+  if(run.advLogs.length > 160) run.advLogs.length = 160;
+  renderAdvLog();
+}
+function renderAdvLog(){
+  const box = $('advLog'), cnt = $('logCount'); if(!box) return;
+  const list = run ? run.advLogs : [{tag:'系统',text:'准备就绪：消耗 1 张星酌邀约即可开启迷境冒险（共 3 幕 45 步）。',cls:'info'}];
+  if(cnt) cnt.textContent = `${list.length} 条`;
+  box.innerHTML = list.map(x=>`<div class="log-line ${x.cls}"><span class="log-tag">${x.tag}</span>${x.text}</div>`).join('');
+}
+
+function calcCombatStats(r, extra){
+  const s = {}; KEYS.forEach(k => s[k] = effStat(r, k, extra));
+  const d = threshDelta(r);
+
+  let maxHp = 250 + 10 * s.end;
+  if(s.end >= 50-d) maxHp *= 1.20;
+  if(hasRelic(r,'r_scale')) maxHp += Math.floor(r.silver/100)*20;
+  if(hasRelic(r,'r_prism')){
+    const top2 = KEYS.map(k=>s[k]).sort((a,b)=>b-a).slice(0,2);
+    maxHp += (top2[0]+top2[1])*1.2;
+  }
+  maxHp = Math.round(maxHp);
+
+  let atk = 40 + 2 * s.str;
+  if(s.str >= 50-d) atk *= 1.15;
+  if(hasRelic(r,'r_whet')) atk += 10;
+  if(hasRelic(r,'r_scale')) atk += Math.floor(r.silver/100)*4;
+  if(hasRelic(r,'r_prism')){
+    const top2 = KEYS.map(k=>s[k]).sort((a,b)=>b-a).slice(0,2);
+    atk += (top2[0]+top2[1])*0.25;
+  }
+  if(s.loy >= 100-d) atk *= (1 + Math.min(0.80, Math.floor(r.silver/100)*0.04));
+
+  let minIntv = s.agi >= 100-d ? 0.55 : s.agi >= 50-d ? 0.75 : 0.85;
+  let intv = 3.30 - 0.02 * s.agi;
+  if(s.agi >= 50-d) intv *= 0.85;
+  intv = Math.max(minIntv, intv);
+
+  return {s, maxHp, atk, intv, d};
+}
+
+function activeSynergies(r){
+  if(!r) return [];
+  return RELIC_SYNERGIES.filter(syn => syn.req.every(id => hasRelic(r, id)));
+}
+function hasSynergy(r, synId){
+  const syn = RELIC_SYNERGIES.find(x=>x.id===synId);
+  return !!(syn && syn.req.every(id => hasRelic(r, id)));
+}
+
+function syncMaxHp(r){
+  if(!r) return;
+  const newMax = calcCombatStats(r).maxHp;
+  r.maxHp = newMax;
+  r.hp = Math.min(newMax, Math.max(0, Math.round(r.hp)));
+}
+
+function calcDodge(pInt, pPer, mInt, r, extra){
+  const cs = calcCombatStats(r, extra);
+  let raw = (pInt - mInt)/Math.max(1,mInt) + pPer/1000;
+  if(cs.s.int >= 50-cs.d) raw += 0.08;
+  const minD = hasRelic(r,'r_volcano') ? 0.10 : 0;
+  const capD = hasRelic(r,'r_cloak') ? 0.98 : 0.95;
+  return Math.max(minD, Math.min(capD, Math.max(0, raw)));
+}
+
+function calcCritChance(pInt, mInt, r){
+  let c = pInt > mInt ? (pInt - mInt)/100 : 0;
+  if(hasRelic(r,'r_mono')) c += 0.10;
+  return clamp(c, 0, 1);
+}
+
+function addStat(r, k, delta){
+  const before = {}; [50,75,100].forEach(lv=>before[lv]=hasTier(r,k,lv));
+  r.stats[k] = Math.max(1, (r.stats[k]||30) + delta);
+  if(delta > 0 && !r.headless) statFlashes[k] = {val:delta, at:Date.now()};
+  syncMaxHp(r);
+  if(!r.headless){
+    THRESHOLDS[k].forEach(th=>{
+      if(!before[th.lv] && hasTier(r,k,th.lv)){
+        beep(523,0.1); setTimeout(()=>beep(784,0.16),110);
+        toast(`✨ 流派觉醒：${LABEL[k]} ${th.title}`, th.desc, '#7ed321');
+        pushLog(`✨ 流派阈值突破！【${LABEL[k]} ${th.title}】激活：${th.desc}`,'good','觉醒');
+      }
+    });
+  }
+}
+
+function healPlayer(r, pct){
+  syncMaxHp(r);
+  const prev = r.hp;
+  r.hp = Math.min(r.maxHp, r.hp + Math.round(r.maxHp * pct));
+  return Math.round(r.hp - prev);
+}
+
+function giveRandomCons(r, minRarity){
+  const pool = Object.values(CONSUMABLES).filter(c => RRANK[c.rarity] >= RRANK[minRarity||'normal']);
+  const c = Object.assign({}, pick(pool, r));
+  if(r.bag.length < bagCap(r)) r.bag.push(c);
+  else { r.bag.shift(); r.bag.push(c); }
+  return c;
+}
+
+function giveRandomRelic(r, rarities){
+  const owned = new Set(r.relics.map(x=>x.id));
+  let pool = RELICS.filter(x => !owned.has(x.id) && (!rarities || rarities.includes(x.rarity)));
+  if(!pool.length) pool = RELICS.filter(x => !owned.has(x.id));
+  if(!pool.length){ r.silver += 50; syncMaxHp(r); return {name:'重复遗物折现（+50银币）',rarity:'rare'}; }
+  const rel = Object.assign({}, pick(pool, r));
+  const beforeSyn = activeSynergies(r).length;
+  r.relics.push(rel);
+  if(rel.stat) Object.keys(rel.stat).forEach(k => addStat(r, k, rel.stat[k]));
+  syncMaxHp(r);
+  if(!r.headless && activeSynergies(r).length > beforeSyn){
+    const newest = activeSynergies(r).slice(-1)[0];
+    toast(`✨ 触发遗物共鸣：${newest.name}`, newest.desc, '#ffcf5c');
+    pushLog(`✨ 遗物二件套激活【${newest.name}】：${newest.desc}`,'good','共鸣');
+  }
+  return rel;
+}
+
+/* ================== 六维雷达图 ================== */
+function buildRadarSvg(r){
+  const baseStats = KEYS.map(k => (r ? r.stats[k] : 30 + (meta.tree[k]||0)));
+  const effStats = KEYS.map(k => (r ? effStat(r, k) : 30 + (meta.tree[k]||0)));
+  const maxVal = Math.max(110, Math.ceil(Math.max(...effStats, ...baseStats) / 10) * 10);
+  const cx = 135, cy = 115, rad = 72;
+
+  const xy = (v, i, ex=0) => {
+    const a = -Math.PI/2 + i * Math.PI/3;
+    const rr = rad * (v / maxVal) + ex;
+    return {x: cx + Math.cos(a)*rr, y: cy + Math.sin(a)*rr};
+  };
+  const poly = arr => arr.map((v,i)=>{ const p=xy(v,i); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(' ');
+
+  let rings = '';
+  [25, 50, 75, 100, maxVal].forEach(lv=>{
+    if(lv > maxVal) return;
+    const isTh = (lv===50||lv===75||lv===100);
+    const col = lv===100 ? 'rgba(255,207,92,.45)' : lv===75 ? 'rgba(126,211,33,.32)' : lv===50 ? 'rgba(92,174,255,.32)' : 'rgba(255,255,255,.10)';
+    rings += `<polygon points="${poly([lv,lv,lv,lv,lv,lv])}" fill="none" stroke="${col}" stroke-width="${isTh?1.1:.7}" ${isTh?'stroke-dasharray="3 3"':''}/>`;
+  });
+
+  let axes = '', labels = '';
+  KEYS.forEach((k,i)=>{
+    const edge = xy(maxVal, i, 4), lp = xy(maxVal, i, 21);
+    axes += `<line x1="${cx}" y1="${cy}" x2="${edge.x.toFixed(1)}" y2="${edge.y.toFixed(1)}" stroke="rgba(255,255,255,.12)" stroke-width=".8"/>`;
+    labels += `<text x="${lp.x.toFixed(1)}" y="${(lp.y-3).toFixed(1)}" text-anchor="middle" fill="#c8bda9" font-size="11" font-weight="700">${LABEL[k]}</text>`;
+    labels += `<text x="${lp.x.toFixed(1)}" y="${(lp.y+10).toFixed(1)}" text-anchor="middle" fill="#ffd55a" font-size="12" font-weight="800">${effStats[i]}</text>`;
+  });
+
+  return `<svg class="radar-svg" viewBox="0 0 270 236" role="img" aria-label="六维属性图">
+    ${rings}${axes}
+    <polygon points="${poly(baseStats)}" fill="rgba(255,207,92,.14)" stroke="#ffcf5c" stroke-width="1.6"/>
+    <polygon points="${poly(effStats)}" fill="rgba(83,223,209,.16)" stroke="#ffffff" stroke-width="1.8"/>
+    ${labels}
+  </svg>`;
+}
+
+/* ================== 15列平滑递进地图生成 ================== */
+function scaleEnemy(base, tier, act, step, diff, rObj){
+  const m = Object.assign({}, base, {tier});
+  let hpMul, atkMul, intVal = m.int;
+  if(base.isBoss){
+    hpMul = 1; atkMul = 1;
+    if(diff >= 3){ hpMul *= 1.20; atkMul *= 1.10; }
+    if(diff >= 10 && base.bossAct === 3){ atkMul *= 1.15; m.startShield = Math.max(m.startShield||0, 0.15); }
+  }else{
+    const actHp = act===1 ? 0.75 : act===2 ? 1.00 : 1.32;
+    const actAtk = act===1 ? 0.78 : act===2 ? 1.00 : 1.25;
+    const actInt = act===1 ? 1.00 : act===2 ? 1.05 : 1.18;
+    hpMul = actHp * (1 + Math.max(0, step-1)*0.015);
+    atkMul = actAtk * (1 + Math.max(0, step-1)*0.010);
+    intVal = Math.round(intVal * actInt);
+    if(diff >= 1 && tier==='elite') hpMul *= 1.15;
+    if(diff >= 2 && (tier==='common'||tier==='rare')) atkMul *= 1.12;
+  }
+  m.hp = Math.round(m.hp * hpMul * (0.95 + rRand(rObj)*0.10));
+  m.maxHp = m.hp;
+  m.atk = Math.round(m.atk * atkMul);
+  m.int = intVal + (diff >= 8 ? 8 : 0);
+  return m;
+}
+
+function makeNode(act, col, row, kind, diff, rObj){
+  const icons = {battle:'⚔️',elite:'💀',event:'❓',camp:'🔥',shop:'⚖️',boss:'👑'};
+  const names = {battle:'遭遇战',elite:'精英战',event:'奇遇',camp:'篝火',shop:'行商',boss:'首领'};
+  const node = {col, row, kind, icon:icons[kind], label:names[kind], next:[], visited:false};
+  if(kind==='battle'||kind==='elite'||kind==='boss'){
+    let mBase, tier;
+    if(kind==='boss'){
+      mBase = act===1 ? MONSTER_POOLS.boss1
+            : act===2 ? MONSTER_POOLS.boss2
+            : pick(MONSTER_POOLS.boss3, rObj);
+      tier = 'boss';
+    }else if(kind==='elite'){
+      mBase = pick(MONSTER_POOLS.elite, rObj); tier = 'elite';
+    }else{
+      if(act === 1){
+        const useRare = (col >= 5) && (rRand(rObj) < (col>=9 ? 0.65 : 0.35));
+        tier = useRare ? 'rare' : 'common';
+        mBase = pick(MONSTER_POOLS[tier], rObj);
+      }else if(act === 2){
+        tier = 'rare'; mBase = pick(MONSTER_POOLS.rare, rObj);
+      }else{
+        const useElite = (col >= 7 && rRand(rObj) < 0.45);
+        tier = useElite ? 'elite' : 'rare';
+        mBase = pick(MONSTER_POOLS[tier], rObj);
+      }
+    }
+    node.enemy = scaleEnemy(mBase, tier, act, col+1, diff, rObj);
+  }else if(kind==='event'){ node.event = Object.assign({}, pick(EVENTS, rObj)); }
+  return node;
+}
+
+function generateActMap(act, diff, rObj){
+  const cols = [];
+  for(let c=0; c<15; c++){
+    const arr = [];
+    if(c === 0){
+      arr.push(makeNode(act,c,0,'battle',diff,rObj), makeNode(act,c,1,'event',diff,rObj));
+    }else if(c === 14){
+      arr.push(makeNode(act,c,0,'boss',diff,rObj));
+    }else{
+      let presets;
+      if(c <= 2) presets = ['battle','event','battle'];
+      else if(c === 3) presets = ['camp','battle','event'];
+      else if(c === 5 || c === 10) presets = ['shop','battle','event'];
+      else if(c === 7 || c === 13) presets = ['camp','event','camp'];
+      else if(act === 1 && c < 8) presets = ['battle','event','battle'];
+      else if(c === 9 || c === 12) presets = ['elite','battle','event'];
+      else presets = rRand(rObj)<0.45 ? ['battle','elite','event'] : ['battle','event','battle'];
+
+      const p = presets.slice();
+      for(let si=p.length-1;si>0;si--){ const j=Math.floor(rRand(rObj)*(si+1)); [p[si],p[j]]=[p[j],p[si]]; }
+      for(let r=0; r<3; r++) arr.push(makeNode(act,c,r,p[r],diff,rObj));
+    }
+    cols.push(arr);
+  }
+  cols[0][0].next = [0,1]; cols[0][1].next = [1,2];
+  for(let c=1; c<=12; c++){
+    cols[c][0].next = rRand(rObj)<0.5 ? [0,1] : [0];
+    cols[c][1].next = rRand(rObj)<0.5 ? [0,1] : [1,2];
+    cols[c][2].next = rRand(rObj)<0.5 ? [1,2] : [2];
+    for(let tr=0; tr<3; tr++) if(!cols[c].some(n=>n.next.includes(tr))) cols[c][Math.min(2,tr)].next.push(tr);
+  }
+  cols[13].forEach(n => n.next = [0]);
+  return {cols, curCol:-1, curRow:-1};
+}
+
+/* ================== 开局与流程 ================== */
+window.openLobby = function(){ clearInterval(battleTimer); run = null; setupState = null; simReport = null; renderAll(); };
+window.startSetup = function(){
+  if(meta.invites < 1){ toast('⚠️ 星酌邀约不足','点击顶栏「+5」即可补充','#ff5c5c'); return; }
+  simReport = null;
+  const pool = ARCHETYPES.slice(), choices = [];
+  while(choices.length<3 && pool.length) choices.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  setupState = {choices, selectedId:choices[0].id, diff:0, seed:makeSeedStr(), rerolls:(meta.tree.luck||0)>=3?1:0};
+  beep(520,0.06); renderStage();
+};
+window.selectSetupArch = function(id){
+  setupState.selectedId = id;
+  const maxD = meta.ascUnlocked[id]||0;
+  if(setupState.diff > maxD) setupState.diff = maxD;
+  beep(620,0.04); renderStage();
+};
+window.selectSetupDiff = function(d){
+  const maxD = meta.ascUnlocked[setupState.selectedId]||0;
+  if(d <= maxD){ setupState.diff = d; beep(620,0.04); renderStage(); }
+};
+window.unlockAllDiffsTest = function(){
+  ARCHETYPES.forEach(a => meta.ascUnlocked[a.id] = 10); saveMeta();
+  toast('🔓 已解锁全部 10 级难度','','现在可直接选择难度 0~10 测试');
+  beep(700,0.08); renderStage();
+};
+window.rerollSetupArch = function(){
+  if(!setupState || setupState.rerolls <= 0) return;
+  const pool = ARCHETYPES.slice(), choices = [];
+  while(choices.length<3) choices.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  setupState.choices = choices; setupState.selectedId = choices[0].id;
+  setupState.diff = Math.min(setupState.diff, meta.ascUnlocked[choices[0].id]||0);
+  setupState.rerolls--; beep(540,0.07); renderStage();
+};
+
+function createNewRunObj(a, diff, headless, seedStr){
+  const stats = {}; KEYS.forEach(k => stats[k] = 30 + (meta.tree[k]||0) + (a.bonus[k]||0));
+  const r = {
+    headless:!!headless, seed: seedStr || makeSeedStr(), rngCalls:0,
+    arch:a, diff, stats, envs:[], act:1, escapes:2,
+    silver: a.silver + (meta.tree.silver||0)*12,
+    relics: [], bag: [Object.assign({}, CONSUMABLES[a.cons])],
+    kills: 0, nodesCleared: 0, phase: 'map',
+    mapData: null, curNode: null,
+    battleData: null, rewardData: null, eventData: null, shopData: null,
+    dragonCleared: false, startedAt: Date.now(), advLogs: []
+  };
+  attachRng(r);
+  const ep = ENVIRONMENTS.slice();
+  for(let i=0;i<3;i++) r.envs.push(ep.splice(Math.floor(rRand(r)*ep.length),1)[0]);
+  r.env = r.envs[0];
+  r.mapData = generateActMap(1, diff, r);
+  syncMaxHp(r);
+  r.hp = diff >= 7 ? Math.round(r.maxHp * 0.85) : r.maxHp;
+  return r;
+}
+
+window.launchRun = function(){
+  if(!setupState || meta.invites < 1) return;
+  const seedInput = $('seedInput');
+  const seedStr = (seedInput && seedInput.value.trim()) || setupState.seed || makeSeedStr();
+  const a = ARCHETYPES.find(x=>x.id===setupState.selectedId) || ARCHETYPES[0];
+  const diff = clamp(setupState.diff||0, 0, 10);
+  meta.invites--; meta.runs++; saveMeta();
+
+  run = createNewRunObj(a, diff, false, seedStr);
+  setupState = null;
+  beep(440,0.08); setTimeout(()=>beep(660,0.12),80);
+  pushLog(`🌌 化身「${a.name}」进入第 1 幕「${run.env.name}」（难度 ${diff} · Seed ${run.seed}），共 3 幕 45 步，拥有 2 次逃跑机会。`,'info','开局');
+  saveActiveRun();
+  playTransition(`${run.env.icon} 第 1 幕 · ${run.env.name}`, `${run.env.terrain} · 难度 ${diff}`, renderAll);
+};
+
+function getMapVisionDepth(r){
+  const d = threshDelta(r), per = effStat(r,'per');
+  if(per >= 100 - d) return 99;
+  if(per >= 75 - d) return 2;
+  if(per >= 50 - d) return 1;
+  return 0;
+}
+
+function isNodeReachable(c, r){
+  const md = run.mapData;
+  if(md.curCol === -1) return c === 0;
+  if(c !== md.curCol + 1) return false;
+  const cur = md.cols[md.curCol][md.curRow];
+  return !!(cur && cur.next.includes(r));
+}
+
+window.enterMapNode = function(c, r){
+  if(run.phase !== 'map' || !isNodeReachable(c, r)) return;
+  const node = run.mapData.cols[c][r];
+  node.visited = true; run.mapData.curCol = c; run.mapData.curRow = r; run.curNode = node;
+  beep(600,0.05);
+
+  const transTitle = node.kind==='boss' ? `👑 首领战 · ${node.enemy.name}`
+                   : node.kind==='elite' ? `💀 精英遭遇`
+                   : node.kind==='battle' ? `⚔️ 迷境交锋`
+                   : node.kind==='event' ? `❓ 触发奇遇`
+                   : node.kind==='camp' ? `🔥 秘境篝火`
+                   : `⚖️ 迷境行商`;
+
+  playTransition(transTitle, `第 ${run.act} 幕 · 节点 ${c+1}/15`, ()=>{
+    if(node.kind==='battle'||node.kind==='elite'||node.kind==='boss'){
+      pushLog(`踏入「${node.label}」节点，遭遇 ${node.enemy.icon} ${node.enemy.name}（HP ${node.enemy.hp}）！`,'info');
+      run.phase = 'battle';
+      run.battleData = {enemy:Object.assign({},node.enemy), usedIds:[], frames:[], playIdx:0, speed:0.5, finished:false, won:false, playing:false};
+    }else if(node.kind==='event'){
+      pushLog(`触发奇遇事件「${node.event.title}」。`,'event');
+      run.phase = 'event'; run.eventData = {ev:node.event, result:null};
+    }else if(node.kind==='camp'){
+      pushLog(`抵达安全篝火，准备休整或演练。`,'good');
+      run.phase = 'camp';
+    }else if(node.kind==='shop'){
+      pushLog(`遇到迷境行商，浏览货物中…`,'info');
+      openShop();
+    }
+    renderAll();
+  });
+};
+
+/* ================== 共享战斗内核（使用隔离快照，战斗结束/逃跑帧精确提交） ================== */
+function simulateBattleCore(r, enemyBase, usedItems, recordFrames){
+  // 创建独立副本：不直接改动 r.bag / r.stats，防止动画中途逃跑状态不同步
+  const br = {
+    headless:true, _rng:r._rng, env:r.env, diff:r.diff, silver:r.silver,
+    relics:r.relics, stats:Object.assign({},r.stats), bag:r.bag.map(x=>Object.assign({},x)),
+    hp:r.hp, maxHp:r.maxHp
+  };
+  syncMaxHp(br);
+  const extra = {str:0,agi:0,int:0,end:0,per:0,loy:0};
+  let shieldHits=0, shieldRed=0, stunStart=0, poisonSec=0, hasteSec=0, vampExtra=0, hasAmulet=false;
+  const frames = [];
+  const snapBag = () => br.bag.map(x=>Object.assign({},x));
+  const snapStats = () => Object.assign({}, br.stats);
+  const pushF = recordFrames ? (obj) => frames.push(Object.assign({pTags:[],eTags:[],bagSnap:snapBag(),statsSnap:snapStats()}, obj)) : ()=>{};
+
+  usedItems.forEach(it=>{
+    if(hasRelic(br,'r_distill')){
+      const h=healPlayer(br,0.10), k=pick(KEYS, br); addStat(br,k,1);
+      if(!r.headless) pushLog(`⚗️ 炼金蒸馏器触发：回复 ${h} HP，永久 ${LABEL[k]} +1`,'good','战前');
+    }
+    if(it.type==='heal'){ const h=healPlayer(br,it.pct); if(!r.headless) pushLog(`🩹 战前使用 ${it.name}，恢复 ${h} HP`,'good','战前'); }
+    else if(it.type==='buff'){ extra[it.stat]+=it.val; if(!r.headless) pushLog(`🧪 饮用 ${it.name}，本场 ${LABEL[it.stat]} +${it.val}`,'info','战前'); }
+    else if(it.type==='shield'){ shieldHits+=it.hits; shieldRed=Math.max(shieldRed,it.reduce); if(!r.headless) pushLog(`🛡️ 启用 ${it.name}（${it.hits}次 -${Math.round(it.reduce*100)}%）`,'info','战前'); }
+    else if(it.type==='stun'){ stunStart=Math.max(stunStart,it.sec); if(!r.headless) pushLog(`💣 投掷震撼雷管！敌人开局晕眩 ${it.sec}s`,'good','战前'); }
+    else if(it.type==='poison'){ poisonSec=Math.max(poisonSec,it.sec); if(!r.headless) pushLog(`🎯 射出剧毒吹箭！敌人中毒 ${it.sec}s`,'good','战前'); }
+    else if(it.type==='haste'){ hasteSec=Math.max(hasteSec,it.sec); if(!r.headless) pushLog(`⏳ 激活沙漏怀表！前 ${it.sec}s 攻速差拉开`,'good','战前'); }
+    else if(it.type==='vamp'){ vampExtra+=it.pct; if(!r.headless) pushLog(`🩸 饮用嗜血獠牙瓶！本场 +${Math.round(it.pct*100)}% 吸血`,'good','战前'); }
+    else if(it.type==='amulet'){ hasAmulet=true; if(!r.headless) pushLog(`🧿 佩戴保命护身符`,'info','战前'); }
+  });
+
+  const cs = calcCombatStats(br, extra);
+  const m = Object.assign({}, enemyBase);
+  let pHp = Math.min(cs.maxHp, br.hp), eHp = m.hp, eShield = m.startShield ? Math.round(m.maxHp*m.startShield) : 0;
+  if(stunStart > 0 && eShield > 0){ eShield = 0; if(!r.headless) pushLog(`💥 震撼雷管击碎了 ${m.name} 的开场护盾！`,'good','战前'); }
+
+  const d = cs.d;
+  const senseFirst = (cs.s.per >= 50-d) || (cs.s.per >= m.int);
+  const dodgeChance = m.undodgeable ? 0 : calcDodge(cs.s.int, cs.s.per, m.int, br, extra);
+  const critChance = calcCritChance(cs.s.int, m.int, br);
+  const critMul = cs.s.int >= 50-d ? 2.3 : 2.0;
+
+  const synMolten = hasSynergy(br,'syn_molten');
+  const synThunder = hasSynergy(br,'syn_thunder');
+
+  let t = 0, pNext = cs.intv * (hasRelic(br,'r_feather')?0.5:1) + (senseFirst?0:0.8), pLast = 0;
+  let eNext = m.intv + (senseFirst?1.0:0) + stunStart, eLast = stunStart;
+  let pHits = 0, eHits = 0, dodgeStacks = 0, thunderReady = false, bleed = 0, eStunUntil = stunStart;
+  let eLowDone = false, pShieldDone = false, eStack = 0, slowUntil = 0;
+
+  const snapTags = (now) => {
+    if(!recordFrames) return {pt:[],et:[]};
+    const pt = [], et = [];
+    if(shieldHits > 0) pt.push(`<span class="st-tag good">🛡️ 护盾 ${shieldHits}次</span>`);
+    if(dodgeStacks > 0) pt.push(`<span class="st-tag good">🔮 反击蓄力 ×${dodgeStacks}</span>`);
+    if(thunderReady) pt.push(`<span class="st-tag good">⚡ 必爆雷击</span>`);
+    if(now <= hasteSec) pt.push(`<span class="st-tag good">⏳ 加速</span>`);
+    if(now < slowUntil) pt.push(`<span class="st-tag bad">🕸️ 减速</span>`);
+    if(now < eStunUntil) et.push(`<span class="st-tag bad">💫 晕眩 ${(eStunUntil-now).toFixed(1)}s</span>`);
+    if(bleed > 0) et.push(`<span class="st-tag bad">🩸 流血 ×${bleed}</span>`);
+    if(poisonSec > 0 && now <= poisonSec) et.push(`<span class="st-tag bad">☠️ 中毒</span>`);
+    return {pt, et};
+  };
+
+  pushF({t:0,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd:0,eCd:0,logText:`⚔️ 交战开始（闪避 ${(dodgeChance*100).toFixed(1)}% · 会心 ${(critChance*100).toFixed(1)}%）`,logCls:'info'});
+
+  while(t < 150 && pHp > 0 && eHp > 0){
+    t = Math.round((t + 0.1)*10)/10;
+    const curPIntv = (t <= hasteSec ? cs.intv * 0.65 : cs.intv) * (t < slowUntil ? 1.18 : 1);
+    const curEIntv = t <= hasteSec ? m.intv * 1.35 : m.intv;
+    const pCd = clamp((t - pLast) / Math.max(0.1, pNext - pLast), 0, 1);
+    const eCd = t < eStunUntil ? 0 : clamp((t - eLast) / Math.max(0.1, eNext - eLast), 0, 1);
+    let frameSent = false;
+
+    if(poisonSec > 0 && t <= poisonSec && Math.abs(t - Math.round(t)) < 0.05){
+      const pd = Math.round(eHp * 0.025 + 18);
+      eHp -= pd;
+      if(recordFrames){
+        const tg = snapTags(t);
+        pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd,eCd,pTags:tg.pt,eTags:tg.et,
+          eAnim:'hit', eFloat:{txt:`☠️ -${pd}`,color:'#7ed321'}, logText:`☠️ 剧毒发作，${m.name} 损失 ${pd} HP`, logCls:'good'});
+        frameSent = true;
+      }
+      if(eHp <= 0) break;
+    }
+
+    if(t >= pNext && eHp > 0){
+      pLast = t; pNext = t + curPIntv;
+      const swings = (cs.s.agi >= 100-d && (pHits+1)%3===0) ? 2 : 1;
+      for(let sw=0; sw<swings && eHp>0; sw++){
+        pHits++;
+        if(m.bossDodge && rRand(br) < m.bossDodge){
+          if(recordFrames){
+            const tg = snapTags(t);
+            pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd:0,eCd,pTags:tg.pt,eTags:tg.et,
+              pAnim:'lunge-r', eAnim:'dodge', eFloat:{txt:'💨 闪避!',color:'#a89a86'}, logText:`💨 ${m.name} 闪避了你的攻击！`, logCls:'bad'});
+            frameSent = true;
+          }
+          continue;
+        }
+        let dmg = cs.atk * (0.9 + rRand(br)*0.2);
+        if(cs.s.str >= 50-d && pHits%4===0) dmg *= 1.35;
+        if(dodgeStacks > 0){
+          const mult = cs.s.int >= 100-d ? 1.10 : 0.75;
+          dmg *= (1 + dodgeStacks * mult); dodgeStacks = 0;
+        }
+        let stunnedNow = false;
+        if(cs.s.str >= 75-d && rRand(br) < (cs.s.str >= 100-d ? 0.32 : 0.20)){
+          stunnedNow = true; dmg *= 1.4;
+          const stDur = (m.isBoss?0.8:1.5) + (hasRelic(br,'r_hammer')?0.8:0);
+          eStunUntil = Math.max(eStunUntil, t + stDur); eNext += stDur;
+        }
+        if(cs.s.str >= 100-d && t < eStunUntil) dmg *= 1.30;
+        const isCrit = thunderReady || (rRand(br) < critChance) || (hasRelic(br,'r_hammer') && t < eStunUntil);
+        thunderReady = false;
+        if(isCrit) dmg *= critMul;
+        if(hasRelic(br,'r_saw') && bleed > 0) dmg *= (1 + bleed * 0.05);
+
+        let extraTrue = 0;
+        if(stunnedNow && cs.s.str >= 100-d) extraTrue += cs.s.str * 1.2;
+        if(isCrit && cs.s.int >= 100-d) extraTrue += cs.s.int * 1.0;
+        if(isCrit && hasRelic(br,'r_arc')) extraTrue += (synThunder ? 52 : 26);
+        if(synMolten) extraTrue += Math.round(m.maxHp * 0.02);
+
+        let totalD = dmg + extraTrue;
+        if(eShield > 0){ const abs = Math.min(eShield, totalD); eShield -= abs; totalD -= abs; }
+        if(m.first2Red && pHits <= 2) totalD *= (1 - m.first2Red);
+        eHp -= totalD;
+
+        let bleedDmg = 0;
+        if(cs.s.agi >= 75-d){
+          bleed = Math.min(10, bleed + 1);
+          bleedDmg = Math.round(bleed * (4 + cs.s.agi * 0.18));
+          eHp -= bleedDmg;
+        }
+        let healed = 0;
+        const totalVamp = (cs.s.end >= 100-d ? 0.20 : cs.s.end >= 75-d ? 0.12 : 0) + vampExtra;
+        if(totalVamp > 0){ healed = Math.round(totalD * totalVamp); pHp = Math.min(cs.maxHp, pHp + healed); }
+
+        if(recordFrames){
+          const tg = snapTags(t);
+          const fTxt = (isCrit?'💥 ':stunnedNow?'🔨 ':'⚔️ ') + `-${Math.round(totalD + bleedDmg)}` + (stunnedNow?' 晕眩!':'');
+          pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd:0,eCd,pTags:tg.pt,eTags:tg.et,
+            pAnim:'lunge-r', eAnim:stunnedNow?'stunned':'hit',
+            eFloat:{txt:fTxt, color:isCrit?'#ffd54f':stunnedNow?'#ff9f43':'#ff7676', crit:isCrit},
+            pFloat:healed>0?{txt:`+${healed}`,color:'#7ed321'}:null,
+            sfx:isCrit?[740,0.08]:[420,0.05],
+            logText:`⚔️ 造成 ${Math.round(totalD)} 伤`+(isCrit?'【会心】':'')+(stunnedNow?'【重击晕眩】':'')+(bleedDmg?` + 流血 ${bleedDmg}`:''), logCls:'good'});
+          frameSent = true;
+        }
+
+        if(m.thorns && rRand(br) < m.thorns.chance){
+          pHp -= m.thorns.dmg;
+          if(recordFrames) pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd:0,eCd,pAnim:'hit',pFloat:{txt:`💢 -${m.thorns.dmg}`,color:'#ff5c5c'},logText:`💢 ${m.name} 反伤 ${m.thorns.dmg}`,logCls:'bad'});
+        }
+        if(m.bossThermal && !isCrit && rRand(br) < 0.30){
+          pHp -= m.bossThermal;
+          if(recordFrames) pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd:0,eCd,pAnim:'hit',pFloat:{txt:`🌋 -${m.bossThermal}`,color:'#ff7043'},logText:`🌋 地热反震 ${m.bossThermal}`,logCls:'bad'});
+        }
+      }
+      if(eHp > 0 && !eLowDone && eHp/m.maxHp < 0.5){
+        eLowDone = true;
+        if(m.lowHeal){ const eh=Math.round(m.maxHp*m.lowHeal); eHp=Math.min(m.maxHp,eHp+eh); if(recordFrames) pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd:0,eCd,eFloat:{txt:`💚 +${eh}`,color:'#7ed321'},logText:`💚 ${m.name} 半血回复 ${eh} HP`,logCls:'bad'}); }
+        if(m.lowShield){ const es=Math.round(m.maxHp*m.lowShield); eShield+=es; if(recordFrames) pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd:0,eCd,eFloat:{txt:`🛡️ +${es}`,color:'#5caeff'},logText:`🛡️ ${m.name} 凝成 ${es} 护盾`,logCls:'bad'}); }
+      }
+    }
+
+    if(t >= eNext && eHp > 0 && pHp > 0){
+      eLast = t; eNext = t + curEIntv;
+      if(t >= eStunUntil){
+        const strikeN = (m.multi3 && (eHits+1)%3===0) ? 2 : 1;
+        for(let k=0; k<strikeN && pHp>0; k++){
+          eHits++;
+          if(!m.undodgeable && rRand(br) < dodgeChance){
+            if(cs.s.int >= 75-d && rRand(br) < (cs.s.int>=100-d?1:0.65)) dodgeStacks = Math.min(2, dodgeStacks + 1);
+            if(synThunder) thunderReady = true;
+            if(hasRelic(br,'r_arc')) eHp -= (synThunder ? 52 : 26);
+            if(hasRelic(br,'r_cloak')) pHp = Math.min(cs.maxHp, pHp + cs.maxHp*0.025);
+            if(recordFrames){
+              const tg = snapTags(t);
+              pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd,eCd:0,pTags:tg.pt,eTags:tg.et,
+                eAnim:'lunge-l', pAnim:'dodge', pFloat:{txt:'💨 闪避!',color:'#53dfd1'}, sfx:[620,0.06],
+                logText:`💨 灵巧闪避了 ${m.name} 的攻击`+(hasRelic(br,'r_arc')?`（电弧反击 -${synThunder?52:26}）`:''), logCls:'good'});
+              frameSent = true;
+            }
+            continue;
+          }
+          let ed = m.atk * (0.9 + rRand(br)*0.2) * (1 + eStack*0.08);
+          if(m.every3Mul && eHits%3===0) ed *= m.every3Mul;
+          if(m.every4Mul && eHits%4===0) ed *= m.every4Mul;
+          if(cs.s.per >= 100-d && t <= 4) ed *= 0.65;
+          if(cs.s.end >= 50-d) ed *= 0.88;
+
+          const rawEd = ed;
+          let blocked = false;
+          if(shieldHits > 0){ shieldHits--; ed *= (1 - shieldRed); blocked = true; }
+          pHp -= ed;
+          if(m.firstHpPct && eHits===1) pHp -= cs.maxHp * m.firstHpPct;
+          if(m.firstSlow && eHits===1) pNext += curPIntv * m.firstSlow;
+          if(m.stackAtk) eStack++;
+          if(m.periodicSlow && eHits%3===0) slowUntil = t + 3;
+
+          let thDmg = 0;
+          if(cs.s.end >= 75-d){
+            thDmg = Math.round(rawEd * (cs.s.end >= 100-d ? 0.45 : 0.25));
+            eHp -= thDmg;
+            if(hasRelic(br,'r_treeheart')) pHp = Math.min(cs.maxHp, pHp + thDmg*0.5);
+          }
+
+          if(recordFrames){
+            const tg = snapTags(t);
+            pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd,eCd:0,pTags:tg.pt,eTags:tg.et,
+              eAnim:'lunge-l', pAnim:'hit',
+              pFloat:{txt:(blocked?'🛡️ ':'🩸 ')+`-${Math.round(ed)}`, color:blocked?'#5caeff':'#ff5c5c'},
+              eFloat:thDmg>0?{txt:`💥 反伤 -${thDmg}`,color:'#ffcf5c'}:null,
+              sfx:[220,0.06,'sawtooth'],
+              logText:`🩸 ${m.name} 造成 ${Math.round(ed)} 伤`+(blocked?'（护盾减伤）':'')+(thDmg?` · 反伤 ${thDmg}`:''), logCls:'bad'});
+            frameSent = true;
+          }
+
+          if(cs.s.end >= 100-d && !pShieldDone && pHp > 0 && pHp < cs.maxHp*0.35){
+            pShieldDone = true; const gain = Math.round(cs.maxHp*0.25);
+            pHp = Math.min(cs.maxHp, pHp + gain);
+            if(recordFrames) pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd,eCd:0,pFloat:{txt:`🛡️ +${gain}`,color:'#7ed321'},logText:`🛡️ 不灭堡垒激活，护盾回复 ${gain} HP！`,logCls:'good'});
+          }
+          if(pHp > 0 && pHp < cs.maxHp * 0.5){
+            const mIdx = br.bag.findIndex(x=>x.type==='heal');
+            if(mIdx >= 0){
+              const mk = br.bag.splice(mIdx,1)[0], hAmt = Math.round(cs.maxHp * mk.pct);
+              pHp = Math.min(cs.maxHp, pHp + hAmt);
+              if(recordFrames) pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd,eCd:0,pFloat:{txt:`🩹 +${hAmt}`,color:'#7ed321'},logText:`🩹 自动使用「${mk.name}」恢复 ${hAmt} HP！`,logCls:'good'});
+            }
+          }
+          if(pHp <= 0 && hasAmulet){
+            hasAmulet = false; pHp = Math.round(cs.maxHp * 0.30);
+            if(recordFrames) pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd,eCd:0,pFloat:{txt:`🧿 免死!`,color:'#ffd54f'},logText:`🧿 保命护身符触发，恢复至 ${pHp} HP！`,logCls:'good'});
+          }
+        }
+      }
+    }
+
+    if(recordFrames && !frameSent){
+      const tg = snapTags(t);
+      pushF({t,pHp,pMax:cs.maxHp,eHp,eMax:m.maxHp,eShield,pCd,eCd,pTags:tg.pt,eTags:tg.et});
+    }
+  }
+
+  let finalHp = Math.max(0, Math.round(pHp));
+  const won = eHp <= 0 && finalHp > 0;
+  if(won && synMolten) finalHp = Math.min(cs.maxHp, finalHp + Math.round(cs.maxHp*0.08));
+  pushF({t,pHp:finalHp,pMax:cs.maxHp,eHp:Math.max(0,eHp),eMax:m.maxHp,eShield,pCd:0,eCd:0,
+    logText: won ? `🏆 战斗胜利！剩余生命 ${finalHp} / ${cs.maxHp}` : `💀 探险者力竭倒下……`,
+    logCls: won ? 'good' : 'bad'});
+
+  return {won, finalHp, finalBag:br.bag, finalStats:br.stats, duration:t, frames};
+}
+
+/* ================== UI 战斗播放与逃跑 ================== */
+window.toggleBattleCons = function(idx){
+  const bd = run.battleData; if(!bd || bd.playing || bd.finished) return;
+  const pos = bd.usedIds.indexOf(idx);
+  if(pos >= 0) bd.usedIds.splice(pos,1); else bd.usedIds.push(idx);
+  beep(680,0.04); renderStage();
+};
+
+window.escapeBattle = function(){
+  const bd = run.battleData;
+  if(!run || !bd || bd.finished) return;
+  if(run.curNode && (run.curNode.kind==='boss' || run.curNode.kind==='dragon')){
+    toast('🚫 首领战不可逃跑','必须击败首领才能进入下一幕','#ff5c5c'); return;
+  }
+  if(run.escapes <= 0){ toast('⚠️ 逃跑次数已耗尽','','本局已无剩余逃跑机会'); return; }
+  clearInterval(battleTimer); battleTimer = null;
+  if(bd.playing && bd.frames && bd.frames[bd.playIdx]){
+    const fr = bd.frames[bd.playIdx];
+    run.hp = Math.max(1, Math.round(fr.pHp));
+    if(fr.bagSnap) run.bag = fr.bagSnap.map(x=>Object.assign({},x));
+    if(fr.statsSnap) run.stats = Object.assign({},fr.statsSnap);
+    syncMaxHp(run);
+  }
+  run.escapes--;
+  bd.playing = false;
+  beep(360,0.09,'sawtooth');
+  toast('🏃 成功逃离战斗！', `本局剩余逃跑机会：${run.escapes} 次`, '#ffcf5c');
+  pushLog(`🏃 遭遇 ${bd.enemy.name} 时选择逃跑脱身（剩余 ${run.escapes} 次逃跑，无战利品）。`,'event');
+  advanceStep();
+};
+
+window.setBattleSpeed = function(spd){
+  const bd = run.battleData; if(!bd || !bd.playing) return;
+  if(spd === 99){
+    clearInterval(battleTimer); battleTimer = null;
+    while(bd.playIdx < bd.frames.length - 1){
+      bd.playIdx++; flushFrameToLog(bd.frames[bd.playIdx]);
+    }
+    applyFrameVisual(bd.frames[bd.frames.length - 1]);
+    completeBattlePlayback();
+    return;
+  }
+  bd.speed = spd; renderStage(); startPlaybackTicker();
+};
+
+function flushFrameToLog(fr){
+  if(!fr || fr.pushed) return;
+  fr.pushed = true;
+  if(fr.logText) pushLog(fr.logText, fr.logCls||'info', `战 ${fr.t.toFixed(1)}s`);
+}
+
+function startPlaybackTicker(){
+  clearInterval(battleTimer);
+  const bd = run.battleData; if(!bd || !bd.playing) return;
+  const stepMs = bd.speed === 0.25 ? 400 : bd.speed === 0.5 ? 200 : 100;
+  battleTimer = setInterval(()=>{
+    if(!run || !run.battleData || run.battleData !== bd){ clearInterval(battleTimer); return; }
+    if(bd.playIdx >= bd.frames.length - 1){
+      clearInterval(battleTimer); battleTimer = null;
+      completeBattlePlayback(); return;
+    }
+    bd.playIdx++;
+    const fr = bd.frames[bd.playIdx];
+    flushFrameToLog(fr); applyFrameVisual(fr);
+  }, stepMs);
+}
+
+function applyFrameVisual(fr){
+  const bd = run.battleData; if(!bd || !fr) return;
+  run.hp = Math.max(0, Math.round(fr.pHp));
+  const ph = $('pHpTxt'), pb = $('pHpBar'), eh = $('eHpTxt'), eb = $('eHpBar');
+  const pc = $('pCdBar'), ec = $('eCdBar'), pt = $('pTags'), et = $('eTags'), tc = $('bClock');
+  if(ph) ph.textContent = `${Math.max(0,Math.round(fr.pHp))} / ${fr.pMax}`;
+  if(pb) pb.style.width = `${clamp(fr.pHp/fr.pMax*100,0,100)}%`;
+  if(eh) eh.textContent = `${Math.max(0,Math.round(fr.eHp))} / ${fr.eMax}${fr.eShield>0?` (+${Math.round(fr.eShield)}盾)`:''}`;
+  if(eb) eb.style.width = `${clamp(fr.eHp/fr.eMax*100,0,100)}%`;
+  if(pc) pc.style.width = `${clamp(fr.pCd*100,0,100)}%`;
+  if(ec) ec.style.width = `${clamp(fr.eCd*100,0,100)}%`;
+  if(pt) pt.innerHTML = fr.pTags.join('');
+  if(et) et.innerHTML = fr.eTags.join('');
+  if(tc) tc.textContent = `${fr.t.toFixed(1)}s`;
+
+  const hBar = $('heroHpFill'), hTxt = $('heroHpTxt');
+  if(hBar) hBar.style.width = `${clamp(fr.pHp/fr.pMax*100,0,100)}%`;
+  if(hTxt) hTxt.textContent = `${Math.max(0,Math.round(fr.pHp))} / ${fr.pMax}`;
+
+  if(fr.pAnim){ const av=$('pAvatar'); if(av){ av.classList.remove('lunge-r','hit','dodge'); void av.offsetWidth; av.classList.add(fr.pAnim); } }
+  if(fr.eAnim){ const av=$('eAvatar'); if(av){ av.classList.remove('lunge-l','hit','dodge','stunned'); void av.offsetWidth; av.classList.add(fr.eAnim); } }
+  if(fr.pFloat) spawnBattleFloat('pFloats', fr.pFloat.txt, fr.pFloat.color, fr.pFloat.crit);
+  if(fr.eFloat) spawnBattleFloat('eFloats', fr.eFloat.txt, fr.eFloat.color, fr.eFloat.crit);
+  if(fr.sfx) beep(fr.sfx[0], fr.sfx[1], fr.sfx[2]||'triangle', 0.035);
+}
+
+function spawnBattleFloat(layerId, text, color, crit){
+  const lay = $(layerId); if(!lay) return;
+  const d = document.createElement('div');
+  d.className = 'dmg-float' + (crit?' crit':'');
+  d.style.color = color || '#fff';
+  d.style.left = (35 + Math.random()*30) + '%';
+  d.textContent = text;
+  lay.appendChild(d);
+  setTimeout(()=>d.remove(), 1050);
+}
+
+function completeBattlePlayback(){
+  const bd = run.battleData; if(!bd) return;
+  bd.playing = false; bd.finished = true;
+  run.hp = bd.finalHp;
+  if(bd.finalBag) run.bag = bd.finalBag;
+  if(bd.finalStats) run.stats = bd.finalStats;
+  syncMaxHp(run);
+  if(bd.won){
+    run.kills++;
+    if(hasRelic(run,'r_sponge')){
+      const wh = healPlayer(run, 0.08);
+      if(wh > 0) pushLog(`🧽 海绵护胸战后恢复 ${wh} HP。`,'good');
+    }
+    beep(523,0.1); setTimeout(()=>beep(784,0.16),100);
+  }else{
+    beep(180,0.22,'sawtooth');
+  }
+  saveActiveRun();
+  renderAll();
+}
+
+window.startBattle = function(instant){
+  const bd = run.battleData; if(!bd || bd.playing || bd.finished) return;
+  bd.playing = true;
+  const usedItems = [];
+  bd.usedIds.sort((a,b)=>b-a).forEach(i=>{ const it = run.bag.splice(i,1)[0]; if(it) usedItems.push(it); });
+  const res = simulateBattleCore(run, bd.enemy, usedItems, true);
+  bd.frames = res.frames; bd.won = res.won; bd.finalHp = res.finalHp;
+  bd.finalBag = res.finalBag; bd.finalStats = res.finalStats; bd.playIdx = 0;
+  bd.speed = instant ? 99 : (bd.speed || 0.5);
+  renderStage();
+  if(instant) setBattleSpeed(99); else startPlaybackTicker();
+};
+
+/* ================== 战后奖励（战略取舍 + Boss 分层 + 幕间赐福） ================== */
+function buildBattleRewards(r, enemy){
+  const isBoss = !!enemy.isBoss;
+  const rTier = isBoss ? (enemy.bossAct===1 ? 'boss1' : 'ultimate') : enemy.tier;
+  const baseSilRange = {common:[8,12],rare:[14,22],elite:[50,70],boss1:[70,95],ultimate:[110,145]}[rTier] || [10,16];
+  let silver = randInt(baseSilRange[0], baseSilRange[1], r) + (hasRelic(r,'r_pouch')?12:0);
+  if(hasRelic(r,'r_contract')){
+    silver = Math.round(silver*1.40);
+    if(effStat(r,'loy') < 75){ r.hp = Math.max(1, Math.round(r.hp*0.97)); }
+  }
+  if(hasTier(r,'loy',75)) silver = Math.round(silver*1.65);
+  else if(hasTier(r,'loy',50)) silver = Math.round(silver*1.35);
+
+  if(hasRelic(r,'r_bounty') && (rTier==='elite'||isBoss)){
+    silver += 55;
+    addStat(r, pick(KEYS, r), 2);
+  }
+  r.silver += silver;
+  syncMaxHp(r);
+
+  const kPool = KEYS.slice();
+  const k1 = kPool.splice(Math.floor(rRand(r)*kPool.length),1)[0];
+  const k2 = kPool.splice(Math.floor(rRand(r)*kPool.length),1)[0];
+
+  // 常规 / 罕见战：保底银币 + 3 选 1 战略抉择（钱 / 属性 / 补给或遗物）
+  if(rTier === 'common' || rTier === 'rare'){
+    const isRare = (rTier === 'rare');
+    const bigSil = isRare ? 38 : 24;
+    const stAmt = isRare ? 3 : 2;
+    const relicProb = isRare ? 0.55 : 0.25;
+    const rollRelic = rRand(r) < relicProb;
+    const stratOpts = [
+      {icon:'🪙',title:`矿脉银币 +${bigSil}`,desc:'专注囤积银币，供商店购买精要或遗物',
+        apply:()=>{ r.silver += bigSil; syncMaxHp(r); if(!r.headless) pushLog(`🪙 战略选择：额外收获 ${bigSil} 银币。`,'good'); }},
+      {icon:'⚔️',title:`属性淬炼（${LABEL[k1]} +${stAmt} / ${LABEL[k2]} +${stAmt-1}）`,desc:'稳步推进六维流派觉醒阈值',
+        apply:()=>{ addStat(r,k1,stAmt); if(stAmt>1)addStat(r,k2,stAmt-1); if(!r.headless) pushLog(`📈 战略选择：${LABEL[k1]} +${stAmt}${stAmt>1?`、${LABEL[k2]} +${stAmt-1}`:''}。`,'good'); }},
+      rollRelic
+        ? {icon:'🏺',title:'神秘遗物（随机 1 件）',desc:'获取持续生效的构筑特殊物品',
+            apply:()=>{ const rel=giveRandomRelic(r, isRare?['rare','epic']:['normal','rare']); if(!r.headless){toast(`🏺 获得遗物：${rel.name}`,rel.desc,'#ffcf5c'); pushLog(`🏺 战略选择：获得特殊物品「${rel.name}」。`,'good');} }}
+        : {icon:'🎒',title:'战术补给（高阶消耗品 + 8%回血）',desc:'补充战斗道具并小幅恢复伤势',
+            apply:()=>{ const c=giveRandomCons(r, isRare?'epic':'rare'); const h=healPlayer(r,0.08); if(!r.headless){toast(`🎒 获得 ${c.name}`,`并恢复 ${h} HP`,'#5caeff'); pushLog(`🎒 战略选择：获得「${c.name}」并恢复 ${h} HP。`,'good');} }}
+    ];
+    return {mode:'strategic', silver, stratOpts, picked:false};
+  }
+
+  // 精英 & 首领战：保底银币 + 消耗品 + 属性三选一 + 遗物三选一
+  const statOpts = [];
+  const pBonus = rTier==='elite'?[4,3,2] : rTier==='boss1'?[5,3,2] : [6,4,3];
+  statOpts.push({label:`${LABEL[k1]} +${pBonus[0]}`,apply:()=>{addStat(r,k1,pBonus[0]);if(!r.headless)pushLog(`📈 战后提升：${LABEL[k1]} +${pBonus[0]}`,'good');}});
+  statOpts.push({label:`${LABEL[k2]} +${pBonus[0]}`,apply:()=>{addStat(r,k2,pBonus[0]);if(!r.headless)pushLog(`📈 战后提升：${LABEL[k2]} +${pBonus[0]}`,'good');}});
+  statOpts.push(rTier==='ultimate'
+    ? {label:'全六维各 +1',apply:()=>{KEYS.forEach(k=>addStat(r,k,1));if(!r.headless)pushLog(`📈 战后提升：全六维各 +1`,'good');}}
+    : {label:`${LABEL[k1]} +${pBonus[1]} & ${LABEL[k2]} +${pBonus[2]}`,apply:()=>{addStat(r,k1,pBonus[1]);addStat(r,k2,pBonus[2]);if(!r.headless)pushLog(`📈 战后提升：${LABEL[k1]} +${pBonus[1]}、${LABEL[k2]} +${pBonus[2]}`,'good');}});
+
+  let dropCons = null;
+  if(rRand(r) < (rTier==='elite'?0.75:0.95)){
+    dropCons = giveRandomCons(r, rTier==='ultimate'?'epic':'rare');
+  }
+
+  let relicOpts = null;
+  const owned = new Set(r.relics.map(x=>x.id)), minR = rTier==='ultimate'?'rare':'normal';
+  const luckBoost = (meta.tree.luck||0)*0.08;
+  const rPool = RELICS.filter(x=>!owned.has(x.id)&&RRANK[x.rarity]>=RRANK[minR]);
+  if(rPool.length){
+    relicOpts = [];
+    for(let i=0;i<3&&rPool.length;i++){
+      rPool.sort((a,b)=>rRand(r)<luckBoost ? RRANK[b.rarity]-RRANK[a.rarity] : rRand(r)-0.5);
+      relicOpts.push(rPool.shift());
+    }
+  }
+  return {mode:'full', silver, dropCons, statOpts, statPicked:false, relicOpts, relicPicked:!relicOpts};
+}
+
+window.finishBattleProceed = function(){
+  const bd = run.battleData; if(!bd || !bd.finished) return;
+  if(!bd.won){ finishRun(false); return; }
+  const rd = buildBattleRewards(run, bd.enemy);
+  pushLog(`🎁 战斗获胜！获得基础银币 +${rd.silver}`+(rd.dropCons?`、消耗品「${rd.dropCons.name}」`:''), 'info');
+  run.phase = 'reward';
+  run.rewardData = rd;
+  saveActiveRun();
+  renderAll();
+};
+
+window.pickStrategicReward = function(i){
+  const rd = run.rewardData; if(!rd || rd.mode!=='strategic' || rd.picked) return;
+  rd.stratOpts[i].apply(); rd.picked = true;
+  beep(680,0.07);
+  advanceStep();
+};
+
+window.pickRewardStat = function(i){
+  const rd = run.rewardData; if(!rd || rd.statPicked) return;
+  rd.statOpts[i].apply(); rd.statPicked = true;
+  beep(660,0.06); toast('📈 属性提升', rd.statOpts[i].label, '#7ed321');
+  if(rd.relicPicked) afterBattleRewardDone(); else { saveActiveRun(); renderAll(); }
+};
+
+window.pickRewardRelic = function(i){
+  const rd = run.rewardData; if(!rd || rd.relicPicked) return;
+  const rel = Object.assign({}, rd.relicOpts[i]);
+  const beforeSyn = activeSynergies(run).length;
+  run.relics.push(rel);
+  if(rel.stat) Object.keys(rel.stat).forEach(k=>addStat(run,k,rel.stat[k]));
+  syncMaxHp(run); rd.relicPicked = true;
+  beep(740,0.09); toast(`🏺 获得特殊物品：${rel.name}`, rel.desc, '#ffcf5c');
+  pushLog(`🏺 收入特殊物品「${rel.name}」：${rel.desc}`,'good');
+  if(activeSynergies(run).length > beforeSyn){
+    const newest = activeSynergies(run).slice(-1)[0];
+    toast(`✨ 触发遗物共鸣：${newest.name}`, newest.desc, '#ffcf5c');
+    pushLog(`✨ 遗物二件套激活【${newest.name}】：${newest.desc}`,'good','共鸣');
+  }
+  if(rd.statPicked) afterBattleRewardDone(); else { saveActiveRun(); renderAll(); }
+};
+
+function afterBattleRewardDone(){
+  if(run.curNode && run.curNode.kind==='boss' && run.act < 3){
+    run.phase = 'blessing';
+    saveActiveRun();
+    renderAll();
+    return;
+  }
+  advanceStep();
+}
+
+window.pickActBlessing = function(i){
+  const b = ACT_BLESSINGS[i]; if(!b) return;
+  b.fn(run);
+  beep(780,0.1); toast(`🌟 幕间赐福：${b.title}`, b.desc, '#ffcf5c');
+  pushLog(`🌟 选择幕间赐福【${b.title}】：${b.desc}`,'good','赐福');
+  advanceStep();
+};
+
+function advanceStep(){
+  run.nodesCleared++;
+  if(hasSynergy(run,'syn_trade') && run.nodesCleared % 10 === 0){
+    run.silver += 40; syncMaxHp(run);
+    toast('⚖️ 商道共鸣分红', '额外获得 40 银币', '#ffcf5c');
+    pushLog('⚖️ 商道共鸣触发（每10步）：派发 40 银币分红。','good');
+  }
+  if(run.curNode && run.curNode.kind === 'dragon'){ run.dragonCleared = true; finishRun(true); return; }
+  if(run.mapData.curCol < 14){
+    saveActiveRun();
+    playTransition('🗺️ 前路展开', `第 ${run.act} 幕 · 节点 ${run.mapData.curCol+2}/15`, ()=>{ run.phase = 'map'; renderAll(); });
+    return;
+  }
+  if(run.act < 3){
+    run.act++; run.env = run.envs[run.act-1];
+    run.mapData = generateActMap(run.act, run.diff, run);
+    if(run.diff >= 9){
+      const maxK = KEYS.slice().sort((a,b)=>run.stats[b]-run.stats[a])[0];
+      const rk = pick(KEYS.filter(x=>x!==maxK), run); addStat(run, rk, -3);
+      pushLog(`⚠️ 裂隙侵蚀（难度9+）：${LABEL[rk]} 下降 3 点。`,'bad');
+    }
+    syncMaxHp(run);
+    const healRate = run.diff >= 4 ? 0.15 : 0.25, h = healPlayer(run, healRate);
+    pushLog(`🌟 跨入第 ${run.act} 幕「${run.env.name}」（${run.env.terrain}），休整恢复 ${h} HP。`,'info');
+    saveActiveRun();
+    playTransition(`${run.env.icon} 第 ${run.act} 幕 · ${run.env.name}`, `${run.env.terrain} · 恢复 ${h} HP`, ()=>{ run.phase='map'; renderAll(); });
+    return;
+  }
+  if(hasRelic(run,'r_bell')){ run.phase = 'dragonPrompt'; saveActiveRun(); renderAll(); }
+  else finishRun(true);
+}
+
+window.fightBonusDragon = function(){
+  const dr = scaleEnemy(MONSTER_POOLS.dragon, 'ultimate', 3, 15, run.diff, run);
+  run.curNode = {kind:'dragon',enemy:dr};
+  pushLog(`🔔 敲响裂隙钟铃！远古巨龙降临（无法被闪避）！`,'bad');
+  playTransition('🐉 裂隙远古巨龙降临', '无法闪避的终极对决！', ()=>{
+    run.phase = 'battle';
+    run.battleData = {enemy:dr, usedIds:[], frames:[], playIdx:0, speed:0.5, finished:false, won:false, playing:false};
+    saveActiveRun();
+    renderAll();
+  });
+};
+
+/* ================== 事件 / 营地 / 商人 ================== */
+window.pickEventChoice = function(i){
+  const ed = run.eventData, c = ed.ev.choices[i];
+  if(!c || ed.result) return;
+  if(c.needSilver && run.silver < c.needSilver) return;
+  if(c.needStat && effStat(run, c.needStat[0]) < c.needStat[1]) return;
+  run.perMul = hasTier(run,'per',75) ? 1.30 : 1.0;
+  let res = c.fn(run);
+  if(hasRelic(run,'r_compass')){ run.silver+=10; res+=' 【铜制指南针 +10银币】'; }
+  if(hasTier(run,'per',100)){
+    const rk = pick(KEYS, run); addStat(run,rk,2); run.silver += 15;
+    res += ` 【全知视野 +15银币 & ${LABEL[rk]} +2】`;
+  }
+  syncMaxHp(run);
+  ed.result = res;
+  beep(580,0.06); toast('❓ 奇遇结果', res, '#5caeff');
+  pushLog(`❓ 奇遇抉择：${res}`,'event');
+  saveActiveRun(); renderAll();
+};
+
+window.pickCamp = function(mode){
+  const mul = hasTier(run,'per',75) ? 1.30 : 1.0, baseHeal = run.diff >= 4 ? 0.30 : 0.40;
+  if(mode === 'heal'){
+    const h = healPlayer(run, baseHeal * mul);
+    beep(620,0.08); toast('🔥 篝火休整', `恢复 ${h} 点生命`, '#7ed321');
+    pushLog(`🔥 在篝火旁休整疗伤，恢复 ${h} HP。`,'good');
+  }else{
+    const k1 = pick(KEYS, run), k2 = pick(KEYS.filter(x=>x!==k1), run), amt = Math.round(2 * mul);
+    addStat(run,k1,amt); addStat(run,k2,amt);
+    beep(660,0.08); toast('🔥 营地演练', `${LABEL[k1]} +${amt}，${LABEL[k2]} +${amt}`, '#7ed321');
+    pushLog(`🔥 营地演练技艺：${LABEL[k1]} +${amt}，${LABEL[k2]} +${amt}。`,'good');
+  }
+  advanceStep();
+};
+
+function generateShopItems(r){
+  const loyDisc = hasTier(r,'loy',100)?0.55 : hasTier(r,'loy',75)?0.70 : hasTier(r,'loy',50)?0.85 : 1.0;
+  const infMult = r.diff >= 6 ? 1.20 : 1.0, disc = loyDisc * infMult;
+  const items = [];
+  for(let i=0;i<2;i++){
+    const k = pick(KEYS, r);
+    items.push({kind:'book',name:`${LABEL[k]}精要 (+2 ${LABEL[k]})`,icon:'📘',cost:Math.round(30*disc),bought:false,apply:()=>addStat(r,k,2)});
+  }
+  for(let i=0;i<2;i++){
+    const c = pick(Object.values(CONSUMABLES), r);
+    items.push({kind:'cons',name:c.name,icon:c.icon,desc:c.desc,cost:Math.round(c.cost*disc),bought:false,
+      apply:()=>{ if(r.bag.length<bagCap(r))r.bag.push(Object.assign({},c));else{r.bag.shift();r.bag.push(Object.assign({},c));} }});
+  }
+  const owned = new Set(r.relics.map(x=>x.id)), rPool = RELICS.filter(x=>!owned.has(x.id));
+  if(rPool.length){
+    const rel = pick(rPool, r), baseC = {normal:48,rare:72,epic:100,legend:130,artifact:165}[rel.rarity]||80;
+    items.push({kind:'relic',name:rel.name,icon:rel.icon,desc:rel.desc,rarity:rel.rarity,cost:Math.round(baseC*disc),bought:false,
+      apply:()=>{ r.relics.push(Object.assign({},rel)); if(rel.stat)Object.keys(rel.stat).forEach(k=>addStat(r,k,rel.stat[k])); syncMaxHp(r); }});
+  }
+  return {items, disc, loyDisc};
+}
+
+function openShop(){
+  run.phase = 'shop';
+  const gen = generateShopItems(run);
+  let freeR = (hasTier(run,'per',75) ? 1 : 0) + (hasSynergy(run,'syn_trade') ? 1 : 0) + (run.extraShopRefresh||0);
+  run.extraShopRefresh = 0;
+  if(hasTier(run,'loy',75)){
+    const gift = giveRandomCons(run,'normal');
+    toast('⚖️ 忠诚流赠礼', `商人赠送了「${gift.name}」`, '#ffcf5c');
+    pushLog(`⚖️ 忠诚流二阶生效：商人免费赠送「${gift.name}」。`,'good');
+  }
+  run.shopData = {items:gen.items, freeRefresh:freeR, disc:gen.disc, loyDisc:gen.loyDisc};
+  saveActiveRun();
+}
+
+window.buyShopItem = function(i){
+  const it = run.shopData.items[i]; if(!it || it.bought || run.silver < it.cost) return;
+  run.silver -= it.cost; it.apply(); it.bought = true; syncMaxHp(run);
+  beep(740,0.06); toast(`🛒 购入 ${it.name}`, `花费 ${it.cost} 银币`, '#ffcf5c');
+  pushLog(`🛒 商店购买「${it.name}」，花费 ${it.cost} 银币。`,'info');
+  saveActiveRun(); renderAll();
+};
+
+window.refreshShop = function(){
+  const sd = run.shopData, cost = sd.freeRefresh > 0 ? 0 : (hasTier(run,'per',75) ? 15 : 30);
+  if(run.silver < cost) return;
+  run.silver -= cost; syncMaxHp(run);
+  const gen = generateShopItems(run);
+  sd.items = gen.items; if(sd.freeRefresh > 0) sd.freeRefresh--;
+  beep(540,0.05); pushLog(`🔄 刷新商人货架（花费 ${cost} 银币）。`,'info');
+  saveActiveRun(); renderAll();
+};
+
+window.finishRun = function(victory){
+  if(!run) return;
+  clearInterval(battleTimer); battleTimer = null;
+  clearActiveRun();
+  if(victory){
+    meta.wins++;
+    const curMax = meta.ascUnlocked[run.arch.id]||0;
+    if(run.diff >= curMax && curMax < 10) meta.ascUnlocked[run.arch.id] = curMax + 1;
+  }
+  const diffMul = 1 + run.diff * 0.12;
+  const pages = Math.max(8, Math.round((run.nodesCleared * 2.5 + (victory ? 35 : 0) + (run.dragonCleared ? 55 : 0)) * diffMul));
+  const crystals = (run.act >= 2 ? 1 : 0) + (run.act >= 3 ? 2 : 0) + (victory ? 3 : 0) + (run.dragonCleared ? 2 : 0);
+  meta.pages += pages; saveMeta();
+  run.phase = 'end';
+  run.summary = {victory, pages, crystals, sec: Math.round((Date.now()-run.startedAt)/1000)};
+  pushLog(victory?`🏆 通关结算！获得星辉残页 +${pages}、智识晶粒 +${crystals}`:`💀 探索结束，带回保底星辉残页 +${pages}`, victory?'good':'bad', '结算');
+  renderAll();
+};
+
+window.upgradeTree = function(id){
+  const def = TREE_DEFS.find(x=>x.id===id), lv = meta.tree[id]||0;
+  if(!def || lv >= def.max) return;
+  const cost = def.base + lv * def.step;
+  if(meta.pages < cost) return;
+  meta.pages -= cost; meta.tree[id] = lv + 1; saveMeta();
+  beep(700,0.08); toast(`🌳 ${def.name} 升至 Lv.${meta.tree[id]}`, def.desc, '#7ed321');
+  renderAll();
+};
+
+/* ================== 真·同源异步 1000 局蒙特卡洛压测 ================== */
+function simulateSingleRunAI(arch, diff, treeLv, seedStr){
+  const savedTree = Object.assign({}, meta.tree);
+  KEYS.forEach(k => meta.tree[k] = treeLv);
+  meta.tree.silver = Math.min(5, Math.floor(treeLv/2));
+
+  const r = createNewRunObj(arch, diff, true, seedStr);
+  const focus = arch.id==='guard'?'str':arch.id==='scout'?'agi':arch.id==='mage'?'int':'loy';
+  const secFocus = arch.id==='guard'?'end':arch.id==='scout'?'per':arch.id==='mage'?'per':'str';
+
+  let alive = true, runDur = 0, battles = 0, escapesUsed = 0, bossWins = 0, deathAct = 0;
+
+  for(let act=1; act<=3 && alive; act++){
+    r.act = act; r.env = r.envs[act-1];
+    r.mapData = generateActMap(act, diff, r);
+    if(diff >= 9){
+      const maxK = KEYS.slice().sort((a,b)=>r.stats[b]-r.stats[a])[0];
+      const rk = pick(KEYS.filter(x=>x!==maxK), r); addStat(r, rk, -3);
+    }
+    syncMaxHp(r);
+    if(act > 1) healPlayer(r, diff >= 4 ? 0.15 : 0.25);
+
+    for(let col=0; col<15 && alive; col++){
+      let candRows = col===0 ? [0,1] : r.mapData.cols[col-1][r.mapData.curRow].next;
+      const seeAhead = getMapVisionDepth(r) >= 1;
+      candRows = candRows.slice().sort((ra,rb)=>{
+        if(!seeAhead) return rRand(r)-0.5; // 没感知突破前只能盲选！与真实玩家一致
+        const na = r.mapData.cols[col][ra], nb = r.mapData.cols[col][rb];
+        const score = n => (r.hp < r.maxHp*0.62 && n.kind==='camp') ? 100
+                         : (n.kind==='shop' && r.silver>=65) ? 60
+                         : (n.kind==='elite' && r.hp > r.maxHp*0.75) ? 45
+                         : (n.kind==='elite') ? -15 : 20;
+        return score(nb) - score(na);
+      });
+      const node = r.mapData.cols[col][candRows[0]];
+      r.mapData.curCol = col; r.mapData.curRow = candRows[0];
+
+      if(node.kind==='camp'){
+        const mul = hasTier(r,'per',75)?1.3:1, baseH = diff>=4?0.3:0.4;
+        if(r.hp < r.maxHp*0.68) healPlayer(r, baseH*mul);
+        else{ addStat(r, focus, Math.round(2*mul)); addStat(r, secFocus, Math.round(2*mul)); }
+      }else if(node.kind==='shop'){
+        const gen = generateShopItems(r);
+        if(hasTier(r,'loy',75)) giveRandomCons(r,'normal');
+        gen.items.forEach(it=>{
+          if(!it.bought && r.silver >= it.cost && (it.kind==='book' || it.kind==='relic' || r.bag.length<bagCap(r))){
+            r.silver -= it.cost; it.apply(); it.bought = true;
+          }
+        });
+      }else if(node.kind==='event'){
+        r.perMul = hasTier(r,'per',75) ? 1.30 : 1.0;
+        const valid = node.event.choices.filter(c=>!(c.needSilver&&r.silver<c.needSilver)&&!(c.needStat&&effStat(r,c.needStat[0])<c.needStat[1]));
+        const ch = pick(valid.length?valid:[node.event.choices[node.event.choices.length-1]], r);
+        ch.fn(r);
+        if(hasRelic(r,'r_compass')) r.silver += 10;
+        if(hasTier(r,'per',100)){ addStat(r, focus, 2); r.silver += 15; }
+      }else{
+        if(node.kind!=='boss' && r.escapes>0 && (r.hp<r.maxHp*0.28 || (node.kind==='elite'&&act===1&&r.hp<r.maxHp*0.50))){
+          r.escapes--; escapesUsed++; r.nodesCleared++; continue;
+        }
+        const used = [];
+        if(node.kind==='boss'||node.kind==='elite'){
+          for(let bi=r.bag.length-1; bi>=0 && used.length<2; bi--){
+            if(r.bag[bi].type!=='heal') used.push(r.bag.splice(bi,1)[0]);
+          }
+        }
+        const bRes = simulateBattleCore(r, node.enemy, used, false);
+        runDur += bRes.duration; battles++;
+        r.hp = bRes.finalHp; r.bag = bRes.finalBag; r.stats = bRes.finalStats; syncMaxHp(r);
+        if(!bRes.won){ alive = false; deathAct = act; break; }
+        if(node.kind==='boss') bossWins++;
+        if(hasRelic(r,'r_sponge')) healPlayer(r, 0.08);
+
+        // 完全走真实 buildBattleRewards 3选1 规则
+        const rd = buildBattleRewards(r, node.enemy);
+        if(rd.mode==='strategic'){
+          const pickIdx = (r.silver < 45 && rRand(r)<0.4) ? 0 : (rd.stratOpts[2].icon==='🏺' ? 2 : 1);
+          rd.stratOpts[pickIdx].apply();
+        }else{
+          rd.statOpts[0].apply();
+          if(rd.relicOpts && rd.relicOpts.length){
+            const rel = Object.assign({}, rd.relicOpts[0]);
+            r.relics.push(rel);
+            if(rel.stat) Object.keys(rel.stat).forEach(k=>addStat(r,k,rel.stat[k]));
+            syncMaxHp(r);
+          }
+          if(node.kind==='boss' && act<3) pick(ACT_BLESSINGS, r).fn(r);
+        }
+      }
+      r.nodesCleared++;
+      if(hasSynergy(r,'syn_trade') && r.nodesCleared%10===0){ r.silver+=40; syncMaxHp(r); }
+    }
+  }
+
+  meta.tree = savedTree;
+  return {
+    alive, deathAct, nodesCleared:r.nodesCleared, bossWins, escapesUsed,
+    relicCount:r.relics.length, hpPct:r.maxHp?r.hp/r.maxHp*100:0,
+    maxStat:Math.max(...KEYS.map(k=>effStat(r,k))), runDur, battles
+  };
+}
+
+let benchJob = null;
+window.runBalanceBenchmark = function(){
+  if(benchJob) return;
+  const configs = [
+    {diff:0, treeLv:0, n:250, label:'难度 0 · 白板 (250局)'},
+    {diff:0, treeLv:8, n:250, label:'难度 0 · 高秘录 (250局)'},
+    {diff:5, treeLv:5, n:250, label:'难度 5 · 中阶 (250局)'},
+    {diff:10, treeLv:10, n:250, label:'难度 10 · 绝巅 (250局)'}
+  ];
+  benchJob = {
+    configs, gIdx:0, iIdx:0, done:0, total:1000,
+    stats: configs.map(c=>({label:c.label,wins:0,nodes:0,bosses:0,escapes:0,relics:0,winHp:0,maxStat:0,dur:0,battles:0,death:{1:0,2:0,3:0},n:c.n}))
+  };
+  run = null; setupState = null; simReport = {progress:0, rows:[]};
+  renderStage();
+
+  function stepBatch(){
+    if(!benchJob) return;
+    let batch = 0;
+    while(batch < 40 && benchJob.gIdx < configs.length){
+      const cfg = configs[benchJob.gIdx], st = benchJob.stats[benchJob.gIdx];
+      const arch = ARCHETYPES[benchJob.iIdx % ARCHETYPES.length];
+      const res = simulateSingleRunAI(arch, cfg.diff, cfg.treeLv, `BENCH-${cfg.diff}-${benchJob.iIdx}`);
+      if(res.alive){ st.wins++; st.winHp += res.hpPct; }
+      else if(res.deathAct) st.death[res.deathAct]++;
+      st.nodes += res.nodesCleared; st.bosses += res.bossWins; st.escapes += res.escapesUsed;
+      st.relics += res.relicCount; st.maxStat += res.maxStat; st.dur += res.runDur; st.battles += res.battles;
+      benchJob.iIdx++; benchJob.done++; batch++;
+      if(benchJob.iIdx >= cfg.n){ benchJob.gIdx++; benchJob.iIdx = 0; }
+    }
+    simReport.progress = Math.round(benchJob.done / benchJob.total * 100);
+    if(benchJob.gIdx >= configs.length){
+      simReport.rows = benchJob.stats.map(s=>({
+        label:s.label,
+        winRate:(s.wins/s.n*100).toFixed(1),
+        avgNodes:(s.nodes/s.n).toFixed(1),
+        avgBoss:(s.bosses/s.n).toFixed(2),
+        avgEsc:(s.escapes/s.n).toFixed(2),
+        avgRelic:(s.relics/s.n).toFixed(1),
+        avgWinHp:s.wins?(s.winHp/s.wins).toFixed(0):'0',
+        avgMaxStat:(s.maxStat/s.n).toFixed(1),
+        avgBattleSec:(s.dur/Math.max(1,s.battles)).toFixed(1),
+        death:s.death
+      }));
+      benchJob = null; beep(740,0.09); renderStage();
+    }else{
+      renderStage();
+      setTimeout(stepBatch, 10);
+    }
+  }
+  setTimeout(stepBatch, 10);
+};
+
+/* ================== 左栏探险者圣殿与地图渲染 ================== */
+function renderHeroPane(){
+  const hpPane = $('heroPane');
+  if(!run){
+    hpPane.innerHTML = `
+      <div class="hero-top"><span class="hero-title">🧭 探险者圣殿</span><span class="muted">待命中</span></div>
+      <div class="radar-box">
+        ${buildRadarSvg(null)}
+        <div class="radar-legend"><span><i style="background:#ffcf5c"></i>初始基石（含局外秘录）</span></div>
+      </div>
+      <div class="muted" style="text-align:center;padding:6px 4px">
+        开局固定为 Lv.30 白板行者，六维起始 30 点（+秘录刻痕）。<br>
+        虚线环由内向外依次为 <b>50 / 75 / 100</b> 三阶流派觉醒线。
+      </div>
+    `;
+    return;
+  }
+
+  const cs = calcCombatStats(run), hpPct = clamp(run.hp/cs.maxHp*100, 0, 100), now = Date.now();
+  const activeSkills = [];
+  KEYS.forEach(k=>{
+    THRESHOLDS[k].forEach(th=>{
+      if(cs.s[k] >= th.lv - cs.d) activeSkills.push(`<span class="skill-tag" title="${th.desc}">${LABEL[k]}·${th.title}</span>`);
+    });
+  });
+
+  hpPane.innerHTML = `
+    <div class="hero-top">
+      <span class="hero-title">${run.arch.icon} ${run.arch.name}</span>
+      <span class="muted">第 ${run.act} 幕 · 难度 ${run.diff}</span>
+    </div>
+    <div class="hp-wrap">
+      <div class="hp-row"><span>❤️ 生命值</span><b id="heroHpTxt">${Math.round(run.hp)} / ${cs.maxHp}</b></div>
+      <div class="hp-bar"><div class="hp-fill" id="heroHpFill" style="width:${hpPct}%"></div></div>
+    </div>
+    <div class="hero-kpis">
+      <div class="kpi">⚔️ 攻击力<b>${cs.atk.toFixed(0)}</b></div>
+      <div class="kpi">⚡ 攻击间隔<b>${cs.intv.toFixed(2)} 秒</b></div>
+      <div class="kpi">🏃 逃跑机会<b>${run.escapes} / 2 次</b></div>
+      <div class="kpi">🏺 特殊物品<b>${run.relics.length} 件</b></div>
+    </div>
+    <div class="radar-box">
+      ${buildRadarSvg(run)}
+      <div class="radar-legend">
+        <span><i style="background:#ffcf5c"></i>基础属性</span>
+        <span><i style="background:#fff"></i>当前生效（含地形）</span>
+      </div>
+    </div>
+    <div class="hero-dims-mini">
+      ${KEYS.map(k=>{
+        const v = cs.s[k], fl = statFlashes[k] && (now - statFlashes[k].at < 1400);
+        return `<div class="dim-mini ${fl?'flash':''}">
+          ${fl?`<span class="dim-delta">+${statFlashes[k].val}</span>`:''}
+          <span>${LABEL[k]}</span><b>${v}</b>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="hero-skills">
+      <span class="skill-tag env">${run.env.icon} ${run.env.terrain}</span>
+      ${activeSkills.length ? activeSkills.join('') : '<span class="muted" style="font-size:11px">暂无觉醒技能（任意维度达 50 解锁）</span>'}
+    </div>
+  `;
+}
+
+function renderMapBoard(){
+  const md = run.mapData, vision = getMapVisionDepth(run);
+  const coords = (col, row, len) => ({ x: col * 100 + 50, y: (row + 0.5) * (320 / len) });
+
+  let svgLines = '';
+  for(let c=0; c<14; c++){
+    const colArr = md.cols[c], nextArr = md.cols[c+1];
+    colArr.forEach((n, r)=>{
+      const p1 = coords(c, r, colArr.length);
+      n.next.forEach(nr=>{
+        const p2 = coords(c+1, nr, nextArr.length), nxt = nextArr[nr];
+        const walked = n.visited && nxt.visited, canGo = (c === md.curCol && r === md.curRow), dist = (c+1) - md.curCol;
+        const showEdge = walked || canGo || (vision >= 99) || (vision >= 2 && dist <= 2) || (vision >= 1 && dist <= 1);
+        if(!showEdge) return;
+        const mx = (p1.x + p2.x)/2;
+        const dPath = `M ${p1.x} ${p1.y} C ${mx} ${p1.y}, ${mx} ${p2.y}, ${p2.x} ${p2.y}`;
+        const stroke = walked ? '#7ed321' : canGo ? '#ffcf5c' : 'rgba(255,255,255,.18)';
+        const w = walked ? 3.5 : canGo ? 2.5 : 1.3;
+        if(walked) svgLines += `<path d="${dPath}" fill="none" stroke="rgba(126,211,33,.25)" stroke-width="8" stroke-linecap="round"/>`;
+        svgLines += `<path d="${dPath}" fill="none" stroke="${stroke}" stroke-width="${w}" ${canGo?'stroke-dasharray="6 4"':''}/>`;
+      });
+    });
+  }
+
+  let nodesHtml = '';
+  for(let c=0; c<15; c++){
+    const colArr = md.cols[c];
+    colArr.forEach((n, r)=>{
+      const p = coords(c, r, colArr.length);
+      const isCur = (c===md.curCol && r===md.curRow), reach = isNodeReachable(c, r), dist = c - md.curCol;
+      const revealType = n.visited || (vision >= 99) || (vision >= 2 && dist <= 2) || (vision >= 1 && dist <= 1);
+      const visibleOnMap = n.visited || reach || revealType;
+
+      let cls = `map-node type-${n.kind}`;
+      if(isCur) cls += ' current';
+      else if(n.visited) cls += ' visited';
+      else if(reach) cls += ' reachable';
+      if(!revealType && reach) cls += ' fog-blind';
+      if(!visibleOnMap) cls += ' hidden-fog';
+
+      const icon = revealType ? n.icon : (reach ? '🌫️' : '·');
+      let label = revealType ? n.label : (reach ? '迷雾前方' : '');
+      if(revealType && n.kind==='event' && hasTier(run,'per',75)) label += `(${n.event.good})`;
+
+      let tip = '';
+      if(revealType && n.enemy) tip = `${n.enemy.name} · 血${n.enemy.hp} 攻${n.enemy.atk} 智${n.enemy.int}\n${n.enemy.skill}`;
+      else if(revealType && n.kind==='event') tip = n.event.title;
+      else if(reach) tip = '战争迷雾遮蔽：感知达到 50 点后可看清前方节点类型';
+
+      nodesHtml += `<button type="button" class="${cls}" style="left:${p.x}px;top:${p.y}px" ${reach?`onclick="enterMapNode(${c},${r})"`:''} title="${tip}">
+        <span class="mn-ic">${icon}</span>
+        ${label?`<span class="mn-tx">${label}</span>`:''}
+      </button>`;
+    });
+  }
+
+  const clearedCol = vision >= 99 ? 15 : md.curCol + vision;
+  const fogLeftPx = clearedCol >= 14 ? 1500 : clamp((clearedCol + 1) * 100 - 30, 15, 1500);
+
+  const visionTxt = vision>=99 ? '👁️ 全知视野（整幕迷雾完全驱散）'
+                  : vision>=2 ? '👁️ 先知视野（已驱散前方 2 步迷雾）'
+                  : vision>=1 ? '👁️ 明察视野（已驱散前方 1 步迷雾）'
+                  : '🌫️ 未突破感知（只见已走路径，前方笼罩在迷雾中）';
+
+  setTimeout(()=>{
+    const b = $('mapBoardScroll');
+    if(b) b.scrollLeft = Math.max(0, (md.curCol - 1) * 100);
+  }, 10);
+
+  return `
+    <div class="map-legend"><span>${visionTxt}</span><span class="muted">左右拖动可查看已走路线 · 点击金框节点推进</span></div>
+    <div class="map-board" id="mapBoardScroll">
+      <div class="map-inner">
+        <svg class="map-svg" viewBox="0 0 1500 320">${svgLines}</svg>
+        <div class="fog-curtain" style="left:${fogLeftPx}px">
+          <div class="fog-wisp w1"></div><div class="fog-wisp w2"></div><div class="fog-wisp w3"></div>
+        </div>
+        ${nodesHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderAll(){
+  $('uiInvites').textContent = meta.invites;
+  $('uiPages').textContent = meta.pages;
+  $('uiSilver').textContent = run ? run.silver : 0;
+  $('uiDiff').textContent = run ? `${run.diff}` : '-';
+  $('uiPos').textContent = run ? `第 ${run.act} 幕 · ${(run.mapData.curCol+1)}/15` : '待命中';
+  $('btnAbandon').style.display = (run && run.phase !== 'end') ? '' : 'none';
+  renderHeroPane();
+  renderStage();
+  renderAdvLog();
+  renderSide();
+}
+
+function renderStage(){
+  const sc = $('stageCard');
+  if(!run && simReport){
+    if(benchJob){
+      sc.innerHTML = `
+        <div class="stage-head"><div class="stage-title">🧪 正在异步运行 1000 局同源压测…</div><div class="stage-sub">${simReport.progress}%</div></div>
+        <div class="box">正在分批模拟完整 45 节点流程（含事件/商店/战后三选一/逃跑/幕间赐福），进度：<b>${simReport.progress}%</b></div>
+      `;
+      return;
+    }
+    sc.innerHTML = `
+      <div class="stage-head"><div class="stage-title">🧪 1000 局同源全流程压测报告（每组 250 局）</div><div class="stage-sub">完整复现真实规则</div></div>
+      <div class="grid-2">
+        ${simReport.rows.map(x=>`
+          <div class="pick-card">
+            <div class="pick-title"><span>🔥 ${x.label}</span><b style="color:${Number(x.winRate)>=45?'var(--good)':'var(--gold)'}">${x.winRate}% 胜率</b></div>
+            <div class="pick-desc">
+              · 平均步数：<b>${x.avgNodes}/45</b> · 首领击杀：<b>${x.avgBoss}/3</b><br>
+              · 通关平均残血：<b>${x.avgWinHp}%</b> · 平均遗物：<b>${x.avgRelic} 件</b><br>
+              · 最高维度均值：<b>${x.avgMaxStat}</b> · 平均逃跑：<b>${x.avgEsc} 次</b><br>
+              · 阵亡分布：1幕 ${x.death[1]} · 2幕 ${x.death[2]} · 3幕 ${x.death[3]}（单战均耗时 ${x.avgBattleSec}s）
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <button class="primary" style="width:100%;padding:11px;margin-top:6px" onclick="openLobby()">返回大厅</button>
+    `;
+    return;
+  }
+
+  if(!run && setupState){
+    const maxD = meta.ascUnlocked[setupState.selectedId]||0;
+    sc.innerHTML = `
+      <div class="stage-head"><div class="stage-title">🃏 选择角色化身与进阶难度</div><div class="stage-sub">消耗 1 张星酌邀约</div></div>
+      <div class="grid-3">
+        ${setupState.choices.map(a=>`
+          <div class="pick-card ${setupState.selectedId===a.id?'selected':''}" onclick="selectSetupArch('${a.id}')">
+            <div class="pick-title"><span>${a.icon} ${a.name}</span><small>最高通 难度${meta.ascUnlocked[a.id]||0}</small></div>
+            <div class="pick-desc">${a.desc}</div>
+            <div class="pick-meta">初始银币：${a.silver + (meta.tree.silver||0)*12} 🪙</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+          <b>🔥 难度选择（0–10 级累加减益）</b>
+          <button style="font-size:11px;padding:3px 8px" onclick="unlockAllDiffsTest()">🔓 测试解锁全 10 级难度</button>
+        </div>
+        <div class="diff-bar">
+          ${Array.from({length:11},(_,d)=>`<button class="diff-pill ${setupState.diff===d?'active':''}" ${d>maxD?'disabled':''} onclick="selectSetupDiff(${d})">难度 ${d}</button>`).join('')}
+        </div>
+        <div class="muted">${DIFF_LIST.slice(0,setupState.diff+1).map(x=>'• '+x).join('<br>')}</div>
+      </div>
+      <div class="box" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span>🌱 本局种子 (Seed)：</span>
+        <input id="seedInput" value="${setupState.seed}" style="flex:1;min-width:140px;background:#140f0a;border:1px solid var(--line);border-radius:6px;padding:5px 8px;color:var(--gold);font-family:monospace">
+        <span class="muted">填相同 Seed 可复现同款地图与随机序列</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="primary" style="flex:1;padding:11px" onclick="launchRun()">🚩 进入迷境（难度 ${setupState.diff}）</button>
+        ${setupState.rerolls>0?`<button onclick="rerollSetupArch()">🎲 重抽化身(${setupState.rerolls})</button>`:''}
+        <button onclick="openLobby()">返回</button>
+      </div>
+    `;
+    return;
+  }
+
+  if(!run){
+    const resumable = loadSavedRun();
+    sc.innerHTML = `
+      <div class="stage-head"><div class="stage-title">🌌 星酌迷境 V6 · 完整平衡版</div><div class="stage-sub">Seed可复现 + 战略三选一 + 遗物共鸣 + 断点续玩</div></div>
+      <div class="box">
+        · <b>修复核心逻辑与平衡</b>：首领独立定标、统一最大生命同步、战斗快照与中途逃跑精确对齐、校准前期怪物智力避免白嫖高闪避。<br>
+        · <b>更具策略的构筑抉择</b>：常规/罕见战斗采用<b>「基础银币 + 3选1 战略奖励」</b>，新增 <b>2 件契约遗物</b>、<b>3 组二件套遗物共鸣</b> 与 <b>幕间赐福</b>。<br>
+        · <b>Seed 复现与自动存盘</b>：每局独立 Seed 可复制复现，每一步自动保存在本地，刷新页面也不丢档。
+      </div>
+      <div class="box muted">历史记录：开局 <b>${meta.runs}</b> 次 · 通关 <b>${meta.wins}</b> 次</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${resumable?`<button class="primary" style="flex:1;padding:13px;font-size:15px" onclick="resumeSavedRun()">▶️ 继续未完成的迷境（第 ${resumable.act} 幕 · ${resumable.mapData.curCol+1}/15）</button>`:''}
+        <button class="${resumable?'':'primary'}" style="flex:1;padding:13px;font-size:15px" onclick="startSetup()">🃏 消耗 1 张星酌邀约 · 开启新局</button>
+      </div>
+    `;
+    return;
+  }
+
+  const cs = calcCombatStats(run);
+  if(run.phase === 'map'){
+    sc.innerHTML = `
+      <div class="stage-head"><div class="stage-title">${run.env.icon} 第 ${run.act} 幕「${run.env.name}」 · 裂隙地图</div><div class="stage-sub">节点 ${Math.max(0,run.mapData.curCol+1)}/15</div></div>
+      ${renderMapBoard()}
+      <div class="box muted">
+        💡 当前视野：${getMapVisionDepth(run)>=99?'整幕全亮':getMapVisionDepth(run)>=2?'前瞻 2 步':getMapVisionDepth(run)>=1?'前瞻 1 步':'仅见已走路径（盲选前方迷雾）'}。
+      </div>
+    `;
+    return;
+  }
+
+  if(run.phase === 'battle'){
+    const bd = run.battleData, m = bd.enemy;
+    const estDodge = m.undodgeable ? 0 : calcDodge(cs.s.int, cs.s.per, m.int, run);
+    const estCrit = calcCritChance(cs.s.int, m.int, run);
+    const curFr = (bd.frames && bd.frames[bd.playIdx]) || {pHp:run.hp,pMax:cs.maxHp,eHp:m.hp,eMax:m.maxHp,eShield:m.startShield?Math.round(m.maxHp*m.startShield):0,pCd:0,eCd:0,pTags:[],eTags:[],t:0};
+    const isBoss = run.curNode && (run.curNode.kind==='boss'||run.curNode.kind==='dragon');
+
+    sc.innerHTML = `
+      <div class="stage-head">
+        <div class="stage-title">⚔️ 战斗剧场 · <span id="bClock">${curFr.t.toFixed(1)}s</span></div>
+        <div class="stage-sub">本场真实闪避 <b>${(estDodge*100).toFixed(1)}%</b> · 会心 <b>${(estCrit*100).toFixed(1)}%</b></div>
+      </div>
+
+      <div class="arena">
+        <div class="fighter">
+          <div class="float-layer" id="pFloats"></div>
+          <div class="fighter-top">
+            <div class="avatar" id="pAvatar">${run.arch.icon}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-weight:850;font-size:14px">${run.arch.name}</div>
+              <div class="muted">攻 ${cs.atk.toFixed(0)} · 间隔 ${cs.intv.toFixed(2)}s</div>
+            </div>
+          </div>
+          <div class="hp-row" style="margin:2px 0 0"><small>生命</small><b id="pHpTxt">${Math.round(curFr.pHp)} / ${curFr.pMax}</b></div>
+          <div class="hp-bar"><div class="hp-fill" id="pHpBar" style="width:${clamp(curFr.pHp/curFr.pMax*100,0,100)}%"></div></div>
+          <div class="cd-bar" title="下次攻击蓄力"><i id="pCdBar" style="width:${clamp(curFr.pCd*100,0,100)}%"></i></div>
+          <div class="status-tags" id="pTags">${curFr.pTags.join('')}</div>
+        </div>
+
+        <div class="vs-col"><b>VS</b><span>${m.undodgeable?'不可闪避':'交锋中'}</span></div>
+
+        <div class="fighter">
+          <div class="float-layer" id="eFloats"></div>
+          <div class="fighter-top">
+            <div class="avatar" id="eAvatar">${m.icon}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-weight:850;font-size:14px">${m.name}</div>
+              <div class="muted">攻 ${m.atk} · 间隔 ${m.intv}s · 智 ${m.int}</div>
+            </div>
+          </div>
+          <div class="hp-row" style="margin:2px 0 0"><small>生命</small><b id="eHpTxt">${Math.max(0,Math.round(curFr.eHp))} / ${curFr.eMax}${curFr.eShield>0?` (+${Math.round(curFr.eShield)}盾)`:''}</b></div>
+          <div class="hp-bar"><div class="hp-fill" id="eHpBar" style="width:${clamp(curFr.eHp/curFr.eMax*100,0,100)}%;background:linear-gradient(90deg,#a83232,#ff7043)"></div></div>
+          <div class="cd-bar" title="敌方攻击蓄力"><i id="eCdBar" style="width:${clamp(curFr.eCd*100,0,100)}%;background:linear-gradient(90deg,#ff7043,#ff3c3c)"></i></div>
+          <div class="status-tags" id="eTags">${curFr.eTags.join('')}</div>
+        </div>
+      </div>
+
+      <div class="box muted">敌方机制：${m.skill}</div>
+
+      ${!bd.playing && !bd.finished ? `
+        <div class="box">
+          <b>🎒 战前配置要本场使用的消耗品（可多选）：</b>
+          <div class="cons-strip">
+            ${run.bag.length ? run.bag.map((c,i)=>`<button type="button" class="cons-chip ${bd.usedIds.includes(i)?'active':''}" onclick="toggleBattleCons(${i})" title="${c.desc}">${c.icon} ${c.name}</button>`).join('') : '<span class="muted">消耗品栏为空</span>'}
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button class="primary" style="flex:1;padding:10px" onclick="startBattle(false)">⚔️ 开始交战（0.5× 慢镜演武）</button>
+            <button onclick="startBattle(true)">⚡ 瞬间结算</button>
+            ${!isBoss ? `<button class="danger" ${run.escapes<=0?'disabled':''} onclick="escapeBattle()">🏃 逃跑 (剩 ${run.escapes} 次)</button>` : ''}
+          </div>
+        </div>
+      ` : bd.playing ? `
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+          <span class="muted">倍速：</span>
+          <button class="${bd.speed===0.25?'primary':''}" onclick="setBattleSpeed(0.25)">0.25×</button>
+          <button class="${bd.speed===0.5?'primary':''}" onclick="setBattleSpeed(0.5)">0.5×</button>
+          <button class="${bd.speed===1?'primary':''}" onclick="setBattleSpeed(1)">1×</button>
+          ${!isBoss ? `<button class="danger" ${run.escapes<=0?'disabled':''} onclick="escapeBattle()">🏃 逃跑 (${run.escapes})</button>` : ''}
+          <button style="margin-left:auto" onclick="setBattleSpeed(99)">⚡ 跳过直接结算</button>
+        </div>
+      ` : `
+        <button class="primary" style="width:100%;padding:11px;font-size:14.5px" onclick="finishBattleProceed()">
+          ${bd.won ? '🎁 领取战利品并继续 →' : '💀 查看本局结算'}
+        </button>
+      `}
+    `;
+    return;
+  }
+
+  if(run.phase === 'reward'){
+    const rd = run.rewardData;
+    if(rd.mode === 'strategic'){
+      sc.innerHTML = `
+        <div class="stage-head"><div class="stage-title">🎁 战斗胜利 · 战略抉择</div><div class="stage-sub">基础战利品：🪙 +${rd.silver} 银币</div></div>
+        <div style="font-weight:800;margin-bottom:4px">请从以下 3 项战略奖励中选择 1 项：</div>
+        <div class="grid-3">
+          ${rd.stratOpts.map((o,i)=>`<div class="pick-card" onclick="pickStrategicReward(${i})"><div class="pick-title">${o.icon} ${o.title}</div><div class="pick-desc">${o.desc}</div></div>`).join('')}
+        </div>
+      `;
+      return;
+    }
+    sc.innerHTML = `
+      <div class="stage-head"><div class="stage-title">🎁 战利品结算</div><div class="stage-sub">第 ${run.act} 幕</div></div>
+      <div class="box">🏆 <b>战斗获胜！</b> 获得 🪙 <b>${rd.silver} 银币</b>${rd.dropCons ? ` · 掉落 ${rd.dropCons.icon} <b>${rd.dropCons.name}</b>` : ''}</div>
+      ${!rd.statPicked ? `
+        <div style="font-weight:800;margin-bottom:4px">📈 选择一项属性成长：</div>
+        <div class="grid-3">
+          ${rd.statOpts.map((o,i)=>`<div class="pick-card" onclick="pickRewardStat(${i})"><div class="pick-title">${o.label}</div><div class="pick-desc">立即提升本局对应属性</div></div>`).join('')}
+        </div>
+      ` : ''}
+      ${rd.statPicked && !rd.relicPicked && rd.relicOpts ? `
+        <div style="font-weight:800;margin-bottom:4px">🏺 选择 1 件持续特殊物品：</div>
+        <div class="grid-3">
+          ${rd.relicOpts.map((rel,i)=>`<div class="pick-card" onclick="pickRewardRelic(${i})"><div class="pick-title"><span>${rel.icon} ${rel.name}</span><small class="r-${rel.rarity}">${RNAME[rel.rarity]}</small></div><div class="pick-desc">${rel.desc}</div></div>`).join('')}
+        </div>
+      ` : ''}
+    `;
+    return;
+  }
+
+  if(run.phase === 'blessing'){
+    sc.innerHTML = `
+      <div class="stage-head"><div class="stage-title">🌟 第 ${run.act} 幕首领击败 · 幕间赐福</div><div class="stage-sub">选择 1 项带入下一幕</div></div>
+      <div class="grid-3">
+        ${ACT_BLESSINGS.map((b,i)=>`<div class="pick-card camp" onclick="pickActBlessing(${i})"><div class="pick-title">${b.title}</div><div class="pick-desc">${b.desc}</div></div>`).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  if(run.phase === 'event'){
+    const ed = run.eventData, ev = ed.ev;
+    sc.innerHTML = `
+      <div class="stage-head"><div class="stage-title">❓ 秘境奇遇</div><div class="stage-sub">${ev.title}</div></div>
+      <div class="box"><b>${ev.title}</b><br><span class="muted">${ev.desc}</span></div>
+      ${ed.result ? `<div class="box" style="border-color:var(--good)">✨ ${ed.result}</div><button class="primary" style="width:100%;padding:11px" onclick="advanceStep()">继续前进 →</button>`
+      : `<div style="display:flex;flex-direction:column;gap:8px">${ev.choices.map((c,i)=>{
+          const dis = (c.needSilver && run.silver < c.needSilver) || (c.needStat && effStat(run,c.needStat[0]) < c.needStat[1]);
+          return `<button ${dis?'disabled':''} style="text-align:left;padding:11px" onclick="pickEventChoice(${i})">${c.label}</button>`;
+        }).join('')}</div>`}
+    `;
+    return;
+  }
+
+  if(run.phase === 'camp'){
+    const mul = hasTier(run,'per',75) ? 1.30 : 1.0, baseHeal = run.diff >= 4 ? 0.30 : 0.40;
+    sc.innerHTML = `
+      <div class="stage-head"><div class="stage-title">🔥 秘境篝火</div><div class="stage-sub">安全休整</div></div>
+      <div class="box">火堆旁安全安静，你可以选择处理伤势或打磨技艺。</div>
+      <div class="grid-2">
+        <div class="pick-card camp" onclick="pickCamp('heal')"><div class="pick-title">🩹 休整疗伤</div><div class="pick-desc">恢复 ${Math.round(baseHeal*100*mul)}% 最大生命值</div></div>
+        <div class="pick-card camp" onclick="pickCamp('train')"><div class="pick-title">⚔️ 营地演练</div><div class="pick-desc">随机两项属性各 +${Math.round(2*mul)}</div></div>
+      </div>
+    `;
+    return;
+  }
+
+  if(run.phase === 'shop'){
+    const sd = run.shopData, rfCost = sd.freeRefresh ? 0 : (hasTier(run,'per',75) ? 15 : 30);
+    sc.innerHTML = `
+      <div class="stage-head"><div class="stage-title">⚖️ 迷境行商</div><div class="stage-sub">折扣 ${Math.round(sd.loyDisc*100)}%${run.diff>=6?' · 通胀 +20%':''}</div></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button onclick="refreshShop()" ${run.silver<rfCost?'disabled':''}>🔄 刷新 (${rfCost===0?'免费':rfCost+'🪙'})</button>
+        <button class="primary" onclick="advanceStep()">离开商店 →</button>
+      </div>
+      <div class="grid-2">
+        ${sd.items.map((it,i)=>`
+          <div class="pick-card shop" style="${it.bought?'opacity:.4':''}">
+            <div class="pick-title"><span>${it.icon} ${it.name}</span><b>${it.cost} 🪙</b></div>
+            ${it.desc?`<div class="pick-desc">${it.desc}</div>`:''}
+            <button style="margin-top:auto" ${it.bought||run.silver<it.cost?'disabled':''} onclick="buyShopItem(${i})">${it.bought?'已购买':'购买'}</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  if(run.phase === 'dragonPrompt'){
+    sc.innerHTML = `
+      <div class="stage-head"><div class="stage-title">🔔 终极试炼抉择</div><div class="stage-sub">裂隙钟铃共鸣</div></div>
+      <div class="box" style="border-color:var(--gold)">第 3 幕终极首领已败北！是否敲响「裂隙钟铃」迎战不可闪避的裂隙远古巨龙？</div>
+      <div class="grid-2">
+        <div class="pick-card boss" onclick="fightBonusDragon()"><div class="pick-title">🐉 敲响钟铃迎战巨龙</div><div class="pick-desc">无法闪避 · 赢取双倍高阶奖励</div></div>
+        <div class="pick-card camp" onclick="finishRun(true)"><div class="pick-title">🏆 安全撤离结算</div><div class="pick-desc">稳妥带走全部通关收益</div></div>
+      </div>
+    `;
+    return;
+  }
+
+  if(run.phase === 'end'){
+    const sm = run.summary;
+    sc.innerHTML = `
+      <div class="stage-head"><div class="stage-title">${sm.victory?'🏆 秘境凯旋！':'💀 探索中断'}</div><div class="stage-sub">Seed: ${run.seed} · 难度 ${run.diff} · 推进 ${run.nodesCleared}/45 步 · 击败 ${run.kills} 敌 · 耗时 ${sm.sec}s</div></div>
+      <div class="box">
+        本局收益结算：<br>
+        · 📜 <b>星辉残页 +${sm.pages}</b>（含难度 +${run.diff*12}% 加成）<br>
+        · 💠 <b>智识晶粒 +${sm.crystals}</b><br>
+        · 🔓 ${sm.victory ? `${run.arch.icon} ${run.arch.name} 当前最高解锁难度：<b>难度 ${meta.ascUnlocked[run.arch.id]||0}</b>` : '下次再接再厉'}
+        ${run.dragonCleared ? '<br>· 🐉 <b style="color:var(--gold)">击杀裂隙巨龙！额外获得瞬光珀与至宝杂物！</b>' : ''}
+      </div>
+      <button class="primary" style="width:100%;padding:12px" onclick="openLobby()">返回大厅</button>
+    `;
+  }
+}
+
+function renderSide(){
+  const sb = $('sideBody');
+  document.querySelectorAll('#sideTabs .tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===sideTab));
+
+  if(sideTab === 'tree'){
+    sb.innerHTML = `
+      <div class="box muted">使用 <b>星辉残页（当前 ${meta.pages}）</b> 永久精进。</div>
+      ${TREE_DEFS.map(t=>{
+        const lv = meta.tree[t.id]||0, maxed = lv>=t.max, cost = t.base + lv*t.step;
+        return `<div class="stat-row">
+          <div class="stat-head"><span>${t.icon} ${t.name} <small class="muted">Lv.${lv}/${t.max}</small></span>
+          <button ${maxed||meta.pages<cost?'disabled':''} onclick="upgradeTree('${t.id}')">${maxed?'满级':cost+' 📜'}</button></div>
+          <div class="muted">${t.desc}</div>
+        </div>`;
+      }).join('')}
+    `;
+    return;
+  }
+
+  if(!run){
+    sb.innerHTML = `<div class="muted" style="text-align:center;padding:24px 0">开启一局迷境后，可在此查看特殊物品、消耗品与各流派阈值说明。</div>`;
+    return;
+  }
+
+  if(sideTab === 'relics'){
+    const syns = activeSynergies(run);
+    const synHtml = syns.length ? `<div class="box" style="border-color:var(--gold);padding:8px 10px;margin-bottom:8px"><b>✨ 已激活二件套共鸣</b>${syns.map(s=>`<div class="muted" style="color:#ffd57a;margin-top:3px"><b>${s.name}</b>：${s.desc}</div>`).join('')}</div>` : '';
+    sb.innerHTML = synHtml + (run.relics.length
+      ? run.relics.map(x=>`<div class="relic-item"><b>${x.icon} <span class="r-${x.rarity}">${x.name}</span></b><div class="muted">${x.desc}</div></div>`).join('')
+      : `<div class="muted" style="text-align:center;padding:24px 0">暂未获得特殊物品</div>`);
+    return;
+  }
+
+  if(sideTab === 'bag'){
+    sb.innerHTML = `
+      <div class="muted" style="margin-bottom:8px">持有上限 ${bagCap(run)} 格（${run.bag.length}/${bagCap(run)}）。非战斗期间可点击医疗包回血。</div>
+      ${run.bag.length ? run.bag.map((c,i)=>`
+        <div class="relic-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div><b>${c.icon} <span class="r-${c.rarity}">${c.name}</span></b><div class="muted">${c.desc}</div></div>
+          ${c.type==='heal'&&run.phase!=='battle'?`<button onclick="useHealOutOfBattle(${i})">使用</button>`:''}
+        </div>
+      `).join('') : '<div class="muted" style="text-align:center;padding:24px 0">消耗品栏为空</div>'}
+    `;
+    return;
+  }
+
+  if(sideTab === 'stats'){
+    const cs = calcCombatStats(run);
+    sb.innerHTML = KEYS.map(k=>{
+      const val = cs.s[k], d = cs.d;
+      return `<div class="stat-row">
+        <div class="stat-head"><span>${LABEL[k]}</span><b>${val}</b></div>
+        <div class="tiers">${THRESHOLDS[k].map(th=>`<span class="tier-badge ${val>=th.lv-d?'on':''}" title="${th.desc}">${th.title}</span>`).join('')}</div>
+        <div class="muted" style="margin-top:4px;font-size:10.5px">${THRESHOLDS[k].map(th=>`${val>=th.lv-d?'✅':'🔒'} ${th.lv-d}：${th.desc}`).join('<br>')}</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+window.useHealOutOfBattle = function(i){
+  const c = run.bag[i]; if(!c || c.type!=='heal' || run.phase==='battle') return;
+  run.bag.splice(i,1); const h = healPlayer(run, c.pct);
+  beep(620,0.08); toast('🩹 使用医疗包', `恢复 ${h} 点生命`, '#7ed321');
+  pushLog(`🩹 战前使用「${c.name}」恢复 ${h} HP。`,'good');
+  renderAll();
+};
+
+$('sideTabs').onclick = e => {
+  const b = e.target.closest('[data-tab]'); if(!b) return;
+  sideTab = b.dataset.tab; beep(600,0.04); renderSide();
+};
+$('btnSound').onclick = () => {
+  soundOn = !soundOn; $('btnSound').textContent = soundOn ? '🔊 音效开' : '🔇 音效关';
+  if(soundOn) beep(660,0.05);
+};
+$('btnAddInvite').onclick = () => { meta.invites += 5; saveMeta(); beep(660,0.06); toast('🃏 测试补充', '星酌邀约 +5'); renderAll(); };
+$('btnSim100').onclick = runBalanceBenchmark;
+$('btnAbandon').onclick = () => { if(confirm('确定提前结算并带着保底奖励撤离吗？')) finishRun(false); };
+
+window.resumeSavedRun = function(){
+  const saved = loadSavedRun();
+  if(!saved) return;
+  run = saved;
+  syncMaxHp(run);
+  beep(620,0.08); toast('▶️ 已恢复未完成的迷境', `Seed: ${run.seed}`, '#7ed321');
+  renderAll();
+};
+
+renderAll();
+</script>
+</body>
+</html>
