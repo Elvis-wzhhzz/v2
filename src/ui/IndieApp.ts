@@ -147,6 +147,7 @@ interface MineLogEntry {
 type ArchiveLayoutMode = 'wing' | 'wide' | 'stage';
 
 interface PaneSpec {
+  icon: string;
   hostId: string;
   title: string;
   kicker: string;
@@ -156,21 +157,21 @@ interface PaneSpec {
 }
 
 const ARCHIVE_SPECS: Record<ArchiveSectionId, PaneSpec> = {
-  shop: { hostId: 'pane-shop', title: '商店', kicker: 'MINING SHOP', side: 'left', layout: 'wing', landmark: 'shop' },
-  equip: { hostId: 'pane-equip', title: '装备', kicker: 'EQUIPMENT & BAG', side: 'left', layout: 'stage', landmark: 'equip' },
-  gem: { hostId: 'pane-gem', title: '宝石', kicker: 'GEMSTONES', side: 'left', layout: 'wing', landmark: 'gem' },
-  wildProfile: { hostId: 'wildProfile', title: '探险者档案', kicker: 'EXPLORER ARCHIVE', side: 'left', layout: 'wing', landmark: 'wildProfile' },
-  wildCollections: { hostId: 'wildCollectionsPane', title: '陈列品', kicker: 'COLLECTIONS', side: 'left', layout: 'wing', landmark: 'wildProfile' },
-  wildConsumables: { hostId: 'wildConsumablesPane', title: '探险消耗品', kicker: 'CONSUMABLES', side: 'left', layout: 'wing', landmark: 'wildKit' },
-  wildBook: { hostId: 'wildBookPane', title: '山海杂记', kicker: 'SHANHAI CHRONICLES', side: 'left', layout: 'wing', landmark: 'wildProfile' },
-  wildKit: { hostId: 'wildKit', title: '矿野之笈', kicker: 'EXPEDITION KIT', side: 'left', layout: 'stage', landmark: 'wildKit' },
-  wildDex: { hostId: 'pane-wild-dex', title: '矿野图鉴', kicker: 'WILD ENCYCLOPEDIA', side: 'left', layout: 'wide', landmark: 'wildMap' },
-  sing: { hostId: 'pane-sing', title: '奇点商店', kicker: 'SINGULARITY SHOP', side: 'right', layout: 'wing', landmark: 'ascend' },
-  market: { hostId: 'pane-market', title: '矿骨市集', kicker: 'BONE MARKET', side: 'right', layout: 'wide', landmark: 'shop' },
-  bet: { hostId: 'pane-bet', title: '信吗', kicker: 'BELIEVE IT?', side: 'right', layout: 'wing', landmark: 'bet' },
-  workshop: { hostId: 'pane-workshop', title: '宝石工坊', kicker: 'GEM WORKSHOP', side: 'right', layout: 'wide', landmark: 'gem' },
-  ascend: { hostId: 'pane-ascend', title: '转生/飞升', kicker: 'PRESTIGE & ASCENSION', side: 'right', layout: 'wing', landmark: 'ascend' },
-  veinMaster: { hostId: 'pane-vein-master', title: '探脉长', kicker: 'VEIN MASTER & RELICS', side: 'left', layout: 'stage' }
+  shop: { icon: ICONS.shop, hostId: 'pane-shop', title: '商店', kicker: 'MINING SHOP', side: 'left', layout: 'wing', landmark: 'shop' },
+  equip: { icon: ICONS.equip, hostId: 'pane-equip', title: '装备', kicker: 'EQUIPMENT & BAG', side: 'left', layout: 'stage', landmark: 'equip' },
+  gem: { icon: ICONS.gem, hostId: 'pane-gem', title: '宝石', kicker: 'GEMSTONES', side: 'left', layout: 'wing', landmark: 'gem' },
+  wildProfile: { icon: ICONS.archive, hostId: 'wildProfile', title: '探险者档案', kicker: 'EXPLORER ARCHIVE', side: 'left', layout: 'wing', landmark: 'wildProfile' },
+  wildCollections: { icon: ICONS.relics, hostId: 'wildCollectionsPane', title: '陈列品', kicker: 'COLLECTIONS', side: 'left', layout: 'wing', landmark: 'wildProfile' },
+  wildConsumables: { icon: ICONS.flask, hostId: 'wildConsumablesPane', title: '探险消耗品', kicker: 'CONSUMABLES', side: 'left', layout: 'wing', landmark: 'wildKit' },
+  wildBook: { icon: ICONS.book, hostId: 'wildBookPane', title: '山海杂记', kicker: 'SHANHAI CHRONICLES', side: 'left', layout: 'wing', landmark: 'wildProfile' },
+  wildKit: { icon: ICONS.equip, hostId: 'wildKit', title: '矿野之笈', kicker: 'EXPEDITION KIT', side: 'left', layout: 'stage', landmark: 'wildKit' },
+  wildDex: { icon: ICONS.map, hostId: 'pane-wild-dex', title: '矿野图鉴', kicker: 'WILD ENCYCLOPEDIA', side: 'left', layout: 'wide', landmark: 'wildMap' },
+  sing: { icon: ICONS.spark, hostId: 'pane-sing', title: '奇点商店', kicker: 'SINGULARITY SHOP', side: 'right', layout: 'wing', landmark: 'ascend' },
+  market: { icon: ICONS.market, hostId: 'pane-market', title: '矿骨市集', kicker: 'BONE MARKET', side: 'right', layout: 'wide', landmark: 'shop' },
+  bet: { icon: ICONS.bet, hostId: 'pane-bet', title: '信吗', kicker: 'BELIEVE IT?', side: 'right', layout: 'wing', landmark: 'bet' },
+  workshop: { icon: ICONS.shop, hostId: 'pane-workshop', title: '宝石工坊', kicker: 'GEM WORKSHOP', side: 'right', layout: 'wide', landmark: 'gem' },
+  ascend: { icon: ICONS.ascend, hostId: 'pane-ascend', title: '转生/飞升', kicker: 'PRESTIGE & ASCENSION', side: 'right', layout: 'wing', landmark: 'ascend' },
+  veinMaster: { icon: ICONS.relics, hostId: 'pane-vein-master', title: '探脉长', kicker: 'VEIN MASTER & RELICS', side: 'left', layout: 'stage' }
 };
 
 const BOTTOM_SPECS: Record<BottomSectionId, { hostId: string; title: string }> = {
@@ -369,7 +370,7 @@ export class IndieApp {
     if (typeof orig !== 'function' || (orig as any).__indieToastHooked) return;
     const app = this;
     window.addEventListener('resize', () => app.updateToastOpticalCenter(), { passive: true });
-    const wrapped = function (this: unknown, msg: string, color?: string, sub?: string, rawHTML?: boolean) {
+    const wrapped = function (this: unknown, msg: string, color?: string, sub?: string, rawHTML?: boolean, drop?: { rarity: string; status: string }) {
       // Always record the full detail inside the bottom-right game log
       app.recordMineToast(msg, color, sub, rawHTML);
 
@@ -391,6 +392,13 @@ export class IndieApp {
         while (box.children.length >= 2) {
           box.firstElementChild?.remove();
         }
+      }
+
+      // The game log retains the full placement history. Keep the banner to two lines.
+      if (drop) {
+        const hex = RARITY_COLOR_MAP[drop.rarity]?.hex || RARITY_COLOR_MAP.normal.hex;
+        const banner = `<span class="drop-banner" style="--drop:${hex}"><span class="drop-title">${rawHTML ? msg : escapeHtml(msg)}</span><span class="drop-status">${escapeHtml(drop.status)}</span></span>`;
+        return orig.call(this, banner, hex, undefined, true);
       }
 
       // Preserve meaningful context (e.g. "获得 xxx" or brief sub detail) instead of over-truncating
@@ -908,6 +916,7 @@ export class IndieApp {
       <aside class="archive-drawer plate hud-interactive" id="archiveDrawer" data-side="left" data-layout="wing" aria-hidden="true">
         <header class="archive-head">
           <div class="archive-head-title-row">
+            <span id="archiveSeal" class="archive-seal" aria-hidden="true"></span>
             <div>
               <div class="archive-kicker" id="archiveKicker">MINING SHOP</div>
               <h2 class="archive-title" id="archiveTitle">商店</h2>
@@ -978,7 +987,7 @@ export class IndieApp {
       'dockWildControlBtn', 'dockWildHpSub', 'dockWildConsBtn', 'dockWildConsIcon', 'dockWildConsLabel', 'dockWildOfferBtn',
       'vmHomeWrap', 'vmHomeBubble', 'vmHomeBubbleTag', 'vmHomeBubbleText', 'vmHomeActor',
       'logCornerCard', 'logCornerHead', 'logCornerTitle', 'logCornerCount', 'logCornerToggle', 'logCornerBody', 'logCornerJump',
-      'archiveBackdrop', 'archiveDrawer', 'archiveKicker', 'archiveTitle', 'archiveCloseBtn', 'archiveBody',
+      'archiveBackdrop', 'archiveDrawer', 'archiveSeal', 'archiveKicker', 'archiveTitle', 'archiveCloseBtn', 'archiveBody',
       'bottomDrawer', 'bottomDrawerTitle', 'bottomCloseBtn', 'bottomDrawerBody',
       'hudModalBackdrop', 'hudModalDialog', 'hudModalKicker', 'hudModalTitle', 'hudModalClose', 'hudModalBody',
       'worldHoverTag', 'worldHoverTitle', 'worldHoverSub'
@@ -1477,6 +1486,7 @@ export class IndieApp {
     if (!spec || !hostEl) return;
 
     if (id !== 'market') this.closeMarketPane();
+    if (id !== this.archiveSection && this.els.archiveBody) this.els.archiveBody.scrollTop = 0;
 
     // Mutual exclusivity: close bottom crew/wildControl drawer when opening any archive drawer
     if (this.bottomOpen) {
@@ -1495,6 +1505,7 @@ export class IndieApp {
       this.els.archiveDrawer.dataset.side = spec.side;
       this.els.archiveDrawer.dataset.layout = spec.layout;
     }
+    if (this.els.archiveSeal) this.els.archiveSeal.innerHTML = spec.icon;
     if (this.els.archiveTitle) this.els.archiveTitle.textContent = spec.title;
     if (this.els.archiveKicker) this.els.archiveKicker.textContent = spec.kicker;
 
@@ -1669,8 +1680,9 @@ export class IndieApp {
       }
       root.innerHTML = `
         <div class="bone-login-card">
+          <div class="market-seal">${ICONS.market}</div>
           <div class="sing-locked-title">矿骨市集</div>
-          <p class="sing-locked-desc">登录云端账号后即可开启全服托管交易、挂单与公共留言板。</p>
+          <p class="sing-locked-desc">登录后可浏览全服挂单、查询成交记录，或在留言板与矿工交流。</p>
           <button type="button" class="bone-primary" id="indieMarketLoginBtn">登录 / 绑定云端账号</button>
         </div>
       `;

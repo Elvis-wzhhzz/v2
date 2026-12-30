@@ -3638,23 +3638,6 @@ body.clean-mode .bottom-drawer {
   margin-bottom: 6px;
 }
 
-.archive-body .gem-craft-row2 {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
-}
-
-.archive-body .gem-sel-hint {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  font-size: 10.5px;
-  color: var(--dim);
-  padding: 3px 2px 0;
-}
-
 .archive-body .gem-craft-btn {
   flex-direction: row;
   justify-content: space-between;
@@ -7211,7 +7194,7 @@ body.clean-mode .bottom-drawer {
 /* Req 7: Eliminate hover-jump flicker on Gem wash/craft & action buttons */
 #pane-gem .gem-tabs-bar {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   margin-bottom: 10px;
 }
@@ -8400,7 +8383,10 @@ body.clean-mode .bottom-drawer {
   transform: scale(0.76) translateY(14px);
 }
 
+/* The settled state must also be visible when animation is disabled. */
 .gr-card.revealed {
+  opacity: 1;
+  transform: none;
   animation: grPopIn 0.34s cubic-bezier(0.22, 1.32, 0.36, 1) forwards;
 }
 

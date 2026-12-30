@@ -1,0 +1,357 @@
+/* Shared frame for the archive, crew and expedition drawers. */
+:is(#archiveDrawer, #bottomDrawer) {
+  --dim: #c2c9ca;
+  --muted: #a1adac;
+  --gold: #f0cd87;
+  --line-subtle: #d9c49835;
+  --ui-t3-bg: linear-gradient(125deg, #23253294, #111f20c9);
+  --ui-t3-border: #d5c29d38;
+  --slot-well: #0a1116;
+  --btn-tonal: #ddc5ff10;
+  --btn-tonal-hover: #ddc5ff21;
+  background: radial-gradient(ellipse at 0 0, #302341 0, transparent 55%), linear-gradient(145deg,#101924,#0c1919 78%);
+  border: 1px solid #caa67194;
+  border-radius: 16px;
+  box-shadow: 0 20px 52px #000a, inset 0 0 0 3px #040a0f80, inset 0 0 0 4px #daccff0b;
+  color-scheme: dark;
+}
+.archive-head {
+  padding: 12px 16px;
+  background: linear-gradient(110deg,#39284cbd,#1a1c29bd 52%,#142825);
+  border-bottom-color: #ddbd805c;
+  box-shadow: inset 0 1px #ffedc22b;
+}
+.archive-seal, .market-seal {
+  display: grid;
+  place-items: center;
+  color: #ffe4aa;
+  background: radial-gradient(#75599066,#241b33);
+  border: 1px solid #d3ac6f94;
+  box-shadow: inset 0 0 0 3px #130f1d, inset 0 0 0 4px #e6ca9b44;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex: none;
+}
+.archive-seal svg, .market-seal svg { width: 21px; height: 21px; }
+.archive-head .archive-kicker { color: #d1b8ef; font-size: 10px; margin-bottom: 3px; }
+.archive-head .archive-title { font-size: 18px; letter-spacing: .08em; line-height: 1.24; }
+.archive-head.compact .archive-title { font-size: 15px; }
+.archive-rule { background: linear-gradient(90deg,transparent,#e8c88a80,transparent); }
+.archive-rule::before {
+  content: "";
+  display: block;
+  margin: -3px auto;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  border: 1px solid var(--brass);
+  background: #312334;
+}
+.archive-close-btn { width: 33px; height: 33px; color: var(--ivory); }
+:is(#archiveBody,#bottomDrawerBody) {
+  font-size: 13px;
+  line-height: 1.55;
+  overscroll-behavior: contain;
+  scrollbar-color: #ac9263 #0f1619;
+}
+#archiveDrawer:not([data-layout="stage"]) #archiveBody { padding: 14px; }
+#archiveBody :is(.summary,.card,.sing-card,.wild-book-card,.betcard,.wild-ency-card,.step-gift-card) {
+  line-height: 1.5;
+  border-radius: 11px;
+  border-color: var(--ui-t3-border);
+  box-shadow: inset 0 1px #f7e9ff0a;
+}
+#archiveBody :is(.summary,.wild-profile,.bet-mood,.wild-consumables,.wild-book-card,.wild-tripstatus,.singpane) {
+  font-size: 12.5px;
+  margin-bottom: 10px;
+}
+#archiveBody :is(.card-title,.sing-name,.wild-section-title,.spirit-title,.gem-bag-title) {
+  font-size: 13px;
+  letter-spacing: .025em;
+}
+#archiveBody :is(.card-desc,.sing-desc,.wild-muted,.empty-tip,.gem-auto-tip) { font-size: 12px; line-height: 1.55; }
+:is(#archiveDrawer,#bottomDrawer) :is(button,input,textarea,select,[tabindex]):focus-visible {
+  outline: 2px solid #ffdc88;
+  outline-offset: 2px;
+}
+:is(#archiveDrawer,#bottomDrawer) button:disabled { cursor: not-allowed; }
+.ft-reading {
+  background: #ad87ef10;
+  padding: 8px 11px;
+  border-left: 2px solid #c197f4;
+  color: #e3d9ef;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+#toasts .toast:has(.drop-banner) {
+  border-color: color-mix(in srgb, var(--brass) 45%, transparent) !important;
+  border-radius: 10px !important;
+  padding: 6px 13px !important;
+}
+.drop-banner { display: grid; gap: 2px; text-align: left; }
+.drop-banner .drop-title { color: var(--drop); font-size: 13px; letter-spacing: .02em; }
+.drop-banner .drop-status { font-weight: 500; font-size: 12px; color: #e1e6dc; }
+.gr-card.is-relic-card .gr-card-name { color: #ffdfa3; font-size: 15px; }
+.gr-card.is-relic-card .gr-card-sub { color: #f4dbe8; line-height: 1.5; }
+.gr-dialog > * { flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .gr-card.revealed { animation: none; }
+}
+
+/* The bench stays in view while browsing long inventories. */
+#gemSelInfo {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #a18bbc88;
+  border-radius: 11px;
+  background: linear-gradient(115deg,#2e223e,#191b2a 70%,#292432);
+  box-shadow: 0 4px 12px #0005;
+}
+.fusion-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr minmax(23%,auto) auto;
+  gap: 6px;
+  align-items: center;
+}
+.fusion-row > span {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #0b1119bf;
+  border: 1px solid var(--gem,#bea3df44);
+  border-radius: 8px;
+  height: 50px;
+  color: var(--dim);
+  font-size: 11px;
+}
+.fusion-row b { color: var(--gem); font-size: 12px; }
+.fusion-row i { font-style: normal; color: var(--brass); }
+#gemSelInfo p { font-size: 11.5px; line-height: 1.5; margin-top: 7px; color: #d9cde5; }
+#gemSelInfo p.warn { color: #ffb797; }
+#gemSelInfo button,#boneMarketRoot button.bone-primary {
+  padding: 8px;
+  color: #271909;
+  background: linear-gradient(#ffdf96,#d5a655);
+  border: 1px solid #ffe2a1;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+  min-height: 36px;
+}
+#gemSelInfo #btnGemSelClear,#gemSelInfo button:disabled {
+  background: #c3add414;
+  border-color: #d4b2f445;
+  color: #e2d8ea;
+}
+#gemSelInfo button:disabled,#boneMarketRoot button:disabled { opacity: .54; }
+#gemSelInfo button:enabled:hover,#boneMarketRoot .bone-primary:enabled:hover { filter: brightness(1.12); }
+#gemBag .gem-cell { touch-action: none; cursor: grab; min-height: 48px; }
+#gemBag.crush-on .gem-cell { touch-action: pan-y; cursor: pointer; }
+#gemBag .gem-cell.dragging { opacity: .48; }
+#gemBag .gem-cell.can-fuse { outline: 2px solid #86edba; background: #54dc9238; }
+#gemBag .gem-cell.cannot-fuse { outline: 2px solid #fc8989; background: #fb605b24; }
+.gem-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1500;
+  padding: 6px 10px;
+  pointer-events: none;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: #100e18;
+  box-shadow: 0 3px 16px #0008;
+}
+#gemBag .gem-col-grid { grid-template-columns: repeat(auto-fit,minmax(38px,1fr)); }
+#gemBag .gem-col-grid:has(.gem-cell) { grid-template-columns: repeat(auto-fill,minmax(38px,1fr)); }
+#gemBag .gem-col-top u { display: none; }
+#gemBag .gem-col-empty { grid-column: 1/-1; text-align: center; color: var(--muted); padding: 9px; }
+#gemBag .gem-crush-btn { background: #ffab7610; border: 1px solid #ffb06d45; border-radius: 8px; padding: 6px 12px; }
+#gemBag .gem-crush-btn.on { background: #9c3231; }
+#pane-gem .gem-auto-row { margin: 10px 0; }
+#pane-gem .gem-tab-btn,#boneMarketRoot .bone-tabs button {
+  border-radius: 7px;
+  min-height: 36px;
+  font-size: 12.5px;
+  color: #c9c4d4;
+  transition: background .15s, color .15s;
+}
+#pane-gem .gem-tab-btn.active,#boneMarketRoot .bone-tabs button.active {
+  color: #ffe1a0;
+  background: linear-gradient(125deg,#4d375c,#3a302c);
+  box-shadow: inset 0 0 0 1px #e8bd6e75;
+}
+#gemBag .gem-col-name { color: color-mix(in srgb, var(--gc), white 36%); }
+.fusion-row b { color: color-mix(in srgb, var(--gem), white 35%); }
+.gem-ghost { color: color-mix(in srgb, var(--gem), white 35%); }
+
+/* Market, including the picker, matching results and final inventory check. */
+#boneMarketRoot {
+  --mint: #90e4c1;
+  --iris: #d5bcff;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#boneMarketRoot .bone-login-card {
+  padding: 38px 20px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 14px;
+  background: radial-gradient(ellipse at 50% 0,#53396b75,transparent 70%),#11191e;
+}
+.market-seal { width: 64px; height: 64px; }
+.market-seal svg { width: 36px; height: 36px; }
+#boneMarketRoot .bone-market, #boneMarketRoot .bone-panel { gap: 11px; }
+#boneMarketRoot .bone-market-topline { flex-wrap: wrap; font-size: 13px; }
+#boneMarketRoot .bone-market-caption span { border-left: 1px solid var(--line); padding-left: 12px; margin-left: 8px; color: var(--iris); }
+#boneMarketRoot .bone-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding: 4px;
+  background: #0b1018;
+  box-shadow: 0 4px 12px #0003;
+}
+#boneMarketRoot :is(.bone-card,.bone-market-card,.bone-message,.bone-picker,.bone-listing-self,.bone-global-trade,.bone-recent-event,.bone-prestige-lock,.bone-reset-lock) {
+  padding: 13px;
+  background: linear-gradient(125deg,#242332,#142023 82%);
+  border: 1px solid #d6c6eb33;
+  border-radius: 12px;
+  font-size: 13px;
+  box-shadow: inset 0 1px #ffffff08,0 3px 9px #0002;
+}
+#boneMarketRoot :is(.bone-picker,.bone-market-card.expanded,.bone-message-mentioned) { border-color: #d2a3f2a8; }
+#boneMarketRoot :is(.bone-reset-lock,.bone-prestige-lock) { color: #f5d9a1; border-color: #e3be774d; background: #c68f2d10; }
+#boneMarketRoot .bone-section-head { font-size: 14px; margin-bottom: 0; flex-wrap: wrap; }
+#boneMarketRoot :is(.bone-card,.bone-picker) .bone-section-head { margin-bottom: 9px; }
+#boneMarketRoot :is(small,time,.bone-filter-field,.bone-muted,.bone-filter-hint,.bone-count,.bone-refresh-compact) { font-size: 12px; color: var(--dim); }
+#boneMarketRoot .bone-count b, #boneMarketRoot .bone-disclose { color: var(--gold); }
+#boneMarketRoot .bone-filter-bar { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 12px; }
+#boneMarketRoot .bone-filter-toggle { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+#boneMarketRoot .bone-quiet { font-size: 12px; min-height: 32px; padding: 6px 12px; }
+#boneMarketRoot button.bone-primary { padding: 8px 18px; font-size: 13px; }
+#boneMarketRoot :is(select,textarea,input:not([type=checkbox])) {
+  min-height: 36px;
+  min-width: 0;
+  padding: 7px 11px;
+  font-size: 13px;
+  border: 1px solid #c2aed35c;
+  background: #0b1018;
+  color: #f9efdc;
+}
+#boneMarketRoot :is(input,textarea)::placeholder { color: #aba3b5; }
+#boneMarketRoot .bone-market-card { transition: border-color .15s; }
+#boneMarketRoot .bone-market-card:hover { border-color: #e5c389a3; }
+#boneMarketRoot .bone-card-main { padding: 0; gap: 10px; }
+#boneMarketRoot .bone-seller { width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 10px; }
+#boneMarketRoot .bone-seller b { color: var(--ivory); font-size: 14px; }
+#boneMarketRoot .bone-pill { margin-left: auto; align-self: center; font-size: 11.5px; color: #efc6b6; background: #fa88551a; }
+#boneMarketRoot .can-fulfill .bone-pill { color: var(--mint); background: #65e7b01c; }
+#boneMarketRoot .bone-trade-columns { position: relative; width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 30px; margin-top: 5px; }
+#boneMarketRoot .bone-trade-columns::before {
+  content: '⇄';
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  color: #d5b777;
+  font-size: 19px;
+}
+#boneMarketRoot .bone-trade-columns > * { min-width: 0; --side: var(--mint); }
+#boneMarketRoot .bone-trade-columns > :last-child { --side: var(--gold); }
+#boneMarketRoot .bone-trade-columns > * > small { color: var(--side); font-weight: 600; letter-spacing: .06em; }
+#boneMarketRoot .bone-trade-item { padding: 8px; min-height: 40px; gap: 9px; margin-top: 4px; border-left: 2px solid var(--side,#baa0de); }
+#boneMarketRoot .bone-trade-icon { font-size: 17px; }
+#boneMarketRoot .bone-trade-copy { display: flex; justify-content: space-between; gap: 5px; align-items: center; flex-wrap: wrap; }
+#boneMarketRoot .bone-trade-copy b { font-size: 13px; white-space: normal; }
+#boneMarketRoot .bone-trade-copy small { color: #e7dcc5; }
+#boneMarketRoot .bone-detail { margin-top: 12px; border-top: 1px solid var(--line-subtle); padding-top: 10px; }
+#boneMarketRoot .bone-detail-status { font-weight: 600; color: var(--iris); }
+#boneMarketRoot .bone-request-check { display: flex; align-items: center; gap: 7px; padding: 7px 0; }
+#boneMarketRoot .bone-request-check small { margin-left: auto; }
+#boneMarketRoot :is(.bone-actions,.bone-pager,.bone-picker-row,.bone-message-compose > div) { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
+#boneMarketRoot .bone-pager { justify-content: center; }
+#boneMarketRoot :is(.bone-editor-grid,.bone-filter-grid) { gap: 12px; }
+#boneMarketRoot .bone-slot-grid { gap: 8px; }
+#boneMarketRoot .bone-slot { height: 76px; }
+#boneMarketRoot .bone-slot:not(:disabled):hover { border-color: var(--gold); background: #342b35; }
+#boneMarketRoot .bone-plus { font-size: 20px; color: var(--iris); }
+#boneMarketRoot .bone-slot-clear { width: 24px; height: 24px; }
+#boneMarketRoot .bone-picker-row { margin-top: 10px; }
+#boneMarketRoot .bone-filter-field { flex: 1 1 150px; }
+#boneMarketRoot :is(.bone-listing-self,.bone-recent-event,.bone-global-trade,.bone-bargain,.bone-review-section,.bone-fulfillment-row) { margin-top: 10px; }
+#boneMarketRoot .bone-message p { white-space: pre-wrap; padding-top: 7px; }
+#boneMarketRoot textarea { min-height: 80px; resize: vertical; }
+#boneMarketRoot .bone-message-compose > div { margin-top: 8px; }
+#boneMarketRoot .bone-fulfillment-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: #060710d9;
+  display: grid;
+  place-items: center;
+  grid-template-rows: minmax(0,1fr);
+  padding: 16px;
+}
+#boneMarketRoot .bone-fulfillment-panel {
+  width: min(100%,520px);
+  max-height: 100%;
+  padding: 16px;
+  background: linear-gradient(145deg,#292138,#101f21);
+  border: 1px solid #d3ac6f99;
+  border-radius: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 15px 40px #0009;
+}
+#boneMarketRoot .bone-fulfillment-panel :is(header,footer) { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#boneMarketRoot .bone-fulfillment-panel header b { color: var(--gold); font-size: 16px; }
+#boneMarketRoot .bone-fulfillment-panel small { display: block; }
+#boneMarketRoot .bone-fulfillment-panel footer { padding-top: 14px; justify-content: flex-end; flex-wrap: wrap; }
+@media(max-width: 600px) {
+  #archiveDrawer:not([data-layout="stage"]) #archiveBody { padding: 9px; }
+  #boneMarketRoot .bone-filter-bar { grid-template-columns: 1fr auto; gap: 6px; }
+  #boneMarketSearch { grid-column: 1/-1; }
+  #boneMarketRoot .bone-market-topline { font-size: 12px; }
+  #boneMarketRoot .bone-market-topline > span:last-child { margin-left: auto; }
+  #boneMarketRoot .bone-tabs button { font-size: 11.5px; padding: 4px 1px; white-space: normal; }
+  #boneMarketRoot .bone-seller small { order: 2; width: 100%; }
+  #boneMarketRoot .bone-editor-grid,#boneMarketRoot .bone-filter-grid { grid-template-columns: 1fr; }
+  #boneMarketRoot .bone-trade-columns { gap: 20px; }
+  #boneMarketRoot .bone-trade-item { flex-wrap: wrap; gap: 4px; padding: 6px; }
+  #boneMarketRoot .bone-trade-icon { display: none; }
+  #boneMarketRoot .bone-trade-copy { flex-direction: column; align-items: flex-start; }
+  #boneMarketRoot .bone-quiet { padding: 5px 9px; }
+  #boneMarketRoot :is(.bone-market-card,.bone-card,.bone-picker) { padding: 10px; }
+  #gemBag .gem-col-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #gemSelInfo .fusion-row { grid-template-columns: 1fr auto 1fr; }
+  #btnGemCraft { grid-column: 1/3; }
+  #gemSelInfo { padding: 8px; }
+  #gemSelInfo p { font-size: 11px; }
+  .gr-dialog { padding: 14px; }
+  .gr-cards:not(.is-single) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .gr-title { font-size: 16px; }
+}
+@media(max-height: 560px) {
+  #archiveDrawer.archive-drawer { top: 52px !important; bottom: 6px !important; }
+  .archive-head { padding: 6px 12px; }
+  #gemSelInfo { position: static; }
+}
+body.archive-open .mobile-rotate-pill, body:has(#bottomDrawer[aria-hidden="false"]) .mobile-rotate-pill { display: none; }
+@media(max-width: 760px) and (min-height: 561px) {
+  #archiveDrawer.archive-drawer { top: calc(132px + env(safe-area-inset-top,0px)) !important; }
+}
+@media(max-height: 560px) {
+  body.archive-open .nav-hud-bar { visibility: hidden; }
+}
+@media(max-width: 760px), (max-height: 560px) {
+  #archiveBody .vm-currencies, #archiveBody .vm-tabs { flex-wrap: wrap; }
+  #archiveBody .vm-tab { padding-inline: 8px; }
+  #archiveBody .vm-shell { height: auto; }
+  #archiveDrawer[data-layout="stage"]:has(.vm-shell) #archiveBody { overflow-y: auto; }
+}
