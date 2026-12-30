@@ -4,6 +4,47 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const origin = 'http://127.0.0.1:4188';
 
+async function checkPageRestore(page) {
+  // Track actual scene draws, not just the mode flag or a changed button label.
+  await page.evaluate(() => {
+    const ctx = document.querySelector('#worldCanvas').getContext('2d');
+    const draw = ctx.drawImage;
+    window.testScenes = [];
+    ctx.drawImage = function(image, ...args) {
+      const url = image.currentSrc;
+      if (url && window.testScenes.at(-1) !== url) window.testScenes.push(url);
+      return draw.call(this, image, ...args);
+    };
+    window.endSceneCheck = () => { ctx.drawImage = draw; };
+  });
+  await page.waitForFunction(() => window.testScenes.length && document.querySelector('#vmHomeActor canvas')?.width>300);
+  const original = await page.evaluate(() => window.testScenes.at(-1));
+  for (const cached of [false, true, true]) {
+    await page.evaluate(cached => {
+      // A canceled navigation ends at beforeunload. A cached page is later restored.
+      window.dispatchEvent(new Event('beforeunload', {cancelable: true}));
+      if (cached) {
+        window.dispatchEvent(new PageTransitionEvent('pagehide', {persisted:true}));
+        window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted:true}));
+      }
+      window.testScenes.length = 0;
+      document.getElementById('modeFlipBtn').click();
+    }, cached);
+    await page.waitForFunction(mine => wildState().mode==='wild' && window.testScenes.some(url=>url!==mine),
+      original, {timeout:5000});
+    await page.evaluate(() => {
+      window.testScenes.length = 0;
+      document.getElementById('modeFlipBtn').click();
+    });
+    await page.waitForFunction(mine => wildState().mode==='mine' && window.testScenes.includes(mine),
+      original, {timeout:5000});
+    assert.equal(await page.locator('#vmHomeActor canvas').count(),1);
+    assert.ok(await page.isVisible('#vmHomeActor canvas'));
+  }
+  await page.evaluate(() => window.endSceneCheck());
+  console.log('Canceled navigation and repeated cached-page restores passed');
+}
+
 async function exercise(page) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -15,10 +56,86 @@ async function exercise(page) {
     document.getElementById('overlay').classList.remove('show');
     window.saveGame = window.beep = () => {};
   });
+  await checkPageRestore(page);
   const open = async id => {
     await page.evaluate(id => document.querySelector('[data-archive-tab="' + id + '"]').click(), id);
     await page.waitForTimeout(350);
   };
+  await page.setViewportSize({width:1920,height:900});
+  await page.waitForTimeout(200);
+  const offsets = await page.evaluate(() => {
+    const keys = ['#crestCard','.tools-circles','#sceneRibbonLeft','#sceneRibbonRight','#bottomLeftDock','.log-corner-card'];
+    return keys.map((key,i) => {
+      const rect = document.querySelector(key).getBoundingClientRect();
+      return i%2 ? innerWidth-rect.right : rect.left;
+    });
+  });
+  assert.deepEqual(offsets,[14,14,14,14,14,14]);
+  assert.ok(await page.evaluate(() => {
+    document.querySelector('#dockTapBtn').click();
+    const pop = document.querySelector('.dock-tap-pop');
+    return pop && pop.textContent.startsWith('+') && !pop.closest('.dock-medallion-row');
+  }));
+  await page.setViewportSize({width:1280,height:850});
+  await page.evaluate(() => showWildEncyclopedia());
+  await page.waitForTimeout(400);
+  await page.evaluate(() => {
+    for (const tab of ['collections','monsters']) {
+      document.querySelector('[data-wdex-tab="'+tab+'"]').click();
+      const buttons = [...document.querySelectorAll('[data-wdex-series]')];
+      if (buttons.length<7) throw new Error('Missing map series');
+      const start = buttons[0].getBoundingClientRect();
+      for (const b of buttons) {
+        b.click();
+        const rect = buttons[0].getBoundingClientRect();
+        if (!b.isConnected || !b.classList.contains('active') || rect.x!==start.x || rect.y!==start.y) {
+          throw new Error('Unstable series switch '+b.dataset.wdexSeries);
+        }
+      }
+    }
+  });
+  await page.evaluate(() => {
+    state.bag = Array.from({length:6},()=>genEquipOfRarity('unique',6));
+    state.bag[1] = {...state.bag[0],id:state.bag[1].id};
+    renderEquip(true);
+  });
+  await open('equip');
+  await page.evaluate(() => {
+    const it=state.bag[0];
+    for(const value of [it.type,bagExactPrefix(it)]) {
+      document.querySelector('#bagSort input[value="'+value+'"]').click();
+    }
+  });
+  await page.selectOption('#bagSort [data-bag-filter=sort]','value');
+  const matches = await page.evaluate(() => [...document.querySelectorAll('#bagGrid [data-bi]')].map(card => {
+    const it=state.bag[card.dataset.bi];
+    return [it.value,it.type===state.bag[0].type && bagExactPrefix(it)===bagExactPrefix(state.bag[0])];
+  }));
+  assert.ok(matches.length>=2 && matches.every(([v,ok],i)=>ok && (!i || matches[i-1][0]>=v)));
+  await page.click('#bagSort [data-bag-reset]');
+  assert.equal(await page.locator('#bagGrid [data-bi]').count(),6);
+  await open('equip');
+  for (const mode of ['smelt','slotMorph','reroll','needle']) {
+    await page.evaluate(mode => {
+      if (mode==='smelt') {
+        document.querySelector('#overlay').classList.add('show');
+        renderSmeltModal();
+      } else if (mode==='needle') {
+        const original = window.singMode;
+        try { window.singMode = () => true; needleShowFirst(); }
+        finally { window.singMode = original; }
+      } else showBagTransformModal(mode);
+    },mode);
+    const first = page.locator('#modalBox .bd-unique').first();
+    const before = await first.evaluate(node=>getComputedStyle(node).backgroundImage);
+    await first.click();
+    const selected = page.locator('#modalBox .bd-unique.sel');
+    assert.equal(await selected.count(),1);
+    assert.notEqual(await selected.evaluate(node=>getComputedStyle(node).backgroundImage),before);
+    await page.click('#mCancel');
+  }
+  console.log('HUD, encyclopedia, backpack and equipment pickers passed');
+
   const names = await page.evaluate(() => {
     const keys = ['str','agi','int','end','loy','per'];
     const read = values => fortuneReading(keys, values).name;
@@ -128,6 +245,14 @@ async function exercise(page) {
   console.log('Market controls and local trade review passed');
 
   await page.evaluate(() => {wildState().invites=11;document.getElementById('dockVeinBtn').click();});
+  await page.waitForFunction(()=>document.querySelector('#vm2dStage canvas')?.width>300);
+  await page.click('[data-vm-val=classic]');
+  assert.ok(await page.isVisible('#vm2dStage .vm2d-svg'));
+  await page.click('[data-vm-val=illustrated]');
+  await page.click('[data-vm-tab=relics]');
+  const stats = page.locator('.vm-relics-worn-col .vm-stat-cell');
+  assert.equal(await stats.count(),8);
+  assert.ok(await stats.evaluateAll(cells=>cells.every(c=>c.scrollWidth<=c.clientWidth)));
   await page.click('[data-vm-tab=gacha]');
   for(const n of [1,10]) {
     await page.evaluate(n => {

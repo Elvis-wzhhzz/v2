@@ -749,6 +749,7 @@ export class IndieApp {
       </div>
 
       <!-- Bottom-Left: Double-Sided 3D Flipping Mode Medallion + Matching Action Medallions -->
+      <div class="dock-tap-floats" id="dockTapFloats" aria-hidden="true"></div>
       <div class="bottom-left-dock hud-interactive" id="bottomLeftDock">
         <button type="button" class="flip-medallion" id="modeFlipBtn" title="点击翻转切换矿洞 / 矿野">
           <span class="flip-coin-scene">
@@ -779,7 +780,6 @@ export class IndieApp {
               </span>
               <b class="medallion-label">敲击</b>
             </button>
-            <div class="dock-tap-floats" id="dockTapFloats" aria-hidden="true"></div>
           </div>
 
           <div class="dock-btn-anchor">
@@ -1337,7 +1337,13 @@ export class IndieApp {
       void btn.offsetWidth;
       btn.classList.add('is-tapping');
     }
-    if (!wrap) return;
+    if (!wrap || !btn) return;
+    // Keep the effect outside the dock's horizontal scroll clip.
+    const bounds = btn.getBoundingClientRect();
+    Object.assign(wrap.style, {
+      left: bounds.left + 'px', top: bounds.top + 'px',
+      width: bounds.width + 'px', height: bounds.height + 'px'
+    });
 
     // Shockwave ring pulse
     const ring = document.createElement('span');
@@ -1365,7 +1371,7 @@ export class IndieApp {
     node.textContent = label;
     node.style.left = `${40 + Math.random() * 20}%`;
     wrap.appendChild(node);
-    setTimeout(() => node.remove(), 860);
+    setTimeout(() => node.remove(), 1100);
   }
 
   private toggleDockPopover(kind: 'sell' | 'descend' | null) {
