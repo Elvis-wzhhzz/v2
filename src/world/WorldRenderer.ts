@@ -14,6 +14,11 @@ import mineAstralUrl from '../assets/images/mine_astral_marrow_1798512978541.jpg
 import mineChaosUrl from '../assets/images/mine_chaos_core_1798512978500.jpg';
 import mineSingularityUrl from '../assets/images/mine_singularity_vault_1798512978340.jpg';
 
+import wildScorchingWastesUrl from '../assets/images/scorching_wastes.webp';
+import wildAshSlopeUrl from '../assets/images/ash_slope.webp';
+import wildBlizzardRidgeUrl from '../assets/images/blizzard_ridge.webp';
+import wildPermafrostCoreUrl from '../assets/images/permafrost_core.webp';
+import wildBellWoodsUrl from '../assets/images/bell_woods.webp';
 import wildMeadowCoastUrl from '../assets/images/diorama_wild_meadow_coast_1798086383181.jpg';
 import wildCoralLagoonUrl from '../assets/images/wild_coral_lagoon_1798428616660.jpg';
 import wildSeaDeepUrl from '../assets/images/diorama_wild_sea_deep_1798104943373.jpg';
@@ -126,7 +131,6 @@ interface SceneRecipe {
   cropX?: number;
   cropY?: number;
   cropScale?: number;
-  flipX?: boolean;
 }
 
 interface SceneParticle {
@@ -423,9 +427,10 @@ const WILD_MAP_SCENES: Record<string, SceneRecipe> = {
     tintAlpha: 0.22,
     kind: 'crystal',
     fx: 'biolum',
-    cropX: 0,
-    cropY: 0,
-    cropScale: 1
+    // Keep the unpainted lower-right corner outside the viewport.
+    cropX: 0.08,
+    cropY: 0.08,
+    cropScale: 1.25
   },
 
   // === Storm Series ===
@@ -516,32 +521,30 @@ const WILD_MAP_SCENES: Record<string, SceneRecipe> = {
     cropScale: 1
   },
   scorching_wastes: {
-    url: wildMirageGobiUrl,
+    url: wildScorchingWastesUrl,
     skyTop: 'rgba(78, 22, 10, 0.42)',
     skyBottom: 'rgba(214, 78, 24, 0.28)',
     tint: '#4f1708',
     tintAlpha: 0.26,
     kind: 'embers',
     fx: 'heatwave',
-    cropX: -0.07,
-    cropY: -0.04,
-    cropScale: 1.16,
-    flipX: true
+    cropX: 0,
+    cropY: 0,
+    cropScale: 1
   },
 
   // === Volcano Series ===
   ash_slope: {
-    url: wildVolcanoUrl,
+    url: wildAshSlopeUrl,
     skyTop: 'rgba(34, 24, 22, 0.28)',
     skyBottom: 'rgba(112, 62, 42, 0.2)',
     tint: '#2e1d1a',
     tintAlpha: 0.14,
     kind: 'dust',
     fx: 'ash',
-    cropX: -0.05,
+    cropX: 0,
     cropY: 0,
-    cropScale: 1.08,
-    flipX: true
+    cropScale: 1
   },
   sulfur_rift: {
     url: wildSulfurRiftUrl,
@@ -606,30 +609,28 @@ const WILD_MAP_SCENES: Record<string, SceneRecipe> = {
     cropScale: 1
   },
   blizzard_ridge: {
-    url: wildFrostWinterUrl,
+    url: wildBlizzardRidgeUrl,
     skyTop: 'rgba(16, 30, 48, 0.4)',
     skyBottom: 'rgba(162, 194, 218, 0.26)',
     tint: '#16293d',
     tintAlpha: 0.24,
     kind: 'snow',
     fx: 'blizzard',
-    cropX: 0.06,
-    cropY: -0.04,
-    cropScale: 1.15,
-    flipX: true
+    cropX: 0,
+    cropY: 0,
+    cropScale: 1
   },
   permafrost_core: {
-    url: wildGlacierChasmUrl,
+    url: wildPermafrostCoreUrl,
     skyTop: 'rgba(8, 16, 42, 0.46)',
     skyBottom: 'rgba(54, 108, 178, 0.26)',
     tint: '#0c1a38',
     tintAlpha: 0.28,
     kind: 'snow',
     fx: 'aurora',
-    cropX: 0.07,
-    cropY: 0.05,
-    cropScale: 1.16,
-    flipX: true
+    cropX: 0,
+    cropY: 0,
+    cropScale: 1
   },
 
   // === Xmas Limited Series ===
@@ -646,17 +647,16 @@ const WILD_MAP_SCENES: Record<string, SceneRecipe> = {
     cropScale: 1
   },
   bell_woods: {
-    url: wildMistForestUrl,
+    url: wildBellWoodsUrl,
     skyTop: 'rgba(14, 34, 44, 0.3)',
     skyBottom: 'rgba(168, 216, 232, 0.18)',
     tint: '#122e3d',
     tintAlpha: 0.18,
     kind: 'snow',
     fx: 'blizzard',
-    cropX: 0.06,
-    cropY: -0.04,
-    cropScale: 1.12,
-    flipX: true
+    cropX: 0,
+    cropY: 0,
+    cropScale: 1
   },
   aurora_lake: {
     url: wildAuroraLakeUrl,
@@ -830,31 +830,7 @@ export class WorldRenderer {
       mineAstralUrl,
       mineChaosUrl,
       mineSingularityUrl,
-      wildMeadowCoastUrl,
-      wildCoralLagoonUrl,
-      wildSeaDeepUrl,
-      wildForestUrl,
-      wildMistForestUrl,
-      wildForestDarkUrl,
-      wildStormUrl,
-      wildThunderPrisonUrl,
-      wildDesertUrl,
-      wildMirageGobiUrl,
-      wildVolcanoUrl,
-      wildCalderaMagmaUrl,
-      wildFrostWinterUrl,
-      wildGlacierChasmUrl,
-      wildAuroraLakeUrl,
-      wildXmasVillageUrl,
-      wildGiftWorkshopUrl,
-      wildTowerUrl,
-      wildDragonVaultUrl,
-      wildSkyBridgeUrl,
-      wildNemoMaelstromUrl,
-      wildAncientRuinsUrl,
-      wildWindSlopeUrl,
-      wildQuicksandGorgeUrl,
-      wildSulfurRiftUrl
+      ...Object.values(WILD_MAP_SCENES).map(scene => scene.url)
     ].forEach((u) => this.loadImage(u));
   }
 
@@ -999,14 +975,7 @@ export class WorldRenderer {
     const ctx = this.ctx;
     ctx.save();
     ctx.globalAlpha = alpha;
-    if (recipe.flipX) {
-      ctx.translate(this.viewW, 0);
-      ctx.scale(-1, 1);
-      const mirroredX = this.viewW - (rect.x + rect.w);
-      ctx.drawImage(img, mirroredX, rect.y, rect.w, rect.h);
-    } else {
-      ctx.drawImage(img, rect.x, rect.y, rect.w, rect.h);
-    }
+    ctx.drawImage(img, rect.x, rect.y, rect.w, rect.h);
     ctx.restore();
   }
 

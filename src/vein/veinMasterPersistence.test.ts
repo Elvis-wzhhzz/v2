@@ -84,6 +84,15 @@ function makeFullSetSave(): VeinMasterSave {
 }
 
 describe('veinMasterPersistence pure helpers', () => {
+  it('preserves customized classic looks and round-trips portrait options', () => {
+    const legacy = normalizeVeinMasterSave({ lookCustomized: true, look: { hairStyle: 'bob' } });
+    assert.equal(legacy.look.portrait, 'classic');
+    assert.equal(legacy.look.hairStyle, 'bob');
+    assert.equal(normalizeVeinMasterSave({ look: {} }).look.portrait, 'illustrated');
+    const next = { ...legacy, look: { ...legacy.look, portrait: 'illustrated', mantle: '#008f84', halo: 'star' } };
+    assert.deepEqual(normalizeVeinMasterSave(JSON.parse(JSON.stringify(next))).look, next.look);
+  });
+
   it('normalizes dirty fields and prunes dangling/mismatched equipped slots', () => {
     const validCrown = makeRelic('ok_crown', '之冠', { level: 99, locked: true });
     const validBelt = makeRelic('ok_belt', '之带', { level: -3 });

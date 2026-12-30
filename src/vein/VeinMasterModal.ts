@@ -1,3 +1,4 @@
+import { dyes } from './SurveyorPortrait';
 import {
   RELIC_PREFIXES,
   RELIC_SETS,
@@ -324,11 +325,34 @@ export class VeinMasterModal {
       ['none', '无']
     ];
 
-    return `
-      <div class="vm-cust-head">
-        <span>实时换装与捏脸</span>
-        <small>点击即刻预览</small>
-      </div>
+    const illustrated = look.portrait === 'illustrated';
+    const modes = `<div class="vm-cust-head"><span>角色风格</span><div class="vm-chip-row">
+      ${chip(illustrated, 'portrait', 'illustrated', '星轨绘卷')}
+      ${chip(!illustrated, 'portrait', 'classic', '经典捏脸')}</div></div>`;
+    if (illustrated) {
+      const palette = (key: keyof typeof dyes, name: string) =>
+        `<div class="vm-cust-group"><div class="vm-cust-label">${name}</div>
+          <div class="vm-swatch-row">${dyes[key].map(c => swatch((look[key] || dyes[key][0]) === c, key, c)).join('')}</div>
+        </div>`;
+      return `${modes}
+        <div class="vm-cust-section-tag">探脉公会 · 星轨礼装</div>
+        <div class="vm-cust-group"><div class="vm-cust-label">造型</div><div class="vm-chip-row">
+          ${chip(look.gender === 'female', 'gender', 'female', '银月领航者')}
+          ${chip(look.gender === 'male', 'gender', 'male', '曜金守望者')}
+        </div></div>
+        ${palette('mantle','披风染色')}${palette('jewel','晶石光泽')}
+        <div class="vm-cust-group"><div class="vm-cust-label">光环</div><div class="vm-chip-row">
+          ${auras.map(([k,l]) => chip(look.bgAura === k, 'bgAura', k, l)).join('')}
+        </div></div>
+        <div class="vm-cust-section-tag">绘卷预览</div>
+        ${look.bgAura === 'none' ? '' : `<div class="vm-cust-group"><div class="vm-cust-label">星盘</div><div class="vm-chip-row">
+          ${chip(look.halo !== 'star', 'halo', 'orbit', '罗盘')}${chip(look.halo === 'star', 'halo', 'star', '八芒星')}
+        </div></div>`}
+        <div class="vm-cust-group"><div class="vm-cust-label">景别</div><div class="vm-chip-row">
+          ${chip(look.framing !== 'bust', 'framing', 'full', '全身')}${chip(look.framing === 'bust', 'framing', 'bust', '特写')}
+        </div></div>`;
+    }
+    return `${modes}
       <div class="vm-cust-section-tag">基础与脸部精捏</div>
       <div class="vm-cust-group">
         <div class="vm-cust-label">性别</div>
@@ -400,7 +424,7 @@ export class VeinMasterModal {
 
   private renderLookTab(): string {
     return `
-      <div class="vm-look-grid">
+      <div class="vm-look-grid" data-vm-scroll="appearance">
         <div class="vm-stage-col" data-vm-scroll="stage">
           <div class="vm-2d-frame">
             <div id="vm2dStage" class="vm-2d-stage"></div>
@@ -631,7 +655,7 @@ export class VeinMasterModal {
       : `<div class="vm-pull-empty">暂无符合条件的圣物 · 前往「封壤破启」获取</div>`;
 
     return `
-      <div class="vm-relics-stage">
+      <div class="vm-relics-stage" data-vm-scroll="inventory">
         <aside class="vm-relics-worn-col" data-vm-scroll="worn">
           <div class="vm-col-title">共鸣与加成</div>
           <div class="vm-worn-res">${this.renderResonanceHtml()}</div>

@@ -1,3 +1,4 @@
+import { renderPortrait } from './SurveyorPortrait';
 import type { CharacterLook } from './veinMasterSystem';
 
 function shadeHex(hex: string, amount: number): string {
@@ -57,6 +58,7 @@ export class VeinMaster2D {
 
   public updateLook(look: CharacterLook) {
     if (this.disposed) return;
+    if (JSON.stringify(this.look) === JSON.stringify(look)) return;
     this.look = { ...look };
     this.render();
   }
@@ -501,6 +503,10 @@ export class VeinMaster2D {
   }
 
   private render() {
+    if (this.look.portrait === 'illustrated') {
+      renderPortrait(this.container, this.look, this.showPedestal, this.facingRight, this.renderAuraColors()[0], this.label);
+      return;
+    }
     const { skinTone, hairColor, outfitColor, shoeColor, gender, eyeColor, bgAura } = this.look;
     const isFemale = gender === 'female';
     const ink = '#231a18';

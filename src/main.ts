@@ -16,7 +16,10 @@ function bootstrap() {
 
   app = new IndieApp(world);
 
-  window.addEventListener('beforeunload', () => {
+  // A navigation can be canceled, or the browser can freeze this document
+  // for history traversal. Keep the original HUD and animation loop in both cases.
+  window.addEventListener('pagehide', (event) => {
+    if (event.persisted) return;
     app?.dispose();
     world.dispose();
   });

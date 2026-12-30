@@ -61,6 +61,11 @@ export type FaceAccessoryKey = 'none' | 'glasses' | 'monocle' | 'bandaid' | 'gog
 export type BgAuraKey = 'gold' | 'aqua' | 'sakura' | 'violet' | 'none';
 
 export interface CharacterLook {
+  portrait?: 'illustrated' | 'classic';
+  framing?: 'full' | 'bust';
+  halo?: 'star' | 'orbit';
+  mantle?: string;
+  jewel?: string;
   gender: GenderKey;
   skinTone: string;
   hairStyle: HairStyleKey;
@@ -140,6 +145,7 @@ export const RELIC_STAT_ORDER: RelicStatKey[] = [
 ];
 
 export const DEFAULT_LOOK: CharacterLook = {
+  portrait: 'illustrated',
   gender: 'female',
   skinTone: '#f8d9c4',
   hairStyle: 'ponytail',
@@ -291,7 +297,10 @@ export function normalizeVeinMasterSave(raw: unknown): VeinMasterSave {
 
   return {
     version: 1,
-    look: { ...DEFAULT_LOOK, ...lookSrc },
+    look: {
+      ...DEFAULT_LOOK, ...lookSrc,
+      portrait: lookSrc.portrait ?? (p.lookCustomized ? 'classic' : 'illustrated')
+    },
     showOnHome: typeof p.showOnHome === 'boolean' ? p.showOnHome : true,
     pity: Math.max(0, Math.min(29, Math.floor(Number(p.pity) || 0))),
     totalPulls: Math.max(0, Math.floor(Number(p.totalPulls) || 0)),
