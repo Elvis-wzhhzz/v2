@@ -1,96 +1,75 @@
 /**
  * 探脉长 (Vein Master) — Relic Gacha, Equipment, Set Resonance, Prefix Mastery & Character Customizer state.
- * Pure client-side module persisting cleanly in localStorage without modifying /public/js/game-core.js.
+ * Persists directly inside the main game save (`state.veinMaster`) with one-time UID-bound migration
+ * from legacy browser storage key `miner_idle_vein_master_v1`.
  */
 
-export type RelicPrefix =
-  | '神圣的'
-  | '无暇的'
-  | '永恒的'
-  | '美好的'
-  | '崇高的'
-  | '荣耀的'
-  | '珍贵的'
-  | '旷世的'
-  | '卓越的'
-  | '睿智的'
-  | '坚韧的'
-  | '吉祥的';
+import {
+  DEFAULT_LOOK,
+  LEGACY_VEIN_MASTER_STORAGE_KEY,
+  RELIC_PREFIXES,
+  RELIC_SETS,
+  RELIC_SLOTS,
+  RELIC_STAT_ORDER,
+  VEIN_MASTER_MIGRATED_UID_KEY,
+  canPersistVeinMaster,
+  cloneVeinMasterSave,
+  computeResonanceFromSave,
+  computeStatTotalsFromSave,
+  createDefaultVeinMasterSave,
+  getEquippedRelicsFromSave,
+  resolveVeinMasterLoad,
+  type BgAuraKey,
+  type BlushStyleKey,
+  type BrowStyleKey,
+  type CharacterLook,
+  type EyeShapeKey,
+  type FaceAccessoryKey,
+  type GenderKey,
+  type HairStyleKey,
+  type MouthStyleKey,
+  type OutfitStyleKey,
+  type RelicAffix,
+  type RelicItem,
+  type RelicPrefix,
+  type RelicSetName,
+  type RelicSlot,
+  type RelicStatKey,
+  type ResonanceInfo,
+  type ShoeStyleKey,
+  type ToolStyleKey,
+  type VeinMasterSave
+} from './veinMasterPersistence';
 
-export type RelicSetName = '辉耀' | '霜铎' | '星垣' | '沉霄' | '孤光' | '沧澜';
-
-export type RelicSlot = '之冠' | '之衣' | '之裤' | '之鞋' | '之带';
-
-export type RelicStatKey =
-  | 'speed'
-  | 'yield'
-  | 'value'
-  | 'cap'
-  | 'luck'
-  | 'gold'
-  | 'critdmg'
-  | 'crit';
-
-export interface RelicAffix {
-  stat: RelicStatKey;
-  value: number;
-}
-
-export interface RelicItem {
-  id: string;
-  prefix: RelicPrefix;
-  setName: RelicSetName;
-  slot: RelicSlot;
-  level: number; // 1..6
-  affixes: RelicAffix[]; // length 4, unique stat keys
-  createdAt: number;
-  locked?: boolean;
-}
-
-export type GenderKey = 'female' | 'male';
-export type HairStyleKey = 'ponytail' | 'twintail' | 'bob' | 'longbraid' | 'spiky' | 'swept';
-export type OutfitStyleKey = 'adventurer' | 'scholar' | 'warden' | 'azure';
-export type ShoeStyleKey = 'boots' | 'greaves' | 'loafer';
-export type ToolStyleKey = 'pickaxe' | 'lantern' | 'staff' | 'compass';
-export type EyeShapeKey = 'round' | 'gentle' | 'sharp' | 'starry' | 'wink';
-export type BrowStyleKey = 'soft' | 'straight' | 'arch' | 'determined';
-export type MouthStyleKey = 'smile' | 'grin' | 'cat' | 'calm' | 'surprised';
-export type BlushStyleKey = 'soft' | 'heart' | 'freckle' | 'none';
-export type FaceAccessoryKey = 'none' | 'glasses' | 'monocle' | 'bandaid' | 'goggles' | 'earring';
-export type BgAuraKey = 'gold' | 'aqua' | 'sakura' | 'violet' | 'none';
-
-export interface CharacterLook {
-  gender: GenderKey;
-  skinTone: string;
-  hairStyle: HairStyleKey;
-  hairColor: string;
-  outfitStyle: OutfitStyleKey;
-  outfitColor: string;
-  shoeStyle: ShoeStyleKey;
-  shoeColor: string;
-  toolStyle: ToolStyleKey;
-  eyeShape: EyeShapeKey;
-  eyeColor: string;
-  browStyle: BrowStyleKey;
-  mouthStyle: MouthStyleKey;
-  blushStyle: BlushStyleKey;
-  faceAccessory: FaceAccessoryKey;
-  bgAura: BgAuraKey;
-}
-
-export interface VeinMasterSave {
-  version: 1;
-  look: CharacterLook;
-  showOnHome: boolean;
-  pity: number; // consecutive non-relic pulls (0..29)
-  totalPulls: number;
-  relicDust: number; // 覆土圣骸
-  bag: RelicItem[];
-  equipped: Partial<Record<RelicSlot, string>>; // slot -> relic.id
-  radianceSec: number; // online seconds accumulated for 辉耀套
-  parlayPassKey: string; // identifies current parlay session
-  parlayPassesUsed: number;
-}
+export {
+  DEFAULT_LOOK,
+  LEGACY_VEIN_MASTER_STORAGE_KEY,
+  RELIC_PREFIXES,
+  RELIC_SETS,
+  RELIC_SLOTS,
+  RELIC_STAT_ORDER,
+  VEIN_MASTER_MIGRATED_UID_KEY,
+  type BgAuraKey,
+  type BlushStyleKey,
+  type BrowStyleKey,
+  type CharacterLook,
+  type EyeShapeKey,
+  type FaceAccessoryKey,
+  type GenderKey,
+  type HairStyleKey,
+  type MouthStyleKey,
+  type OutfitStyleKey,
+  type RelicAffix,
+  type RelicItem,
+  type RelicPrefix,
+  type RelicSetName,
+  type RelicSlot,
+  type RelicStatKey,
+  type ResonanceInfo,
+  type ShoeStyleKey,
+  type ToolStyleKey,
+  type VeinMasterSave
+};
 
 export interface PullOutcome {
   kind: 'relic' | 'equip' | 'dust';
@@ -102,59 +81,29 @@ export interface PullOutcome {
   dustAmount?: number;
 }
 
-export const RELIC_PREFIXES: RelicPrefix[] = [
-  '神圣的',
-  '无暇的',
-  '永恒的',
-  '美好的',
-  '崇高的',
-  '荣耀的',
-  '珍贵的',
-  '旷世的',
-  '卓越的',
-  '睿智的',
-  '坚韧的',
-  '吉祥的'
-];
-
-export const RELIC_SETS: RelicSetName[] = ['辉耀', '霜铎', '星垣', '沉霄', '孤光', '沧澜'];
-
-export const RELIC_SLOTS: RelicSlot[] = ['之冠', '之衣', '之裤', '之鞋', '之带'];
-
-export const RELIC_STAT_ORDER: RelicStatKey[] = [
-  'speed',
-  'yield',
-  'value',
-  'cap',
-  'luck',
-  'gold',
-  'critdmg',
-  'crit'
-];
-
 /**
- * Affix roll ranges matching game-core.js RARITIES.artifact (lo: 3.00, hi: 5.00) × EQUIP_TYPES[t].max:
- * - pickaxe (speed): 15 × [3,5] = [45, 75] %
- * - helmet  (yield): 15 × [3,5] = [45, 75] %
- * - gloves  (value): 18 × [3,5] = [54, 90] %
- * - boots   (cap):   20 × [3,5] = [60, 100] %
- * - ring    (luck):  18 × [3,5] = [54, 90] flat
- * - belt    (gold):  18 × [3,5] = [54, 90] %
- * - amulet  (crit):  2.5 × [3,5] = [7.5, 12.5] %
- * - critdmg (new):   base max 25 → [75, 125] %
+ * Affix roll ranges matching game-core.js RARITIES.unique (lo: 6.00, hi: 9.00) × EQUIP_TYPES[t].max:
+ * - pickaxe (speed): 15 × [6,9] = [90, 135] %
+ * - helmet  (yield): 15 × [6,9] = [90, 135] %
+ * - gloves  (value): 18 × [6,9] = [108, 162] %
+ * - boots   (cap):   20 × [6,9] = [120, 180] %
+ * - ring    (luck):  18 × [6,9] = [108, 162] flat
+ * - belt    (gold):  18 × [6,9] = [108, 162] %
+ * - amulet  (crit):  2.5 × [6,9] = [15, 22.5] %
+ * - critdmg (new):   base max 25 → [150, 225] %
  */
 export const RELIC_STAT_META: Record<
   RelicStatKey,
   { label: string; short: string; min: number; max: number; unit: string; dec: number }
 > = {
-  speed: { label: '挖矿速度', short: '速度', min: 45, max: 75, unit: '%', dec: 1 },
-  yield: { label: '矿石产量', short: '产量', min: 45, max: 75, unit: '%', dec: 1 },
-  value: { label: '矿石价值', short: '价值', min: 54, max: 90, unit: '%', dec: 1 },
-  cap: { label: '背包容量', short: '容量', min: 60, max: 100, unit: '%', dec: 1 },
-  luck: { label: '幸运', short: '幸运', min: 54, max: 90, unit: '', dec: 0 },
-  gold: { label: '金币收益', short: '金币', min: 54, max: 90, unit: '%', dec: 1 },
-  critdmg: { label: '暴击伤害', short: '暴伤', min: 75, max: 125, unit: '%', dec: 1 },
-  crit: { label: '暴击率', short: '暴击', min: 7.5, max: 12.5, unit: '%', dec: 2 }
+  speed: { label: '挖矿速度', short: '速度', min: 90, max: 135, unit: '%', dec: 1 },
+  yield: { label: '矿石产量', short: '产量', min: 90, max: 135, unit: '%', dec: 1 },
+  value: { label: '矿石价值', short: '价值', min: 108, max: 162, unit: '%', dec: 1 },
+  cap: { label: '背包容量', short: '容量', min: 120, max: 180, unit: '%', dec: 1 },
+  luck: { label: '幸运', short: '幸运', min: 108, max: 162, unit: '', dec: 0 },
+  gold: { label: '金币收益', short: '金币', min: 108, max: 162, unit: '%', dec: 1 },
+  critdmg: { label: '暴击伤害', short: '暴伤', min: 150, max: 225, unit: '%', dec: 1 },
+  crit: { label: '暴击率', short: '暴击', min: 15, max: 22.5, unit: '%', dec: 2 }
 };
 
 export const RELIC_SET_META: Record<
@@ -216,29 +165,9 @@ export const RELIC_SALVAGE_YIELD: Record<number, number> = {
   6: 13
 };
 
-const STORAGE_KEY = 'miner_idle_vein_master_v1';
 const GACHA_RELIC_RATE = 0.033;
 const GACHA_HARD_PITY = 30;
 const RADIANCE_INTERVAL_SEC = 3600;
-
-export const DEFAULT_LOOK: CharacterLook = {
-  gender: 'female',
-  skinTone: '#f8d9c4',
-  hairStyle: 'ponytail',
-  hairColor: '#e8c47a',
-  outfitStyle: 'adventurer',
-  outfitColor: '#2c5d78',
-  shoeStyle: 'boots',
-  shoeColor: '#3a2c24',
-  toolStyle: 'pickaxe',
-  eyeShape: 'round',
-  eyeColor: '#58b4e8',
-  browStyle: 'soft',
-  mouthStyle: 'smile',
-  blushStyle: 'soft',
-  faceAccessory: 'none',
-  bgAura: 'gold'
-};
 
 export const SKIN_SWATCHES = ['#fde6d6', '#f8d9c4', '#ecc09f', '#d59d76', '#a9714f', '#7a4d35'];
 export const HAIR_SWATCHES = ['#e8c47a', '#232834', '#d8614c', '#5ca9e6', '#b794f6', '#e8edf2', '#49a078', '#8a5841'];
@@ -246,23 +175,10 @@ export const EYE_SWATCHES = ['#58b4e8', '#e5a93c', '#d85c72', '#52b88a', '#9c78e
 export const OUTFIT_SWATCHES = ['#2c5d78', '#7a2f3a', '#355c4a', '#59427a', '#b38332', '#2b2f3c', '#3c6e8c', '#8c563a'];
 export const SHOE_SWATCHES = ['#3a2c24', '#1f232c', '#6e472b', '#523440', '#8d7a5b', '#2b444e'];
 
-function createDefaultSave(): VeinMasterSave {
-  return {
-    version: 1,
-    look: { ...DEFAULT_LOOK },
-    showOnHome: true,
-    pity: 0,
-    totalPulls: 0,
-    relicDust: 0,
-    bag: [],
-    equipped: {},
-    radianceSec: 0,
-    parlayPassKey: '',
-    parlayPassesUsed: 0
-  };
-}
-
-let vmState: VeinMasterSave = loadVeinMasterState();
+let vmState: VeinMasterSave = createDefaultVeinMasterSave();
+let isHydrated = false;
+let hydratedUid: string | null = null;
+let pendingMainSave = false;
 const listeners = new Set<() => void>();
 let hooksInstalled = false;
 
@@ -271,8 +187,7 @@ export function subscribeVeinMaster(fn: () => void): () => void {
   return () => listeners.delete(fn);
 }
 
-function notify() {
-  saveVeinMasterState();
+function emitListeners() {
   listeners.forEach((fn) => {
     try {
       fn();
@@ -282,36 +197,178 @@ function notify() {
   });
 }
 
-function loadVeinMasterState(): VeinMasterSave {
+function notify() {
+  saveVeinMasterState();
+  emitListeners();
+}
+
+function readLocalKey(key: string): string | null {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createDefaultSave();
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return createDefaultSave();
-    return {
-      version: 1,
-      look: { ...DEFAULT_LOOK, ...(parsed.look || {}) },
-      showOnHome: typeof parsed.showOnHome === 'boolean' ? parsed.showOnHome : true,
-      pity: Math.max(0, Math.min(29, Math.floor(Number(parsed.pity) || 0))),
-      totalPulls: Math.max(0, Math.floor(Number(parsed.totalPulls) || 0)),
-      relicDust: Math.max(0, Math.floor(Number(parsed.relicDust) || 0)),
-      bag: Array.isArray(parsed.bag) ? parsed.bag : [],
-      equipped: parsed.equipped && typeof parsed.equipped === 'object' ? parsed.equipped : {},
-      radianceSec: Math.max(0, Number(parsed.radianceSec) || 0),
-      parlayPassKey: String(parsed.parlayPassKey || ''),
-      parlayPassesUsed: Math.max(0, Math.floor(Number(parsed.parlayPassesUsed) || 0))
-    };
+    return localStorage.getItem(key);
   } catch {
-    return createDefaultSave();
+    return null;
   }
 }
 
-export function saveVeinMasterState() {
+function writeLocalKey(key: string, value: string): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(vmState));
+    localStorage.setItem(key, value);
   } catch {
     /* ignore quota errors */
   }
+}
+
+function syncSnapshotToMainState(): boolean {
+  const w = window as any;
+  if (!w.state || typeof w.state !== 'object') return false;
+  w.state.veinMaster = cloneVeinMasterSave(vmState);
+  return true;
+}
+
+function triggerMainSaveGame(): void {
+  const w = window as any;
+  if (typeof w.saveGame === 'function') {
+    try {
+      w.saveGame(false);
+    } catch {
+      /* ignore */
+    }
+  }
+}
+
+export function flushPendingVeinMasterSave(): boolean {
+  if (!pendingMainSave) return false;
+  const w = window as any;
+  const allowed = canPersistVeinMaster({
+    isHydrated,
+    hydratedUid,
+    currentUid: w.cloudUser?.id || null,
+    pulling: !!w._as?.pulling,
+    saveBlocked: !!w.saveBlocked,
+    hasState: !!w.state
+  });
+  if (!allowed) return false;
+  pendingMainSave = false;
+  syncSnapshotToMainState();
+  triggerMainSaveGame();
+  return true;
+}
+
+export function saveVeinMasterState() {
+  const w = window as any;
+  const currentUid: string | null = w.cloudUser?.id || null;
+  const allowed = canPersistVeinMaster({
+    isHydrated,
+    hydratedUid,
+    currentUid,
+    pulling: !!w._as?.pulling,
+    saveBlocked: !!w.saveBlocked,
+    hasState: !!w.state
+  });
+  if (!allowed) {
+    // Preserve pending write if the same hydrated account is temporarily blocked by _as.pulling.
+    if (isHydrated && currentUid && hydratedUid === currentUid && w._as?.pulling && !w.saveBlocked) {
+      syncSnapshotToMainState();
+      pendingMainSave = true;
+    }
+    return;
+  }
+  pendingMainSave = false;
+  syncSnapshotToMainState();
+  triggerMainSaveGame();
+}
+
+export interface SyncFromStateOptions {
+  fromEngine?: boolean;
+  skipRecalc?: boolean;
+  skipLegacyMigration?: boolean;
+  force?: boolean;
+}
+
+/**
+ * Restores Vein Master state from `window.state.veinMaster`, or runs a one-time
+ * UID-bound migration from legacy `miner_idle_vein_master_v1` when main save is empty.
+ * Also isolates accounts cleanly whenever `cloudUser.id` changes.
+ */
+export function syncVeinMasterFromState(opts: SyncFromStateOptions = {}): void {
+  const w = window as any;
+  if (w.saveBlocked) return;
+  if (!opts.fromEngine && w._as?.pulling) return;
+  if (!w.state || typeof w.state !== 'object') return;
+
+  const uid: string | null = w.cloudUser?.id || null;
+
+  if (!uid) {
+    if (hydratedUid !== null || isHydrated) {
+      resetVeinMasterForLogout({ skipRecalc: opts.skipRecalc });
+    }
+    return;
+  }
+
+  // If polled from IndieApp timer (not an engine load event) and already hydrated for this exact UID, just flush any deferred save.
+  if (!opts.fromEngine && !opts.force && isHydrated && hydratedUid === uid) {
+    flushPendingVeinMasterSave();
+    return;
+  }
+
+  // Account switch: clear prior account's in-memory state before loading the new UID.
+  if (hydratedUid !== null && hydratedUid !== uid) {
+    vmState = createDefaultVeinMasterSave();
+    pendingMainSave = false;
+    isHydrated = false;
+    hydratedUid = null;
+  }
+
+  const res = resolveVeinMasterLoad({
+    uid,
+    mainSaveVeinMaster: w.state.veinMaster,
+    legacyRaw: readLocalKey(LEGACY_VEIN_MASTER_STORAGE_KEY),
+    migratedUid: readLocalKey(VEIN_MASTER_MIGRATED_UID_KEY),
+    skipLegacyMigration: !!opts.skipLegacyMigration
+  });
+
+  vmState = res.data;
+  isHydrated = true;
+  hydratedUid = uid;
+
+  if (res.source === 'legacy_migrated' && res.claimMigratedUid) {
+    writeLocalKey(VEIN_MASTER_MIGRATED_UID_KEY, res.claimMigratedUid);
+    syncSnapshotToMainState();
+    pendingMainSave = true;
+    if (!w._as?.pulling) {
+      flushPendingVeinMasterSave();
+    }
+  } else if (res.source === 'main') {
+    // Keep main save normalized cleanly without triggering a redundant write loop.
+    syncSnapshotToMainState();
+  } else {
+    // Keep fresh default state in memory and in state.veinMaster as null until first mutation
+    // (or normalized default if explicitly saved later) so untouched accounts stay lightweight.
+    pendingMainSave = false;
+    if (w.state.veinMaster !== null) {
+      w.state.veinMaster = null;
+    }
+  }
+
+  if (!opts.skipRecalc) {
+    recalcGameDerived();
+  }
+  emitListeners();
+}
+
+export function resetVeinMasterForLogout(opts: { skipRecalc?: boolean } = {}): void {
+  vmState = createDefaultVeinMasterSave();
+  isHydrated = false;
+  hydratedUid = null;
+  pendingMainSave = false;
+  if (!opts.skipRecalc) {
+    recalcGameDerived();
+  }
+  emitListeners();
+}
+
+export function getVeinMasterHydrationInfo(): { isHydrated: boolean; hydratedUid: string | null } {
+  return { isHydrated, hydratedUid };
 }
 
 export function getVeinMasterState(): VeinMasterSave {
@@ -320,11 +377,33 @@ export function getVeinMasterState(): VeinMasterSave {
 
 export function updateCharacterLook(patch: Partial<CharacterLook>) {
   vmState.look = { ...vmState.look, ...patch };
+  vmState.lookCustomized = true;
   notify();
+}
+
+export function grantWorkshopRelic(): RelicItem {
+  const rel = generateRelic();
+  vmState.bag.unshift(rel);
+  notify();
+  return rel;
+}
+
+export function grantWorkshopDust(amount: number): number {
+  const n = Math.max(0, Math.floor(Number(amount) || 0));
+  vmState.relicDust += n;
+  vmState.relicDustEarned = Math.max(vmState.relicDust, (vmState.relicDustEarned || 0) + n);
+  notify();
+  return n;
 }
 
 export function setShowOnHome(show: boolean) {
   vmState.showOnHome = !!show;
+  notify();
+}
+
+export function setHomeScale(scale: number) {
+  const clamped = Math.max(0.3, Math.min(3, Math.round((Number(scale) || 1) * 100) / 100));
+  vmState.homeScale = clamped;
   notify();
 }
 
@@ -377,87 +456,15 @@ export function generateRelic(): RelicItem {
 }
 
 export function getEquippedRelics(): Partial<Record<RelicSlot, RelicItem>> {
-  const out: Partial<Record<RelicSlot, RelicItem>> = {};
-  for (const slot of RELIC_SLOTS) {
-    const id = vmState.equipped[slot];
-    if (!id) continue;
-    const found = vmState.bag.find((r) => r.id === id);
-    if (found) out[slot] = found;
-  }
-  return out;
-}
-
-export interface ResonanceInfo {
-  setName: RelicSetName | null;
-  minLevel: number; // n (0 if inactive, 1..6 if active)
-  allMaxLevel: boolean; // all 5 worn relics Lv.6
-  prefixMaxCount: number; // m (1..5)
-  topPrefix: RelicPrefix | null;
-  incomeFactorialMult: number; // 1, 2, 6, 24, 120
-}
-
-function factorial(k: number): number {
-  let r = 1;
-  for (let i = 2; i <= k; i++) r *= i;
-  return r;
+  return getEquippedRelicsFromSave(vmState);
 }
 
 export function getRelicResonance(): ResonanceInfo {
-  const eq = getEquippedRelics();
-  const list: RelicItem[] = [];
-  for (const slot of RELIC_SLOTS) {
-    if (eq[slot]) list.push(eq[slot]!);
-  }
-  if (list.length < 5) {
-    return { setName: null, minLevel: 0, allMaxLevel: false, prefixMaxCount: 0, topPrefix: null, incomeFactorialMult: 1 };
-  }
-  const set0 = list[0].setName;
-  if (!list.every((r) => r.setName === set0)) {
-    return { setName: null, minLevel: 0, allMaxLevel: false, prefixMaxCount: 0, topPrefix: null, incomeFactorialMult: 1 };
-  }
-  const minLevel = Math.min(...list.map((r) => r.level));
-  const allMaxLevel = list.every((r) => r.level >= 6);
-  let prefixMaxCount = 0;
-  let topPrefix: RelicPrefix | null = null;
-  let incomeFactorialMult = 1;
-  if (allMaxLevel) {
-    const counts = new Map<RelicPrefix, number>();
-    for (const r of list) {
-      counts.set(r.prefix, (counts.get(r.prefix) || 0) + 1);
-    }
-    counts.forEach((c, p) => {
-      if (c > prefixMaxCount) {
-        prefixMaxCount = c;
-        topPrefix = p;
-      }
-    });
-    if (prefixMaxCount >= 2) {
-      incomeFactorialMult = factorial(prefixMaxCount);
-    }
-  }
-  return { setName: set0, minLevel, allMaxLevel, prefixMaxCount, topPrefix, incomeFactorialMult };
+  return computeResonanceFromSave(vmState);
 }
 
 export function getRelicStatTotals(): Record<RelicStatKey, number> {
-  const totals: Record<RelicStatKey, number> = {
-    speed: 0,
-    yield: 0,
-    value: 0,
-    cap: 0,
-    luck: 0,
-    gold: 0,
-    critdmg: 0,
-    crit: 0
-  };
-  const eq = getEquippedRelics();
-  for (const slot of RELIC_SLOTS) {
-    const r = eq[slot];
-    if (!r) continue;
-    for (const a of r.affixes) {
-      totals[a.stat] += Number(a.value) || 0;
-    }
-  }
-  return totals;
+  return computeStatTotalsFromSave(vmState);
 }
 
 export function equipRelic(relicId: string): boolean {
@@ -485,6 +492,7 @@ export function upgradeRelic(relicId: string): { ok: boolean; boosted?: RelicAff
   if (vmState.relicDust < cost) return { ok: false, msg: `需要 ${cost} 个覆土圣骸` };
 
   vmState.relicDust -= cost;
+  vmState.relicDustSpent = (vmState.relicDustSpent || 0) + cost;
   r.level += 1;
 
   // Randomly choose 2 distinct affixes out of 4 to boost by an artifact-tier roll
@@ -526,6 +534,7 @@ export function salvageRelic(relicId: string): { ok: boolean; gain: number; msg:
   const gain = RELIC_SALVAGE_YIELD[r.level] || 1;
   vmState.bag.splice(idx, 1);
   vmState.relicDust += gain;
+  vmState.relicDustEarned = Math.max(vmState.relicDust, (vmState.relicDustEarned || 0) + gain);
   notify();
   return { ok: true, gain, msg: `分解获得 ${gain} 覆土圣骸` };
 }
@@ -581,8 +590,8 @@ function rollPlayerEquipForGacha(): PullOutcome {
     kind: 'dust',
     label: '覆土圣骸 ×1',
     sub: '圣物升阶核心材料',
-    rarity: 'rare',
-    color: '#7cd1ff',
+    rarity: 'dust',
+    color: '#d9b88c',
     dustAmount: 1
   };
 }
@@ -619,12 +628,13 @@ export function pullGacha(times: 1 | 10): { ok: boolean; results: PullOutcome[];
         results.push(rollPlayerEquipForGacha());
       } else {
         vmState.relicDust += 1;
+        vmState.relicDustEarned = Math.max(vmState.relicDust, (vmState.relicDustEarned || 0) + 1);
         results.push({
           kind: 'dust',
           label: '覆土圣骸 ×1',
           sub: '用于圣物升级强化',
-          rarity: 'epic',
-          color: '#c788ff',
+          rarity: 'dust',
+          color: '#d9b88c',
           dustAmount: 1
         });
       }
@@ -632,13 +642,8 @@ export function pullGacha(times: 1 | 10): { ok: boolean; results: PullOutcome[];
   }
 
   const w = window as any;
-  if (typeof w.saveGame === 'function') {
-    try {
-      w.saveGame(false);
-    } catch {
-      /* ignore */
-    }
-  }
+  // Sync state.veinMaster BEFORE saving so local buffer & cloud snapshot always include new pulls/pity/dust.
+  saveVeinMasterState();
   if (typeof w.renderEquip === 'function') {
     try {
       w.renderEquip(true);
@@ -646,7 +651,7 @@ export function pullGacha(times: 1 | 10): { ok: boolean; results: PullOutcome[];
       /* ignore */
     }
   }
-  notify();
+  emitListeners();
   return { ok: true, results };
 }
 
@@ -802,8 +807,15 @@ export function useParlayPass(): boolean {
 
 /* ---------- Safe Engine Wrapper Hooks ---------- */
 export function installVeinMasterHooks() {
-  if (hooksInstalled) return;
   const w = window as any;
+  // Always expose sync/reset bridges immediately so game-core.js can invoke them on load/logout.
+  w.__veinMasterSyncFromState = (opts?: SyncFromStateOptions) => syncVeinMasterFromState(opts);
+  w.__veinMasterResetForLogout = (opts?: { skipRecalc?: boolean }) => resetVeinMasterForLogout(opts);
+
+  if (hooksInstalled) {
+    syncVeinMasterFromState();
+    return;
+  }
   if (typeof w.calcDerived !== 'function' || typeof w.rarityWeights !== 'function') return;
   hooksInstalled = true;
 
@@ -920,5 +932,6 @@ export function installVeinMasterHooks() {
     };
   }
 
+  syncVeinMasterFromState({ skipRecalc: true });
   recalcGameDerived();
 }

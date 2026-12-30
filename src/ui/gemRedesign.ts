@@ -343,7 +343,7 @@ function showGemWashReveal(res: any[], gemNews: any[], shardNews: Record<string,
     <div class="gr-dialog plate">
       <div class="gr-head">
         <div>
-          <div class="archive-kicker">GEMSTONE WASH REVEAL</div>
+          <div class="archive-kicker">GEMSTONE REVEAL</div>
           <h3 class="gr-title">宝石洗练 · ${items.length === 10 ? '十连揭晓' : '单次揭晓'}</h3>
         </div>
         <button type="button" class="gr-skip-btn" id="grSkipBtn">跳过动画</button>

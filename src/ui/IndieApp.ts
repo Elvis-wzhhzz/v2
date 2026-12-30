@@ -11,10 +11,13 @@ import {
   getVeinMasterState,
   installVeinMasterHooks,
   subscribeVeinMaster,
+  syncVeinMasterFromState,
   tickVeinMasterOnline
 } from '../vein/veinMasterSystem';
 import { pickVeinDialogue } from '../vein/veinDialogue';
 import { getConsumableSvg } from './consumableIcons';
+import { GemWorkshopPanel } from '../workshop/GemWorkshopPanel';
+import { installGemWorkshopHooks, syncGemWorkshopFromState } from '../workshop/gemWorkshopSystem';
 
 declare global {
   interface Window {
@@ -118,7 +121,7 @@ export type ArchiveSectionId =
   | 'equip'
   | 'sing'
   | 'gem'
-  | 'chess'
+  | 'workshop'
   | 'market'
   | 'bet'
   | 'ascend'
@@ -155,18 +158,18 @@ interface PaneSpec {
 const ARCHIVE_SPECS: Record<ArchiveSectionId, PaneSpec> = {
   shop: { hostId: 'pane-shop', title: '商店', kicker: 'MINING SHOP', side: 'left', layout: 'wing', landmark: 'shop' },
   equip: { hostId: 'pane-equip', title: '装备', kicker: 'EQUIPMENT & BAG', side: 'left', layout: 'stage', landmark: 'equip' },
-  gem: { hostId: 'pane-gem', title: '宝石', kicker: 'GEMSTONE WORKSHOP', side: 'left', layout: 'wing', landmark: 'gem' },
+  gem: { hostId: 'pane-gem', title: '宝石', kicker: 'GEMSTONES', side: 'left', layout: 'wing', landmark: 'gem' },
   wildProfile: { hostId: 'wildProfile', title: '探险者档案', kicker: 'EXPLORER ARCHIVE', side: 'left', layout: 'wing', landmark: 'wildProfile' },
   wildCollections: { hostId: 'wildCollectionsPane', title: '陈列品', kicker: 'COLLECTIONS', side: 'left', layout: 'wing', landmark: 'wildProfile' },
   wildConsumables: { hostId: 'wildConsumablesPane', title: '探险消耗品', kicker: 'CONSUMABLES', side: 'left', layout: 'wing', landmark: 'wildKit' },
-  wildBook: { hostId: 'wildBookPane', title: '山海杂记', kicker: 'MOUNTAIN & SEA NOTES', side: 'left', layout: 'wing', landmark: 'wildProfile' },
+  wildBook: { hostId: 'wildBookPane', title: '山海杂记', kicker: 'SHANHAI CHRONICLES', side: 'left', layout: 'wing', landmark: 'wildProfile' },
   wildKit: { hostId: 'wildKit', title: '矿野之笈', kicker: 'EXPEDITION KIT', side: 'left', layout: 'stage', landmark: 'wildKit' },
   wildDex: { hostId: 'pane-wild-dex', title: '矿野图鉴', kicker: 'WILD ENCYCLOPEDIA', side: 'left', layout: 'wide', landmark: 'wildMap' },
   sing: { hostId: 'pane-sing', title: '奇点商店', kicker: 'SINGULARITY SHOP', side: 'right', layout: 'wing', landmark: 'ascend' },
   market: { hostId: 'pane-market', title: '矿骨市集', kicker: 'BONE MARKET', side: 'right', layout: 'wide', landmark: 'shop' },
-  bet: { hostId: 'pane-bet', title: '信吗', kicker: 'TRUST OR NOT', side: 'right', layout: 'wing', landmark: 'bet' },
-  chess: { hostId: 'pane-chess', title: '宝石巧弈', kicker: 'GEM CHESS', side: 'right', layout: 'wing', landmark: 'gem' },
-  ascend: { hostId: 'pane-ascend', title: '转生/飞升', kicker: 'ASCEND & SPIRIT', side: 'right', layout: 'wing', landmark: 'ascend' },
+  bet: { hostId: 'pane-bet', title: '信吗', kicker: 'BELIEVE IT?', side: 'right', layout: 'wing', landmark: 'bet' },
+  workshop: { hostId: 'pane-workshop', title: '宝石工坊', kicker: 'GEM WORKSHOP', side: 'right', layout: 'wide', landmark: 'gem' },
+  ascend: { hostId: 'pane-ascend', title: '转生/飞升', kicker: 'PRESTIGE & ASCENSION', side: 'right', layout: 'wing', landmark: 'ascend' },
   veinMaster: { hostId: 'pane-vein-master', title: '探脉长', kicker: 'VEIN MASTER & RELICS', side: 'left', layout: 'stage' }
 };
 
@@ -285,8 +288,13 @@ export class IndieApp {
   private engineReady = false;
   private iconObserver: MutationObserver | null = null;
   private iconHydrateScheduled = false;
+  private iconHydrateTimer = 0;
+  private pendingEnhanceRoots = new Set<HTMLElement>();
+  private lastPlateLayoutSig = '';
   private veinModal: VeinMasterModal | null = null;
   private veinHostEl: HTMLElement | null = null;
+  private workshopPanel: GemWorkshopPanel | null = null;
+  private workshopHostEl: HTMLElement | null = null;
   private homeVein2d: VeinMaster2D | null = null;
   private homeBubbleTimer = 0;
   private veinUnsub: (() => void) | null = null;
@@ -312,11 +320,12 @@ export class IndieApp {
     const installOverrides = () => {
       window.__indieOpenWildDex = () => this.openArchive('wildDex', true);
       window.showBoneMarket = () => this.openArchive('market', true);
-      window.showGemChessModal = () => this.openArchive('chess', true);
+      window.showGemChessModal = () => this.openArchive('workshop', true);
       this.installToastRecorder();
       this.installSyncRenderHooks();
       this.installSaveConfirmHook();
       installVeinMasterHooks();
+      installGemWorkshopHooks();
     };
     installOverrides();
 
@@ -337,13 +346,71 @@ export class IndieApp {
     });
   }
 
+  private updateToastOpticalCenter() {
+    const box = document.getElementById('toasts');
+    if (!box) return;
+    const leftRib = document.getElementById('sceneRibbonLeft');
+    const rightRib = document.getElementById('sceneRibbonRight');
+    const vw = window.innerWidth || 1280;
+    if (leftRib && rightRib && vw >= 860) {
+      const lr = leftRib.getBoundingClientRect();
+      const rr = rightRib.getBoundingClientRect();
+      if (lr.width > 0 && rr.width > 0 && rr.left - lr.right > 180) {
+        const cx = Math.round((lr.right + rr.left) / 2);
+        box.style.setProperty('--toast-cx', `${cx}px`);
+        return;
+      }
+    }
+    box.style.setProperty('--toast-cx', '50%');
+  }
+
   private installToastRecorder() {
     const orig = window.toast;
     if (typeof orig !== 'function' || (orig as any).__indieToastHooked) return;
     const app = this;
+    window.addEventListener('resize', () => app.updateToastOpticalCenter(), { passive: true });
     const wrapped = function (this: unknown, msg: string, color?: string, sub?: string, rawHTML?: boolean) {
+      // Always record the full detail inside the bottom-right game log
       app.recordMineToast(msg, color, sub, rawHTML);
-      return orig.call(this, msg, color, sub, rawHTML);
+
+      // Keep top-center toast banner quiet & concise: skip noisy routine auto-sell messages
+      const plain = String(msg || '').replace(/<[^>]+>/g, '').trim();
+      const plainSub = String(sub || '').replace(/<[^>]+>/g, '').trim();
+      if (
+        /自动出售|已放入装备背包|背包已满且无更低优先级装备/.test(plain) &&
+        !/获得|无上|至宝|失败|不足|解锁|开启|完成/.test(plain)
+      ) {
+        return;
+      }
+
+      app.updateToastOpticalCenter();
+
+      // Limit visible stacked toasts to 2 for lightweight HUD clarity
+      const box = document.getElementById('toasts');
+      if (box) {
+        while (box.children.length >= 2) {
+          box.firstElementChild?.remove();
+        }
+      }
+
+      // Preserve meaningful context (e.g. "获得 xxx" or brief sub detail) instead of over-truncating
+      let displayMsg = msg;
+      const shouldAppendSub =
+        plainSub &&
+        plain.length <= 24 &&
+        !/点击|请先|可在|会自动/.test(plainSub) &&
+        /获得|掉落|解锁|完成|提升|购买|出售|兑换|合成|升级|重塑|易形|破启/.test(plain);
+      if (shouldAppendSub) {
+        const shortSub = plainSub.length > 22 ? `${plainSub.slice(0, 20)}…` : plainSub;
+        displayMsg = rawHTML
+          ? `${msg} <span style="opacity:.78;font-weight:500">· ${escapeHtml(shortSub)}</span>`
+          : `${plain} · ${shortSub}`;
+        return orig.call(this, displayMsg, color, undefined, true);
+      }
+      if (!rawHTML && plain.length > 48) {
+        displayMsg = `${plain.slice(0, 46)}…`;
+      }
+      return orig.call(this, displayMsg, color, undefined, rawHTML);
     };
     (wrapped as any).__indieToastHooked = true;
     window.toast = wrapped;
@@ -384,8 +451,34 @@ export class IndieApp {
       if (typeof orig !== 'function' || orig.__indieSyncWrapped) return;
       const app = this;
       const wrapped = function (this: unknown, ...args: unknown[]) {
+        const scopes = scopeFn();
+        // Synchronously preserve scroll offsets across passive re-renders (e.g. gear drops in renderEquip)
+        const savedScroll: Array<[HTMLElement, number, number]> = [];
+        const captureEl = (el: HTMLElement | null) => {
+          if (!el) return;
+          savedScroll.push([el, el.scrollTop, el.scrollLeft]);
+        };
+        if (key === 'renderEquip' || key === 'renderGem') {
+          scopes.forEach((sc) => {
+            if (!(sc instanceof HTMLElement)) return;
+            captureEl(sc);
+            sc.querySelectorAll<HTMLElement>(
+              '.eq-stage-left, .eq-stage-right, .baggrid, #dropFeed, #gemFeed, #pane-equip, #pane-gem, .gem-bag'
+            ).forEach(captureEl);
+          });
+        }
         const res = orig.apply(this, args);
-        app.runEnhancementsOn(scopeFn());
+        app.runEnhancementsOn(scopes);
+        if (savedScroll.length) {
+          const restore = () => {
+            for (const [el, top, left] of savedScroll) {
+              if (!el.isConnected) continue;
+              if (Math.abs(el.scrollTop - top) > 0.5) el.scrollTop = top;
+              if (Math.abs(el.scrollLeft - left) > 0.5) el.scrollLeft = left;
+            }
+          };
+          restore();
+        }
         return res;
       };
       (wrapped as any).__indieSyncWrapped = true;
@@ -399,7 +492,7 @@ export class IndieApp {
     wrap('renderEquip', () => [this.els.archiveBody]);
     wrap('renderBet', () => [this.els.archiveBody]);
     wrap('renderWild', () => [this.els.archiveBody, this.els.bottomDrawerBody]);
-    wrap('render', () => [this.els.archiveBody, this.els.bottomDrawerBody]);
+    // NOTE: Do NOT wrap 10Hz render() here — it caused full DOM enhancement scans 10×/sec and severe frame drops!
   }
 
   private installSaveConfirmHook() {
@@ -479,7 +572,7 @@ export class IndieApp {
 
   private observeEnhancementRoots() {
     const modalBox = document.getElementById('modalBox');
-    [this.els.archiveBody, this.els.bottomDrawerBody, modalBox].forEach((el) => {
+    [this.els.archiveBody, this.els.bottomDrawerBody, this.els.hudModalBody, modalBox].forEach((el) => {
       if (el) {
         this.iconObserver?.observe(el, { childList: true, subtree: true });
       }
@@ -524,11 +617,36 @@ export class IndieApp {
 
   private applyAllEnhancements() {
     const modalBox = document.getElementById('modalBox');
-    this.runEnhancementsOn([this.els.archiveBody, this.els.bottomDrawerBody, modalBox]);
+    this.runEnhancementsOn([this.els.archiveBody, this.els.bottomDrawerBody, this.els.hudModalBody, modalBox]);
   }
 
   private setupIconObserver() {
-    this.iconObserver = new MutationObserver(() => this.scheduleIconHydration());
+    this.iconObserver = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        // Ignore pure text/countdown mutations to prevent frame spikes during ticking timers
+        if (m.type !== 'childList') continue;
+        let hasElement = false;
+        for (let i = 0; i < m.addedNodes.length; i++) {
+          if (m.addedNodes[i].nodeType === 1) {
+            hasElement = true;
+            break;
+          }
+        }
+        if (!hasElement) continue;
+        const target = m.target instanceof HTMLElement ? m.target : null;
+        if (!target) continue;
+        const host =
+          target.closest<HTMLElement>('#archiveBody, #bottomDrawerBody, #hudModalBody, #modalBox') ||
+          target;
+        if (host.querySelector?.('.gw-root, .vm-shell') && !target.closest('#pane-equip, #pane-gem, #wildKit, #pane-shop')) {
+          continue;
+        }
+        this.pendingEnhanceRoots.add(host);
+      }
+      if (this.pendingEnhanceRoots.size > 0) {
+        this.scheduleIconHydration();
+      }
+    });
     this.observeEnhancementRoots();
     this.scheduleIconHydration();
   }
@@ -536,10 +654,20 @@ export class IndieApp {
   private scheduleIconHydration() {
     if (this.iconHydrateScheduled) return;
     this.iconHydrateScheduled = true;
-    requestAnimationFrame(() => {
-      this.iconHydrateScheduled = false;
-      this.applyAllEnhancements();
-    });
+    if (this.iconHydrateTimer) clearTimeout(this.iconHydrateTimer);
+    this.iconHydrateTimer = window.setTimeout(() => {
+      requestAnimationFrame(() => {
+        this.iconHydrateScheduled = false;
+        this.iconHydrateTimer = 0;
+        if (this.pendingEnhanceRoots.size > 0) {
+          const roots = Array.from(this.pendingEnhanceRoots);
+          this.pendingEnhanceRoots.clear();
+          this.runEnhancementsOn(roots);
+        } else {
+          this.applyAllEnhancements();
+        }
+      });
+    }, 48);
   }
 
   private renderHudShell() {
@@ -823,6 +951,13 @@ export class IndieApp {
         <b id="worldHoverTitle"></b>
         <span id="worldHoverSub"></span>
       </div>
+
+      <!-- Mobile Portrait Soft Landscape Prompt (shown only on coarse-pointer portrait screens) -->
+      <div class="mobile-rotate-pill hud-interactive" id="mobileRotatePill" hidden>
+        <span>横屏视野更佳</span>
+        <button type="button" id="mobileRotateBtn">一键横屏</button>
+        <button type="button" id="mobileRotateClose" aria-label="忽略横屏提示">×</button>
+      </div>
     `;
 
     const ids = [
@@ -879,7 +1014,7 @@ export class IndieApp {
         <button type="button" class="ribbon-btn" data-archive-tab="sing">${ICONS.spark}<span>奇点商店</span></button>
         <button type="button" class="ribbon-btn" data-archive-tab="market">${ICONS.market}<span>市集</span><span class="badge-dot" id="hudMarketDot"></span></button>
         <button type="button" class="ribbon-btn" data-archive-tab="bet">${ICONS.bet}<span>信吗</span><span class="badge-dot" id="hudBetDot"></span></button>
-        <button type="button" class="ribbon-btn" data-archive-tab="chess">${ICONS.chess}<span>巧弈</span></button>
+        <button type="button" class="ribbon-btn" data-archive-tab="workshop">${ICONS.gem}<span>工坊</span></button>
         <button type="button" class="ribbon-btn" data-archive-tab="ascend">${ICONS.ascend}<span>转生/飞升</span></button>
       `;
       this.els.hudMarketDot = document.getElementById('hudMarketDot');
@@ -1179,7 +1314,6 @@ export class IndieApp {
       if (this.archiveOpen) {
         this.archiveOpen = false;
         this.closeMarketPane();
-        this.closeChessPane();
       }
       this.selectBottomSection(this.activeMode === 'wild' ? 'wildControl' : 'crew');
     }
@@ -1319,13 +1453,30 @@ export class IndieApp {
     return host;
   }
 
+  private ensureWorkshopHost(): HTMLElement {
+    if (this.workshopHostEl) return this.workshopHostEl;
+    const host = document.createElement('div');
+    host.id = 'pane-workshop';
+    host.className = 'pane-workshop';
+    this.sinkEl.appendChild(host);
+    this.workshopHostEl = host;
+    this.workshopPanel = new GemWorkshopPanel(host);
+    return host;
+  }
+
   public openArchive(id: ArchiveSectionId, focusWorld = true) {
     const spec = ARCHIVE_SPECS[id];
-    const hostEl = id === 'veinMaster' ? this.ensureVeinMasterHost() : spec ? document.getElementById(spec.hostId) : null;
+    const hostEl =
+      id === 'veinMaster'
+        ? this.ensureVeinMasterHost()
+        : id === 'workshop'
+          ? this.ensureWorkshopHost()
+          : spec
+            ? document.getElementById(spec.hostId)
+            : null;
     if (!spec || !hostEl) return;
 
     if (id !== 'market') this.closeMarketPane();
-    if (id !== 'chess') this.closeChessPane();
 
     // Mutual exclusivity: close bottom crew/wildControl drawer when opening any archive drawer
     if (this.bottomOpen) {
@@ -1350,13 +1501,15 @@ export class IndieApp {
     this.mountIntoSlot('archive', hostEl, this.els.archiveBody);
     if (id === 'veinMaster') {
       this.veinModal?.onShow();
+    } else if (id === 'workshop') {
+      this.workshopPanel?.render();
     }
 
     const st = window.state;
     if (st?.badges && id in st.badges) st.badges[id] = false;
 
     this.syncDrawerStates();
-    if (id !== 'veinMaster') this.refreshHost(spec.hostId);
+    if (id !== 'veinMaster' && id !== 'workshop') this.refreshHost(spec.hostId);
 
     if (focusWorld && spec.landmark) {
       this.world.focusLandmark(spec.landmark);
@@ -1366,7 +1519,6 @@ export class IndieApp {
   public closeArchive() {
     this.archiveOpen = false;
     this.closeMarketPane();
-    this.closeChessPane();
     this.syncDrawerStates();
   }
 
@@ -1458,7 +1610,7 @@ export class IndieApp {
       this.renderSceneRibbons(mode);
       this.selectBottomSection(mode === 'mine' ? 'crew' : 'wildControl');
       if (this.archiveOpen) {
-        const shared: ArchiveSectionId[] = ['sing', 'market', 'bet', 'chess', 'ascend'];
+        const shared: ArchiveSectionId[] = ['sing', 'market', 'bet', 'workshop', 'ascend'];
         if (!shared.includes(this.archiveSection)) {
           this.openArchive(mode === 'mine' ? 'shop' : 'wildProfile', false);
         }
@@ -1566,56 +1718,6 @@ export class IndieApp {
     if (bm.countdownTimer) { clearInterval(bm.countdownTimer); bm.countdownTimer = null; }
   }
 
-  private openChessPane() {
-    const box = document.getElementById('gemChessModalBody');
-    if (!box) return;
-    const gc = window.gemChess;
-    if (!window.cloudUser || !window.cloudEnabled?.()) {
-      if (gc) {
-        gc.open = false;
-        if (gc.timer) { clearInterval(gc.timer); gc.timer = null; }
-      }
-      box.innerHTML = `
-        <div class="bone-login-card">
-          <div class="sing-locked-title">宝石巧弈</div>
-          <p class="sing-locked-desc">登录云端账号后即可参与每日 20:00（北京时间）全服宝石巧弈。</p>
-          <button type="button" class="bone-primary" id="indieChessLoginBtn">登录 / 绑定云端账号</button>
-        </div>
-      `;
-      document.getElementById('indieChessLoginBtn')?.addEventListener('click', () => window.showCloudPanel?.());
-      return;
-    }
-    if (!gc) return;
-    gc.open = true;
-    window.gemChessRenderModal?.();
-    window.gemChessRefresh?.(false);
-    if (gc.timer) clearInterval(gc.timer);
-    gc.timer = window.setInterval(() => {
-      if (!gc.open || !this.archiveOpen || this.archiveSection !== 'chess') {
-        clearInterval(gc.timer);
-        gc.timer = null;
-        return;
-      }
-      const cd = document.getElementById('gcCountdown');
-      const cur = gc.snap && gc.snap.current;
-      if (cd && cur && cur.ends_at) {
-        const left = Math.max(0, Math.floor((new Date(cur.ends_at).getTime() - Date.now()) / 1000));
-        const h = Math.floor(left / 3600);
-        const m = Math.floor((left % 3600) / 60);
-        const s = left % 60;
-        cd.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        if (left <= 0 && !gc.loading) window.gemChessRefresh?.(true);
-      }
-    }, 1000);
-  }
-
-  private closeChessPane() {
-    const gc = window.gemChess;
-    if (!gc) return;
-    gc.open = false;
-    if (gc.timer) { clearInterval(gc.timer); gc.timer = null; }
-  }
-
   private refreshHost(hostId: string) {
     if (!window.state || !window.derived) return;
     if (hostId === 'pane-shop' || hostId === 'pane-sing') {
@@ -1625,8 +1727,8 @@ export class IndieApp {
       window.render?.();
     } else if (hostId === 'pane-gem') {
       window.renderGem?.();
-    } else if (hostId === 'pane-chess') {
-      if (this.archiveOpen) this.openChessPane();
+    } else if (hostId === 'pane-workshop') {
+      if (this.archiveOpen) this.workshopPanel?.render();
     } else if (hostId === 'pane-market') {
       if (this.archiveOpen) this.openMarketPane();
     } else if (hostId === 'pane-bet') {
@@ -1692,6 +1794,7 @@ export class IndieApp {
       if (pane) {
         this.mountIntoSlot('overlay', pane, this.els.hudModalBody);
         this.refreshHost('pane-stats');
+        requestAnimationFrame(() => this.runEnhancementsOn([this.els.hudModalBody]));
       }
     }
 
@@ -1839,6 +1942,8 @@ export class IndieApp {
       this.engineReady = true;
       this.refreshAllMounted();
     }
+    syncVeinMasterFromState();
+    syncGemWorkshopFromState();
 
     const w = window.wildState?.() || {};
     const mode: 'mine' | 'wild' = w.mode === 'wild' ? 'wild' : 'mine';
@@ -2160,11 +2265,89 @@ export class IndieApp {
         `;
       }
     }
-    // Adaptive layout pass for top resource capsule so it hugs content cleanly without huge empty side gaps
-    this.updateResourcesPlateLayout();
+    // Cached responsive plate check (avoids forcing layout reflow every 160ms)
+    const plateSig = `${window.innerWidth}|${this.els.hudGold?.textContent?.length || 0}|${this.els.hudIncome?.textContent?.length || 0}|${this.els.hudPrestige?.textContent?.length || 0}|${this.els.hudMult?.textContent?.length || 0}|${this.els.hudLuck?.textContent?.length || 0}`;
+    if (plateSig !== this.lastPlateLayoutSig) {
+      this.lastPlateLayoutSig = plateSig;
+      this.updateResourcesPlateLayout();
+    }
+  }
+
+  private initMobileRotatePrompt() {
+    const pill = document.getElementById('mobileRotatePill');
+    const goBtn = document.getElementById('mobileRotateBtn');
+    const closeBtn = document.getElementById('mobileRotateClose');
+    if (!pill) return;
+
+    let dismissed = false;
+    const sync = () => {
+      const isCoarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+      const isPortrait = window.innerHeight > window.innerWidth && window.innerWidth <= 760;
+      pill.hidden = dismissed || !isCoarse || !isPortrait;
+    };
+    closeBtn?.addEventListener('click', () => {
+      dismissed = true;
+      pill.hidden = true;
+    });
+    goBtn?.addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        }
+        const orient: any = screen.orientation;
+        if (orient && typeof orient.lock === 'function') {
+          await orient.lock('landscape');
+        }
+      } catch {
+        window.toast?.('请开启手机自动旋转并横持设备', '#ffcf5c');
+      }
+      sync();
+    });
+    window.addEventListener('resize', sync);
+    window.addEventListener('orientationchange', sync);
+    sync();
+  }
+
+  private applyHomeVeinScale() {
+    const wrap = this.els.vmHomeWrap;
+    if (!wrap) return;
+    const s = Math.max(0.3, Math.min(3, Number(getVeinMasterState().homeScale ?? 1) || 1));
+    wrap.style.setProperty('--vm-home-scale', String(s));
+  }
+
+  private positionHomeVeinBubble() {
+    const wrap = this.els.vmHomeWrap;
+    const bubble = this.els.vmHomeBubble;
+    if (!wrap || !bubble || bubble.hidden) return;
+
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 800;
+    const wr = wrap.getBoundingClientRect();
+    const br = bubble.getBoundingClientRect();
+    const bw = br.width || 220;
+    const bh = br.height || 68;
+
+    // Decide vertical placement: prefer above actor; flip below if too close to top bar
+    const placeBelow = wr.top - bh - 12 < 56 && vh - wr.bottom > bh + 16;
+    bubble.dataset.vert = placeBelow ? 'bottom' : 'top';
+
+    // Decide horizontal alignment so bubble stays inside viewport and points toward actor center
+    const actorCenterX = wr.left + wr.width / 2;
+    let leftOffset = wr.width / 2 - bw / 2;
+    const projectedLeft = wr.left + leftOffset;
+    const projectedRight = projectedLeft + bw;
+    if (projectedLeft < 10) {
+      leftOffset += 10 - projectedLeft;
+    } else if (projectedRight > vw - 10) {
+      leftOffset -= projectedRight - (vw - 10);
+    }
+    const arrowX = Math.max(14, Math.min(bw - 14, actorCenterX - (wr.left + leftOffset)));
+    bubble.style.left = `${Math.round(leftOffset)}px`;
+    bubble.style.setProperty('--vm-arrow-x', `${Math.round(arrowX)}px`);
   }
 
   private initHomeVeinMaster() {
+    this.initMobileRotatePrompt();
     const actor = this.els.vmHomeActor;
     const wrap = this.els.vmHomeWrap;
     if (!actor || !wrap) return;
@@ -2172,9 +2355,12 @@ export class IndieApp {
       showPedestal: false,
       label: '探脉长 · 点击对话，拖动移动位置'
     });
+    this.applyHomeVeinScale();
     this.veinUnsub = subscribeVeinMaster(() => {
       this.homeVein2d?.updateLook(getVeinMasterState().look);
+      this.applyHomeVeinScale();
       this.syncHomeVeinVisibility();
+      this.positionHomeVeinBubble();
     });
 
     const POS_KEY = 'miner_idle_vm_pos_v1';
@@ -2235,6 +2421,7 @@ export class IndieApp {
       }
       if (moved) {
         applyClampedPos(originLeft + dx, originTop + dy);
+        this.positionHomeVeinBubble();
       }
     });
 
@@ -2265,6 +2452,7 @@ export class IndieApp {
         const rect = wrap.getBoundingClientRect();
         applyClampedPos(rect.left, rect.top);
       }
+      this.positionHomeVeinBubble();
     });
 
     this.syncHomeVeinVisibility();
@@ -2292,6 +2480,7 @@ export class IndieApp {
     tag.dataset.cat = line.category;
     text.textContent = line.text;
     bubble.hidden = false;
+    this.positionHomeVeinBubble();
     bubble.classList.remove('pop-in');
     void bubble.offsetWidth;
     bubble.classList.add('pop-in');
@@ -2312,29 +2501,65 @@ export class IndieApp {
   private initResourcesPlateDragScroll() {
     const plate = this.els.resourcesPlate;
     if (!plate) return;
-    let isDown = false;
+    let pointerDown = false;
+    let dragging = false;
+    let activePointerId: number | null = null;
     let startX = 0;
     let startScroll = 0;
+    let suppressClickUntil = 0;
 
     plate.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
       if (plate.scrollWidth <= plate.clientWidth + 2) return;
-      isDown = true;
+      pointerDown = true;
+      dragging = false;
+      activePointerId = e.pointerId;
       startX = e.clientX;
       startScroll = plate.scrollLeft;
-      plate.classList.add('is-dragging');
-      plate.setPointerCapture?.(e.pointerId);
     });
     plate.addEventListener('pointermove', (e) => {
-      if (!isDown) return;
+      if (!pointerDown || e.pointerId !== activePointerId) return;
       const dx = e.clientX - startX;
-      plate.scrollLeft = startScroll - dx;
+      if (!dragging && Math.abs(dx) > 6) {
+        dragging = true;
+        plate.classList.add('is-dragging');
+        try {
+          plate.setPointerCapture?.(e.pointerId);
+        } catch {
+          /* ignore */
+        }
+      }
+      if (dragging) {
+        plate.scrollLeft = startScroll - dx;
+      }
     });
-    const endDrag = () => {
-      isDown = false;
+    const endDrag = (e: PointerEvent) => {
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
+      if (dragging) {
+        suppressClickUntil = Date.now() + 180;
+        try {
+          plate.releasePointerCapture?.(e.pointerId);
+        } catch {
+          /* ignore */
+        }
+      }
+      pointerDown = false;
+      dragging = false;
+      activePointerId = null;
       plate.classList.remove('is-dragging');
     };
     plate.addEventListener('pointerup', endDrag);
     plate.addEventListener('pointercancel', endDrag);
+    plate.addEventListener(
+      'click',
+      (e) => {
+        if (Date.now() < suppressClickUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true
+    );
     plate.addEventListener(
       'wheel',
       (e) => {
@@ -2357,12 +2582,13 @@ export class IndieApp {
 
   public dispose() {
     clearInterval(this.syncTimer);
+    if (this.iconHydrateTimer) clearTimeout(this.iconHydrateTimer);
     if (this.homeBubbleTimer) clearTimeout(this.homeBubbleTimer);
     this.veinUnsub?.();
     this.homeVein2d?.dispose();
     this.closeMarketPane();
-    this.closeChessPane();
     this.iconObserver?.disconnect();
     this.veinModal?.dispose();
+    this.workshopPanel?.dispose();
   }
 }

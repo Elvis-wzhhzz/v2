@@ -262,7 +262,7 @@ function enhanceEquippedSlots(equipPane: HTMLElement) {
   }
 }
 
-function enhanceBagTiles(root: ParentNode) {
+function enhanceBagTiles(root: ParentNode, isWild = false) {
   const st = window.state;
   const bag: EquipLike[] = Array.isArray(st?.bag) ? st.bag : [];
   const rarities = window.RARITIES || {};
@@ -341,16 +341,18 @@ function enhanceBagTiles(root: ParentNode) {
       : `data-lock="${escapeHtml(String(lockIndex))}"`;
     const lockTip = isLockedCurr ? '已上锁保护（点击解锁）' : '未锁定（点击上锁保护）';
 
+    const isNewCard = !!card.querySelector('.bi-new');
+    const statClass = isWild ? 'bi-stat is-wild-inactive-stat' : 'bi-stat';
     card.innerHTML = `
+      ${isNewCard ? '<span class="bi-new">NEW</span>' : ''}
       <div class="gear-row-icon">${GAME_SVGS[typeKey]}</div>
       <div class="gear-row-main">
         <div class="gear-row-top">
           <span class="bi-name r-${escapeHtml(it.rarity)}">${escapeHtml(fullTitle)}</span>
-          ${card.querySelector('.bi-new') ? '<span class="bi-new">NEW</span>' : ''}
         </div>
         <div class="gear-row-pills">${buildTierPillsHtml(it.rarity, rarityName, rank)}${isLockedCurr ? '<span class="gear-lock-pill">已锁</span>' : ''}</div>
         <div class="gear-row-sub">
-          <span class="bi-stat">${escapeHtml(it.statText || '')}</span>
+          <span class="${statClass}">${escapeHtml(it.statText || '')}</span>
         </div>
       </div>
       <button type="button" class="lock${isLockedCurr ? ' is-locked' : ''}" ${lockAttrs} data-hud-tip="${escapeHtml(
@@ -635,19 +637,18 @@ function initFloatingEquipInspector() {
     }
 
     const card = raw.closest<HTMLElement>(
-      '#pane-equip #bagGrid .bagitem, #pane-equip #equipSlots .slot.filled, #wildKit .baggrid .bagitem, #wildKit .wild-equip-slots .slot.filled'
+      '#pane-equip #bagGrid .bagitem, #pane-equip #equipSlots .slot.filled'
     );
     if (!card) return;
 
-    const isWild = !!card.closest('#wildKit');
     if (card.classList.contains('bagitem')) {
       const idx = Number(card.getAttribute('data-bi') ?? -1);
       const id = card.getAttribute('data-id') || idx;
-      showFloatTipForTarget(card, { source: 'bag', bagIndex: idx, itemId: id, wild: isWild }, ev.clientX, ev.clientY);
+      showFloatTipForTarget(card, { source: 'bag', bagIndex: idx, itemId: id, wild: false }, ev.clientX, ev.clientY);
     } else {
       const slotKey = card.getAttribute('data-slot') || card.id.replace('slot-', '');
       if (slotKey) {
-        showFloatTipForTarget(card, { source: 'slot', slotKey, wild: isWild }, ev.clientX, ev.clientY);
+        showFloatTipForTarget(card, { source: 'slot', slotKey, wild: false }, ev.clientX, ev.clientY);
       }
     }
   });
@@ -668,7 +669,7 @@ function initFloatingEquipInspector() {
       const next =
         rel && typeof rel.closest === 'function'
           ? rel.closest<HTMLElement>(
-              '#pane-equip #bagGrid .bagitem, #pane-equip #equipSlots .slot.filled, #wildKit .baggrid .bagitem, #wildKit .wild-equip-slots .slot.filled'
+              '#pane-equip #bagGrid .bagitem, #pane-equip #equipSlots .slot.filled'
             )
           : null;
       if (!next) hideFloatTip();
@@ -730,7 +731,7 @@ export function enhanceEquipmentUI(root: ParentNode | null) {
         metaBar.innerHTML = `${buildTierPillsHtml(it.rarity, rarityName, rank)}${slotLocked ? '<span class="gear-lock-pill">已锁</span>' : ''}`;
         if (it.statText && !slotInfo.querySelector('.slot-stat')) {
           const statDiv = document.createElement('div');
-          statDiv.className = 'slot-stat';
+          statDiv.className = 'slot-stat is-wild-inactive-stat';
           statDiv.textContent = it.statText;
           slotInfo.appendChild(statDiv);
         }
@@ -738,7 +739,10 @@ export function enhanceEquipmentUI(root: ParentNode | null) {
         nameEl.classList.add('is-empty');
       }
     });
-    enhanceBagTiles(wildKit);
+    wildKit.querySelectorAll<HTMLElement>('.gear-stat').forEach((el) => {
+      el.classList.add('is-wild-inactive-stat');
+    });
+    enhanceBagTiles(wildKit, true);
     organizeWildKitColumns(wildKit);
   }
 }

@@ -6,30 +6,30 @@
 <title>矿工传说 · 星酌迷境 V6（Seed复现 + 战略三选一 + 1000局压测）</title>
 <style>
 :root{
-  --bg:#110d09;--panel:#1c1610;--panel2:#271e15;--line:#403427;
-  --text:#f2e8da;--dim:#a99a86;--gold:#ffcf5c;--silver:#d5e1ee;
-  --good:#7ed321;--bad:#ff5c5c;--blue:#5caeff;--purple:#c074ff;--cyan:#53dfd1;
+  --bg:#091312;--panel:#10201e;--panel2:#162a27;--line:rgba(212,173,99,.26);
+  --text:#f3ebd9;--dim:#a8b8b2;--gold:#ffcf5c;--silver:#d5e1ee;
+  --good:#82eb9c;--bad:#ff6b6b;--blue:#5caeff;--purple:#c788ff;--cyan:#53dfd1;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  background:radial-gradient(1400px 700px at 50% -120px,#312316,#0d0a07 70%) fixed;
+  background:radial-gradient(1400px 700px at 50% -120px,#163630,#07100f 70%) fixed;
   color:var(--text);min-height:100vh;padding:12px;display:flex;justify-content:center;align-items:flex-start;
 }
 button{font-family:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:8px 13px;font-size:13px;transition:transform .08s,border-color .14s,background .14s,box-shadow .14s}
 button:hover:not(:disabled){border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px rgba(255,207,92,.14)}
 button:active:not(:disabled){transform:scale(.97)}
 button:disabled{opacity:.4;cursor:not-allowed}
-button.primary{background:linear-gradient(180deg,#ffe08a,#de9b2b);color:#372506;border:none;font-weight:800;box-shadow:0 3px 0 #955f0f}
-button.primary:hover:not(:disabled){filter:brightness(1.07);color:#372506}
-button.danger{background:#4d221f;border-color:#9b453f;color:#ffc4be}
+button.primary{background:linear-gradient(180deg,#f5d88f,#c99430);color:#1f1606;border:none;font-weight:800;box-shadow:0 3px 0 #7f5710}
+button.primary:hover:not(:disabled){filter:brightness(1.07);color:#1f1606}
+button.danger{background:#47201e;border-color:#9e4943;color:#ffc4be}
 
 .modal-shell{
   width:min(1440px,100%);
-  background:linear-gradient(180deg,#1d1610,#15100b);
-  border:1px solid rgba(255,207,92,.28);
+  background:linear-gradient(180deg,#112220,#0a1514);
+  border:1px solid rgba(212,173,99,.32);
   border-radius:18px;
-  box-shadow:0 24px 70px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,220,140,.08);
+  box-shadow:0 24px 70px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,232,176,.09);
   padding:12px 15px 14px;
   display:flex;flex-direction:column;gap:10px;
 }
@@ -59,7 +59,7 @@ header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:9px
 .pane{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
 
 /* 左栏：探险者圣殿 */
-.hero-pane{background:linear-gradient(160deg,#231b13,#17110c);overflow-y:auto}
+.hero-pane{background:linear-gradient(160deg,#152a26,#0c1917);overflow-y:auto;overflow-anchor:none}
 .hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
 .hero-title{font-size:15.5px;font-weight:850;color:var(--gold)}
 .hp-wrap{margin-bottom:8px}
@@ -84,7 +84,7 @@ header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:9px
 .skill-tag.env{background:rgba(92,174,255,.10);border-color:rgba(92,174,255,.35);color:#9ad0ff}
 
 /* 中栏：主交互舞台 */
-.stage-pane{position:relative;overflow-y:auto}
+.stage-pane{position:relative;overflow-y:auto;overflow-anchor:none}
 .stage-body{display:flex;flex-direction:column;gap:8px;animation:stageFade .24s ease}
 @keyframes stageFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .trans-curtain{
@@ -214,10 +214,10 @@ header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:9px
 .tabs{display:flex;gap:5px;margin-bottom:8px;flex:none}
 .tab{flex:1;text-align:center;padding:6px 3px;font-size:11.5px;font-weight:700;color:var(--dim)}
 .tab.active{border-color:var(--gold);color:var(--gold);background:#33281c}
-.side-scroll{flex:1;min-height:0;overflow-y:auto;padding-right:3px}
+.side-scroll{flex:1;min-height:0;overflow-y:auto;overflow-anchor:none;padding-right:3px}
 .log-pane{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .log-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--gold);margin-bottom:6px;flex:none}
-.adv-log{flex:1 1 0;min-height:0;height:0;overflow-y:auto;background:#120e09;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px;font-size:11.5px}
+.adv-log{flex:1 1 0;min-height:0;height:0;overflow-y:auto;overflow-anchor:none;background:#091412;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px;font-size:11.5px}
 .log-line{padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.025);border-left:3px solid var(--dim);line-height:1.45;flex:none}
 .log-line.good{border-left-color:var(--good);color:#d7f2be}
 .log-line.bad{border-left-color:var(--bad);color:#ffc5c5}
@@ -1701,10 +1701,20 @@ window.finishRun = function(victory){
   const diffMul = 1 + run.diff * 0.12;
   const pages = Math.max(8, Math.round((run.nodesCleared * 2.5 + (victory ? 35 : 0) + (run.dragonCleared ? 55 : 0)) * diffMul));
   const crystals = (run.act >= 2 ? 1 : 0) + (run.act >= 3 ? 2 : 0) + (victory ? 3 : 0) + (run.dragonCleared ? 2 : 0);
-  meta.pages += pages; saveMeta();
+  // 星酌邀约结算预览：通关第 3 幕必得 1 + ⌊难度/4⌋ 张；击杀裂隙巨龙额外 +1 张
+  const inviteGain = (victory ? (1 + Math.floor(run.diff / 4)) : 0) + (run.dragonCleared ? 1 : 0);
+  meta.pages += pages;
+  if(inviteGain > 0) meta.invites += inviteGain;
+  saveMeta();
   run.phase = 'end';
-  run.summary = {victory, pages, crystals, sec: Math.round((Date.now()-run.startedAt)/1000)};
-  pushLog(victory?`🏆 通关结算！获得星辉残页 +${pages}、智识晶粒 +${crystals}`:`💀 探索结束，带回保底星辉残页 +${pages}`, victory?'good':'bad', '结算');
+  run.summary = {victory, pages, crystals, inviteGain, sec: Math.round((Date.now()-run.startedAt)/1000)};
+  pushLog(
+    victory
+      ? `🏆 通关结算！星辉残页 +${pages}、智识晶粒 +${crystals}${inviteGain>0?`、星酌邀约 +${inviteGain}`:''}`
+      : `💀 探索结束，带回保底星辉残页 +${pages}`,
+    victory?'good':'bad',
+    '结算'
+  );
   renderAll();
 };
 
@@ -2105,9 +2115,10 @@ function renderStage(){
     sc.innerHTML = `
       <div class="stage-head"><div class="stage-title">🌌 星酌迷境 V6 · 完整平衡版</div><div class="stage-sub">Seed可复现 + 战略三选一 + 遗物共鸣 + 断点续玩</div></div>
       <div class="box">
-        · <b>修复核心逻辑与平衡</b>：首领独立定标、统一最大生命同步、战斗快照与中途逃跑精确对齐、校准前期怪物智力避免白嫖高闪避。<br>
-        · <b>更具策略的构筑抉择</b>：常规/罕见战斗采用<b>「基础银币 + 3选1 战略奖励」</b>，新增 <b>2 件契约遗物</b>、<b>3 组二件套遗物共鸣</b> 与 <b>幕间赐福</b>。<br>
-        · <b>Seed 复现与自动存盘</b>：每局独立 Seed 可复制复现，每一步自动保存在本地，刷新页面也不丢档。
+        · <b>核心平衡与视觉对齐</b>：已与主游「暗翡翠 + 古铜金」色系对齐；战斗首领独立定标、最大生命统一同步。<br>
+        · <b>战略构筑与共鸣</b>：常规/罕见战斗采用<b>「基础银币 + 3选1 战略奖励」</b>，含契约遗物、二件套共鸣与幕间赐福。<br>
+        · <b>星酌邀约返还（独立版规则）</b>：通关第 3 幕返还 <b>1 + ⌊难度/4⌋</b> 张星酌邀约；击杀裂隙巨龙额外 <b>+1</b> 张。<br>
+        · <b>Seed 复现与自动存盘</b>：每局独立 Seed 可复制复现，每一步自动保存在本地。
       </div>
       <div class="box muted">历史记录：开局 <b>${meta.runs}</b> 次 · 通关 <b>${meta.wins}</b> 次</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -2318,8 +2329,9 @@ function renderStage(){
         本局收益结算：<br>
         · 📜 <b>星辉残页 +${sm.pages}</b>（含难度 +${run.diff*12}% 加成）<br>
         · 💠 <b>智识晶粒 +${sm.crystals}</b><br>
+        · 🃏 <b>星酌邀约 +${sm.inviteGain||0}</b>（通关 1+⌊难度/4⌋ · 裂隙巨龙额外 +1）<br>
         · 🔓 ${sm.victory ? `${run.arch.icon} ${run.arch.name} 当前最高解锁难度：<b>难度 ${meta.ascUnlocked[run.arch.id]||0}</b>` : '下次再接再厉'}
-        ${run.dragonCleared ? '<br>· 🐉 <b style="color:var(--gold)">击杀裂隙巨龙！额外获得瞬光珀与至宝杂物！</b>' : ''}
+        ${run.dragonCleared ? '<br>· 🐉 <b style="color:var(--gold)">击杀裂隙巨龙！额外获得星酌邀约与至宝奖励！</b>' : ''}
       </div>
       <button class="primary" style="width:100%;padding:12px" onclick="openLobby()">返回大厅</button>
     `;
@@ -2403,7 +2415,22 @@ $('btnSound').onclick = () => {
 };
 $('btnAddInvite').onclick = () => { meta.invites += 5; saveMeta(); beep(660,0.06); toast('🃏 测试补充', '星酌邀约 +5'); renderAll(); };
 $('btnSim100').onclick = runBalanceBenchmark;
-$('btnAbandon').onclick = () => { if(confirm('确定提前结算并带着保底奖励撤离吗？')) finishRun(false); };
+let _abandonArmUntil = 0;
+$('btnAbandon').onclick = () => {
+  const btn = $('btnAbandon');
+  if (Date.now() < _abandonArmUntil) {
+    _abandonArmUntil = 0;
+    btn.textContent = '🏳️ 撤离';
+    finishRun(false);
+    return;
+  }
+  _abandonArmUntil = Date.now() + 3000;
+  btn.textContent = '确认撤离？';
+  toast('再次点击撤离确认', '将按当前进度带回保底星辉残页并结束本局', '#ffcf5c');
+  setTimeout(() => {
+    if (Date.now() >= _abandonArmUntil) btn.textContent = '🏳️ 撤离';
+  }, 3100);
+};
 
 window.resumeSavedRun = function(){
   const saved = loadSavedRun();

@@ -33,7 +33,12 @@ import wildXmasVillageUrl from '../assets/images/wild_xmas_village_1798428619320
 import wildGiftWorkshopUrl from '../assets/images/wild_gift_workshop_1798512997939.jpg';
 import wildTowerUrl from '../assets/images/diorama_wild_tower_1798086384197.jpg';
 import wildDragonVaultUrl from '../assets/images/wild_dragon_vault_1798512996873.jpg';
-import wildExpeditionUrl from '../assets/images/wasteland_wild_expedition_1798007359658.jpg';
+import wildSkyBridgeUrl from '../assets/images/wild_sky_bridge_1798604514769.jpg';
+import wildNemoMaelstromUrl from '../assets/images/wild_nemo_maelstrom_1798604514905.jpg';
+import wildAncientRuinsUrl from '../assets/images/wild_ancient_ruins_1798604514763.jpg';
+import wildWindSlopeUrl from '../assets/images/wild_wind_slope_1798604516143.jpg';
+import wildQuicksandGorgeUrl from '../assets/images/wild_quicksand_gorge_1798604515312.jpg';
+import wildSulfurRiftUrl from '../assets/images/wild_sulfur_rift_1798604516391.jpg';
 
 export type WorldLandmarkId =
   | 'tap'
@@ -349,17 +354,16 @@ const WILD_MAP_SCENES: Record<string, SceneRecipe> = {
     cropScale: 1
   },
   nemo: {
-    url: wildStormUrl,
-    skyTop: 'rgba(10, 26, 48, 0.36)',
-    skyBottom: 'rgba(24, 72, 102, 0.28)',
+    url: wildNemoMaelstromUrl,
+    skyTop: 'rgba(8, 22, 42, 0.24)',
+    skyBottom: 'rgba(18, 56, 82, 0.16)',
     tint: '#0d2e47',
-    tintAlpha: 0.2,
+    tintAlpha: 0.08,
     kind: 'rain',
     fx: 'vortex',
-    cropX: 0.05,
-    cropY: 0.04,
-    cropScale: 1.12,
-    flipX: true
+    cropX: 0,
+    cropY: 0,
+    cropScale: 1
   },
   deep: {
     url: wildSeaDeepUrl,
@@ -400,17 +404,16 @@ const WILD_MAP_SCENES: Record<string, SceneRecipe> = {
     cropScale: 1
   },
   ruins: {
-    url: wildExpeditionUrl,
-    skyTop: 'rgba(28, 34, 22, 0.34)',
-    skyBottom: 'rgba(72, 64, 42, 0.26)',
-    tint: '#292e1e',
-    tintAlpha: 0.18,
+    url: wildAncientRuinsUrl,
+    skyTop: 'rgba(16, 28, 18, 0.18)',
+    skyBottom: 'rgba(42, 54, 32, 0.12)',
+    tint: '#1f2e1c',
+    tintAlpha: 0.06,
     kind: 'dust',
     fx: 'ruinMotes',
-    cropX: -0.05,
-    cropY: 0.03,
-    cropScale: 1.1,
-    flipX: true
+    cropX: 0,
+    cropY: 0,
+    cropScale: 1
   },
   root: {
     url: wildForestDarkUrl,
@@ -427,13 +430,13 @@ const WILD_MAP_SCENES: Record<string, SceneRecipe> = {
 
   // === Storm Series ===
   wind_slope: {
-    url: wildExpeditionUrl,
-    skyTop: 'rgba(30, 56, 78, 0.22)',
-    skyBottom: 'rgba(126, 178, 204, 0.16)',
-    tint: '#1e3b52',
-    tintAlpha: 0.1,
+    url: wildWindSlopeUrl,
+    skyTop: 'rgba(22, 54, 82, 0.12)',
+    skyBottom: 'rgba(148, 198, 222, 0.10)',
+    tint: '#244b66',
+    tintAlpha: 0.04,
     kind: 'dust',
-    fx: 'aurora',
+    fx: 'sunbeams',
     cropX: 0,
     cropY: 0,
     cropScale: 1
@@ -451,17 +454,16 @@ const WILD_MAP_SCENES: Record<string, SceneRecipe> = {
     cropScale: 1
   },
   sky_bridge: {
-    url: wildGlacierChasmUrl,
-    skyTop: 'rgba(16, 26, 48, 0.4)',
-    skyBottom: 'rgba(72, 114, 152, 0.24)',
+    url: wildSkyBridgeUrl,
+    skyTop: 'rgba(10, 20, 38, 0.2)',
+    skyBottom: 'rgba(42, 74, 110, 0.14)',
     tint: '#13243b',
-    tintAlpha: 0.22,
+    tintAlpha: 0.06,
     kind: 'rain',
-    fx: 'vortex',
-    cropX: -0.06,
-    cropY: -0.05,
-    cropScale: 1.15,
-    flipX: true
+    fx: 'lightning',
+    cropX: 0,
+    cropY: 0,
+    cropScale: 1
   },
   thunder_prison: {
     url: wildThunderPrisonUrl,
@@ -502,17 +504,16 @@ const WILD_MAP_SCENES: Record<string, SceneRecipe> = {
     cropScale: 1
   },
   quicksand_gorge: {
-    url: wildDesertUrl,
-    skyTop: 'rgba(64, 34, 12, 0.34)',
-    skyBottom: 'rgba(164, 86, 32, 0.26)',
+    url: wildQuicksandGorgeUrl,
+    skyTop: 'rgba(54, 28, 10, 0.16)',
+    skyBottom: 'rgba(164, 92, 34, 0.12)',
     tint: '#4d260b',
-    tintAlpha: 0.22,
+    tintAlpha: 0.06,
     kind: 'embers',
     fx: 'sandstorm',
-    cropX: 0.07,
-    cropY: 0.05,
-    cropScale: 1.16,
-    flipX: true
+    cropX: 0,
+    cropY: 0,
+    cropScale: 1
   },
   scorching_wastes: {
     url: wildMirageGobiUrl,
@@ -543,17 +544,16 @@ const WILD_MAP_SCENES: Record<string, SceneRecipe> = {
     flipX: true
   },
   sulfur_rift: {
-    url: wildCalderaMagmaUrl,
-    skyTop: 'rgba(54, 46, 14, 0.3)',
-    skyBottom: 'rgba(154, 114, 26, 0.22)',
-    tint: '#3d2f0e',
-    tintAlpha: 0.18,
+    url: wildSulfurRiftUrl,
+    skyTop: 'rgba(42, 38, 12, 0.16)',
+    skyBottom: 'rgba(148, 124, 26, 0.12)',
+    tint: '#3d330e',
+    tintAlpha: 0.06,
     kind: 'embers',
     fx: 'fog',
-    cropX: 0.06,
-    cropY: -0.04,
-    cropScale: 1.12,
-    flipX: true
+    cropX: 0,
+    cropY: 0,
+    cropScale: 1
   },
   magma_bridge: {
     url: wildCalderaMagmaUrl,
@@ -849,7 +849,12 @@ export class WorldRenderer {
       wildGiftWorkshopUrl,
       wildTowerUrl,
       wildDragonVaultUrl,
-      wildExpeditionUrl
+      wildSkyBridgeUrl,
+      wildNemoMaelstromUrl,
+      wildAncientRuinsUrl,
+      wildWindSlopeUrl,
+      wildQuicksandGorgeUrl,
+      wildSulfurRiftUrl
     ].forEach((u) => this.loadImage(u));
   }
 
@@ -869,13 +874,20 @@ export class WorldRenderer {
     }
   }
 
+  private skyGradCache: CanvasGradient | null = null;
+  private vigGradCache: CanvasGradient | null = null;
+  private gradCacheKey = '';
+  private lastDrawMs = 0;
+
   private resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isCoarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, isCoarse ? 1 : 1.25);
     this.viewW = Math.max(320, window.innerWidth);
     this.viewH = Math.max(240, window.innerHeight);
     this.canvas.width = Math.round(this.viewW * dpr);
     this.canvas.height = Math.round(this.viewH * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.gradCacheKey = '';
   }
 
   public zoomIn() {}
@@ -1172,7 +1184,18 @@ export class WorldRenderer {
   }
 
   private tick(now: number) {
-    const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000));
+    if (document.hidden) {
+      this.lastTime = now;
+      return;
+    }
+    const isAnimating = this.fadeAlpha < 1 || this.bursts.length > 0;
+    const minFrameMs = isAnimating ? 15 : 31; // 60fps during burst/fade, smooth 32fps ambient idle
+    if (this.lastDrawMs > 0 && now - this.lastDrawMs < minFrameMs) {
+      return;
+    }
+    this.lastDrawMs = now;
+
+    const dt = Math.min(0.06, Math.max(0.001, (now - this.lastTime) / 1000));
     this.lastTime = now;
     this.elapsed += dt;
 
@@ -1197,12 +1220,31 @@ export class WorldRenderer {
       this.drawImageFramed(this.currentImg, this.activeRecipe, this.fadeAlpha);
     }
 
+    const cacheKey = `${this.viewW}x${this.viewH}|${this.activeRecipe.skyTop}|${this.activeRecipe.skyBottom}`;
+    if (this.gradCacheKey !== cacheKey || !this.skyGradCache || !this.vigGradCache) {
+      this.gradCacheKey = cacheKey;
+      const sg = ctx.createLinearGradient(0, 0, 0, this.viewH);
+      sg.addColorStop(0, this.activeRecipe.skyTop);
+      sg.addColorStop(0.55, 'rgba(0,0,0,0)');
+      sg.addColorStop(1, this.activeRecipe.skyBottom);
+      this.skyGradCache = sg;
+
+      const vg = ctx.createRadialGradient(
+        this.viewW * 0.5,
+        this.viewH * 0.48,
+        Math.min(this.viewW, this.viewH) * 0.28,
+        this.viewW * 0.5,
+        this.viewH * 0.5,
+        Math.max(this.viewW, this.viewH) * 0.72
+      );
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(0.7, 'rgba(4,9,8,0.16)');
+      vg.addColorStop(1, 'rgba(3,7,6,0.48)');
+      this.vigGradCache = vg;
+    }
+
     // 2. Vertical Sky / Horizon Gradient + Color Grading
-    const skyGrad = ctx.createLinearGradient(0, 0, 0, this.viewH);
-    skyGrad.addColorStop(0, this.activeRecipe.skyTop);
-    skyGrad.addColorStop(0.55, 'rgba(0,0,0,0)');
-    skyGrad.addColorStop(1, this.activeRecipe.skyBottom);
-    ctx.fillStyle = skyGrad;
+    ctx.fillStyle = this.skyGradCache;
     ctx.fillRect(0, 0, this.viewW, this.viewH);
 
     if (this.activeRecipe.tintAlpha > 0) {
@@ -1216,18 +1258,7 @@ export class WorldRenderer {
     this.renderProceduralAtmosphere(this.activeRecipe.fx);
 
     // Subtle cinematic edge vignette so HUD remains crisp against busy scenery
-    const vig = ctx.createRadialGradient(
-      this.viewW * 0.5,
-      this.viewH * 0.48,
-      Math.min(this.viewW, this.viewH) * 0.28,
-      this.viewW * 0.5,
-      this.viewH * 0.5,
-      Math.max(this.viewW, this.viewH) * 0.72
-    );
-    vig.addColorStop(0, 'rgba(0,0,0,0)');
-    vig.addColorStop(0.7, 'rgba(4,9,8,0.16)');
-    vig.addColorStop(1, 'rgba(3,7,6,0.48)');
-    ctx.fillStyle = vig;
+    ctx.fillStyle = this.vigGradCache;
     ctx.fillRect(0, 0, this.viewW, this.viewH);
 
     // 4. Living Atmospheric Particles (embers / snow / spores / stars)

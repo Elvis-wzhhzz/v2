@@ -2,7 +2,7 @@
 'use strict';
 /* ================= 基础工具 ================= */
 var SAVE_KEY='minerLegendSave_v3';
-var GAME_VER='17.3'; // 页面/云端游戏版本标识。V17.3 数值再平衡、彩石汇与重塔重置。
+var GAME_VER='20'; // 页面/云端游戏版本标识。V20 宝石工坊、常驻矿野全解锁与界面精修。
 // V16.5：存档 schema 保持 V21；冲突只按累计在线时长整档择优，禁止字段级合并。
 // SAVE_V 单独管理存档结构兼容性；升级游戏版本时不要随意递增。
 var SAVE_V=21;         // V21：矿野叠加消耗品、携带优先级与奇点商品；兼容读取 V18-V20
@@ -675,7 +675,7 @@ var SING_ITEMS={
   clone  :{name:'克隆药水',icon:'🧪',cost:2  ,kind:'use',desc:'复制当前最高等级矿工；Lv.90及以下消耗1瓶，Lv.91–100消耗2瓶，Lv.101–110消耗3瓶，之后每+10级额外+1瓶（Lv.111–120消耗4瓶，Lv.121–130消耗5瓶，以此类推）'},
   double :{name:'倍倍加'  ,icon:'✌️',cost:1  ,kind:'use',desc:'将当前拥有的金币翻倍'},
   gravity:{name:'地心引力',icon:'🌍',cost:3  ,kind:'use',desc:'使用后立即进入下一层矿'},
-  inspire:{name:'灵光乍现',icon:'💡',cost:1  ,kind:'use',desc:'使用后有 0.1% 概率直接参透一项未获得的内在精神；另有独立 1% 概率获得 1 个瞬光珀'},
+  inspire:{name:'灵光乍现',icon:'💡',cost:1  ,kind:'use',desc:'使用后有 0.1% 概率直接参透一项未获得的内在精神；独立 1% 概率获得 1 个瞬光珀；另可尝试扩充宝石工坊制作槽（2→3:50%、3→4:25%、4→5:12.5%、5→6:6.25%）'},
   judas  :{name:'犹大密室',icon:'🚪',cost:13 ,kind:'perm',desc:'开启第 13 层矿 · 购买后不再刷新'},
   mars   :{name:'火星四溅',icon:'☄️',cost:1  ,kind:'use',desc:'使用后全局产出倍率 +10，持续 30 分钟'},
   supreme:{name:'至高无上',icon:'👑',cost:9  ,kind:'use',desc:'使用后立即获得一件随机无上品质装备'},
@@ -934,19 +934,107 @@ function needleStatText(item,value){var T=EQUIP_TYPES[item.type],dec=item.type==
 function needleShowFirst(){
   if(!singMode()){toast('奇点商店尚未解锁','#a89a86','声望达到上限后即可使用针线包');return;}
   var all=needleGearEntries();
-  /* 首次选择列表只展示至少存在一个合法配对对象的装备；孤立装备、前缀/部位不匹配及已上锁装备均不展示。 */
   var entries=all.filter(function(e){return all.some(function(other){return needleCompatible(e,other);});});
   if(!entries.length){toast('没有可合成的无上装备','#a89a86','需要至少两件未上锁、同前缀且同装备位置的无上装备');return;}
-  var rows=entries.map(function(e){return '<button type="button" class="btn-sec" style="width:100%;text-align:left;margin:4px 0" onclick="needleForgePick(\''+e.ref+'\')"><b>'+esc(e.item.name)+'</b> · '+needleRank(e.item)+' 阶 · '+esc(e.item.statText||'')+' <small style="color:var(--dim)">（'+e.where+'）</small></button>';}).join('');
-  showModal({title:'🧵 针线包 · 选择第一件装备',wide:true,body:'<div style="font-size:12px;color:var(--dim);margin-bottom:8px">以下仅显示当前至少有一件可与之合成的装备。两件装备必须同为无上、同前缀、同装备位置，且均未上锁。</div>'+rows,confirmText:'关闭',cancelText:'取消'});
+  var selRef=null;
+  var m=$('modalBox');
+  var h='<h3>🧵 针线包 · 选择第一件装备</h3><div class="m-body">';
+  h+='<div>仅展示至少存在 1 件可配对对象的 <b>未上锁无上</b> 装备（同前缀 · 同部位）：</div>';
+  h+='<div class="smelt-grid sing-picker-grid">';
+  entries.forEach(function(e){
+    var rk=needleRank(e.item);
+    h+='<div class="bagitem bd-unique" data-nref="'+esc(e.ref)+'">'+
+       '<span class="bi-name r-unique">'+esc(e.item.name)+(rk>1?' · '+rk+'阶':'')+'</span>'+
+       '<span class="bi-stat">'+esc(e.item.statText||'')+'</span>'+
+       '<span class="bi-set">无上 · '+esc(e.where)+'</span></div>';
+  });
+  h+='</div><div class="smelt-tip" id="needleTip1" style="display:none"></div></div>';
+  h+='<div class="m-actions"><button id="mCancel">取消</button><button id="mOk" disabled>请先选择 1 件装备</button></div>'+
+     '<button class="m-close" id="mClose" title="关闭">✕</button>';
+  m.classList.add('has-sing-picker');
+  m.innerHTML=h;
+  $('overlay').classList.add('show');
+  $('overlay').onclick=function(e){if(e.target===$('overlay'))$('overlay').classList.remove('show');};
+  $('mCancel').onclick=function(){$('overlay').classList.remove('show');};
+  $('mClose').onclick=function(){$('overlay').classList.remove('show');};
+  function syncNeedle1(){
+    var ok=!!selRef;
+    m.querySelectorAll('[data-nref]').forEach(function(card){
+      card.classList.toggle('sel',card.dataset.nref===selRef);
+    });
+    var btn=$('mOk');
+    if(btn){btn.disabled=!ok;btn.classList.toggle('primary',ok);btn.textContent=ok?'下一步：选择第二件':'请先选择 1 件装备';}
+    var tip=$('needleTip1'),pick=ok?entries.find(function(x){return x.ref===selRef;}):null;
+    if(tip){
+      if(pick){tip.style.display='';tip.innerHTML='已选：<b>'+esc(pick.item.name)+'</b>（'+needleRank(pick.item)+'阶 · '+esc(pick.where)+'）';}
+      else{tip.style.display='none';tip.innerHTML='';}
+    }
+  }
+  m.querySelector('.smelt-grid').addEventListener('pointerdown',function(ev){
+    if(ev.button!==undefined&&ev.button!==0)return;
+    var el=ev.target.closest?ev.target.closest('[data-nref]'):null;
+    if(!el)return;
+    var ref=el.dataset.nref;
+    selRef=(selRef===ref?null:ref);
+    syncNeedle1();
+  });
+  $('mOk').onclick=function(){
+    if(!selRef)return;
+    needleForgeFirstRef=selRef;
+    needleShowSecond();
+  };
 }
 function needleForgePick(ref){needleForgeFirstRef=ref;needleShowSecond();}
 function needleShowSecond(){
   var first=needleFindGear(needleForgeFirstRef);if(!first){needleForgeFirstRef=null;toast('第一件装备已不存在，请重新选择','#ff5c5c');return;}
   var entries=needleGearEntries().filter(function(e){return needleCompatible(first,e);});
   if(!entries.length){toast('没有符合条件的第二件装备','#a89a86','需要同前缀、同装备位置的无上装备');needleForgeFirstRef=null;return;}
-  var rows=entries.map(function(e){return '<button type="button" class="btn-sec" style="width:100%;text-align:left;margin:4px 0" onclick="needleForgeConfirm(\''+e.ref+'\')"><b>'+esc(e.item.name)+'</b> · '+needleRank(e.item)+' 阶 · '+esc(e.item.statText||'')+' <small style="color:var(--dim)">（'+e.where+'）</small></button>';}).join('');
-  showModal({title:'🧵 针线包 · 选择第二件装备',wide:true,body:'<div style="font-size:12px;color:var(--dim);margin-bottom:8px">已选：<b>'+esc(first.item.name)+'</b> · '+needleRank(first.item)+' 阶。以下仅显示可与其合成的装备。</div>'+rows,confirmText:'关闭',cancelText:'返回',onCancel:function(){needleShowFirst();}});
+  var selRef=null;
+  var m=$('modalBox');
+  var h='<h3>🧵 针线包 · 选择第二件装备</h3><div class="m-body">';
+  h+='<div>已选：<b>'+esc(first.item.name)+'</b> · '+needleRank(first.item)+'阶。请选择与其同前缀、同部位的未上锁无上装备：</div>';
+  h+='<div class="smelt-grid sing-picker-grid">';
+  entries.forEach(function(e){
+    var rk=needleRank(e.item);
+    h+='<div class="bagitem bd-unique" data-nref="'+esc(e.ref)+'">'+
+       '<span class="bi-name r-unique">'+esc(e.item.name)+(rk>1?' · '+rk+'阶':'')+'</span>'+
+       '<span class="bi-stat">'+esc(e.item.statText||'')+'</span>'+
+       '<span class="bi-set">无上 · '+esc(e.where)+'</span></div>';
+  });
+  h+='</div><div class="smelt-tip" id="needleTip2" style="display:none"></div></div>';
+  h+='<div class="m-actions"><button id="mCancel">返回</button><button id="mOk" disabled>请先选择 1 件装备</button></div>'+
+     '<button class="m-close" id="mClose" title="关闭">✕</button>';
+  m.classList.add('has-sing-picker');
+  m.innerHTML=h;
+  $('overlay').classList.add('show');
+  $('overlay').onclick=function(e){if(e.target===$('overlay'))$('overlay').classList.remove('show');};
+  $('mCancel').onclick=function(){needleShowFirst();};
+  $('mClose').onclick=function(){$('overlay').classList.remove('show');};
+  function syncNeedle2(){
+    var ok=!!selRef;
+    m.querySelectorAll('[data-nref]').forEach(function(card){
+      card.classList.toggle('sel',card.dataset.nref===selRef);
+    });
+    var btn=$('mOk');
+    if(btn){btn.disabled=!ok;btn.classList.toggle('primary',ok);btn.textContent=ok?'确认合成预览':'请先选择 1 件装备';}
+    var tip=$('needleTip2'),pick=ok?entries.find(function(x){return x.ref===selRef;}):null;
+    if(tip){
+      if(pick){tip.style.display='';tip.innerHTML='将与 <b>'+esc(pick.item.name)+'</b>（'+needleRank(pick.item)+'阶）合成 · 需 <b>'+needlePackCost(first,pick)+'</b> 个针线包';}
+      else{tip.style.display='none';tip.innerHTML='';}
+    }
+  }
+  m.querySelector('.smelt-grid').addEventListener('pointerdown',function(ev){
+    if(ev.button!==undefined&&ev.button!==0)return;
+    var el=ev.target.closest?ev.target.closest('[data-nref]'):null;
+    if(!el)return;
+    var ref=el.dataset.nref;
+    selRef=(selRef===ref?null:ref);
+    syncNeedle2();
+  });
+  $('mOk').onclick=function(){
+    if(!selRef)return;
+    needleForgeConfirm(selRef);
+  };
 }
 function needleForgeConfirm(secondRef){
   var a=needleFindGear(needleForgeFirstRef),b=needleFindGear(secondRef);
@@ -1028,8 +1116,10 @@ function singUse(key){
       toast('💡✨ 灵光乍现！直接参透 '+d.icon+' '+d.name,'#ffd54f',d.text+'永久生效'+(hasUltimate()?' —— <b>極</b>！你已集齐全部六种精神':''),true);
       renderSpiritBoard();markSpiritFull();onKiReached();
     }
+    var gwExpanded=false;
+    if(typeof window.__gemWorkshopTryExpandSlot==='function'){try{var _gwRes=window.__gemWorkshopTryExpandSlot();gwExpanded=!!(_gwRes&&_gwRes.expanded);}catch(_e){}}
     if(amberWon){state.momentAmber=Math.max(0,Math.floor(Number(state.momentAmber)||0))+1;toast('💠 灵光乍现：获得 1 个瞬光珀','#e5c16c','该 1% 概率与内在精神参透判定独立计算');}
-    if(!spiritWon&&!amberWon)toast('💡 灵光乍现……这次没有触发额外收获','#a89a86',missing.length?'参透精神概率 0.1%，瞬光珀概率 1%，两者独立判定':'六种内在精神已齐，仍保留独立 1% 瞬光珀机会');
+    if(!spiritWon&&!amberWon&&!gwExpanded)toast('💡 灵光乍现……这次没有触发额外收获','#a89a86',missing.length?'精神参透 0.1%、瞬光珀 1%、工坊扩容按当前槽位独立判定':'精神已齐，仍保留独立瞬光珀与工坊扩容判定');
     milestoneSave();
   }else if(key==='mars'){
     if(state.sing.marsUntil>gameNow()){toast('☄️ 火星四溅生效中，无法再次使用','#ff5c5c','剩余 '+fmtDur((state.sing.marsUntil-gameNow())/1000));return;}
@@ -1154,80 +1244,87 @@ function singSortedBagIndices(){
   });
 }
 function showBagTransformModal(mode){
-  var isMorph=(mode==='slotMorph'),usable=0;
-  for(var i=0;i<state.bag.length;i++)if(!state.bag[i].locked)usable++;
-  if(usable<1){
+  var isMorph=(mode==='slotMorph'),idxs=singSortedBagIndices().filter(function(i){return state.bag[i]&&!state.bag[i].locked;});
+  if(idxs.length<1){
     toast((isMorph?'🧬':'🪄')+' 背包内没有未上锁的装备','#a89a86','请先解锁一件要变换的装备 · 物品未消耗');
     return;
   }
-  var selIdx=-1;
-  function renderModal(){
-    var m=$('modalBox'),idxs=singSortedBagIndices();
-    var h='<h3>'+(isMorph?'🧬 饰位易形':'🪄 归源重塑')+'</h3><div class="m-body">';
-    h+='<div>'+(isMorph?'选择 <b>1 件未上锁</b>装备，随机变为<b>同稀有度、同前缀词条</b>下另一个部位的装备：':'选择 <b>1 件未上锁</b>装备，随机变为<b>同稀有度、同部位</b>且<b>与原前缀不同</b>的装备：')+'</div>';
-    h+='<div class="smelt-grid">';
-    idxs.forEach(function(i){
-      var it=state.bag[i],sel=(selIdx===i),rk=Math.max(1,Math.floor(Number(it.rank)||1));
-      h+='<div class="bagitem bd-'+it.rarity+(sel?' sel':'')+(it.locked?' locked':'')+'" data-si="'+i+'">'+
-         (it.locked?'<span class="bi-lock" title="已上锁，不可选择">🔒</span>':'')+
-         '<span class="bi-name r-'+it.rarity+'">'+esc(it.name)+(rk>1?' · '+rk+'阶':'')+'</span>'+
-         '<span class="bi-stat">'+esc(it.statText)+'</span>'+
-         '<span class="bi-set">'+(it.locked?'已上锁':(RARITIES[it.rarity].name+' · '+EQUIP_TYPES[it.type].name))+'</span></div>';
-    });
-    h+='</div>';
-    if(selIdx>=0&&state.bag[selIdx]){
-      var sit=state.bag[selIdx];
-      h+='<div class="smelt-tip">已选：<b>'+esc(sit.name)+'</b>（'+RARITIES[sit.rarity].name+' · '+EQUIP_TYPES[sit.type].name+'）</div>';
-    }
-    h+='</div>';
+  var selIdx=-1,m=$('modalBox');
+  var h='<h3>'+(isMorph?'🧬 饰位易形':'🪄 归源重塑')+'</h3><div class="m-body">';
+  h+='<div>'+(isMorph?'选择 <b>1 件未上锁</b>装备，随机变为<b>同稀有度、同前缀词条</b>下另一个部位的装备（已上锁装备已自动隐藏）：':'选择 <b>1 件未上锁</b>装备，随机变为<b>同稀有度、同部位</b>且<b>与原前缀不同</b>的装备（已上锁装备已自动隐藏）：')+'</div>';
+  h+='<div class="smelt-grid sing-picker-grid">';
+  idxs.forEach(function(i){
+    var it=state.bag[i],rk=Math.max(1,Math.floor(Number(it.rank)||1));
+    h+='<div class="bagitem bd-'+it.rarity+'" data-si="'+i+'">'+
+       '<span class="bi-name r-'+it.rarity+'">'+esc(it.name)+(rk>1?' · '+rk+'阶':'')+'</span>'+
+       '<span class="bi-stat">'+esc(it.statText)+'</span>'+
+       '<span class="bi-set">'+RARITIES[it.rarity].name+' · '+EQUIP_TYPES[it.type].name+'</span></div>';
+  });
+  h+='</div><div class="smelt-tip" id="tfTip" style="display:none"></div></div>';
+  h+='<div class="m-actions"><button id="mCancel">取消</button>'+
+     '<button id="mOk" disabled>请先选择 1 件装备</button></div>'+
+     '<button class="m-close" id="mClose" title="关闭">✕</button>';
+  m.classList.add('has-sing-picker');
+  m.innerHTML=h;
+  $('overlay').classList.add('show');
+  $('overlay').onclick=function(e){if(e.target===$('overlay'))$('overlay').classList.remove('show');};
+  $('mCancel').onclick=function(){$('overlay').classList.remove('show');};
+  $('mClose').onclick=function(){$('overlay').classList.remove('show');};
+  function syncTfUi(){
     var ok=(selIdx>=0&&state.bag[selIdx]&&!state.bag[selIdx].locked);
-    h+='<div class="m-actions"><button id="mCancel">取消</button>'+
-       '<button class="'+(ok?'primary':'')+'" id="mOk"'+(ok?'':' disabled')+'>'+(ok?(isMorph?'🧬 确认易形':'🪄 确认重塑'):'请先选择 1 件装备')+'</button></div>'+
-       '<button class="m-close" id="mClose" title="关闭">✕</button>';
-    m.innerHTML=h;
-    $('overlay').classList.add('show');
-    $('overlay').onclick=function(e){if(e.target===$('overlay'))$('overlay').classList.remove('show');};
-    $('mCancel').onclick=function(){$('overlay').classList.remove('show');};
-    $('mClose').onclick=function(){$('overlay').classList.remove('show');};
-    m.querySelector('.smelt-grid').addEventListener('pointerdown',function(ev){
-      if(ev.button!==undefined&&ev.button!==0)return;
-      var el=ev.target.closest?ev.target.closest('[data-si]'):null;
-      if(!el)return;
-      var i=+el.dataset.si,it2=state.bag[i];
-      if(!it2||it2.locked)return;
-      selIdx=(selIdx===i?-1:i);
-      renderModal();
+    m.querySelectorAll('[data-si]').forEach(function(card){
+      card.classList.toggle('sel',+card.dataset.si===selIdx);
     });
-    $('mOk').onclick=function(){
-      if(!ok)return;
-      var invKey=isMorph?'slotMorph':'originReforge';
-      if((state.sing.inv[invKey]||0)<=0){toast('物品数量不足','#ff5c5c');$('overlay').classList.remove('show');return;}
-      var oldIt=state.bag[selIdx];
-      if(!oldIt||oldIt.locked){renderModal();return;}
-      var oldWord=itemWord(oldIt),oldSet=oldIt.set||marketSetFromPrefix(oldWord),newIt;
-      if(isMorph){
-        var otherTypes=Object.keys(EQUIP_TYPES).filter(function(k){return k!==oldIt.type;});
-        newIt=singRebuildEquip(oldIt,pick(otherTypes),oldSet,oldWord);
-      }else{
-        var otherPrefixes=[];
-        Object.keys(PREFIX_SETS).forEach(function(sk){
-          (PREFIX_SETS[sk].words||[]).forEach(function(w){if(w!==oldWord)otherPrefixes.push({set:sk,word:w});});
-        });
-        var ch=pick(otherPrefixes);
-        newIt=singRebuildEquip(oldIt,oldIt.type,ch.set,ch.word);
-      }
-      if(selBagId===oldIt.id)selBagId=null;
-      state.bag[selIdx]=newIt;
-      state.sing.inv[invKey]--;
-      markNew(newIt);
-      $('overlay').classList.remove('show');
-      equipDirty=true;derived=calcDerived();renderEquip(true);renderShop();saveGame(false);
-      dropSound(newIt.rarity);
-      toast((isMorph?'🧬 饰位易形成功：':'🪄 归源重塑成功：')+esc(newIt.name),RARITIES[newIt.rarity].color,
-        '<span class="r-'+newIt.rarity+'">'+RARITIES[newIt.rarity].name+'</span> · '+esc(newIt.statText),true);
-    };
+    var tip=$('tfTip');
+    if(tip){
+      if(ok){var sit=state.bag[selIdx];tip.style.display='';tip.innerHTML='已选：<b>'+esc(sit.name)+'</b>（'+RARITIES[sit.rarity].name+' · '+EQUIP_TYPES[sit.type].name+'）';}
+      else{tip.style.display='none';tip.innerHTML='';}
+    }
+    var btn=$('mOk');
+    if(btn){
+      btn.disabled=!ok;
+      btn.classList.toggle('primary',ok);
+      btn.textContent=ok?(isMorph?'🧬 确认易形':'🪄 确认重塑'):'请先选择 1 件装备';
+    }
   }
-  renderModal();
+  m.querySelector('.smelt-grid').addEventListener('pointerdown',function(ev){
+    if(ev.button!==undefined&&ev.button!==0)return;
+    var el=ev.target.closest?ev.target.closest('[data-si]'):null;
+    if(!el)return;
+    var i=+el.dataset.si,it2=state.bag[i];
+    if(!it2||it2.locked)return;
+    selIdx=(selIdx===i?-1:i);
+    syncTfUi();
+  });
+  $('mOk').onclick=function(){
+    var ok=(selIdx>=0&&state.bag[selIdx]&&!state.bag[selIdx].locked);
+    if(!ok)return;
+    var invKey=isMorph?'slotMorph':'originReforge';
+    if((state.sing.inv[invKey]||0)<=0){toast('物品数量不足','#ff5c5c');$('overlay').classList.remove('show');return;}
+    var oldIt=state.bag[selIdx];
+    if(!oldIt||oldIt.locked){showBagTransformModal(mode);return;}
+    var oldWord=itemWord(oldIt),oldSet=oldIt.set||marketSetFromPrefix(oldWord),newIt;
+    if(isMorph){
+      var otherTypes=Object.keys(EQUIP_TYPES).filter(function(k){return k!==oldIt.type;});
+      newIt=singRebuildEquip(oldIt,pick(otherTypes),oldSet,oldWord);
+    }else{
+      var otherPrefixes=[];
+      Object.keys(PREFIX_SETS).forEach(function(sk){
+        (PREFIX_SETS[sk].words||[]).forEach(function(w){if(w!==oldWord)otherPrefixes.push({set:sk,word:w});});
+      });
+      var ch=pick(otherPrefixes);
+      newIt=singRebuildEquip(oldIt,oldIt.type,ch.set,ch.word);
+    }
+    if(selBagId===oldIt.id)selBagId=null;
+    state.bag[selIdx]=newIt;
+    state.sing.inv[invKey]--;
+    markNew(newIt);
+    $('overlay').classList.remove('show');
+    equipDirty=true;derived=calcDerived();renderEquip(true);renderShop();saveGame(false);
+    dropSound(newIt.rarity);
+    toast((isMorph?'🧬 饰位易形成功：':'🪄 归源重塑成功：')+esc(newIt.name),RARITIES[newIt.rarity].color,
+      '<span class="r-'+newIt.rarity+'">'+RARITIES[newIt.rarity].name+'</span> · '+esc(newIt.statText),true);
+  };
 }
 function showThreeCobblersModal(){
   var counts={};
@@ -1241,77 +1338,194 @@ function showThreeCobblersModal(){
     toast('👞 无法使用三个皮匠','#a89a86','背包内需要至少 3 件同稀有度、未上锁且非无上的装备 · 物品未消耗');
     return;
   }
-  var sel=[];
-  function renderModal(){
-    var m=$('modalBox'),idxs=singSortedBagIndices();
+  var sel=[],m=$('modalBox'),idxs=singSortedBagIndices().filter(function(i){var it=state.bag[i];return it&&!it.locked&&it.rarity!=='unique';});
+  var h='<h3>👞 三个皮匠</h3><div class="m-body">';
+  h+='<div>选择 <b>3 件同稀有度</b>的非无上装备，融合为 1 件<b>高一稀有度</b>随机装备（已上锁与无上装备已自动隐藏）：</div>';
+  h+='<div class="smelt-grid sing-picker-grid">';
+  idxs.forEach(function(i){
+    var it=state.bag[i],rk2=Math.max(1,Math.floor(Number(it.rank)||1));
+    h+='<div class="bagitem bd-'+it.rarity+'" data-si="'+i+'">'+
+       '<span class="bi-name r-'+it.rarity+'">'+esc(it.name)+(rk2>1?' · '+rk2+'阶':'')+'</span>'+
+       '<span class="bi-stat">'+esc(it.statText)+'</span>'+
+       '<span class="bi-set">'+RARITIES[it.rarity].name+'</span></div>';
+  });
+  h+='</div><div class="smelt-tip" id="tcTip" style="display:none"></div></div>';
+  h+='<div class="m-actions"><button id="mCancel">取消</button>'+
+     '<button id="mOk" disabled>选择 3 件同稀有度 (0/3)</button></div>'+
+     '<button class="m-close" id="mClose" title="关闭">✕</button>';
+  m.classList.add('has-sing-picker');
+  m.innerHTML=h;
+  $('overlay').classList.add('show');
+  $('overlay').onclick=function(e){if(e.target===$('overlay'))$('overlay').classList.remove('show');};
+  $('mCancel').onclick=function(){$('overlay').classList.remove('show');};
+  $('mClose').onclick=function(){$('overlay').classList.remove('show');};
+  function syncTcUi(){
     var first=sel.length&&state.bag[sel[0]]?state.bag[sel[0]].rarity:null;
-    var h='<h3>👞 三个皮匠</h3><div class="m-body">';
-    h+='<div>选择 <b>3 件同稀有度</b>的非无上装备，融合为 1 件<b>高一稀有度</b>随机装备 · 已上锁与无上装备不可选：</div>';
-    h+='<div class="smelt-grid">';
-    idxs.forEach(function(i){
-      var it=state.bag[i],isUnique=(it.rarity==='unique'),dis=(!it.locked&&!isUnique&&first&&it.rarity!==first);
-      var isSel=sel.indexOf(i)>=0,rk=Math.max(1,Math.floor(Number(it.rank)||1));
-      var cls='bagitem bd-'+it.rarity+(isSel?' sel':'')+((dis||isUnique)?' dis':'')+(it.locked?' locked':'');
-      h+='<div class="'+cls+'" data-si="'+i+'">'+
-         (it.locked?'<span class="bi-lock" title="已上锁，不可融合">🔒</span>':'')+
-         '<span class="bi-name r-'+it.rarity+'">'+esc(it.name)+(rk>1?' · '+rk+'阶':'')+'</span>'+
-         '<span class="bi-stat">'+esc(it.statText)+'</span>'+
-         '<span class="bi-set">'+(it.locked?'已上锁':(isUnique?'无上不可融合':RARITIES[it.rarity].name))+'</span></div>';
-    });
-    h+='</div>';
     var nextRarity=first?RARITY_ORDER[RARITY_ORDER.indexOf(first)+1]:null;
-    if(sel.length===3&&nextRarity){
-      h+='<div class="smelt-tip">将消耗 3 件<b>'+RARITIES[first].name+'</b>装备，融合为 1 件随机<b class="r-'+nextRarity+'">'+RARITIES[nextRarity].name+'</b>装备</div>';
-    }
-    h+='</div>';
     var ok=(sel.length===3&&!!nextRarity);
-    h+='<div class="m-actions"><button id="mCancel">取消</button>'+
-       '<button class="'+(ok?'primary':'')+'" id="mOk"'+(ok?'':' disabled')+'>'+(ok?('👞 融合为 '+RARITIES[nextRarity].name):'选择 3 件同稀有度 ('+sel.length+'/3)')+'</button></div>'+
-       '<button class="m-close" id="mClose" title="关闭">✕</button>';
-    m.innerHTML=h;
-    $('overlay').classList.add('show');
-    $('overlay').onclick=function(e){if(e.target===$('overlay'))$('overlay').classList.remove('show');};
-    $('mCancel').onclick=function(){$('overlay').classList.remove('show');};
-    $('mClose').onclick=function(){$('overlay').classList.remove('show');};
-    m.querySelector('.smelt-grid').addEventListener('pointerdown',function(ev){
-      if(ev.button!==undefined&&ev.button!==0)return;
-      var el=ev.target.closest?ev.target.closest('[data-si]'):null;
-      if(!el)return;
-      var i=+el.dataset.si,it2=state.bag[i];
-      if(!it2||it2.locked||it2.rarity==='unique')return;
-      var at=sel.indexOf(i);
-      if(at>=0){sel.splice(at,1);}
-      else if(sel.length<3&&(!first||it2.rarity===first)){sel.push(i);}
-      else if(sel.length>=3){toast('👞 已选 3 件，先取消一件','#a89a86');return;}
-      else{toast('👞 只能选同稀有度装备','#ff5c5c');return;}
-      renderModal();
+    m.querySelectorAll('[data-si]').forEach(function(card){
+      var idx=+card.dataset.si,it=state.bag[idx];
+      var isSel=sel.indexOf(idx)>=0;
+      var dis=!!(first&&it&&it.rarity!==first);
+      card.classList.toggle('sel',isSel);
+      card.classList.toggle('dis',dis);
     });
-    $('mOk').onclick=function(){
-      if(!ok)return;
-      if((state.sing.inv.threeCobblers||0)<=0){toast('物品数量不足','#ff5c5c');$('overlay').classList.remove('show');return;}
-      var a=state.bag[sel[0]],b=state.bag[sel[1]],c=state.bag[sel[2]];
-      if(!a||!b||!c||a.locked||b.locked||c.locked||a.rarity==='unique'||a.rarity!==b.rarity||a.rarity!==c.rarity){
-        toast('👞 所选装备状态已变更，请重新选择','#ff5c5c');renderModal();return;
-      }
-      var nextR=RARITY_ORDER[RARITY_ORDER.indexOf(a.rarity)+1];
-      if(!nextR)return;
-      var lvl=Math.max(state.depth,a.level||1,b.level||1,c.level||1);
-      var newIt=genEquipOfRarity(nextR,lvl);
-      if(selBagId===a.id||selBagId===b.id||selBagId===c.id)selBagId=null;
-      var idxs=sel.slice().sort(function(x,y){return y-x;});
-      state.bag.splice(idxs[0],1);state.bag.splice(idxs[1],1);state.bag.splice(idxs[2],1);
-      state.bag.push(newIt);
-      state.sing.inv.threeCobblers--;
-      markNew(newIt);
-      $('overlay').classList.remove('show');
-      equipDirty=true;derived=calcDerived();checkVictory();checkAchievements();
-      renderEquip(true);renderShop();saveGame(false);
-      dropSound(newIt.rarity);
-      toast('👞 三个皮匠融合成功：'+esc(newIt.name),RARITIES[newIt.rarity].color,
-        '<span class="r-'+newIt.rarity+'">'+RARITIES[newIt.rarity].name+'</span> · '+esc(newIt.statText),true);
-    };
+    var tip=$('tcTip');
+    if(tip){
+      if(ok){tip.style.display='';tip.innerHTML='将消耗 3 件<b>'+RARITIES[first].name+'</b>装备，融合为 1 件随机<b class="r-'+nextRarity+'">'+RARITIES[nextRarity].name+'</b>装备';}
+      else{tip.style.display='none';tip.innerHTML='';}
+    }
+    var btn=$('mOk');
+    if(btn){
+      btn.disabled=!ok;
+      btn.classList.toggle('primary',ok);
+      btn.textContent=ok?('👞 融合为 '+RARITIES[nextRarity].name):('选择 3 件同稀有度 ('+sel.length+'/3)');
+    }
   }
-  renderModal();
+  m.querySelector('.smelt-grid').addEventListener('pointerdown',function(ev){
+    if(ev.button!==undefined&&ev.button!==0)return;
+    var el=ev.target.closest?ev.target.closest('[data-si]'):null;
+    if(!el)return;
+    var i=+el.dataset.si,it2=state.bag[i];
+    if(!it2||it2.locked||it2.rarity==='unique')return;
+    var first=sel.length&&state.bag[sel[0]]?state.bag[sel[0]].rarity:null;
+    var at=sel.indexOf(i);
+    if(at>=0){sel.splice(at,1);}
+    else if(sel.length<3&&(!first||it2.rarity===first)){sel.push(i);}
+    else if(sel.length>=3){toast('👞 已选 3 件，先取消一件','#a89a86');return;}
+    else{toast('👞 只能选同稀有度装备','#ff5c5c');return;}
+    syncTcUi();
+  });
+  $('mOk').onclick=function(){
+    var first=sel.length&&state.bag[sel[0]]?state.bag[sel[0]].rarity:null;
+    var nextRarity=first?RARITY_ORDER[RARITY_ORDER.indexOf(first)+1]:null;
+    if(sel.length!==3||!nextRarity)return;
+    if((state.sing.inv.threeCobblers||0)<=0){toast('物品数量不足','#ff5c5c');$('overlay').classList.remove('show');return;}
+    var a=state.bag[sel[0]],b=state.bag[sel[1]],c=state.bag[sel[2]];
+    if(!a||!b||!c||a.locked||b.locked||c.locked||a.rarity==='unique'||a.rarity!==b.rarity||a.rarity!==c.rarity){
+      toast('👞 所选装备状态已变更，请重新选择','#ff5c5c');showThreeCobblersModal();return;
+    }
+    var nextR=RARITY_ORDER[RARITY_ORDER.indexOf(a.rarity)+1];
+    if(!nextR)return;
+    var lvl=Math.max(state.depth,a.level||1,b.level||1,c.level||1);
+    var newIt=genEquipOfRarity(nextR,lvl);
+    if(selBagId===a.id||selBagId===b.id||selBagId===c.id)selBagId=null;
+    var sortIdxs=sel.slice().sort(function(x,y){return y-x;});
+    state.bag.splice(sortIdxs[0],1);state.bag.splice(sortIdxs[1],1);state.bag.splice(sortIdxs[2],1);
+    state.bag.push(newIt);
+    state.sing.inv.threeCobblers--;
+    markNew(newIt);
+    $('overlay').classList.remove('show');
+    equipDirty=true;derived=calcDerived();checkVictory();checkAchievements();
+    renderEquip(true);renderShop();saveGame(false);
+    dropSound(newIt.rarity);
+    toast('👞 三个皮匠融合成功：'+esc(newIt.name),RARITIES[newIt.rarity].color,
+      '<span class="r-'+newIt.rarity+'">'+RARITIES[newIt.rarity].name+'</span> · '+esc(newIt.statText),true);
+  };
+}
+function buildFortuneRadarHtml(stats, opts){
+  opts = opts || {};
+  var order = ['str','agi','int','end','loy','per'];
+  var shortColors = {str:'#ff8a75',agi:'#72e0b8',int:'#8ec5ff',end:'#f5c16c',loy:'#d49eff',per:'#ffe27a'};
+  var archMap = {str:'锋锐力士',agi:'疾风游侠',int:'灵智先驱',end:'铁壁磐石',loy:'忠坚护卫',per:'洞察猎手'};
+  var cx = 148, cy = 132, maxR = 88, minVal = 0.4, maxVal = 1.6;
+  var vals = order.map(function(k){ return Number(stats && stats[k]) || 1; });
+  var sum = vals.reduce(function(a,b){ return a+b; }, 0);
+  var vMax = Math.max.apply(null, vals), vMin = Math.min.apply(null, vals);
+  var bestIdx = vals.indexOf(vMax);
+  var bestKey = order[bestIdx];
+  var spread = vMax - vMin;
+  var archetype = spread <= 0.24 ? '均衡全才' : (archMap[bestKey] || '均衡全才');
+  var tierTag = vMax >= 1.40 ? '极品偏科' : (vMax >= 1.25 ? '倾向鲜明' : (spread <= 0.24 ? '六维稳健' : '温和均衡'));
+
+  function pt(i, r){
+    var ang = (-Math.PI / 2) + (i * Math.PI * 2 / 6);
+    return [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r];
+  }
+  function poly(valArr){
+    return valArr.map(function(v, i){
+      var ratio = Math.max(0.06, Math.min(1, (v - minVal) / (maxVal - minVal)));
+      var p = pt(i, maxR * ratio);
+      return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+    }).join(' ');
+  }
+  function ring(val){
+    var arr = [val,val,val,val,val,val];
+    return poly(arr);
+  }
+
+  var spokes = order.map(function(_, i){
+    var p = pt(i, maxR);
+    return '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" class="ft-spoke"/>';
+  }).join('');
+
+  var dots = order.map(function(k, i){
+    var v = vals[i];
+    var ratio = Math.max(0.06, Math.min(1, (v - minVal) / (maxVal - minVal)));
+    var p = pt(i, maxR * ratio);
+    var col = v >= 1.25 ? '#ffe07a' : (v < 0.85 ? '#ff9d92' : '#9ee8c4');
+    return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" fill="'+col+'" stroke="#141118" stroke-width="1.6"/>';
+  }).join('');
+
+  var labels = order.map(function(k, i){
+    var v = vals[i];
+    var p = pt(i, maxR + 24);
+    var anchor = i === 0 || i === 3 ? 'middle' : (i === 1 || i === 2 ? 'start' : 'end');
+    var dx = i === 1 || i === 2 ? 2 : (i === 4 || i === 5 ? -2 : 0);
+    var cls = v >= 1.25 ? 'is-hi' : (v < 0.85 ? 'is-lo' : '');
+    return '<text x="'+(p[0]+dx).toFixed(1)+'" y="'+(p[1]-3).toFixed(1)+'" text-anchor="'+anchor+'" class="ft-axis-lbl">'+WILD_LABEL[k]+'</text>'+
+      '<text x="'+(p[0]+dx).toFixed(1)+'" y="'+(p[1]+12).toFixed(1)+'" text-anchor="'+anchor+'" class="ft-axis-val '+cls+'">'+v.toFixed(2)+'</text>';
+  }).join('');
+
+  var uid = 'ftGrad' + Math.floor(Math.random()*99999);
+  var svg =
+    '<svg class="ft-radar-svg" viewBox="0 0 296 268" aria-label="探险者六维属性雷达图">'+
+      '<defs>'+
+        '<linearGradient id="'+uid+'" x1="0" y1="0" x2="1" y2="1">'+
+          '<stop offset="0%" stop-color="#c490ff" stop-opacity="0.48"/>'+
+          '<stop offset="100%" stop-color="#f5c964" stop-opacity="0.42"/>'+
+        '</linearGradient>'+
+      '</defs>'+
+      '<polygon points="'+ring(1.50)+'" class="ft-ring ft-ring-max"/>'+
+      '<polygon points="'+ring(1.25)+'" class="ft-ring ft-ring-mid"/>'+
+      '<polygon points="'+ring(1.00)+'" class="ft-ring ft-ring-base"/>'+
+      '<polygon points="'+ring(0.75)+'" class="ft-ring ft-ring-inner"/>'+
+      spokes+
+      '<polygon points="'+poly(vals)+'" fill="url(#'+uid+')" stroke="#f5ce74" stroke-width="2" stroke-linejoin="round" class="ft-data-poly"/>'+
+      dots+
+      '<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" class="ft-center-k">总成长</text>'+
+      '<text x="'+cx+'" y="'+(cy+13)+'" text-anchor="middle" class="ft-center-v">'+sum.toFixed(2)+'</text>'+
+      labels+
+    '</svg>';
+
+  var bars = order.map(function(k, i){
+    var v = vals[i];
+    var pct = Math.max(0, Math.min(100, (v - 0.5) * 100));
+    var diff = v - 1;
+    var diffTxt = Math.abs(diff) < 0.005 ? '均值' : (diff > 0 ? ('+' + diff.toFixed(2)) : ('−' + Math.abs(diff).toFixed(2)));
+    var tone = v >= 1.25 ? 'is-hi' : (v < 0.85 ? 'is-lo' : 'is-mid');
+    return '<div class="ft-stat-row '+tone+'">'+
+      '<div class="ft-stat-top">'+
+        '<span class="ft-stat-name"><i class="ft-stat-dot" style="background:'+shortColors[k]+'"></i>'+WILD_LABEL[k]+'</span>'+
+        '<span class="ft-stat-nums"><b>'+v.toFixed(2)+'</b><em>'+diffTxt+'</em></span>'+
+      '</div>'+
+      '<div class="ft-meter"><span class="ft-meter-fill" style="width:'+pct.toFixed(1)+'%"></span><i class="ft-meter-tick" title="1.00 均值线"></i></div>'+
+    '</div>';
+  }).join('');
+
+  return '<div class="ft-modal-wrap">'+
+    '<div class="ft-head-strip">'+
+      '<div class="ft-arch-badge"><span class="ft-arch-k">'+(opts.badgePrefix || '命格倾向')+'</span><b>'+archetype+'</b></div>'+
+      '<span class="ft-tier-pill">'+tierTag+'</span>'+
+      '<span class="ft-range-note">每级成长 0.50–1.50 · 极差 '+spread.toFixed(2)+'</span>'+
+    '</div>'+
+    '<div class="ft-layout">'+
+      '<div class="ft-radar-box">'+svg+
+        '<div class="ft-radar-legend"><span><i class="ft-lg-dash"></i>1.00 均值</span><span><i class="ft-lg-solid"></i>1.50 上限</span></div>'+
+      '</div>'+
+      '<div class="ft-bars-col">'+bars+'</div>'+
+    '</div>'+
+  '</div>';
 }
 function showFortuneTellerModal(){
   var w=wildState();
@@ -1323,18 +1537,15 @@ function showFortuneTellerModal(){
     saveGame(false);
     renderShop();
     beep(523,0.1,'triangle',0.05);setTimeout(function(){beep(659,0.14,'triangle',0.05);},110);
-    var rows=WILD_KEYS.map(function(k){
-      return '<div class="wild-stat" style="display:flex;justify-content:space-between;align-items:center"><span>'+WILD_LABEL[k]+'</span><b style="margin:0;color:var(--gold)">'+rolled[k].toFixed(2)+'</b></div>';
-    }).join('');
     showModal({
       title:'🔮 算命先生 · 命格占卜',
       locked:true,
       dismissOnBackdrop:false,
-      confirmText:'✅ 保留这组属性',
-      cancelText:'🔄 Pass（下次重新随机）',
-      body:'<div style="font-size:12.5px;line-height:1.7;color:var(--dim);margin-bottom:10px">算命先生推演出了下一位由星酌邀约招募的探险者六维成长系数（每级获得属性，总和 6.00）：</div>'+
-        '<div class="wild-statgrid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">'+rows+'</div>'+
-        '<div style="font-size:12px;color:var(--dim);margin-top:10px;line-height:1.7">· <b>保留</b>：下次使用星酌邀约招募探险者时，将直接使用这组六维属性。<br>· <b>Pass</b>：放弃这组属性，下次招募时将重新随机。</div>',
+      confirmText:'保留这组命格',
+      cancelText:'Pass（下次重新随机）',
+      body:'<div class="ft-intro">算命先生推演出了下一位通过「星酌邀约」招募的探险者六维成长系数：</div>'+
+        buildFortuneRadarHtml(rolled,{badgePrefix:'占卜命格'})+
+        '<div class="ft-foot-note"><b>保留</b>：下次使用星酌邀约招募时直接锁定这组六维成长。<b>Pass</b>：放弃本次结果，招募时重新随机。</div>',
       onConfirm:function(){
         wildState().pendingGrowth=rolled;
         wildUiDirty=true;saveGame(false);renderWild();
@@ -1348,12 +1559,12 @@ function showFortuneTellerModal(){
     });
   };
   if(w.pendingGrowth){
-    var curTxt=WILD_KEYS.map(function(k){return WILD_LABEL[k]+' '+Number(w.pendingGrowth[k]).toFixed(2);}).join(' · ');
     showModal({
       title:'🔮 已有保留的占卜结果',
-      confirmText:'消耗 1 个算命先生重新占卜',
-      cancelText:'取消',
-      body:'当前已为下一次星酌邀约保留了六维属性：<br><b class="g">'+curTxt+'</b><br><br>确定要消耗 1 个算命先生重新占卜吗？新的结果选择保留或 Pass 都会替换当前保留记录。',
+      confirmText:'消耗 1 个算命先生重卜',
+      cancelText:'保留现状',
+      body:'<div class="ft-intro">当前已为下一次「星酌邀约」保留如下六维成长，重卜后选择保留或 Pass 都会覆盖原记录：</div>'+
+        buildFortuneRadarHtml(w.pendingGrowth,{badgePrefix:'当前保留'}),
       onConfirm:function(){setTimeout(startDivination,0);}
     });
     return;
@@ -2128,10 +2339,10 @@ function gemLusterDots(lu){
 }
 var gemFeedKey='';
 function gemFeedTime(t){
-  if(isNaN(new Date(t).getTime()))return '--:--:--'; // V15.2.6：脏档不显示 NaN:NaN:NaN
+  if(isNaN(new Date(t).getTime()))return '--/-- --:--:--'; // V15.2.6：脏档不显示 NaN:NaN:NaN
   var d=new Date(t);
   function p(x){return (x<10?'0':'')+x;}
-  return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  return p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
 }
 function renderGemFeed(){
   var el=$('gemFeed');if(!el)return;
@@ -2374,7 +2585,7 @@ function renderGem(){
   renderStoneBoard(); // v14.9：永耀之石展示已迁入宝石页
   gemSyncAutoRow(gs); // V15.3：常驻开关只同步状态，不换节点
   if(typeof gemConvergeSyncEntry==='function')gemConvergeSyncEntry();
-  if(typeof gemChessSyncEntry==='function'){gemChessSyncEntry();if(!gemChess._triedInit&&cloudUser&&cloudEnabled()){gemChess._triedInit=true;gemChessRefresh(true);}}
+  // 宝石巧弈已由「宝石工坊」替代，保留函数定义仅作兼容，不再自动刷新或注入入口
 }
 function gemConvergePickIndices(){
   var gs=gemState(),out={},readyCount=0;
@@ -2620,6 +2831,8 @@ function defaultState(){
     trophyAt:{win:0,grand:0,ki:0,zenith:0},    // 四奖杯「本轮」达成用时（本轮在线秒，返璞归真归零；只记当前轮次，不记历史）
     settings:{sound:true,anim:true,shortNum:true,autoSellEquip:null},
     buyQty:1,
+    veinMaster:null, // 圣物匣完整存档（并入主存档，随本地缓冲与云端存档同步）
+    gemWorkshop:null, // 宝石工坊完整存档（并入主存档，随本地缓冲与云端存档同步）
     wild:{
       mode:'mine',selectedMap:'sunny',selectedDiff:'hike',returnHp:30,
       explorer:null, pendingGrowth:null, invites:0,
@@ -3464,7 +3677,7 @@ function grantBetReward(w,win){
  * 66 项可见成就 · 条件公开+ 14 项隐藏成就 · 条件未知，解锁后揭示。
  * check(st,dr) 在 tick · 1 秒粒度与关键事件后执行；prog(st,dr) 可选，返回 [当前值, 目标值] 用于进度条。 */
 var ACH_CATS={gold:'💰 金币',depth:'⛰️ 深度',prestige:'🏆 声望',luck:'🍀 幸运',drop:'🎁 掉落',
-  equip:'💍 装备',streak:'✨ 连续爆装',bet:'🎲 信吗',miner:'👷 矿工',smelt:'🔥 熔炼',gem:'💎 宝石',wild:'🌿 矿野',misc:'🎯 历程',hidden:'🔮 隐藏'};
+  equip:'💍 装备',streak:'✨ 连续爆装',bet:'🎲 信吗',miner:'👷 矿工',smelt:'🔥 熔炼',gem:'💎 宝石',relic:'🏺 圣物与工坊',wild:'🌿 矿野',misc:'🎯 历程',hidden:'🔮 隐藏'};
 function upDef(id){for(var i=0;i<UPGRADES.length;i++)if(UPGRADES[i].id===id)return UPGRADES[i];return null;}
 var ACHIEVEMENTS=[
   /* ---- 金币 ---- */
@@ -3572,6 +3785,18 @@ var ACHIEVEMENTS=[
   {id:'wild_sing_return',cat:'wild',name:'奇点携归',desc:'在探险中获得奇点商品并成功带回',check:function(s){return (s.wild&&s.wild.stats&&s.wild.stats.singReturns||0)>=1;}},
   {id:'wild_despair_boss',cat:'wild',name:'绝境凯旋',desc:'击败绝境难度地图最高怪并成功返家',check:function(s){return (s.wild&&s.wild.stats&&s.wild.stats.despairBossReturns||0)>=1;}},
   {id:'wild_unique_plus',cat:'wild',name:'山海合璧',desc:'集齐同系列七件陈列品并合成无上+陈列品',check:function(s){return (s.wild&&s.wild.stats&&s.wild.stats.heartsCrafted||0)>=1;}},
+  /* ---- 圣物与宝石工坊 ---- */
+  {id:'vm_pull_1',cat:'relic',name:'初破封壤',desc:'进行 1 次封壤破启',check:function(s){return (s.veinMaster&&s.veinMaster.totalPulls||0)>=1;},prog:function(s){return [(s.veinMaster&&s.veinMaster.totalPulls)||0,1];}},
+  {id:'vm_pull_30',cat:'relic',name:'地脉寻踪',desc:'累计进行 30 次封壤破启',check:function(s){return (s.veinMaster&&s.veinMaster.totalPulls||0)>=30;},prog:function(s){return [(s.veinMaster&&s.veinMaster.totalPulls)||0,30];}},
+  {id:'vm_pull_100',cat:'relic',name:'破壤宗师',desc:'累计进行 100 次封壤破启',check:function(s){return (s.veinMaster&&s.veinMaster.totalPulls||0)>=100;},prog:function(s){return [(s.veinMaster&&s.veinMaster.totalPulls)||0,100];}},
+  {id:'vm_relic_1',cat:'relic',name:'圣物初见',desc:'圣物匣拥有至少 1 件无上圣物',check:function(s){return !!(s.veinMaster&&Array.isArray(s.veinMaster.bag)&&s.veinMaster.bag.length>=1);},prog:function(s){return [(s.veinMaster&&Array.isArray(s.veinMaster.bag)?s.veinMaster.bag.length:0),1];}},
+  {id:'vm_relic_5',cat:'relic',name:'五位齐备',desc:'圣物匣拥有至少 5 件无上圣物',check:function(s){return !!(s.veinMaster&&Array.isArray(s.veinMaster.bag)&&s.veinMaster.bag.length>=5);},prog:function(s){return [(s.veinMaster&&Array.isArray(s.veinMaster.bag)?s.veinMaster.bag.length:0),5];}},
+  {id:'vm_relic_max',cat:'relic',name:'极品圣物',desc:'拥有 1 件强化至 6 级的满级圣物',check:function(s){var b=s.veinMaster&&s.veinMaster.bag;return Array.isArray(b)&&b.some(function(r){return r&&Number(r.level)>=6;});},prog:function(s){var b=s.veinMaster&&s.veinMaster.bag,m=0;if(Array.isArray(b))b.forEach(function(r){var lv=Number(r&&r.level)||0;if(lv>m)m=lv;});return [m,6];}},
+  {id:'vm_res_5',cat:'relic',name:'五曜共鸣',desc:'同时穿戴 5 件同套装圣物激活共鸣',check:function(s){var eq=s.veinMaster&&s.veinMaster.equipped;if(!eq||typeof eq!=='object')return false;var b=Array.isArray(s.veinMaster.bag)?s.veinMaster.bag:[];var map={};b.forEach(function(r){if(r&&r.id)map[r.id]=r;});var slots=['地魄','岩心','脉印','星骸','渊镜'];var setName=null;for(var i=0;i<slots.length;i++){var r=map[eq[slots[i]]];if(!r)return false;if(i===0)setName=r.setName;else if(r.setName!==setName)return false;}return !!setName;},prog:function(s){var eq=s.veinMaster&&s.veinMaster.equipped;if(!eq||typeof eq!=='object')return [0,5];var b=Array.isArray(s.veinMaster.bag)?s.veinMaster.bag:[];var map={};b.forEach(function(r){if(r&&r.id)map[r.id]=r;});var cnt={};['地魄','岩心','脉印','星骸','渊镜'].forEach(function(sl){var r=map[eq[sl]];if(r&&r.setName)cnt[r.setName]=(cnt[r.setName]||0)+1;});var mx=0;Object.keys(cnt).forEach(function(k){if(cnt[k]>mx)mx=cnt[k];});return [mx,5];}},
+  {id:'gw_craft_1',cat:'relic',name:'开炉锻造',desc:'在宝石工坊完成 1 次制作领取',check:function(s){return (s.gemWorkshop&&s.gemWorkshop.stats&&s.gemWorkshop.stats.completedCrafts||0)>=1;},prog:function(s){return [(s.gemWorkshop&&s.gemWorkshop.stats&&s.gemWorkshop.stats.completedCrafts)||0,1];}},
+  {id:'gw_craft_15',cat:'relic',name:'巧匠连铸',desc:'在宝石工坊累计完成 15 次制作',check:function(s){return (s.gemWorkshop&&s.gemWorkshop.stats&&s.gemWorkshop.stats.completedCrafts||0)>=15;},prog:function(s){return [(s.gemWorkshop&&s.gemWorkshop.stats&&s.gemWorkshop.stats.completedCrafts)||0,15];}},
+  {id:'gw_slot_4',cat:'relic',name:'工坊初扩',desc:'通过灵光乍现将宝石工坊扩充至 4 槽',check:function(s){return (s.gemWorkshop&&s.gemWorkshop.maxSlots||2)>=4;},prog:function(s){return [(s.gemWorkshop&&s.gemWorkshop.maxSlots)||2,4];}},
+  {id:'gw_slot_6',cat:'relic',name:'天工满槽',desc:'将宝石工坊制作槽全部扩充至 6 格',check:function(s){return (s.gemWorkshop&&s.gemWorkshop.maxSlots||2)>=6;},prog:function(s){return [(s.gemWorkshop&&s.gemWorkshop.maxSlots)||2,6];}},
   /* ---- 隐藏 · 条件未知，解锁后揭示---- */
   {id:'bw_yes10',cat:'hidden',name:'赌圣',desc:'连续 10 次押"是"且猜中 · 看多十全十美',hidden:true,check:function(s){return (s.betWinYesMax||0)>=10;},prog:function(s){return [s.betWinYesMax||0,10];}},
   {id:'luck_2500',cat:'hidden',name:'天选幸运',desc:'幸运值达到 2500',hidden:true,check:function(s,d){return d.luck>=2500;},prog:function(s,d){return [d.luck,2500];}},
@@ -4318,6 +4543,8 @@ function _asApplyLocalBuf(local,after){
   if(local.decoded&&typeof local.decoded.lastSeen==='number'&&isFinite(local.decoded.lastSeen)&&local.decoded.lastSeen>0)
     state.lastSeen=local.decoded.lastSeen;
   else if(local.savedAt)state.lastSeen=local.savedAt;
+  if(typeof window.__veinMasterSyncFromState==='function')window.__veinMasterSyncFromState({fromEngine:true,skipRecalc:true});
+  if(typeof window.__gemWorkshopSyncFromState==='function')window.__gemWorkshopSyncFromState({fromEngine:true});
   derived=calcDerived();
   applyUserName();
   /* V15.2 · P1-3：本机缓冲同样按 savedAt 幂等，反复选同一份缓冲不重复结算。 */
@@ -4447,6 +4674,8 @@ function _abortLogin(){
 function _forceLoggedOut(resumeEmail){
   if(_sessionWatchdogId){clearInterval(_sessionWatchdogId);_sessionWatchdogId=null;}
   cloudUser=null;
+  if(typeof window.__veinMasterResetForLogout==='function')window.__veinMasterResetForLogout({skipRecalc:true});
+  if(typeof window.__gemWorkshopResetForLogout==='function')window.__gemWorkshopResetForLogout();
   // 保留上次失败原因（如"该账号已在其他设备登录"），状态显示更如实
   cloudSync={ok:false,busy:false,lastErr:cloudSync.lastErr,lastPushAt:0,loadedSaveAt:0};
   renderCloudBanner();
@@ -4766,6 +4995,8 @@ async function _svcApplyNew(){
   normalizeStateAfterMigration(state);
   syncItemSeq();
   state.lastSeen=gameNow();
+  if(typeof window.__veinMasterSyncFromState==='function')window.__veinMasterSyncFromState({fromEngine:true,skipRecalc:true,skipLegacyMigration:true});
+  if(typeof window.__gemWorkshopSyncFromState==='function')window.__gemWorkshopSyncFromState({fromEngine:true});
   derived=calcDerived();
   applyUserName();
   _as.pulling=false;
@@ -5213,6 +5444,8 @@ function _kickOutUser(){
   if(_sessionWatchdogId){clearInterval(_sessionWatchdogId);_sessionWatchdogId=null;}
   _abortLogin(); // V15.2.6：关选档遮罩、解锁写锁，防止 5 分钟后游戏自己复活
   try{ supabaseClient.auth.signOut({scope:'local'}).catch(function(){}); }catch(e){}
+  if(typeof window.__veinMasterResetForLogout==='function')window.__veinMasterResetForLogout({skipRecalc:true});
+  if(typeof window.__gemWorkshopResetForLogout==='function')window.__gemWorkshopResetForLogout();
   toast('⚠️ 账号已在另一台设备登录，本机已退出','#ff5c5c');
   _forceLoggedOut(_lastLoginEmail);
   _showLoginDiag('检测到账号在另一台设备登录，本机已自动退出并回到登录界面。直接重新登录即可接管进度，无需操作另一台设备。');
@@ -5368,6 +5601,8 @@ function cloudApplySave(decoded,updatedAt,onAwayClosed,localBuf){
     state.lastSeen=Math.max(state.lastSeen,_frozen); // 不早于原基准、也不追平现在
     _svc.clampAway=0;
   }
+  if(typeof window.__veinMasterSyncFromState==='function')window.__veinMasterSyncFromState({fromEngine:true,skipRecalc:true});
+  if(typeof window.__gemWorkshopSyncFromState==='function')window.__gemWorkshopSyncFromState({fromEngine:true});
   derived=calcDerived();
   applyUserName();
   /* V15.2 · P1-3：同一份存档（按 updated_at / savedAt）只允许结算一次。
@@ -5409,7 +5644,7 @@ async function cloudPull(silent,onAwayClosed,localBuf){
       // V16.5：云端为空时，本地缓冲是唯一可用主档，直接整份恢复；不拼接任何字段。
       if(localBuf&&localBuf.decoded&&Math.max(0,Math.floor(Number(localBuf.decoded.marketSeq)||0))===Math.max(0,Math.floor(Number(r.marketSeq)||0))){if(!silent)toast('💾 云端暂无主档，已恢复本机完整存档','#7ed321');cloudApplySave(localBuf.decoded,localBuf.savedAt,onAwayClosed,null);return true;}
       if(localBuf&&localBuf.decoded&&!silent)toast('⚠️ 本地存档的市集资产版本已过期，不能恢复','#ffcf5c');
-      state=defaultState();derived=calcDerived();applyUserName();rebuildAll();render();checkVictory();
+      state=defaultState();if(typeof window.__veinMasterSyncFromState==='function')window.__veinMasterSyncFromState({fromEngine:true,skipRecalc:true});if(typeof window.__gemWorkshopSyncFromState==='function')window.__gemWorkshopSyncFromState({fromEngine:true});derived=calcDerived();applyUserName();rebuildAll();render();checkVictory();
       if(!silent)toast('☁️ 云端暂无存档 · 开始新游戏','#a89a86');
     }
     else if(!silent)toast('❌ '+r.err,'#ff5c5c');
@@ -6365,12 +6600,16 @@ function doKiReset(keepIdx){
   _n.bestDrop=_o.bestDrop||null;
   _n.ach=_o.ach||{};_n.achFeed=_o.achFeed||[];_n.inviteStepClaimed=Math.max(Number(_n.inviteStepClaimed)||0,Math.floor(Number(_o.inviteStepClaimed)||0));
   _n.checkin=_o.checkin?JSON.parse(JSON.stringify(_o.checkin)):_n.checkin;
+  _n.veinMaster=_o.veinMaster?JSON.parse(JSON.stringify(_o.veinMaster)):null;
+  _n.gemWorkshop=_o.gemWorkshop?JSON.parse(JSON.stringify(_o.gemWorkshop)):null;
   /* 本轮计数与奖杯用时从 0 开始；極中極状态本身跨轮保留 */
   _n.runPlaytime=0;_n.runAwayTime=0;_n.runGold=0;
   _n.trophyAt={win:0,grand:0,ki:0,zenith:0};
   _n.lastSeen=gameNow();
   _n.v173PatchDone=1;
   state=_n;
+  if(typeof window.__veinMasterSyncFromState==='function')window.__veinMasterSyncFromState({fromEngine:true,skipRecalc:true,skipLegacyMigration:true});
+  if(typeof window.__gemWorkshopSyncFromState==='function')window.__gemWorkshopSyncFromState({fromEngine:true});
   if(keepGem){
     state.gem.gems=[{c:keepGem.c,lv:keepGem.lv,lu:keepGem.lu}];
     state.gem.hist[keepGem.c]=Math.max(Number(state.gem.hist[keepGem.c])||0,keepGem.lv);
@@ -6996,6 +7235,8 @@ function normalizeStateAfterMigration(s){
   /* V15.2 · P1-5 轻量防脏档：顶层字段白名单，剔除伪造档塞进来的未知字段。 */
   var _d0=defaultState();
   for(var _uk in s){ if(!(_uk in _d0)&&_uk!=='_timeBaseV')delete s[_uk]; }
+  if(s.veinMaster!==null&&(typeof s.veinMaster!=='object'||Array.isArray(s.veinMaster)))s.veinMaster=null;
+  if(s.gemWorkshop!==null&&(typeof s.gemWorkshop!=='object'||Array.isArray(s.gemWorkshop)))s.gemWorkshop=null;
   /* P1-4：旧档里的截止时间戳是"本机时钟"口径，按服务器偏移平移一次；
    * _timeBaseV 防止重复平移。新档 defaultState 已带 _timeBaseV:1。 */
   if(_serverOffset&&s._timeBaseV===undefined){
@@ -9156,55 +9397,7 @@ function rarityStatLine(o){
 }
 function buildStatsHtml(){
   var bd=state.bestDrop,h='';
-  h+='<div class="stats-sec">全游戏累计 · 跨返璞归真永久保留</div>';
-  h+=kv('累计在线时长',fmtTime(state.playtime||0));
-  h+=kv('累计离线时长',fmtTime(state.awayTime||0));
-  h+=kv('累计总时长',fmtTime((state.playtime||0)+(state.awayTime||0))+' · 在线 + 离线');
-  h+=kv('累计金币',fmt(state.totalGold||0));
-  h+=kv('累计挖矿',fmt(state.totalOre||0)+' 矿石');
-  h+=kv('累计爆装',fmt(state.drops||0)+' 件 · 手动收获 '+fmt(state.taps||0)+' 次');
-  h+=kv('　挖矿取得',rarityStatLine(state.droppedByRarity));
-  h+=kv('　发放取得',rarityStatLine(state.grantedByRarity));
-  h+=kv('　其中无上（挖矿）',fmt(state.uniqueDropped||0)+' 件 · 排行榜口径');
-  h+=kv('累计熔炼',fmt(state.smelts||0)+' 次（不计入爆装总数）');
-  h+=kv('　熔炼稀有度',rarityStatLine(state.smeltsByRarity));
-  h+=kv('累计转生次数',fmt(state.prestigeCount||0)+' 次');
-  h+=kv('累计飞升次数',fmt(state.ascensions||0)+' 次');
-  h+=kv('累计获得宝石',fmt(state.gemObtained||0)+' 颗');
-  h+=kv('历史矿工最高等级','Lv.'+fmt(state.maxMinerLvEver||0));
-  h+=kv('最佳装备',bd?('<span class="r-'+bd.rarity+'">'+RARITIES[bd.rarity].name+' · '+esc(bd.name)+'</span> · '+esc(bd.statText)):'暂无');
   var ac2=achCounts();
-  h+=kv('成就','已解锁 '+ac2.n+' / '+ACH_TOTAL+' · 隐藏 '+ac2.h+' / '+ACH_HIDDEN_N);
-  h+=kv('连续爆装','至宝+ 最佳 '+fmt(state.bestStreakMax||0)+' 连 · 无上 最佳 '+fmt(state.uniqueStreakMax||0)+' 连');
-  h+='<div class="stats-div"></div>';
-  h+='<div class="stats-sec">本轮次 · 返璞归真重新开始，转生／飞升不清零</div>';
-  h+=kv('本轮在线时长',fmtTime(state.runPlaytime||0));
-  h+=kv('本轮离线时长',fmtTime(state.runAwayTime||0));
-  h+=kv('本轮金币',fmt(state.runGold||0));
-  h+=kv('当前声望','<b class="g">'+fmtPrestige(state.prestige||0)+'</b> 点 · 全局 ×'+prestigeMult().toFixed(2)+' · 幸运 +'+prestigeLuck());
-  h+=kv('稀有度上限','第 '+state.depth+' 层最多掉到 <b>'+RARITIES[RARITY_ORDER[rarityCapByDepth()-1]].name+'</b> · 层数越深档位越高');
-  h+=kv('挖矿速度',fmt(derived.orePerSec)+' 矿石/秒');
-  h+=kv('金币收入',singNoGoldActive()?('0 金币/秒 · ⏳ 时痕凝珀暂停中（剩余 '+fmtDur((state.sing.noGoldUntil-gameNow())/1000)+'）'):(fmt(derived.goldPerSec)+' 金币/秒'));
-  h+=kv('自动出售',state.autoSellBought?(state.autoSell?'♻️ 开启 · 每 '+AUTO_SELL_CYCLE+' 秒结算':'⏸️ 已购买 · 关闭中 · 可手动出售'):'未购买 · 商店 '+fmt(AUTO_SELL_COST)+' 金币');
-  if(betUnlocked()){
-    var betMoodTxt=derived.moodV>0?('😊 心情愉悦 +'+(derived.moodV*100).toFixed(0)+'% 提纯价值 · 连对 '+state.betWin)
-      :derived.moodS>0?('😡 暴怒 +'+(derived.moodS*100).toFixed(0)+'% 挥镐速度 · 连错 '+state.betLose)
-      :('连对 '+state.betWin+' · 连错 '+state.betLose);
-    h+=kv('信吗赌局','已下注 '+fmt(state.bets||0)+' 次 · 猜对 '+fmt(state.betWins||0)+' 次 · '+betMoodTxt);
-  }
-  if(singMode()){
-    h+=kv('奇点值','<b class="g">'+singPoints()+'</b> 点 · 累计折算 '+singEarn()+' · 已消耗 '+fmt(state.sing.spent||0)+' · 市集托管 '+fmt(state.sing.escrowed||0)+' · 市集转入 '+fmt(state.sing.marketCredit||0));
-    if(state.sing.marsUntil>gameNow())
-      h+=kv('火星四溅','☄️ 全局倍率 +'+SING_MARS_MULT+' · 剩余 '+fmtDur((state.sing.marsUntil-gameNow())/1000));
-    if(state.sing.tomatoUntil>gameNow())
-      h+=kv('番茄炒蛋','🍅 不再出现史诗及以下稀有度装备 · 剩余 '+fmtDur((state.sing.tomatoUntil-gameNow())/1000));
-    if(state.sing.noGoldUntil>gameNow())
-      h+=kv('时痕凝珀','⏳ 矿工暂不产出金币 · 剩余 '+fmtDur((state.sing.noGoldUntil-gameNow())/1000));
-    if(state.sing.judas)h+=kv('犹大密室','🚪 已开启 · 矿层上限第 13 层 · 解锁价 '+fmt(SING_DEPTH13_COST)+' 金币');
-    h+=kv('奇点货架',singStocked().length?singStocked().map(function(sk){return SING_ITEMS[sk].icon+' '+SING_ITEMS[sk].name+' · 售价 '+singItemCost(sk)+' 点';}).join(' · ')
-      :('已售罄 · 下次 '+singClock(singNextRefreshAt(gameNow()))+' 刷新'));
-  }
-  // V16.2：矿野生涯记录 · 直接使用游戏已累计字段，不覆盖或重置任何存档数据。
   var ws=(state.wild&&state.wild.stats)||{};
   var wnum=function(k){var n=Number(ws[k]);return isFinite(n)&&n>0?Math.floor(n):0;};
   var jf=(state.wild&&state.wild.junkFound)||{},jr=(state.wild&&state.wild.junkReturned)||{},jrel=(state.wild&&state.wild.junkRelics)||{};
@@ -9213,21 +9406,84 @@ function buildStatsHtml(){
   var junkReturnedTotal=Object.keys(jr).reduce(function(a,k){return a+Math.max(0,Number(jr[k])||0);},0);
   var relicCount=Object.keys(jrel).filter(function(k){return !!jrel[k];}).length;
   var ww=state.wild||{};
-  h+='<div class="stats-div"></div><div class="stats-sec">矿野生涯 · 探险与收藏记录</div>';
-  h+=kv('探险出发次数',fmt(wnum('trips'))+' 次');
-  h+=kv('成功完成返程',fmt(wnum('completed'))+' 次 · 返家总次数 '+fmt(wnum('returns'))+' 次');
-  h+=kv('探险身亡',fmt(wnum('deaths'))+' 次');
-  h+=kv('战斗场次 / 击败怪物',fmt(wnum('battles'))+' 场 / '+fmt(wnum('kills'))+' 只');
-  h+=kv('累计探险步数',fmt(wnum('steps'))+' 步');
-  h+=kv('途中发现战利品',fmt(wnum('loot'))+' 件');
-  h+=kv('带回陈列品的探险',fmt(wnum('collectionReturns'))+' 次');
-  h+=kv('带回奇点商品的探险',fmt(wnum('singReturns'))+' 次');
-  h+=kv('绝境 Boss 凯旋',fmt(wnum('despairBossReturns'))+' 次');
-  h+=kv('绝境满血返家',fmt(wnum('fullDespairReturns'))+' 次');
-  h+=kv('无上+陈列品合成',fmt(wnum('heartsCrafted'))+' 件');
-  h+=kv('杂物图鉴',fmt(junkKinds)+' / 116 种 · 累计发现 '+fmt(junkFoundTotal)+' 件');
-  h+=kv('杂物收藏',fmt(junkReturnedTotal)+' 件成功带回 · 已合成遗物 '+fmt(relicCount)+' / 6');
-  h+=kv('智识晶粒', '累计获得 '+fmt(Number(ww.crystalTotalEarned)||0)+' · 累计研习消耗 '+fmt(Number(ww.crystalTotalSpent)||0)+' · 当前 '+fmt(Number(ww.crystals)||0));
+  var vm=state.veinMaster||{};
+  var vmBag=Array.isArray(vm.bag)?vm.bag:[];
+  var vmMaxLv=0;vmBag.forEach(function(r){var lv=Number(r&&r.level)||0;if(lv>vmMaxLv)vmMaxLv=lv;});
+  var vmEq=vm.equipped&&typeof vm.equipped==='object'?vm.equipped:{};
+  var vmWorn=Object.keys(vmEq).filter(function(k){return !!vmEq[k];}).length;
+  var gw=state.gemWorkshop||{};
+  var gws=gw.stats||{};
+  var gwJobs=Array.isArray(gw.jobs)?gw.jobs.length:0;
+  var gwMaxSlots=Math.max(2,Math.min(6,Math.floor(Number(gw.maxSlots)||2)));
+
+  var card=function(title,sub,rows){
+    return '<section class="stats-card"><div class="stats-card-head"><b>'+title+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div><div class="stats-card-body">'+rows+'</div></section>';
+  };
+  var metric=function(label,val,tone){
+    return '<div class="stats-kv'+(tone?' is-'+tone:'')+'"><span>'+label+'</span><b>'+val+'</b></div>';
+  };
+
+  h+='<div class="stats-card-grid">';
+
+  h+=card('生涯总览','跨返璞归真永久保留',
+    metric('总在线时长',fmtTime(state.playtime||0))+
+    metric('总离线时长',fmtTime(state.awayTime||0))+
+    metric('累计金币',fmt(state.totalGold||0),'gold')+
+    metric('累计挖矿',fmt(state.totalOre||0)+' 矿石')+
+    metric('转生 / 飞升',fmt(state.prestigeCount||0)+' / '+fmt(state.ascensions||0))+
+    metric('历史最高矿工','Lv.'+fmt(state.maxMinerLvEver||0))+
+    metric('成就解锁',ac2.n+' / '+ACH_TOTAL+'（隐藏 '+ac2.h+'/'+ACH_HIDDEN_N+'）','good')+
+    metric('累计宝石',fmt(state.gemObtained||0)+' 颗')
+  );
+
+  h+=card('爆装与熔炼','挖矿掉落口径',
+    metric('累计爆装 / 手敲',fmt(state.drops||0)+' 件 / '+fmt(state.taps||0)+' 次')+
+    metric('无上（挖矿榜单）',fmt(state.uniqueDropped||0)+' 件','unique')+
+    metric('至宝+ / 无上连爆',fmt(state.bestStreakMax||0)+' 连 / '+fmt(state.uniqueStreakMax||0)+' 连')+
+    metric('累计熔炼',fmt(state.smelts||0)+' 次')+
+    metric('最佳装备',bd?('<span class="r-'+bd.rarity+'">'+RARITIES[bd.rarity].name+' · '+esc(bd.name)+'</span>'):'暂无')+
+    metric('挖矿稀有度',rarityStatLine(state.droppedByRarity),'wide')+
+    metric('发放稀有度',rarityStatLine(state.grantedByRarity),'wide')
+  );
+
+  h+=card('本轮实时进度','返璞归真时重置',
+    metric('本轮在线 / 离线',fmtTime(state.runPlaytime||0)+' / '+fmtTime(state.runAwayTime||0))+
+    metric('本轮金币',fmt(state.runGold||0),'gold')+
+    metric('当前声望',fmtPrestige(state.prestige||0)+'（×'+prestigeMult().toFixed(2)+' · 幸+'+prestigeLuck()+'）')+
+    metric('当前矿层 / 上限','第 '+state.depth+' 层 · '+RARITIES[RARITY_ORDER[rarityCapByDepth()-1]].name)+
+    metric('挖矿速度',fmt(derived.orePerSec)+' /s')+
+    metric('金币收入',singNoGoldActive()?'⏸ 暂停（剩余 '+fmtDur((state.sing.noGoldUntil-gameNow())/1000)+'）':(fmt(derived.goldPerSec)+' /s'),'good')+
+    (betUnlocked()?metric('信吗战绩',fmt(state.betWins||0)+' / '+fmt(state.bets||0)+' · 连对 '+state.betWin+' / 连错 '+state.betLose):'')+
+    (singMode()?metric('奇点值','<b class="g">'+singPoints()+'</b> 点（折算 '+singEarn()+' · 已花 '+fmt(state.sing.spent||0)+'）'):'')
+  );
+
+  h+=card('矿野生涯','探险与图鉴收藏',
+    metric('出发 / 完赛 / 阵亡',fmt(wnum('trips'))+' / '+fmt(wnum('completed'))+' / '+fmt(wnum('deaths')))+
+    metric('战斗 / 击杀',fmt(wnum('battles'))+' 场 / '+fmt(wnum('kills'))+' 只')+
+    metric('累计步数 / 战利品',fmt(wnum('steps'))+' 步 / '+fmt(wnum('loot'))+' 件')+
+    metric('陈列 / 奇点携归',fmt(wnum('collectionReturns'))+' 次 / '+fmt(wnum('singReturns'))+' 次')+
+    metric('绝境凯旋 / 满血',fmt(wnum('despairBossReturns'))+' 次 / '+fmt(wnum('fullDespairReturns'))+' 次')+
+    metric('无上+合璧',fmt(wnum('heartsCrafted'))+' 件')+
+    metric('杂物图鉴 / 遗物',fmt(junkKinds)+'/116 种 · 遗物 '+fmt(relicCount)+'/6')+
+    metric('智识晶粒',fmt(Number(ww.crystals)||0)+'（累计 '+fmt(Number(ww.crystalTotalEarned)||0)+'）')
+  );
+
+  h+=card('探脉长与圣物','无上词条档位',
+    metric('封壤破启',fmt(Number(vm.totalPulls)||0)+' 次（保底 '+(Number(vm.pity)||0)+'/30）','gold')+
+    metric('圣物藏品',fmt(vmBag.length)+' 件（已穿戴 '+vmWorn+'/5）','unique')+
+    metric('最高圣物等级','Lv.'+vmMaxLv)+
+    metric('覆土圣骸（当前）',fmt(Number(vm.relicDust)||0)+' 份')+
+    metric('圣骸取得 / 消耗',fmt(Math.max(Number(vm.relicDustEarned)||0,(Number(vm.relicDust)||0)+(Number(vm.relicDustSpent)||0)))+' / '+fmt(Number(vm.relicDustSpent)||0))
+  );
+
+  h+=card('宝石工坊','8h 同步奇点时钟',
+    metric('制作槽位',gwMaxSlots+' / 6 格（制作中 '+gwJobs+'）','gold')+
+    metric('开始 / 完成',fmt(Number(gws.totalCrafts)||0)+' / '+fmt(Number(gws.completedCrafts)||0)+' 次')+
+    metric('锻造星酌邀约',fmt(Number(gws.invitesCrafted)||0)+' 张')+
+    metric('圣物锻造成 / 败',fmt(Number(gws.relicSuccesses)||0)+' / '+fmt(Number(gws.relicFailures)||0))
+  );
+
+  h+='</div>';
   return h;
 }
 function renderStats(){
@@ -9438,7 +9694,7 @@ function renderAch(force){
   var c=achCounts();
   $('achSummary').innerHTML='已解锁 <b class="g">'+c.n+'</b> / '+ACH_TOTAL+' 项成就 · 其中隐藏 '+c.h+' / '+ACH_HIDDEN_N+'<br>'+
     (state.achFeed.length?'最近解锁：'+state.achFeed.map(function(x){return '🏅 '+esc(x.name);}).join(' · '):'成就达成时会弹出提示——隐藏成就条件未知，解锁后揭示');
-  var order=['gold','depth','prestige','luck','drop','equip','streak','bet','miner','smelt','gem','wild','misc','hidden'];
+  var order=['gold','depth','prestige','luck','drop','equip','streak','bet','miner','smelt','gem','relic','wild','misc','hidden'];
   var milestoneCount=Math.floor(c.n/10),claimedMilestones=Math.max(0,Math.floor(Number(state.inviteStepClaimed)||0));
   var giftReady=Math.max(0,milestoneCount-claimedMilestones),nextNeed=(10-c.n%10)%10;
   var h='<section class="step-gift-card"><div class="step-gift-head"><div><b>🎁 步进之礼</b><small>累计每达成 10 项成就，可领取 1 张星酌邀约。隐藏成就同样计入。</small></div><span class="step-gift-count">'+milestoneCount+' / '+Math.floor(ACH_TOTAL/10)+' 档</span></div>'+
@@ -9694,6 +9950,8 @@ function bindUI(){
           _asClearLocalBuf();
           await supabaseClient.auth.signOut({scope:'local'});
           cloudUser=null; cloudSync={ok:false,busy:false,lastErr:'',lastPushAt:0,loadedSaveAt:0};
+          if(typeof window.__veinMasterResetForLogout==='function')window.__veinMasterResetForLogout({skipRecalc:true});
+          if(typeof window.__gemWorkshopResetForLogout==='function')window.__gemWorkshopResetForLogout();
           renderCloudBanner();
           toast('🔄 已退出 · 请重新登录并在存档选择界面选择开新档','#7ed321');
           setTimeout(forceLoginModal,400);
@@ -10506,9 +10764,9 @@ var WILD_SERIES_META={
  sea    :{name:'海洋系列',shortName:'海洋',icon:'🌊',limited:false,heartId:'waterheart'},
  forest :{name:'森林系列',shortName:'森林',icon:'🌲',limited:false,heartId:'woodheart'},
  storm  :{name:'苍穹雷墟',shortName:'雷墟',icon:'⚡',limited:false,heartId:'stormheart'},
- desert :{name:'沙漠系列',shortName:'沙漠',icon:'🏜️',limited:false,openAt:DESERT_OPEN_AT,openLabel:'2027-01-15 00:00',openShort:'1/15 00:00',heartId:'sandheart'},
- volcano:{name:'火山系列',shortName:'火山',icon:'🌋',limited:false,openAt:VOLCANO_OPEN_AT,openLabel:'2027-01-08 00:00',openShort:'1/8 00:00',heartId:'volcanoheart'},
- ice    :{name:'冰原系列',shortName:'冰原',icon:'🧊',limited:false,openAt:ICE_OPEN_AT,openLabel:'2027-01-01 00:00',openShort:'1/1 00:00',heartId:'iceheart'},
+ desert :{name:'沙漠系列',shortName:'沙漠',icon:'🏜️',limited:false,heartId:'sandheart'},
+ volcano:{name:'火山系列',shortName:'火山',icon:'🌋',limited:false,heartId:'volcanoheart'},
+ ice    :{name:'冰原系列',shortName:'冰原',icon:'🧊',limited:false,heartId:'iceheart'},
  xmas   :{name:'凛冬礼境',shortName:'凛冬礼境',icon:'🎄',limited:true,endAt:XMAS_END_AT,disableDragonBell:true,heartId:'xmasheart'},
  tower  :{name:'野径重塔',shortName:'野径重塔',icon:'🗼',limited:false,heartId:''}
 };

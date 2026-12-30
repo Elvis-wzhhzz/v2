@@ -14,6 +14,7 @@ import {
   getVeinMasterState,
   updateCharacterLook,
   setShowOnHome,
+  setHomeScale,
   formatRelicName,
   formatAffixShort,
   getEquippedRelics,
@@ -154,6 +155,11 @@ export class VeinMasterModal {
             <button type="button" class="vm-home-toggle${st.showOnHome ? ' is-on' : ''}" data-vm-toggle-home="1" data-hud-tip="开启后探脉长将立于矿洞首页右侧前景，点击可随机互动对话">
               <span class="vm-ht-dot"></span>在首页显示：<b>${st.showOnHome ? '开' : '关'}</b>
             </button>
+            <label class="vm-scale-ctl" data-hud-tip="调节主界面探脉长人物的显示比例（30%–300%）">
+              <span>比例</span>
+              <input type="range" min="30" max="300" step="5" value="${Math.round((st.homeScale ?? 1) * 100)}" data-vm-scale="1" aria-label="探脉长显示大小比例"/>
+              <b id="vmScaleReadout">${Math.round((st.homeScale ?? 1) * 100)}%</b>
+            </label>
             <span class="vm-curr" data-hud-tip="用于封壤破启抽取无上圣物（3.3% 概率，30 破硬保底）">邀约 <b>${invites}</b></span>
             <span class="vm-curr" data-hud-tip="圣物升级与分解获得的专用材料">覆土圣骸 <b>${st.relicDust}</b></span>
           </div>
@@ -195,21 +201,28 @@ export class VeinMasterModal {
     }).join('');
   }
 
+  private formatMasteryMult(mult: number): string {
+    if (mult >= 1e12) return `${(mult / 1e12).toFixed(0)}万亿`;
+    if (mult >= 1e8) return `${(mult / 1e8).toFixed(0)}亿`;
+    if (mult >= 1e4) return `${(mult / 1e4).toFixed(0)}万`;
+    return mult.toLocaleString('en-US');
+  }
+
   private renderResonanceHtml(): string {
     const res = getRelicResonance();
     if (!res.setName) {
       return `<div class="vm-res-card is-idle">
         <span>五件套共鸣未激活</span>
-        <span class="hud-info-dot" data-hud-tip="集齐 5 个部位同名称圣物触发套效果，数值按 5 件中最低等级 n 计算；全部 6 级时按相同前缀数 m 计算 m! 总收益倍率。">?</span>
+        <span class="hud-info-dot" data-hud-tip="集齐 5 个部位同名称圣物触发套效果，数值按 5 件中最低等级 n 计算；全部 6 级时按相同前缀数 m 叠加总收益倍率：2/3/4/5 同前缀分别 ×10 / ×1,000 / ×100万 / ×1万亿。">?</span>
       </div>`;
     }
     const sm = RELIC_SET_META[res.setName];
     const masteryHtml = res.allMaxLevel
       ? res.incomeFactorialMult > 1
-        ? `<div class="vm-mastery">满级前缀大师 · ${esc(res.topPrefix || '')} ×${res.prefixMaxCount} → 总收益 <b>×${res.incomeFactorialMult}</b></div>`
-        : `<div class="vm-mastery is-dim">全 6 级已达成 · 叠满同前缀最高 ×120</div>`
+        ? `<div class="vm-mastery">满级前缀大师 · ${esc(res.topPrefix || '')} ×${res.prefixMaxCount} → 总收益 <b>×${this.formatMasteryMult(res.incomeFactorialMult)}</b></div>`
+        : `<div class="vm-mastery is-dim">全 6 级已达成 · 2/3/4/5 同前缀分别 ×10 / ×1,000 / ×100万 / ×1万亿</div>`
       : '';
-    return `<div class="vm-res-card is-active is-supreme-relic">
+    return `<div class="vm-res-card is-active">
       <div class="vm-res-head">
         <b>${esc(res.setName)} 5件共鸣 (Lv.${res.minLevel})</b>
         <span class="hud-info-dot" data-hud-tip="${esc(sm.desc)}">?</span>
@@ -416,8 +429,9 @@ export class VeinMasterModal {
           ${this.lastPulls
             .map((r) => {
               const isRelic = r.kind === 'relic';
-              return `<div class="vm-pull-card kind-${r.kind}${isRelic ? ' is-supreme-relic' : ''}" style="--rc:${isRelic ? '#ffcf5c' : r.color}">
-                <div class="vm-pull-tag">${isRelic ? '无上圣物' : r.kind === 'dust' ? '材料' : '装备'}</div>
+              const isDust = r.kind === 'dust';
+              return `<div class="vm-pull-card kind-${r.kind}${isRelic ? ' is-supreme-relic' : isDust ? ' is-dust-card' : ''}" style="--rc:${isRelic ? '#ff85b3' : isDust ? '#d9b88c' : r.color}">
+                <div class="vm-pull-tag">${isRelic ? '无上圣物' : isDust ? '圣骸材料' : '装备'}</div>
                 <div class="vm-pull-name">${esc(r.label)}</div>
                 <div class="vm-pull-sub">${esc(r.sub)}</div>
               </div>`;
@@ -465,7 +479,7 @@ export class VeinMasterModal {
       <div class="gr-dialog plate${hasRelic ? ' has-supreme' : ''}">
         <div class="gr-head">
           <div>
-            <div class="archive-kicker">EARTHSEAL BREACH</div>
+            <div class="archive-kicker">SEALED EARTH REVEAL</div>
             <h3 class="gr-title">封壤破启 · ${results.length === 10 ? '十连揭晓' : '单次揭晓'}</h3>
           </div>
           <button type="button" class="gr-skip-btn" id="vmGrSkipBtn">跳过动画</button>
@@ -474,8 +488,9 @@ export class VeinMasterModal {
           ${results
             .map((r, i) => {
               const isRelic = r.kind === 'relic';
-              const tag = isRelic ? '无上圣物' : r.kind === 'dust' ? '覆土圣骸' : '装备';
-              return `<div class="gr-card${isRelic ? ' is-supreme is-relic-card' : ''}" data-idx="${i}" style="--gc:${isRelic ? '#ffcf5c' : r.color}">
+              const isDust = r.kind === 'dust';
+              const tag = isRelic ? '无上圣物' : isDust ? '圣骸材料' : '装备';
+              return `<div class="gr-card${isRelic ? ' is-supreme is-relic-card' : isDust ? ' is-dust-card' : ''}" data-idx="${i}" style="--gc:${isRelic ? '#ff85b3' : isDust ? '#d9b88c' : r.color}">
                 <div class="gr-card-glow"></div>
                 <div class="gr-card-tag">${tag}</div>
                 <div class="gr-card-name">${esc(r.label)}</div>
@@ -823,10 +838,31 @@ export class VeinMasterModal {
     });
 
     this.host.addEventListener('change', (e) => {
-      const target = e.target as HTMLSelectElement | null;
+      const target = e.target as HTMLSelectElement | HTMLInputElement | null;
       if (target && target.matches('select[data-vm-sort]')) {
         this.sortBy = target.value as typeof this.sortBy;
         this.renderBodyPreserveScroll();
+        return;
+      }
+      if (target && target.matches('input[data-vm-scale]')) {
+        const pct = Math.max(30, Math.min(300, Math.round(Number(target.value) || 100)));
+        const readout = this.host.querySelector<HTMLElement>('#vmScaleReadout');
+        if (readout) readout.textContent = `${pct}%`;
+        setHomeScale(pct / 100);
+      }
+    });
+
+    this.host.addEventListener('input', (e) => {
+      const target = e.target as HTMLInputElement | null;
+      if (target && target.matches('input[data-vm-scale]')) {
+        const pct = Math.max(30, Math.min(300, Math.round(Number(target.value) || 100)));
+        const readout = this.host.querySelector<HTMLElement>('#vmScaleReadout');
+        if (readout) readout.textContent = `${pct}%`;
+        // Live visual preview without triggering full re-render on every drag tick
+        const wrap = document.getElementById('vmHomeWrap');
+        if (wrap) {
+          wrap.style.setProperty('--vm-home-scale', String(pct / 100));
+        }
       }
     });
   }

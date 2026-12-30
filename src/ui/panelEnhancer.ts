@@ -5,6 +5,78 @@ import { render3DTrophySvg } from './trophySvgs';
 let tipEl: HTMLElement | null = null;
 let tipInitialized = false;
 let activeAnchor: HTMLElement | null = null;
+let tipTickTimer: number | null = null;
+
+function resolveDynamicTip(key: string, anchor: HTMLElement): string | null {
+  const w = window as any;
+  const now = typeof w.gameNow === 'function' ? Number(w.gameNow()) : Date.now();
+  const fmtLiveDur = (rawSec: number) => {
+    const s = Math.max(0, Math.floor(rawSec));
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = s % 60;
+    const parts: string[] = [];
+    if (d > 0) parts.push(`${d} 天`);
+    if (h > 0 || d > 0) parts.push(`${h} 小时`);
+    if (m > 0 || h > 0 || d > 0) parts.push(`${String(m).padStart(h > 0 || d > 0 ? 2 : 1, '0')} 分`);
+    parts.push(`${String(sec).padStart(m > 0 || h > 0 || d > 0 ? 2 : 1, '0')} 秒`);
+    return parts.join(' ');
+  };
+
+  if (key === 'sing-restock') {
+    const st = w.state;
+    const perRoll = (st?.sing?.duo ? 2 : 1) + (st?.zenith ? 1 : 0);
+    const nextAt = typeof w.singNextRefreshAt === 'function' ? w.singNextRefreshAt(now) : now;
+    const nextClock = typeof w.singClock === 'function' ? w.singClock(nextAt) : '--:--';
+    const leftMs = typeof w.singRestockLeft === 'function' ? Number(w.singRestockLeft()) : Math.max(0, nextAt - now);
+    return `每日 4:00 / 12:00 / 20:00（北京时间）轮刷 ${perRoll} 件\n下次轮刷 ${nextClock} · 还有 ${fmtLiveDur(leftMs / 1000)}`;
+  }
+  if (key === 'sing-mars') {
+    const until = Number(w.state?.sing?.marsUntil || 0);
+    const mult = w.SING_MARS_MULT ?? 10;
+    const left = Math.max(0, (until - now) / 1000);
+    return left > 0
+      ? `火星四溅生效中\n全局产出倍率 +${mult} · 剩余 ${fmtLiveDur(left)}`
+      : '火星四溅已结束';
+  }
+  if (key === 'sing-tomato') {
+    const until = Number(w.state?.sing?.tomatoUntil || 0);
+    const left = Math.max(0, (until - now) / 1000);
+    return left > 0
+      ? `番茄炒蛋生效中\n掉落装备保底传说及以上 · 剩余 ${fmtLiveDur(left)}`
+      : '番茄炒蛋已结束';
+  }
+  if (key === 'sing-nogold') {
+    const until = Number(w.state?.sing?.noGoldUntil || 0);
+    const left = Math.max(0, (until - now) / 1000);
+    return left > 0
+      ? `时痕凝珀生效中\n矿工暂不产出金币 · 剩余 ${fmtLiveDur(left)}`
+      : '时痕凝珀已结束';
+  }
+  if (key === 'xmas-banner') {
+    const endAt = Number(w.WILD_SERIES_META?.xmas?.endAt || 0);
+    const left = Math.max(0, (endAt - now) / 1000);
+    return left > 0
+      ? `圣诞限时活动地图「凛冬礼境」开放中\n截止 2027-01-01 00:00（北京时间）\n还剩 ${fmtLiveDur(left)} · 禁止佩戴眠龙之钟 · 击败怪物概率掉落「雪球」`
+      : '限时活动已结束（2027-01-01 00:00 截止）\n已收集陈列品与图鉴记录永久保留';
+  }
+  if (key === 'sing-points') {
+    const s = w.state?.sing || {};
+    const earn = typeof w.singEarn === 'function' ? w.singEarn() : 0;
+    return `上一次转生 ${s.lastGain || 0} · 累计折算 ${earn}\n已消耗 ${s.spent || 0} · 市集托管 ${s.escrowed || 0} · 市集转入 ${s.marketCredit || 0}`;
+  }
+  return anchor.getAttribute('data-hud-tip');
+}
+
+function getTipTextForAnchor(anchor: HTMLElement): string {
+  const dynKey = anchor.getAttribute('data-hud-tip-dyn');
+  if (dynKey) {
+    const resolved = resolveDynamicTip(dynKey, anchor);
+    if (resolved && resolved.trim()) return resolved;
+  }
+  return (anchor.getAttribute('data-hud-tip') || anchor.getAttribute('data-tip') || '').replace(/&#10;/g, '\n');
+}
 
 function ensureTipEl(): HTMLElement {
   if (tipEl && document.body.contains(tipEl)) return tipEl;
@@ -33,6 +105,13 @@ function positionTip(el: HTMLElement, x: number, y: number) {
   el.style.top = `${Math.round(top)}px`;
 }
 
+function stopTipTicker() {
+  if (tipTickTimer !== null) {
+    window.clearInterval(tipTickTimer);
+    tipTickTimer = null;
+  }
+}
+
 function showSmartTip(anchor: HTMLElement, text: string, x: number, y: number) {
   const clean = text.trim();
   if (!clean) return;
@@ -41,9 +120,24 @@ function showSmartTip(anchor: HTMLElement, text: string, x: number, y: number) {
   box.textContent = clean;
   box.classList.add('show');
   positionTip(box, x, y);
+
+  stopTipTicker();
+  if (anchor.hasAttribute('data-hud-tip-dyn')) {
+    tipTickTimer = window.setInterval(() => {
+      if (!activeAnchor || !tipEl || !tipEl.classList.contains('show') || !document.body.contains(activeAnchor)) {
+        hideSmartTip();
+        return;
+      }
+      const next = getTipTextForAnchor(activeAnchor).trim();
+      if (next && tipEl.textContent !== next) {
+        tipEl.textContent = next;
+      }
+    }, 1000);
+  }
 }
 
 function hideSmartTip() {
+  stopTipTicker();
   activeAnchor = null;
   if (tipEl) {
     tipEl.classList.remove('show');
@@ -58,9 +152,9 @@ export function initSmartTooltip() {
     const raw = e.target as HTMLElement | null;
     if (!raw || typeof raw.closest !== 'function') return;
 
-    const target = raw.closest<HTMLElement>('[data-hud-tip], #pane-stats .trophy[data-tip]');
+    const target = raw.closest<HTMLElement>('[data-hud-tip], [data-hud-tip-dyn], #pane-stats .trophy[data-tip]');
     if (target) {
-      const text = (target.getAttribute('data-hud-tip') || target.getAttribute('data-tip') || '').replace(/&#10;/g, '\n');
+      const text = getTipTextForAnchor(target);
       if (text.trim()) {
         showSmartTip(target, text, e.clientX, e.clientY);
         return;
@@ -96,7 +190,7 @@ export function initSmartTooltip() {
     if (!rel || !activeAnchor.contains(rel)) {
       const next =
         rel && typeof rel.closest === 'function'
-          ? rel.closest<HTMLElement>('[data-hud-tip], #pane-stats .trophy[data-tip]')
+          ? rel.closest<HTMLElement>('[data-hud-tip], [data-hud-tip-dyn], #pane-stats .trophy[data-tip]')
           : null;
       if (!next) hideSmartTip();
     }
@@ -106,8 +200,8 @@ export function initSmartTooltip() {
   window.addEventListener('blur', () => hideSmartTip());
 }
 
-function attachInfoDot(host: HTMLElement | null, tipText: string) {
-  if (!host || !tipText.trim()) return;
+function attachInfoDot(host: HTMLElement | null, tipText: string, dynKey?: string) {
+  if (!host || (!tipText.trim() && !dynKey)) return;
   let dot = host.querySelector<HTMLElement>('.hud-info-dot');
   if (!dot) {
     dot = document.createElement('span');
@@ -115,7 +209,8 @@ function attachInfoDot(host: HTMLElement | null, tipText: string) {
     dot.textContent = '?';
     host.appendChild(dot);
   }
-  dot.setAttribute('data-hud-tip', tipText.trim());
+  if (tipText.trim()) dot.setAttribute('data-hud-tip', tipText.trim());
+  if (dynKey) dot.setAttribute('data-hud-tip-dyn', dynKey);
 }
 
 function cleanNormalShop(root: ParentNode) {
@@ -212,8 +307,12 @@ function cleanSingularityShop(root: ParentNode) {
     }
 
     const subs = Array.from(singShop.querySelectorAll<HTMLElement>(':scope > .sing-sub'));
+    let restockSub: HTMLElement | null = null;
     for (const sub of subs) {
-      if (sub.dataset.cleaned === '1') continue;
+      if (sub.dataset.cleaned === '1') {
+        if (sub.classList.contains('sing-restock-sub')) restockSub = sub;
+        continue;
+      }
       const txt = sub.textContent?.trim() || '';
       if (txt.includes('原始商店维度已自动升至满级')) {
         sub.style.display = 'none';
@@ -223,26 +322,43 @@ function cleanSingularityShop(root: ParentNode) {
         sub.dataset.cleaned = '1';
         if (ptsEl) {
           ptsEl.setAttribute('data-hud-tip', txt);
-          attachInfoDot(ptsEl, txt);
+          ptsEl.setAttribute('data-hud-tip-dyn', 'sing-points');
+          attachInfoDot(ptsEl, txt, 'sing-points');
         }
       } else if (txt.includes('轮刷') && txt.includes('下次')) {
         sub.dataset.cleaned = '1';
+        sub.classList.add('sing-restock-sub');
+        restockSub = sub;
         const cdEl = sub.querySelector<HTMLElement>('#singRestockCd');
         const nextMatch = /下次\s*([^\s·]+)/.exec(txt);
         const nextClock = nextMatch ? nextMatch[1] : '--:--';
         const cdHtml = cdEl ? cdEl.outerHTML : '<b id="singRestockCd">--</b>';
-        sub.innerHTML = `<span>下次轮刷 <b class="g">${nextClock}</b> · ${cdHtml}</span>`;
-        attachInfoDot(sub, txt);
+        sub.innerHTML = `<span class="sing-restock-copy">下次轮刷 <b class="g">${nextClock}</b><span class="sing-sep">·</span>${cdHtml}</span>`;
+        attachInfoDot(sub, txt, 'sing-restock');
       }
     }
 
+    const actions = singShop.querySelector<HTMLElement>(':scope > .sing-actions');
     const rfBtn = singShop.querySelector<HTMLElement>('.sing-refresh-btn');
     if (rfBtn && !rfBtn.dataset.cleaned) {
       rfBtn.dataset.cleaned = '1';
-      rfBtn.textContent = (rfBtn.textContent || '').replace(/^🔄\s*/, '');
+      const rawLabel = (rfBtn.textContent || '').replace(/^🔄\s*/, '').trim();
+      rfBtn.textContent = rawLabel.replace('立即刷新货架', '刷新货架');
+    }
+    if (restockSub && actions && !singShop.querySelector('.sing-restock-bar')) {
+      const bar = document.createElement('div');
+      bar.className = 'sing-restock-bar';
+      restockSub.parentElement?.insertBefore(bar, restockSub);
+      bar.appendChild(restockSub);
+      bar.appendChild(actions);
     }
 
-    // Condense active singularity buffs into clean vector-dot chips + tooltips
+    // Condense active singularity buffs into clean vector-dot chips + live tooltips
+    const buffsWrap = singShop.querySelector<HTMLElement>('.sing-buffs');
+    if (buffsWrap) {
+      const hasBuff = buffsWrap.querySelectorAll('.sing-buff').length > 0;
+      buffsWrap.style.display = hasBuff ? '' : 'none';
+    }
     singShop.querySelectorAll<HTMLElement>('.sing-buff').forEach((buff) => {
       if (buff.dataset.cleaned === '1') return;
       buff.dataset.cleaned = '1';
@@ -262,17 +378,36 @@ function cleanSingularityShop(root: ParentNode) {
         const cd = buff.querySelector('#singMarsCd');
         const mult = /全局\+([^\s·]+)/.exec(txt)?.[1] || '';
         const cdHtml = cd ? cd.outerHTML : '';
+        buff.setAttribute('data-hud-tip-dyn', 'sing-mars');
         buff.innerHTML = `<i class="sing-dot red"></i>火星 +${mult} · ${cdHtml}`;
       } else if (txt.includes('番茄炒蛋')) {
         const cd = buff.querySelector('#singTomatoCd');
         const cdHtml = cd ? cd.outerHTML : '';
-        buff.innerHTML = `<i class="sing-dot good"></i>番茄保底 · ${cdHtml}`;
+        buff.setAttribute('data-hud-tip-dyn', 'sing-tomato');
+        buff.innerHTML = `<i class="sing-dot tomato"></i>番茄保底 · ${cdHtml}`;
       } else if (txt.includes('时痕凝珀')) {
         const cd = buff.querySelector('#singNoGoldCd');
         const cdHtml = cd ? cd.outerHTML : '';
-        buff.innerHTML = `<i class="sing-dot red"></i>时痕凝珀 · ${cdHtml}`;
+        buff.setAttribute('data-hud-tip-dyn', 'sing-nogold');
+        buff.innerHTML = `<i class="sing-dot amber"></i>时痕凝珀 · ${cdHtml}`;
       }
     });
+
+    const invGrid = singShop.querySelector<HTMLElement>(':scope > .sing-inv');
+    if (invGrid && !singShop.querySelector('.sing-sec-inv')) {
+      const label = document.createElement('div');
+      label.className = 'sing-sec-label sing-sec-inv';
+      label.textContent = '持有奇点物品';
+      singShop.insertBefore(label, invGrid);
+    }
+
+    const firstStock = singShop.querySelector<HTMLElement>(':scope > .sing-stock, :scope > .sing-restock');
+    if (firstStock && !singShop.querySelector('.sing-sec-stock')) {
+      const label = document.createElement('div');
+      label.className = 'sing-sec-label sing-sec-stock';
+      label.textContent = '本轮奇点货架';
+      singShop.insertBefore(label, firstStock);
+    }
 
     singShop.querySelectorAll<HTMLElement>('.sing-stock').forEach((card) => {
       if (card.dataset.cleaned === '1') return;
@@ -281,11 +416,12 @@ function cleanSingularityShop(root: ParentNode) {
       if (desc) {
         const full = desc.textContent?.trim() || '';
         if (full) card.setAttribute('data-hud-tip', full);
-        desc.remove();
       }
       const buyBtn = card.querySelector<HTMLElement>('.buy');
-      if (buyBtn && buyBtn.textContent?.includes('购买')) {
-        buyBtn.textContent = '购买';
+      if (buyBtn) {
+        const txt = buyBtn.textContent || '';
+        if (txt.includes('购买')) buyBtn.textContent = '购买';
+        else if (txt.includes('不足')) buyBtn.textContent = '不足';
       }
     });
   }
@@ -1146,8 +1282,9 @@ function formatMapSettingsModal(modalBox: HTMLElement) {
     banner.setAttribute('data-hud-tip', full);
     if (full.includes('凛冬礼境')) {
       const rem = /还剩\s*([^）)]+)/.exec(full)?.[1] || '';
+      banner.setAttribute('data-hud-tip-dyn', 'xmas-banner');
       banner.innerHTML = `<span class="wms-banner-short">🎄 凛冬礼境限时开放中 · 剩 <b>${escapeHtml(rem)}</b></span>`;
-      attachInfoDot(banner, full);
+      attachInfoDot(banner, full, 'xmas-banner');
     } else if (full.includes('定时开放预告')) {
       banner.innerHTML = `<span class="wms-banner-short">⏳ 新常驻系列定时开放预告</span>`;
       attachInfoDot(banner, full);
@@ -1313,26 +1450,7 @@ export function enhanceSingPickerModal(modalBox: HTMLElement) {
   }
   modalBox.classList.add('has-sing-picker');
   smeltGrid.classList.add('sing-picker-grid');
-
-  smeltGrid.querySelectorAll<HTMLElement>('.bagitem').forEach((card) => {
-    if (card.dataset.spEnhanced === '1') return;
-    card.dataset.spEnhanced = '1';
-    const nameTxt = card.querySelector('.bi-name')?.textContent || '';
-    let glyph = '⚔';
-    if (nameTxt.includes('镐')) glyph = '⛏';
-    else if (nameTxt.includes('盔') || nameTxt.includes('帽')) glyph = '⛑';
-    else if (nameTxt.includes('手')) glyph = '🧤';
-    else if (nameTxt.includes('靴') || nameTxt.includes('鞋')) glyph = '👢';
-    else if (nameTxt.includes('戒')) glyph = '💍';
-    else if (nameTxt.includes('腰带') || nameTxt.includes('带')) glyph = '🎗';
-    else if (nameTxt.includes('护符') || nameTxt.includes('链')) glyph = '📿';
-    if (!card.querySelector('.sp-ico')) {
-      const ico = document.createElement('span');
-      ico.className = 'sp-ico';
-      ico.textContent = glyph;
-      card.prepend(ico);
-    }
-  });
+  smeltGrid.querySelectorAll('.sp-ico').forEach((ico) => ico.remove());
 }
 
 function enhanceSavePickerModal() {

@@ -1,119 +1,86 @@
 import { enhanceSingPickerModal } from './panelEnhancer';
 
-const savedScroll = new Map<string, number>();
-
-function keyFor(el: HTMLElement): string {
-  if (el.id) return `#${el.id}`;
-  if (el.classList.contains('smelt-grid')) return '.smelt-grid';
-  if (el.classList.contains('m-body')) return '#modalBox .m-body';
-  if (el.classList.contains('eq-stage-right')) return '.eq-stage-right';
-  if (el.classList.contains('eq-stage-left')) return '.eq-stage-left';
-  if (el.classList.contains('wk-stage-right')) return '.wk-stage-right';
-  if (el.classList.contains('wk-stage-left')) return '.wk-stage-left';
-  if (el.classList.contains('baggrid')) return '.baggrid';
-  return '';
-}
-
-function captureModalScrolls() {
-  const modalBox = document.getElementById('modalBox');
-  if (!modalBox) return;
-  modalBox.querySelectorAll<HTMLElement>('.smelt-grid, .sing-picker-grid, .m-body').forEach((el) => {
-    const k = keyFor(el);
-    if (k) savedScroll.set(k, el.scrollTop);
-  });
-  savedScroll.set('#modalBox', modalBox.scrollTop);
-}
-
-function restoreModalScrolls() {
-  const modalBox = document.getElementById('modalBox');
-  if (!modalBox) return;
-  enhanceSingPickerModal(modalBox);
-  modalBox.querySelectorAll<HTMLElement>('.smelt-grid, .sing-picker-grid, .m-body').forEach((el) => {
-    const k = keyFor(el);
-    if (k && savedScroll.has(k)) {
-      el.scrollTop = savedScroll.get(k)!;
-    }
-  });
-  if (savedScroll.has('#modalBox')) {
-    modalBox.scrollTop = savedScroll.get('#modalBox')!;
-  }
-}
-
 let installed = false;
 
 /**
- * Prevents scroll-to-top jumps when game-core.js rebuilds modal innerHTML
- * (e.g. 饰位易形, 归源重塑, 三个皮匠, 装备熔炼, 智识晶粒祈献).
+ * Installs lightweight, non-fighting scroll guards:
+ * 1. Defaults HTMLElement.focus() to { preventScroll: true } so focusing buttons never jumps scrollbars.
+ * 2. Blocks accidental scrollIntoView() calls inside game drawers and modals.
+ * 3. Tags singularity picker modals for compact layout without mutating user scroll positions.
+ *
+ * Never attaches global pointerdown/click/MutationObserver scroll-snapback timers so user
+ * wheel scrolling and scrollbar dragging always remain 100% responsive and immediate.
  */
 export function installScrollGuard() {
   if (installed) return;
   installed = true;
 
-  let activeModalTitle = '';
-  let restoring = false;
-
-  document.addEventListener(
-    'scroll',
-    (ev) => {
-      const t = ev.target as HTMLElement | null;
-      if (!t || !(t instanceof HTMLElement)) return;
-      if (t.closest('#modalBox')) {
-        const k = keyFor(t);
-        if (k) savedScroll.set(k, t.scrollTop);
+  // 1. Default HTMLElement.focus() to preventScroll: true so clicking buttons/inputs never yanks scrollbars.
+  const origFocus = HTMLElement.prototype.focus;
+  if (typeof origFocus === 'function' && !(origFocus as any).__preventScrollPatched) {
+    const patchedFocus = function (this: HTMLElement, options?: FocusOptions) {
+      if (options && typeof options.preventScroll === 'boolean') {
+        return origFocus.call(this, options);
       }
-    },
-    true
-  );
+      return origFocus.call(this, { ...(options || {}), preventScroll: true });
+    };
+    (patchedFocus as any).__preventScrollPatched = true;
+    HTMLElement.prototype.focus = patchedFocus;
+  }
 
-  // Capture right before any click/pointerdown inside #modalBox triggers innerHTML rebuild
-  document.addEventListener(
-    'pointerdown',
-    (ev) => {
-      const t = ev.target as HTMLElement | null;
-      if (!t || !t.closest('#modalBox')) return;
-      captureModalScrolls();
-    },
-    true
-  );
+  // 2. Prevent accidental scrollIntoView() calls inside UI drawers/modals from yanking user scroll position.
+  const origScrollIntoView = Element.prototype.scrollIntoView;
+  if (typeof origScrollIntoView === 'function' && !(origScrollIntoView as any).__scrollGuardPatched) {
+    const patchedSIV = function (this: Element, arg?: boolean | ScrollIntoViewOptions) {
+      if (
+        this.closest?.('.archive-drawer, #modalBox, #bottomDrawer, .vm-overlay, .gw-panel, #hudRoot')
+      ) {
+        return;
+      }
+      return origScrollIntoView.call(this, arg as any);
+    };
+    (patchedSIV as any).__scrollGuardPatched = true;
+    Element.prototype.scrollIntoView = patchedSIV;
+  }
 
+  // 3. Tag singularity picker modal grids without ever overwriting scrollTop/scrollLeft.
+  let tagging = false;
   const modalBox = document.getElementById('modalBox');
   if (modalBox) {
-    const obs = new MutationObserver(() => {
-      if (restoring) return;
-      const newTitle = modalBox.querySelector('h3')?.textContent?.trim() || '';
-      if (newTitle && newTitle !== activeModalTitle) {
-        // Brand-new modal opened: reset saved scroll for fresh modal
-        activeModalTitle = newTitle;
-        savedScroll.clear();
-        restoring = true;
-        try {
-          enhanceSingPickerModal(modalBox);
-        } finally {
-          restoring = false;
-        }
-        return;
-      }
-      if (!newTitle) {
-        activeModalTitle = '';
-        return;
-      }
-      restoring = true;
+    const modalObs = new MutationObserver(() => {
+      if (tagging) return;
+      if (!modalBox.querySelector('.smelt-grid, .sing-picker-grid')) return;
+      tagging = true;
       try {
-        restoreModalScrolls();
+        enhanceSingPickerModal(modalBox);
       } finally {
-        restoring = false;
+        tagging = false;
       }
-      // Second microtask/rAF safety restore in case images/fonts adjust height
-      requestAnimationFrame(() => {
-        if (restoring) return;
-        restoring = true;
-        try {
-          restoreModalScrolls();
-        } finally {
-          restoring = false;
-        }
-      });
     });
-    obs.observe(modalBox, { childList: true });
+    modalObs.observe(modalBox, { childList: true, subtree: true });
+  }
+}
+
+/**
+ * Helper for custom TypeScript panels to synchronously re-render HTML while keeping
+ * their own scroll offsets intact (never runs asynchronously after the render frame).
+ */
+export function withPreservedScroll<T extends HTMLElement>(root: T, renderFn: () => void): void {
+  const saved: Array<[HTMLElement, number, number]> = [];
+  const collect = (el: HTMLElement) => {
+    if (el.scrollTop > 0 || el.scrollLeft > 0) {
+      saved.push([el, el.scrollTop, el.scrollLeft]);
+    }
+  };
+  collect(root);
+  root
+    .querySelectorAll<HTMLElement>('[data-preserve-scroll], .vm-body, .vm-relics-list, .gw-scroll, .archive-body')
+    .forEach(collect);
+  renderFn();
+  for (const [el, top, left] of saved) {
+    if (el.isConnected) {
+      el.scrollTop = top;
+      el.scrollLeft = left;
+    }
   }
 }

@@ -1,162 +1,157 @@
 /**
- * Rich 3D metallic SVG trophies for Statistics panel (#pane-stats .trophy)
+ * Rich 3D metallic showcase SVG trophies for Statistics panel (#pane-stats .trophy)
  * Tiers 1–4: 胜利, 大获全胜, 極, 極中極
  */
 
 export function render3DTrophySvg(tier: 1 | 2 | 3 | 4, got: boolean): string {
   const uid = `tr${tier}_${got ? 'g' : 'l'}`;
-  const metalA = got
-    ? tier === 4
-      ? '#fff6cc'
-      : tier === 3
-      ? '#ffefc2'
-      : tier === 2
-      ? '#ffebb0'
-      : '#ffe299'
-    : '#7b7468';
-  const metalB = got
-    ? tier === 4
-      ? '#f5aa33'
-      : tier === 3
-      ? '#e69f2e'
-      : tier === 2
-      ? '#d4942a'
-      : '#bd852d'
-    : '#534d44';
-  const metalC = got
-    ? tier === 4
-      ? '#7d3a08'
-      : tier === 3
-      ? '#78440e'
-      : tier === 2
-      ? '#6e4312'
-      : '#5e3c14'
-    : '#2b2722';
-  const rim = got ? '#fff8da' : '#968d7f';
-  const baseA = got ? '#3d3326' : '#2a2621';
-  const baseB = got ? '#181410' : '#171512';
-  const auraColor = tier === 4 ? '#ff7ad9' : tier === 3 ? '#7cd4ff' : tier === 2 ? '#ffd154' : '#e6b85c';
 
-  return `<svg viewBox="0 0 80 86" class="trophy-3d-svg" role="img" aria-hidden="true">
+  const metalPalette = got
+    ? tier === 4
+      ? { hi: '#fff9dc', mid: '#f8b93a', deep: '#8b3e06', edge: '#ffe8a3', aura: '#ff6ad5', gem: '#ff5cc8', gemDeep: '#6c114e' }
+      : tier === 3
+        ? { hi: '#f4fbff', mid: '#e8a434', deep: '#7a440d', edge: '#d9f4ff', aura: '#58d1ff', gem: '#4fd0ff', gemDeep: '#104f7e' }
+        : tier === 2
+          ? { hi: '#fff3c4', mid: '#da982a', deep: '#6a3f0e', edge: '#ffeaa8', aura: '#ffd257', gem: '#ffca3a', gemDeep: '#7c4704' }
+          : { hi: '#ffebb0', mid: '#c6892e', deep: '#5c3912', edge: '#f9e0a0', aura: '#e7b654', gem: '#ffdf7d', gemDeep: '#6d4410' }
+    : { hi: '#827b70', mid: '#565047', deep: '#2b2722', edge: '#968e82', aura: '#64706c', gem: '#58524a', gemDeep: '#2e2a25' };
+
+  const plinthTop = got ? '#4b4032' : '#312e29';
+  const plinthMid = got ? '#261f18' : '#1f1d1a';
+  const plinthBot = got ? '#14110e' : '#131210';
+
+  return `<svg viewBox="0 0 88 94" class="trophy-3d-svg" role="img" aria-hidden="true">
     <defs>
-      <linearGradient id="${uid}_cup" x1="18" y1="14" x2="62" y2="48" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="${metalA}"/>
-        <stop offset="28%" stop-color="${metalB}"/>
-        <stop offset="56%" stop-color="${metalA}"/>
-        <stop offset="82%" stop-color="${metalB}"/>
-        <stop offset="100%" stop-color="${metalC}"/>
+      <linearGradient id="${uid}_cup" x1="20" y1="12" x2="68" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="${metalPalette.hi}"/>
+        <stop offset="22%" stop-color="${metalPalette.mid}"/>
+        <stop offset="48%" stop-color="${metalPalette.hi}"/>
+        <stop offset="76%" stop-color="${metalPalette.mid}"/>
+        <stop offset="100%" stop-color="${metalPalette.deep}"/>
       </linearGradient>
-      <linearGradient id="${uid}_cupShade" x1="40" y1="14" x2="40" y2="49" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="rgba(255,255,255,0.45)"/>
-        <stop offset="45%" stop-color="rgba(255,255,255,0.0)"/>
-        <stop offset="100%" stop-color="rgba(0,0,0,0.45)"/>
+      <linearGradient id="${uid}_cupInner" x1="44" y1="14" x2="44" y2="54" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="rgba(255,255,255,${got ? '0.52' : '0.2'})"/>
+        <stop offset="42%" stop-color="rgba(255,255,255,0)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0.52)"/>
       </linearGradient>
-      <linearGradient id="${uid}_stem" x1="33" y1="44" x2="47" y2="62" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="${metalC}"/>
-        <stop offset="35%" stop-color="${metalA}"/>
-        <stop offset="68%" stop-color="${metalB}"/>
-        <stop offset="100%" stop-color="${metalC}"/>
+      <linearGradient id="${uid}_stem" x1="36" y1="48" x2="52" y2="68" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="${metalPalette.deep}"/>
+        <stop offset="32%" stop-color="${metalPalette.hi}"/>
+        <stop offset="68%" stop-color="${metalPalette.mid}"/>
+        <stop offset="100%" stop-color="${metalPalette.deep}"/>
       </linearGradient>
-      <linearGradient id="${uid}_base" x1="18" y1="62" x2="62" y2="79" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="${baseA}"/>
-        <stop offset="50%" stop-color="#221c15"/>
-        <stop offset="100%" stop-color="${baseB}"/>
+      <linearGradient id="${uid}_plinth" x1="18" y1="68" x2="70" y2="87" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="${plinthTop}"/>
+        <stop offset="46%" stop-color="${plinthMid}"/>
+        <stop offset="100%" stop-color="${plinthBot}"/>
       </linearGradient>
-      <linearGradient id="${uid}_plaque" x1="25" y1="68" x2="55" y2="76" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="${metalB}"/>
-        <stop offset="50%" stop-color="${metalA}"/>
-        <stop offset="100%" stop-color="${metalC}"/>
+      <linearGradient id="${uid}_plaque" x1="29" y1="74" x2="59" y2="82" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="${metalPalette.mid}"/>
+        <stop offset="48%" stop-color="${metalPalette.hi}"/>
+        <stop offset="100%" stop-color="${metalPalette.deep}"/>
       </linearGradient>
-      <radialGradient id="${uid}_aura" cx="50%" cy="42%" r="48%">
-        <stop offset="0%" stop-color="${auraColor}" stop-opacity="${got ? '0.42' : '0.06'}"/>
-        <stop offset="65%" stop-color="${auraColor}" stop-opacity="${got ? '0.12' : '0.01'}"/>
-        <stop offset="100%" stop-color="${auraColor}" stop-opacity="0"/>
+      <linearGradient id="${uid}_beam" x1="44" y1="0" x2="44" y2="84" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="${metalPalette.aura}" stop-opacity="${got ? '0.26' : '0.03'}"/>
+        <stop offset="55%" stop-color="${metalPalette.aura}" stop-opacity="${got ? '0.09' : '0.01'}"/>
+        <stop offset="100%" stop-color="${metalPalette.aura}" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="${uid}_aura" cx="50%" cy="40%" r="48%">
+        <stop offset="0%" stop-color="${metalPalette.aura}" stop-opacity="${got ? '0.46' : '0.06'}"/>
+        <stop offset="55%" stop-color="${metalPalette.aura}" stop-opacity="${got ? '0.16' : '0.01'}"/>
+        <stop offset="100%" stop-color="${metalPalette.aura}" stop-opacity="0"/>
       </radialGradient>
-      <radialGradient id="${uid}_gem" cx="38%" cy="32%" r="65%">
+      <radialGradient id="${uid}_gem" cx="35%" cy="30%" r="68%">
         <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="45%" stop-color="${tier === 4 ? '#ff69c6' : tier === 3 ? '#5ad1ff' : '#ffe173'}"/>
-        <stop offset="100%" stop-color="${tier === 4 ? '#80155b' : tier === 3 ? '#14588a' : '#8c5407'}"/>
+        <stop offset="42%" stop-color="${metalPalette.gem}"/>
+        <stop offset="100%" stop-color="${metalPalette.gemDeep}"/>
       </radialGradient>
-      <filter id="${uid}_shadow" x="-25%" y="-20%" width="150%" height="150%">
-        <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#000000" flood-opacity="${got ? '0.58' : '0.42'}"/>
+      <filter id="${uid}_shadow" x="-30%" y="-20%" width="160%" height="150%">
+        <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="#000000" flood-opacity="${got ? '0.62' : '0.44'}"/>
       </filter>
     </defs>
 
-    <!-- Soft Ambient Halo -->
-    <circle cx="40" cy="36" r="34" fill="url(#${uid}_aura)"/>
+    <!-- Overhead Spotlight Cone & Ambient Halo -->
+    <polygon points="24,0 64,0 82,84 6,84" fill="url(#${uid}_beam)"/>
+    <circle cx="44" cy="39" r="36" fill="url(#${uid}_aura)"/>
 
-    <!-- Tier 4 Outer Rune Ring & Constellation -->
+    <!-- Tier 3/4 Celestial Rings -->
     ${tier >= 4 ? `
-      <circle cx="40" cy="37" r="33" fill="none" stroke="${got ? '#ffe49e' : '#5e564a'}" stroke-width="0.9" stroke-dasharray="3 4" opacity="${got ? '0.78' : '0.4'}"/>
-      <circle cx="40" cy="37" r="29" fill="none" stroke="${got ? '#ff91db' : '#4f483e'}" stroke-width="0.7" opacity="${got ? '0.62' : '0.28'}"/>
+      <circle cx="44" cy="39" r="35" fill="none" stroke="${got ? '#ffe6a3' : '#635c50'}" stroke-width="1" stroke-dasharray="3.5 4" opacity="${got ? '0.82' : '0.35'}"/>
+      <circle cx="44" cy="39" r="30.5" fill="none" stroke="${got ? '#ff8ee0' : '#524b41'}" stroke-width="0.8" opacity="${got ? '0.64' : '0.26'}"/>
     ` : ''}
-
-    <!-- Tier 3 Star Ring -->
     ${tier >= 3 ? `
-      <ellipse cx="40" cy="34" rx="28" ry="12" transform="rotate(-14 40 34)" fill="none" stroke="${got ? rim : '#6a6255'}" stroke-width="1.2" opacity="${got ? '0.65' : '0.28'}"/>
+      <ellipse cx="44" cy="36" rx="30" ry="12.5" transform="rotate(-15 44 36)" fill="none" stroke="${got ? metalPalette.edge : '#6f675b'}" stroke-width="1.25" opacity="${got ? '0.68' : '0.28'}"/>
     ` : ''}
 
-    <!-- Contact Floor Shadow -->
-    <ellipse cx="40" cy="79" rx="23" ry="4" fill="rgba(0,0,0,0.52)"/>
+    <!-- Floor Contact Shadow & Brass Base Ring -->
+    <ellipse cx="44" cy="87" rx="28" ry="4.6" fill="rgba(0,0,0,0.58)"/>
+    <ellipse cx="44" cy="85.5" rx="24.5" ry="3.4" fill="none" stroke="${got ? metalPalette.mid : '#484239'}" stroke-width="0.9" opacity="0.65"/>
 
     <g filter="url(#${uid}_shadow)">
-      <!-- Tier 2+ Sculpted 3D Handles -->
+      <!-- Tier 2+ Twin Cast Handles -->
       ${tier >= 2 ? `
-        <path d="M22 22 C8 20 8 39 24 41" fill="none" stroke="${metalC}" stroke-width="5.2" stroke-linecap="round"/>
-        <path d="M22 22 C8 20 8 39 24 41" fill="none" stroke="url(#${uid}_cup)" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M58 22 C72 20 72 39 56 41" fill="none" stroke="${metalC}" stroke-width="5.2" stroke-linecap="round"/>
-        <path d="M58 22 C72 20 72 39 56 41" fill="none" stroke="url(#${uid}_cup)" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M24 22 C8 19 8 42 26 44" fill="none" stroke="${metalPalette.deep}" stroke-width="5.8" stroke-linecap="round"/>
+        <path d="M24 22 C8 19 8 42 26 44" fill="none" stroke="url(#${uid}_cup)" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M22 23 C12 21 12 39 25 42" fill="none" stroke="rgba(255,255,255,${got ? '0.45' : '0.12'})" stroke-width="0.9" stroke-linecap="round"/>
+        <path d="M64 22 C80 19 80 42 62 44" fill="none" stroke="${metalPalette.deep}" stroke-width="5.8" stroke-linecap="round"/>
+        <path d="M64 22 C80 19 80 42 62 44" fill="none" stroke="url(#${uid}_cup)" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M66 23 C76 21 76 39 63 42" fill="none" stroke="rgba(255,255,255,${got ? '0.32' : '0.08'})" stroke-width="0.9" stroke-linecap="round"/>
       ` : ''}
 
-      <!-- Tier 3+ Floating Crown Star -->
+      <!-- Tier 3+ Floating Crown Emblem -->
       ${tier >= 3 ? `
-        <path d="M40 4 l2.4 5.2 5.6.6 -4.2 3.7 1.2 5.5 -5-2.9 -5 2.9 1.2-5.5 -4.2-3.7 5.6-.6 Z"
-          fill="${got ? (tier === 4 ? '#fff3b8' : '#d6f4ff') : '#6d6558'}"
-          stroke="${got ? metalB : '#433d35'}" stroke-width="0.9"/>
+        <path d="M44 4 l2.7 5.6 6.2.7 -4.6 4 1.3 6 -5.6-3.2 -5.6 3.2 1.3-6 -4.6-4 6.2-.7 Z"
+          fill="${got ? (tier === 4 ? '#fff3b8' : '#d8f6ff') : '#6e675a'}"
+          stroke="${got ? metalPalette.mid : '#443e36'}" stroke-width="0.9"/>
       ` : ''}
 
-      <!-- Beveled Pedestal Base -->
-      <path d="M22 65 h36 l4 9 H18 Z" fill="url(#${uid}_base)" stroke="${got ? metalB : '#4b453c'}" stroke-width="1.2" stroke-linejoin="round"/>
-      <rect x="16" y="74" width="48" height="4.5" rx="2" fill="${got ? metalC : '#312c26'}" stroke="${got ? metalB : '#524b42'}" stroke-width="0.9"/>
-      <rect x="27" y="67.5" width="26" height="4.8" rx="1.2" fill="url(#${uid}_plaque)"/>
+      <!-- Stepped Museum Pedestal Plinth -->
+      <path d="M24 70 h40 l5 10 H19 Z" fill="url(#${uid}_plinth)" stroke="${got ? metalPalette.mid : '#4e483f'}" stroke-width="1.2" stroke-linejoin="round"/>
+      <rect x="16" y="80" width="56" height="5.2" rx="2.2" fill="${got ? metalPalette.deep : '#2f2b25'}" stroke="${got ? metalPalette.mid : '#554e44'}" stroke-width="0.95"/>
+      <rect x="29" y="72.6" width="30" height="5.2" rx="1.4" fill="url(#${uid}_plaque)" stroke="${got ? metalPalette.deep : '#403a32'}" stroke-width="0.6"/>
+      <line x1="33" y1="75.2" x2="55" y2="75.2" stroke="${got ? 'rgba(65,36,5,0.55)' : 'rgba(20,18,16,0.55)'}" stroke-width="0.9" stroke-linecap="round"/>
 
-      <!-- Sculpted Collar & Stem -->
-      <path d="M35 48 h10 l2.5 14 h-15 Z" fill="url(#${uid}_stem)" stroke="${metalC}" stroke-width="0.8"/>
-      <ellipse cx="40" cy="49" rx="7.5" ry="2.6" fill="${got ? metalA : '#6c6458'}" stroke="${metalC}" stroke-width="0.8"/>
-      <ellipse cx="40" cy="63.5" rx="12" ry="3.2" fill="url(#${uid}_cup)" stroke="${metalC}" stroke-width="0.9"/>
+      <!-- Lathe-Turned Collar & Stem -->
+      <path d="M38.5 51 h11 l3 16 h-17 Z" fill="url(#${uid}_stem)" stroke="${metalPalette.deep}" stroke-width="0.9"/>
+      <ellipse cx="44" cy="52" rx="8.6" ry="2.9" fill="${got ? metalPalette.hi : '#726a5e'}" stroke="${metalPalette.deep}" stroke-width="0.9"/>
+      <ellipse cx="44" cy="60.5" rx="6.6" ry="2.2" fill="${got ? metalPalette.mid : '#5f584d'}" stroke="${metalPalette.deep}" stroke-width="0.8"/>
+      <ellipse cx="44" cy="68.5" rx="13.5" ry="3.5" fill="url(#${uid}_cup)" stroke="${metalPalette.deep}" stroke-width="0.95"/>
 
-      <!-- Main Chalice Cup -->
-      <path d="M21 18 h38 v11 c0 12.5-8.5 21-19 21s-19-8.5-19-21 Z"
-        fill="url(#${uid}_cup)" stroke="${metalC}" stroke-width="1.2" stroke-linejoin="round"/>
-      <path d="M21 18 h38 v11 c0 12.5-8.5 21-19 21s-19-8.5-19-21 Z"
-        fill="url(#${uid}_cupShade)"/>
+      <!-- Main 3D Chalice Bowl -->
+      <path d="M23 19 h42 v12 c0 13.5-9.2 22.5-21 22.5S23 44.5 23 31 Z"
+        fill="url(#${uid}_cup)" stroke="${metalPalette.deep}" stroke-width="1.25" stroke-linejoin="round"/>
+      <path d="M23 19 h42 v12 c0 13.5-9.2 22.5-21 22.5S23 44.5 23 31 Z"
+        fill="url(#${uid}_cupInner)"/>
 
-      <!-- Specular Left Reflection & Right Rim -->
-      <path d="M25.5 21 h5.5 v9 c0 7.2 2.4 13.5 6 16.5 -7-2.2-11.5-8.8-11.5-16.5 Z"
-        fill="rgba(255,255,255,${got ? '0.42' : '0.16'})"/>
-      <path d="M51 21 h3.5 v8.5 c0 6.8-2.8 12.2-7.5 15.5 2.5-3.8 4-9.5 4-15.5 Z"
-        fill="rgba(0,0,0,${got ? '0.22' : '0.32'})"/>
+      <!-- Specular Curved Highlight & Shadow Band -->
+      <path d="M27.5 22.2 h6.2 v9.5 c0 7.6 2.6 14.3 6.8 17.6 -7.8-2.3-13-9.5-13-17.6 Z"
+        fill="rgba(255,255,255,${got ? '0.46' : '0.16'})"/>
+      <path d="M36 22.2 h2.4 v10 c0 6.8 1.5 11.4 3.4 15.2 -3.3-2.7-5.8-8.1-5.8-15.2 Z"
+        fill="rgba(255,255,255,${got ? '0.26' : '0.07'})"/>
+      <path d="M56 22.2 h3.8 v9.2 c0 7.2-3 13-8.2 16.4 2.7-4 4.4-10.1 4.4-16.4 Z"
+        fill="rgba(0,0,0,${got ? '0.26' : '0.36'})"/>
 
-      <!-- Cup Opening Rim Ellipse -->
-      <ellipse cx="40" cy="18" rx="19" ry="4.4" fill="${got ? metalC : '#39342d'}" stroke="${rim}" stroke-width="1.4"/>
-      <ellipse cx="40" cy="18.2" rx="15" ry="2.7" fill="${got ? '#663c0c' : '#26221d'}" opacity="0.88"/>
+      <!-- Flared Cup Rim & Recessed Interior -->
+      <ellipse cx="44" cy="19" rx="21" ry="4.9" fill="${got ? metalPalette.deep : '#3a352e'}" stroke="${metalPalette.edge}" stroke-width="1.5"/>
+      <ellipse cx="44" cy="19.2" rx="16.5" ry="3.1" fill="${got ? '#59330a' : '#26221e'}" opacity="0.92"/>
+      <path d="M25.5 18.8 q18.5-4.4 37 0" fill="none" stroke="rgba(255,255,255,${got ? '0.68' : '0.2'})" stroke-width="1.1"/>
 
-      <!-- Front Emblem / Gem by Tier -->
+      <!-- Faceted Front Crest / Gem -->
       ${tier >= 2 ? `
-        <polygon points="40,26 45.5,33.5 40,41 34.5,33.5"
-          fill="${got ? `url(#${uid}_gem)` : '#4d473e'}"
-          stroke="${got ? rim : '#6e6559'}" stroke-width="1.1"/>
-        <polygon points="40,28.5 43,33.5 40,35.5 37,33.5" fill="rgba(255,255,255,0.45)"/>
+        <polygon points="44,27 50.2,35.5 44,44 37.8,35.5"
+          fill="${got ? `url(#${uid}_gem)` : '#4d473f'}"
+          stroke="${got ? metalPalette.edge : '#70685b'}" stroke-width="1.2"/>
+        <polygon points="44,29.5 47.4,35.2 44,37.6 40.6,35.2" fill="rgba(255,255,255,0.52)"/>
       ` : `
-        <path d="M40 27 l2 4.2 4.6.5 -3.4 3 .9 4.5 -4.1-2.3 -4.1 2.3 .9-4.5 -3.4-3 4.6-.5 Z"
-          fill="${got ? '#fff5c8' : '#6c6458'}" opacity="0.9"/>
+        <path d="M44 28.5 l2.2 4.6 5 .5 -3.7 3.3 1 5 -4.5-2.5 -4.5 2.5 1-5 -3.7-3.3 5-.5 Z"
+          fill="${got ? '#fff5c8' : '#736b5e'}" stroke="${got ? metalPalette.deep : '#453f37'}" stroke-width="0.6"/>
       `}
 
-      <!-- Tier 4 Orbiting Faceted Gems -->
+      <!-- Tier 4 Orbiting Faceted Relics -->
       ${tier >= 4 ? `
-        <polygon points="11,48 14.5,52 11,56 7.5,52" fill="${got ? '#ff914d' : '#575046'}" stroke="${got ? '#ffe4bd' : '#6e665a'}" stroke-width="0.9"/>
-        <polygon points="69,48 72.5,52 69,56 65.5,52" fill="${got ? '#d27bff' : '#575046'}" stroke="${got ? '#f3d9ff' : '#6e665a'}" stroke-width="0.9"/>
-        <polygon points="40,6 42.5,9.5 40,13 37.5,9.5" fill="${got ? '#7df06b' : '#575046'}" stroke="${got ? '#e0ffda' : '#6e665a'}" stroke-width="0.8"/>
+        <polygon points="11,50 15,54.5 11,59 7,54.5" fill="${got ? '#ff914d' : '#575046'}" stroke="${got ? '#ffe4bd' : '#6e665a'}" stroke-width="1"/>
+        <polygon points="77,50 81,54.5 77,59 73,54.5" fill="${got ? '#d27bff' : '#575046'}" stroke="${got ? '#f3d9ff' : '#6e665a'}" stroke-width="1"/>
+        <polygon points="44,6.5 46.8,10.2 44,14 41.2,10.2" fill="${got ? '#7df06b' : '#575046'}" stroke="${got ? '#e0ffda' : '#6e665a'}" stroke-width="0.9"/>
       ` : ''}
     </g>
   </svg>`;
