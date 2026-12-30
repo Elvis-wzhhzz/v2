@@ -25,7 +25,7 @@ const GEM_RULE_EFFECTS: Record<string, string> = {
   k: '10级可强化永耀黑曜石：解锁黑曜石 Lv.13 等级上限并大幅提升无尽潜能'
 };
 
-type GemTabId = 'craft' | 'stones';
+type GemTabId = 'wash' | 'craft' | 'stones';
 let activeGemTab: GemTabId = 'craft';
 
 function facetedGemSvg(meta: GemColorMeta, size = 20, active = true): string {
@@ -69,9 +69,14 @@ function ensureGemShell(pane: HTMLElement) {
   const nav = document.createElement('div');
   nav.className = 'gem-tabs-bar';
   nav.innerHTML = `
-    <button type="button" class="gem-tab-btn" data-gem-view="craft">宝石熔炼</button>
+    <button type="button" class="gem-tab-btn" data-gem-view="wash">原石洗练</button>
+    <button type="button" class="gem-tab-btn" data-gem-view="craft">宝石合成</button>
     <button type="button" class="gem-tab-btn" data-gem-view="stones">永耀之石</button>
   `;
+
+  const secWash = document.createElement('div');
+  secWash.className = 'gem-tab-sec';
+  secWash.dataset.gemSec = 'wash';
 
   const secCraft = document.createElement('div');
   secCraft.className = 'gem-tab-sec';
@@ -83,12 +88,15 @@ function ensureGemShell(pane: HTMLElement) {
 
   pane.prepend(secStones);
   pane.prepend(secCraft);
+  pane.prepend(secWash);
   pane.prepend(nav);
 
-  if (gemHead) secCraft.appendChild(gemHead);
-  if (autoRow) secCraft.appendChild(autoRow);
+  if (gemHead) secWash.appendChild(gemHead);
+  const bench = pane.querySelector<HTMLElement>('#gemSelInfo');
+  if (bench) secCraft.appendChild(bench);
   if (gemBag) secCraft.appendChild(gemBag);
-  if (gemFeed) secCraft.appendChild(gemFeed);
+  if (autoRow) secCraft.appendChild(autoRow);
+  if (gemFeed) pane.appendChild(gemFeed);
 
   if (stoneBoard) secStones.appendChild(stoneBoard);
   if (convergeEntry) secStones.appendChild(convergeEntry);
@@ -97,6 +105,10 @@ function ensureGemShell(pane: HTMLElement) {
     const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-gem-view]');
     const next = btn?.dataset.gemView as GemTabId | undefined;
     if (!next) return;
+    if (next !== 'craft' && pane.querySelector('.gem-crush-btn.on')) {
+      (window as any).gemCrushExit?.();
+      window.renderGem?.();
+    }
     activeGemTab = next;
     syncGemTabVisibility(pane);
   });
@@ -107,6 +119,7 @@ function ensureGemShell(pane: HTMLElement) {
 function syncGemTabVisibility(pane: HTMLElement) {
   pane.querySelectorAll<HTMLElement>('[data-gem-view]').forEach((b) => {
     b.classList.toggle('active', b.dataset.gemView === activeGemTab);
+    b.setAttribute('aria-pressed', String(b.dataset.gemView === activeGemTab));
   });
   pane.querySelectorAll<HTMLElement>('[data-gem-sec]').forEach((sec) => {
     sec.style.display = sec.dataset.gemSec === activeGemTab ? '' : 'none';
@@ -166,13 +179,6 @@ function enhanceGemHead(pane: HTMLElement) {
     craftTitle.innerHTML = `<span>碎片凝练</span><span class="hud-info-dot" data-hud-tip="消耗 10 块同色碎片，直接凝练为 1 颗对应颜色的 Lv.1 宝石">?</span>`;
   }
 
-  // Condense selection hint so it never wraps into a 3-line essay
-  const selHint = head.querySelector<HTMLElement>('.gem-sel-hint');
-  if (selHint && !selHint.dataset.cleaned) {
-    selHint.dataset.cleaned = '1';
-    const hasCraftNoDrop = !!window.state?.sing?.craftNoDrop;
-    selHint.innerHTML = `<span>点选 2 颗同色同级宝石合成${hasCraftNoDrop ? ' · <b class="g">大国工匠就位</b>' : ''}</span><span class="hud-info-dot" data-hud-tip="合成规则：同色同级两颗升 1 级；光泽取较低值后 45% 不变 / 55% −1，光泽归 0 碎裂仅返还 10% 碎片。">?</span>`;
-  }
 }
 
 function enhanceGemBag(pane: HTMLElement) {
@@ -185,13 +191,17 @@ function enhanceGemBag(pane: HTMLElement) {
     const isCrush = hint.textContent?.includes('敲碎模式');
     hint.innerHTML = isCrush
       ? `敲碎模式 · 双击宝石回收碎片`
-      : `宝石晶匣 <span class="hud-info-dot" data-hud-tip="同色宝石按等级由高到低排列；点击两颗同色同级即可在上方合成">?</span>`;
+      : `宝石晶匣 <span class="hud-info-dot" data-hud-tip="同色同级两颗合为一颗，等级 +1。光泽取较低值，归零会碎裂。拖放松手即合成。">?</span>`;
   }
 
   bag.querySelectorAll<HTMLElement>('.gem-cell').forEach((cell) => {
     if (cell.dataset.gemRedone === '1') return;
     cell.dataset.gemRedone = '1';
     const title = cell.getAttribute('title');
+    cell.tabIndex = 0;
+    cell.setAttribute('role', 'button');
+    cell.setAttribute('aria-pressed', String(cell.matches('.sel, .crush-armed')));
+    if (title) cell.setAttribute('aria-label', title);
     if (title) {
       cell.setAttribute('data-hud-tip', title);
       cell.removeAttribute('title');

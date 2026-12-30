@@ -1,4 +1,5 @@
 import './styles/indie-hud.css';
+import './styles/drawers.css';
 import { WorldRenderer } from './world/WorldRenderer';
 import { IndieApp } from './ui/IndieApp';
 
