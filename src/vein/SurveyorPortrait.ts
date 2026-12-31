@@ -43,6 +43,10 @@ function dyePixels(ctx: CanvasRenderingContext2D, look: CharacterLook) {
     const target = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16));
     const base = Math.max(...target,1);
     ramp.forEach((rgb,i) => {
+      if(key==='hairColor'&&hex.toLowerCase()==='#e8c47a'){
+        colors.set(rgb,[[91,48,34],[143,78,38],[183,114,49],[220,155,70],[247,199,106],[255,232,164]][i]);
+        return;
+      }
       const light = [0.27,0.48,0.74,1,1.17,1.32][i];
       colors.set(rgb,target.map((c,k) => c*light + (k===2 ? 12 : 4) + Math.max(0,i-3)*(32-base/18)));
     });
@@ -58,7 +62,7 @@ function dyePixels(ctx: CanvasRenderingContext2D, look: CharacterLook) {
 }
 
 
-type IdleFrame='rest'|'inhale'|'blink'|'settle';
+type IdleFrame='rest'|'inhale'|'blink';
 type Sprite=(phase:IdleFrame)=>HTMLCanvasElement;
 const frames=new Map<string,Sprite>();
 const pending=new WeakMap<HTMLElement,object>();
@@ -71,6 +75,7 @@ export function renderPortrait(host:HTMLElement,look:CharacterLook,facingRight:b
     if(pending.get(host)!==ticket)return;
     const frame=document.createElement('div');
     frame.className='vm-portrait';
+    frame.style.setProperty('--sole-y',values.height==='tall'?'92.5%':values.height==='petite'?'87.5%':'90%');
     const canvas=document.createElement('canvas');
     canvas.setAttribute('role','img');
     canvas.setAttribute('aria-label',label);
@@ -93,7 +98,7 @@ export function renderPortrait(host:HTMLElement,look:CharacterLook,facingRight:b
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     if(reduced.matches)return;
     const cycle:[IdleFrame,number][]=[
-      ['inhale',1060],['settle',660],['rest',550],['blink',117],['rest',1400]
+      ['inhale',1060],['rest',1210],['blink',117],['rest',1400]
     ];
     let index=0;
     const tick=()=>{
@@ -127,7 +132,8 @@ export function renderPortrait(host:HTMLElement,look:CharacterLook,facingRight:b
       const female=values.gender==='female';
       const stride=values.pose==='stride',guard=values.pose==='guard';
       const handShift=empty ? (guard ? 2 : 8) : 0;
-      const armSweep=empty?(profile?-7:1):profile?1:2;
+      const angled=!empty&&['pickaxe','sword','dagger','great'].includes(values.toolStyle);
+      const armSweep=empty?(profile?-7:1):profile?6:angled?(width>0?1:5):2;
       const breath=phase==='inhale'?1:0;
       layers.forEach((part,i)=>{
         if(part.id==='blink'&&phase!=='blink')return;
@@ -141,14 +147,12 @@ export function renderPortrait(host:HTMLElement,look:CharacterLook,facingRight:b
         // point with the broader hand, so only the tool needs the socket delta.
         const toolOffset=part.slot==='toolStyle'&&held&&female&&!profile?-4:0;
         const shieldOffset=part.slot==='offhand'&&female&&!profile?4:0;
+        const step=profile&&stride&&/^(foot|leg)/.test(part.bone)?(part.bone.endsWith('R')?5:-5):0;
         const shift=profile&&stride?(part.bone==='handR'?6:part.bone==='handL'?-6:0):0;
         const wrist=profile?armSweep:mirrored*armSweep;
-        const headX=head?(profile?1:female?-1:1):0;
-        const tail=part.id.includes('scarf-tail');
-        const sway=tail?(phase==='settle'?2:breath):0;
         const lift=head||part.bone.startsWith('arm')||part.bone.startsWith('hand')||
-          part.id.endsWith('cowl')||tail||part.slot==='necklace'||part.slot==='chest';
-        const dx=jx+12-part.anchor[0]+mirrored*(px+toolOffset+shieldOffset+headX+sway)+shift+(held?wrist:0);
+          part.id.endsWith('cowl')||part.slot==='necklace'||part.slot==='chest';
+        const dx=jx+12-part.anchor[0]+mirrored*(px+toolOffset+shieldOffset)+step+shift+(held?wrist:0);
         const dy=jy+7-part.anchor[1]+py+forehead+(held?handShift:0)-(lift?breath:0);
         const wide=head?0:width;
         const bitmap=bitmaps[i];
@@ -158,19 +162,32 @@ export function renderPortrait(host:HTMLElement,look:CharacterLook,facingRight:b
           const right=part.bone==='armR';
           const [wx,wy]=pose[right?'handR':'handL']||[0,0];
           const reach=profile&&stride?(right?6:-6):0;
-          const endX=mirrored*(wx-px)+reach+(right?wrist:0);
-          const endY=wy-py+(right?handShift:0);
+          const endX=mirrored*(wx-px)+reach+(right&&!empty?wrist:0);
+          const endY=wy-py+(right&&empty?handShift-8:0);
           if(endX||endY){
-            const top=54,end=right?73:81;
+            const top=right&&!empty?63:54,end=right&&!empty?74:81;
             ctx.drawImage(bitmap,0,0,w,top,dx-wide,dy-extra/2,w+wide*2,top);
             for(let y=top;y<end;y++){
               const a=(y-top)/(end-top),b=(y+1-top)/(end-top);
+              // Keep a soft bend at the elbow even when the wrist is at rest.
+              const bend=profile?(right&&angled?-2:0):right&&angled?0:mirrored*(right?1:-1);
+              const arc=Math.round(Math.sin(a*Math.PI)*bend);
               const from=Math.round(endY*a),to=Math.round(endY*b);
-              if(to-from+1>0)ctx.drawImage(bitmap,0,y,w,1,dx-wide+Math.round(a*endX),dy-extra/2+y+from,w+wide*2,1+to-from);
+              if(to-from+1>0)ctx.drawImage(bitmap,0,y,w,1,dx-wide+Math.round(a*endX)+arc,dy-extra/2+y+from,w+wide*2,1+to-from);
             }
             ctx.drawImage(bitmap,0,end,w,h-end,dx-wide+endX,dy-extra/2+end+endY,w+wide*2,h-end);
             return;
           }
+        }
+        if(step){
+          // Pivot the stepping leg at the hip, with full stride below the knee.
+          for(let y=76;y<110;y++){
+            const offset=Math.round((step+px)*(110-y)/34);
+            ctx.drawImage(bitmap,0,y,w,1,dx-wide-offset,dy-extra/2+y,w+wide*2,1);
+          }
+          ctx.drawImage(bitmap,0,110,w,22,dx-wide,dy+110-extra/2,w+wide*2,22+extra);
+          ctx.drawImage(bitmap,0,132,w,h-132,dx-wide,dy+132+extra/2,w+wide*2,h-132);
+          return;
         }
         // Extend the thigh and shin areas only, keeping facial features and foot anchors intact.
         const start=92,end=132;

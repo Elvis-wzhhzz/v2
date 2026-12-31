@@ -98,3 +98,31 @@ test('Every junk item, exhibit, gem and shard has its own 24px PNG',()=>{
   }
   assert.equal(art.size,ids.length);
 });
+
+test('Hair covers the crown and both boots touch the ground in each view',()=>{
+  function alpha(part){
+    const png=fs.readFileSync(path.join(folder,'parts',part.path+'.png'));
+    const pixels=inflateSync(png.subarray(41,41+png.readUInt32BE(33)));
+    return (x,y)=>pixels[y*(4*rig.width+1)+4*x+4];
+  }
+  for(const view of rig.directions){
+    const parts=rig.parts.filter(p=>p.path.startsWith(view+'/'));
+    const crown=alpha(parts.find(p=>p.path===view+'/hair-underlay'));
+    for(let y=15;y<=24;y++)for(let x=48;x<=64;x++)assert.ok(crown(x,y),view+' crown');
+    for(const gender of ['female','male']){
+      const body=parts.filter(p=>p.match.gender===gender);
+      for(const grip of ['open','closed']){
+        const sleeve=body.filter(p=>p.bone==='armR'&&p.slot==='gender'&&p.match.grip===grip);
+        assert.equal(sleeve.length,1);
+      }
+      const soles=['footL','footR'].map(bone=>{
+        const visible=alpha(body.find(p=>p.bone===bone&&p.match.shoeStyle==='boots'));
+        for(let y=rig.height-1;y>=0;y--)for(let x=0;x<rig.width;x++)if(visible(x,y))return y;
+        assert.fail('empty boot');
+      });
+      for(const pose of Object.values(rig.poses)){
+        assert.equal(soles[0]+(pose.footL?.[1]??0),soles[1]+(pose.footR?.[1]??0),view+' '+gender);
+      }
+    }
+  }
+});

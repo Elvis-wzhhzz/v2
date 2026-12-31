@@ -4,9 +4,9 @@ const sections=[...new Set(rig.slots.map(s=>s.group))];
 const palettes:Record<string,[string,string,string[]]>={
  gender:['肤色','skinTone',SKIN_SWATCHES],
  eyeShape:['瞳色','eyeColor',EYE_SWATCHES],
- hairStyle:['发色','hairColor',['#754b47','#b64c2a','#362922',...HAIR_SWATCHES]],
- outfitStyle:['衣料','outfitColor',['#494660',...OUTFIT_SWATCHES]],
- cape:['披肩','capeColor',['#465175','#388358','#86323c','#544085','#225580','#413b4c','#af782d']],
+ hairStyle:['发色','hairColor',['#9f4830','#754b47','#b64c2a','#362922',...HAIR_SWATCHES]],
+ outfitStyle:['衣料','outfitColor',['#f8e0af','#494660',...OUTFIT_SWATCHES]],
+ cape:['披肩','capeColor',['#32795e','#465175','#388358','#86323c','#544085','#225580','#413b4c','#af782d']],
  shoeStyle:['皮革','shoeColor',SHOE_SWATCHES]
 };
 import { reforgePoints, type CharacterLook } from './veinMasterSystem';

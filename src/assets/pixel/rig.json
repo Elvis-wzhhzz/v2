@@ -77,23 +77,23 @@
     0
    ],
    "handR": [
-    -2,
-    2
+    2,
+    1
    ],
    "legL": [
-    -2,
-    -1
+    -3,
+    0
    ],
    "footL": [
     -3,
-    -4
+    0
    ],
    "legR": [
-    2,
+    3,
     0
    ],
    "footR": [
-    4,
+    3,
     0
    ]
   },
@@ -111,8 +111,8 @@
     0
    ],
    "handL": [
-    -1,
-    -4
+    -3,
+    -3
    ],
    "armR": [
     1,
@@ -120,34 +120,34 @@
    ],
    "handR": [
     2,
-    -5
+    -2
    ],
    "legL": [
-    -1,
+    -2,
     0
    ],
    "footL": [
-    -4,
+    -2,
     0
    ],
    "legR": [
-    1,
+    2,
     0
    ],
    "footR": [
-    3,
-    1
+    2,
+    0
    ]
   }
  },
  "dyes": {
   "hairColor": [
-   2365221,
-   3744300,
-   5452602,
-   7686983,
-   10250321,
-   15117432
+   2495778,
+   4596529,
+   7615793,
+   10438704,
+   13200187,
+   15834201
   ],
   "skinTone": [
    7288637,
@@ -158,20 +158,20 @@
    16769212
   ],
   "outfitColor": [
-   1644325,
-   2630711,
-   3748937,
-   4802144,
-   6972288,
-   9799330
+   3351342,
+   6508630,
+   10191220,
+   13742228,
+   16310447,
+   16775130
   ],
   "shoeColor": [
-   1841190,
-   3220273,
-   4665143,
-   6505537,
-   9462874,
-   13146482
+   2299171,
+   4464683,
+   6762538,
+   9913649,
+   12282431,
+   16099943
   ],
   "eyeColor": [
    1192008,
@@ -182,12 +182,12 @@
    15597567
   ],
   "capeColor": [
-   1645099,
-   2369086,
-   3356759,
-   4608373,
-   6451097,
-   10003140
+   1318954,
+   1585206,
+   2183494,
+   3307870,
+   6858350,
+   11652736
   ]
  },
  "slots": [
@@ -995,174 +995,6 @@
    ]
   },
   {
-   "path": "front/female-scarf-tail-long",
-   "bone": "chest",
-   "z": 1,
-   "match": {
-    "cape": "long",
-    "gender": "female"
-   },
-   "slot": "cape",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/female-scarf-tail-short",
-   "bone": "chest",
-   "z": 1,
-   "match": {
-    "cape": "short",
-    "gender": "female"
-   },
-   "slot": "cape",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/male-scarf-tail-long",
-   "bone": "chest",
-   "z": 1,
-   "match": {
-    "cape": "long",
-    "gender": "male"
-   },
-   "slot": "cape",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/male-scarf-tail-short",
-   "bone": "chest",
-   "z": 1,
-   "match": {
-    "cape": "short",
-    "gender": "male"
-   },
-   "slot": "cape",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "side/female-scarf-tail-long",
-   "bone": "chest",
-   "z": 1,
-   "match": {
-    "cape": "long",
-    "gender": "female"
-   },
-   "slot": "cape",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "side/female-scarf-tail-short",
-   "bone": "chest",
-   "z": 1,
-   "match": {
-    "cape": "short",
-    "gender": "female"
-   },
-   "slot": "cape",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "side/male-scarf-tail-long",
-   "bone": "chest",
-   "z": 1,
-   "match": {
-    "cape": "long",
-    "gender": "male"
-   },
-   "slot": "cape",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "side/male-scarf-tail-short",
-   "bone": "chest",
-   "z": 1,
-   "match": {
-    "cape": "short",
-    "gender": "male"
-   },
-   "slot": "cape",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "back/female-scarf-tail-long",
-   "bone": "chest",
-   "z": 1,
-   "match": {
-    "cape": "long",
-    "gender": "female"
-   },
-   "slot": "cape",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "back/female-scarf-tail-short",
-   "bone": "chest",
-   "z": 1,
-   "match": {
-    "cape": "short",
-    "gender": "female"
-   },
-   "slot": "cape",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "back/male-scarf-tail-long",
-   "bone": "chest",
-   "z": 1,
-   "match": {
-    "cape": "long",
-    "gender": "male"
-   },
-   "slot": "cape",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "back/male-scarf-tail-short",
-   "bone": "chest",
-   "z": 1,
-   "match": {
-    "cape": "short",
-    "gender": "male"
-   },
-   "slot": "cape",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
    "path": "front/back-pack",
    "bone": "chest",
    "z": 2,
@@ -1483,28 +1315,28 @@
    ]
   },
   {
-   "path": "front/swept-nape-female",
+   "path": "front/swept-nape-male",
    "bone": "head",
    "z": 3,
    "match": {
-    "hairStyle": "swept",
-    "gender": "female"
+    "gender": "male",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
    ]
   },
   {
-   "path": "front/swept-nape-male",
+   "path": "front/swept-nape-female",
    "bone": "head",
    "z": 3,
    "match": {
-    "hairStyle": "swept",
-    "gender": "male"
+    "gender": "female",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
@@ -1837,28 +1669,28 @@
    ]
   },
   {
-   "path": "side/swept-nape-female",
+   "path": "side/swept-nape-male",
    "bone": "head",
    "z": 3,
    "match": {
-    "hairStyle": "swept",
-    "gender": "female"
+    "gender": "male",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
    ]
   },
   {
-   "path": "side/swept-nape-male",
+   "path": "side/swept-nape-female",
    "bone": "head",
    "z": 3,
    "match": {
-    "hairStyle": "swept",
-    "gender": "male"
+    "gender": "female",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
@@ -2219,6 +2051,17 @@
    ]
   },
   {
+   "path": "front/hair-underlay",
+   "bone": "head",
+   "z": 4,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    56,
+    28
+   ]
+  },
+  {
    "path": "side/female-shoeStyle-footR-boots",
    "bone": "footR",
    "z": 4,
@@ -2328,6 +2171,17 @@
    "anchor": [
     67,
     124
+   ]
+  },
+  {
+   "path": "side/hair-underlay",
+   "bone": "head",
+   "z": 4,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    56,
+    28
    ]
   },
   {
@@ -2594,6 +2448,17 @@
    "anchor": [
     67,
     124
+   ]
+  },
+  {
+   "path": "back/hair-underlay",
+   "bone": "head",
+   "z": 4,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    56,
+    28
    ]
   },
   {
@@ -5720,11 +5585,26 @@
    ]
   },
   {
-   "path": "front/female-armR",
+   "path": "front/female-armR-closed",
    "bone": "armR",
    "z": 24,
    "match": {
-    "gender": "female"
+    "gender": "female",
+    "grip": "closed"
+   },
+   "slot": "gender",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "front/female-armR-open",
+   "bone": "armR",
+   "z": 24,
+   "match": {
+    "gender": "female",
+    "grip": "open"
    },
    "slot": "gender",
    "anchor": [
@@ -5746,11 +5626,12 @@
    ]
   },
   {
-   "path": "front/male-armR",
+   "path": "front/male-armR-closed",
    "bone": "armR",
    "z": 24,
    "match": {
-    "gender": "male"
+    "gender": "male",
+    "grip": "closed"
    },
    "slot": "gender",
    "anchor": [
@@ -5759,11 +5640,12 @@
    ]
   },
   {
-   "path": "side/female-armR",
+   "path": "front/male-armR-open",
    "bone": "armR",
    "z": 24,
    "match": {
-    "gender": "female"
+    "gender": "male",
+    "grip": "open"
    },
    "slot": "gender",
    "anchor": [
@@ -5772,11 +5654,54 @@
    ]
   },
   {
-   "path": "side/male-armR",
+   "path": "side/female-armR-closed",
    "bone": "armR",
    "z": 24,
    "match": {
-    "gender": "male"
+    "gender": "female",
+    "grip": "closed"
+   },
+   "slot": "gender",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "side/female-armR-open",
+   "bone": "armR",
+   "z": 24,
+   "match": {
+    "gender": "female",
+    "grip": "open"
+   },
+   "slot": "gender",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "side/male-armR-closed",
+   "bone": "armR",
+   "z": 24,
+   "match": {
+    "gender": "male",
+    "grip": "closed"
+   },
+   "slot": "gender",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "side/male-armR-open",
+   "bone": "armR",
+   "z": 24,
+   "match": {
+    "gender": "male",
+    "grip": "open"
    },
    "slot": "gender",
    "anchor": [
@@ -5798,11 +5723,26 @@
    ]
   },
   {
-   "path": "back/female-armR",
+   "path": "back/female-armR-closed",
    "bone": "armR",
    "z": 24,
    "match": {
-    "gender": "female"
+    "gender": "female",
+    "grip": "closed"
+   },
+   "slot": "gender",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "back/female-armR-open",
+   "bone": "armR",
+   "z": 24,
+   "match": {
+    "gender": "female",
+    "grip": "open"
    },
    "slot": "gender",
    "anchor": [
@@ -5824,11 +5764,26 @@
    ]
   },
   {
-   "path": "back/male-armR",
+   "path": "back/male-armR-closed",
    "bone": "armR",
    "z": 24,
    "match": {
-    "gender": "male"
+    "gender": "male",
+    "grip": "closed"
+   },
+   "slot": "gender",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "back/male-armR-open",
+   "bone": "armR",
+   "z": 24,
+   "match": {
+    "gender": "male",
+    "grip": "open"
    },
    "slot": "gender",
    "anchor": [
@@ -6299,12 +6254,13 @@
    ]
   },
   {
-   "path": "front/female-bracer-armR-leather",
+   "path": "front/female-bracer-armR-leather-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "leather",
-    "gender": "female"
+    "gender": "female",
+    "grip": "closed"
    },
    "slot": "bracer",
    "anchor": [
@@ -6313,12 +6269,13 @@
    ]
   },
   {
-   "path": "front/female-bracer-armR-steel",
+   "path": "front/female-bracer-armR-steel-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "steel",
-    "gender": "female"
+    "gender": "female",
+    "grip": "closed"
    },
    "slot": "bracer",
    "anchor": [
@@ -6327,12 +6284,58 @@
    ]
   },
   {
-   "path": "front/female-bracer-armR-silk",
+   "path": "front/female-bracer-armR-silk-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "silk",
-    "gender": "female"
+    "gender": "female",
+    "grip": "closed"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "front/female-bracer-armR-leather-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "leather",
+    "gender": "female",
+    "grip": "open"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "front/female-bracer-armR-steel-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "steel",
+    "gender": "female",
+    "grip": "open"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "front/female-bracer-armR-silk-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "silk",
+    "gender": "female",
+    "grip": "open"
    },
    "slot": "bracer",
    "anchor": [
@@ -6383,12 +6386,13 @@
    ]
   },
   {
-   "path": "front/male-bracer-armR-leather",
+   "path": "front/male-bracer-armR-leather-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "leather",
-    "gender": "male"
+    "gender": "male",
+    "grip": "closed"
    },
    "slot": "bracer",
    "anchor": [
@@ -6397,12 +6401,13 @@
    ]
   },
   {
-   "path": "front/male-bracer-armR-steel",
+   "path": "front/male-bracer-armR-steel-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "steel",
-    "gender": "male"
+    "gender": "male",
+    "grip": "closed"
    },
    "slot": "bracer",
    "anchor": [
@@ -6411,12 +6416,13 @@
    ]
   },
   {
-   "path": "front/male-bracer-armR-silk",
+   "path": "front/male-bracer-armR-silk-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "silk",
-    "gender": "male"
+    "gender": "male",
+    "grip": "closed"
    },
    "slot": "bracer",
    "anchor": [
@@ -6425,12 +6431,13 @@
    ]
   },
   {
-   "path": "side/female-bracer-armR-leather",
+   "path": "front/male-bracer-armR-leather-open",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "leather",
-    "gender": "female"
+    "gender": "male",
+    "grip": "open"
    },
    "slot": "bracer",
    "anchor": [
@@ -6439,12 +6446,13 @@
    ]
   },
   {
-   "path": "side/female-bracer-armR-steel",
+   "path": "front/male-bracer-armR-steel-open",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "steel",
-    "gender": "female"
+    "gender": "male",
+    "grip": "open"
    },
    "slot": "bracer",
    "anchor": [
@@ -6453,12 +6461,13 @@
    ]
   },
   {
-   "path": "side/female-bracer-armR-silk",
+   "path": "front/male-bracer-armR-silk-open",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "silk",
-    "gender": "female"
+    "gender": "male",
+    "grip": "open"
    },
    "slot": "bracer",
    "anchor": [
@@ -6467,12 +6476,13 @@
    ]
   },
   {
-   "path": "side/male-bracer-armR-leather",
+   "path": "side/female-bracer-armR-leather-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "leather",
-    "gender": "male"
+    "gender": "female",
+    "grip": "closed"
    },
    "slot": "bracer",
    "anchor": [
@@ -6481,12 +6491,13 @@
    ]
   },
   {
-   "path": "side/male-bracer-armR-steel",
+   "path": "side/female-bracer-armR-steel-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "steel",
-    "gender": "male"
+    "gender": "female",
+    "grip": "closed"
    },
    "slot": "bracer",
    "anchor": [
@@ -6495,12 +6506,148 @@
    ]
   },
   {
-   "path": "side/male-bracer-armR-silk",
+   "path": "side/female-bracer-armR-silk-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "silk",
-    "gender": "male"
+    "gender": "female",
+    "grip": "closed"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "side/female-bracer-armR-leather-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "leather",
+    "gender": "female",
+    "grip": "open"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "side/female-bracer-armR-steel-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "steel",
+    "gender": "female",
+    "grip": "open"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "side/female-bracer-armR-silk-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "silk",
+    "gender": "female",
+    "grip": "open"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "side/male-bracer-armR-leather-closed",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "leather",
+    "gender": "male",
+    "grip": "closed"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "side/male-bracer-armR-steel-closed",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "steel",
+    "gender": "male",
+    "grip": "closed"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "side/male-bracer-armR-silk-closed",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "silk",
+    "gender": "male",
+    "grip": "closed"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "side/male-bracer-armR-leather-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "leather",
+    "gender": "male",
+    "grip": "open"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "side/male-bracer-armR-steel-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "steel",
+    "gender": "male",
+    "grip": "open"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "side/male-bracer-armR-silk-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "silk",
+    "gender": "male",
+    "grip": "open"
    },
    "slot": "bracer",
    "anchor": [
@@ -6551,12 +6698,13 @@
    ]
   },
   {
-   "path": "back/female-bracer-armR-leather",
+   "path": "back/female-bracer-armR-leather-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "leather",
-    "gender": "female"
+    "gender": "female",
+    "grip": "closed"
    },
    "slot": "bracer",
    "anchor": [
@@ -6565,12 +6713,13 @@
    ]
   },
   {
-   "path": "back/female-bracer-armR-steel",
+   "path": "back/female-bracer-armR-steel-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "steel",
-    "gender": "female"
+    "gender": "female",
+    "grip": "closed"
    },
    "slot": "bracer",
    "anchor": [
@@ -6579,12 +6728,58 @@
    ]
   },
   {
-   "path": "back/female-bracer-armR-silk",
+   "path": "back/female-bracer-armR-silk-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "silk",
-    "gender": "female"
+    "gender": "female",
+    "grip": "closed"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "back/female-bracer-armR-leather-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "leather",
+    "gender": "female",
+    "grip": "open"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "back/female-bracer-armR-steel-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "steel",
+    "gender": "female",
+    "grip": "open"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "back/female-bracer-armR-silk-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "silk",
+    "gender": "female",
+    "grip": "open"
    },
    "slot": "bracer",
    "anchor": [
@@ -6635,12 +6830,13 @@
    ]
   },
   {
-   "path": "back/male-bracer-armR-leather",
+   "path": "back/male-bracer-armR-leather-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "leather",
-    "gender": "male"
+    "gender": "male",
+    "grip": "closed"
    },
    "slot": "bracer",
    "anchor": [
@@ -6649,12 +6845,13 @@
    ]
   },
   {
-   "path": "back/male-bracer-armR-steel",
+   "path": "back/male-bracer-armR-steel-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "steel",
-    "gender": "male"
+    "gender": "male",
+    "grip": "closed"
    },
    "slot": "bracer",
    "anchor": [
@@ -6663,12 +6860,58 @@
    ]
   },
   {
-   "path": "back/male-bracer-armR-silk",
+   "path": "back/male-bracer-armR-silk-closed",
    "bone": "armR",
    "z": 27,
    "match": {
     "bracer": "silk",
-    "gender": "male"
+    "gender": "male",
+    "grip": "closed"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "back/male-bracer-armR-leather-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "leather",
+    "gender": "male",
+    "grip": "open"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "back/male-bracer-armR-steel-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "steel",
+    "gender": "male",
+    "grip": "open"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ]
+  },
+  {
+   "path": "back/male-bracer-armR-silk-open",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "silk",
+    "gender": "male",
+    "grip": "open"
    },
    "slot": "bracer",
    "anchor": [
@@ -8948,6 +9191,17 @@
    ]
   },
   {
+   "path": "front/hairline",
+   "bone": "head",
+   "z": 38,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    56,
+    28
+   ]
+  },
+  {
    "path": "side/ears-human",
    "bone": "head",
    "z": 38,
@@ -8981,6 +9235,17 @@
     "ears": "fin"
    },
    "slot": "ears",
+   "anchor": [
+    56,
+    28
+   ]
+  },
+  {
+   "path": "side/hairline",
+   "bone": "head",
+   "z": 38,
+   "match": {},
+   "slot": "body",
    "anchor": [
     56,
     28
@@ -9043,14 +9308,11 @@
    ]
   },
   {
-   "path": "front/swept-crown-female",
+   "path": "back/hairline",
    "bone": "head",
-   "z": 39,
-   "match": {
-    "hairStyle": "swept",
-    "gender": "female"
-   },
-   "slot": "hairStyle",
+   "z": 38,
+   "match": {},
+   "slot": "body",
    "anchor": [
     56,
     28
@@ -9061,10 +9323,24 @@
    "bone": "head",
    "z": 39,
    "match": {
-    "hairStyle": "swept",
-    "gender": "male"
+    "gender": "male",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
+   "anchor": [
+    56,
+    28
+   ]
+  },
+  {
+   "path": "front/swept-crown-female",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "gender": "female",
+    "hairStyle": "swept"
+   },
+   "slot": "gender",
    "anchor": [
     56,
     28
@@ -9201,28 +9477,28 @@
    ]
   },
   {
-   "path": "side/swept-crown-female",
+   "path": "side/swept-crown-male",
    "bone": "head",
    "z": 39,
    "match": {
-    "hairStyle": "swept",
-    "gender": "female"
+    "gender": "male",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
    ]
   },
   {
-   "path": "side/swept-crown-male",
+   "path": "side/swept-crown-female",
    "bone": "head",
    "z": 39,
    "match": {
-    "hairStyle": "swept",
-    "gender": "male"
+    "gender": "female",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
@@ -9359,28 +9635,28 @@
    ]
   },
   {
-   "path": "front/swept-sides-female",
+   "path": "front/swept-sides-male",
    "bone": "head",
    "z": 40,
    "match": {
-    "hairStyle": "swept",
-    "gender": "female"
+    "gender": "male",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
    ]
   },
   {
-   "path": "front/swept-sides-male",
+   "path": "front/swept-sides-female",
    "bone": "head",
    "z": 40,
    "match": {
-    "hairStyle": "swept",
-    "gender": "male"
+    "gender": "female",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
@@ -9517,28 +9793,28 @@
    ]
   },
   {
-   "path": "side/swept-sides-female",
+   "path": "side/swept-sides-male",
    "bone": "head",
    "z": 40,
    "match": {
-    "hairStyle": "swept",
-    "gender": "female"
+    "gender": "male",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
    ]
   },
   {
-   "path": "side/swept-sides-male",
+   "path": "side/swept-sides-female",
    "bone": "head",
    "z": 40,
    "match": {
-    "hairStyle": "swept",
-    "gender": "male"
+    "gender": "female",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
@@ -10104,28 +10380,28 @@
    ]
   },
   {
-   "path": "back/swept-nape-female",
+   "path": "back/swept-nape-male",
    "bone": "head",
    "z": 46,
    "match": {
-    "hairStyle": "swept",
-    "gender": "female"
+    "gender": "male",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
    ]
   },
   {
-   "path": "back/swept-nape-male",
+   "path": "back/swept-nape-female",
    "bone": "head",
    "z": 46,
    "match": {
-    "hairStyle": "swept",
-    "gender": "male"
+    "gender": "female",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
@@ -10262,56 +10538,28 @@
    ]
   },
   {
-   "path": "back/swept-crown-female",
-   "bone": "head",
-   "z": 47,
-   "match": {
-    "hairStyle": "swept",
-    "gender": "female"
-   },
-   "slot": "hairStyle",
-   "anchor": [
-    56,
-    28
-   ]
-  },
-  {
    "path": "back/swept-crown-male",
    "bone": "head",
    "z": 47,
    "match": {
-    "hairStyle": "swept",
-    "gender": "male"
+    "gender": "male",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
    ]
   },
   {
-   "path": "back/swept-back-female",
+   "path": "back/swept-crown-female",
    "bone": "head",
-   "z": 48,
+   "z": 47,
    "match": {
-    "hairStyle": "swept",
-    "gender": "female"
+    "gender": "female",
+    "hairStyle": "swept"
    },
-   "slot": "hairStyle",
-   "anchor": [
-    56,
-    28
-   ]
-  },
-  {
-   "path": "back/swept-back-male",
-   "bone": "head",
-   "z": 48,
-   "match": {
-    "hairStyle": "swept",
-    "gender": "male"
-   },
-   "slot": "hairStyle",
+   "slot": "gender",
    "anchor": [
     56,
     28
