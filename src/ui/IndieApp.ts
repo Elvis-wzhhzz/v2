@@ -1017,7 +1017,7 @@ export class IndieApp {
         <button type="button" class="ribbon-btn" data-archive-tab="sing">${ICONS.spark}<span>奇点商店</span></button>
         <button type="button" class="ribbon-btn" data-archive-tab="market">${ICONS.market}<span>市集</span><span class="badge-dot" id="hudMarketDot"></span></button>
         <button type="button" class="ribbon-btn" data-archive-tab="bet">${ICONS.bet}<span>信吗</span><span class="badge-dot" id="hudBetDot"></span></button>
-        <button type="button" class="ribbon-btn" data-archive-tab="workshop">${ICONS.gem}<span>工坊</span></button>
+        <button type="button" class="ribbon-btn" data-archive-tab="workshop">${ICONS.forge}<span>工坊</span></button>
         <button type="button" class="ribbon-btn" data-archive-tab="ascend">${ICONS.ascend}<span>转生/飞升</span></button>
       `;
       this.els.hudMarketDot = document.getElementById('hudMarketDot');

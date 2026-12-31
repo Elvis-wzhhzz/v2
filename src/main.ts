@@ -1,8 +1,11 @@
+import { itemPixel } from './ui/pixelIcons';
 import './styles/indie-hud.css';
 import './styles/drawers.css';
 import './styles/expedition.css';
 import { WorldRenderer } from './world/WorldRenderer';
 import { IndieApp } from './ui/IndieApp';
+
+Object.assign(window, { __itemPixel: itemPixel });
 
 function bootstrap() {
   const canvas = document.getElementById('worldCanvas') as HTMLCanvasElement | null;

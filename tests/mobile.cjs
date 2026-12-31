@@ -37,9 +37,20 @@ async function check(p) {
     for(const part of WILD_JUNK_ITEMS){
       w.junkInventory={[part.id]:1};
       const slot=marketGetCatalog(true).find(x=>x.kind==='junk');
+      if(!marketItemsSummary([slot]).includes('data-pixel="'+part.id+'"'))throw Error('missing '+part.id);
       if(slot.rarity!==part.rarity||!marketItemsSummary([{...slot,rarity:'normal'}]).includes('rarity-'+part.rarity))throw Error(part.name);
     }
     w.junkInventory=original;
+    const index=document.createElement('div');
+    index.innerHTML=wildRenderJunkIndex({...w,junkFound:{[WILD_JUNK_ITEMS[0].id]:1}});
+    if(index.querySelector('.unknown .item-pixel')||!index.querySelector('.wild-junk-icon .item-pixel'))throw Error('junk visibility');
+    for(const c of [...WILD_COLLECTIONS,...Object.values(WILD_HEARTS),...Object.values(WILD_EXTRA_COLLECTIONS)]){
+      if(!wildCollectionIcon(c).includes('data-pixel="exhibit_'+c.id+'"'))throw Error(c.id);
+    }
+    for(const c of GEM_COLOR_KEYS){
+      const summary=marketItemsSummary([{kind:'gem',id:'gem:'+c+':2:6',qty:1},{kind:'gem_shard',id:'shard:'+c,qty:1}]);
+      if(!summary.includes('data-pixel="gem_'+c+'"')||!summary.includes('data-pixel="shard_'+c+'"'))throw Error(c);
+    }
     const soil=WILD_JUNK_ITEMS.find(x=>x.shortName==='营养土');
     if(soil.rarity!=='epic')throw Error('soil');
     const random=Math.random;
@@ -70,13 +81,29 @@ async function check(p) {
   const tap=async selector=>{await p.tap(selector);await p.waitForTimeout(240)};
   await tap('#dockVeinBtn');
   assert.equal(await p.locator('.vm-orbit, [data-vm-look=bgAura]').count(),0);
+  const portrait = '#vm2dStage canvas';
+  await p.waitForSelector(portrait+'[data-layers~="pickaxe"]');
+  const before=await p.locator('#vmHomeActor canvas').evaluate(c=>c.toDataURL());
   await tap('[data-vm-val=male]');
+  await tap('[data-vm-val=sword]');
+  await tap('[data-vm-val=warden]');
+  await tap('[data-vm-look=cape][data-vm-val=none]');
   await tap('[data-vm-val=wide]');
   await tap('[data-zoom]');
   assert.equal(await p.evaluate(()=>state.reforgePoints),1);
+  await p.waitForSelector(portrait+'[data-layers~="male-face-wide"]');
+  const preview=await p.locator(portrait).evaluate(c=>c.toDataURL());
+  assert.notEqual(preview,before);
+  assert.ok(await p.locator('#vmHomeActor canvas').evaluate((c,expected)=>c.toDataURL()===expected,before));
   p.once('dialog',d=>d.accept());
   await tap('[data-commit]');
   assert.deepEqual(await p.evaluate(()=>[state.reforgePoints,state.veinMaster.look.jaw]),[0,'wide']);
+  await p.evaluate(()=>{
+    state.veinMaster=JSON.parse(JSON.stringify(state.veinMaster));
+    window.__veinMasterSyncFromState({fromEngine:true});
+  });
+  await p.waitForSelector('#vmHomeActor canvas[data-layers~="sword"][data-layers~="male-warden"]:not([data-layers~="mantle"])',{state:"attached"});
+  assert.ok(await p.locator('#vmHomeActor canvas').evaluate((c,expected)=>c.toDataURL()===expected,preview));
   await tap('[data-vm-val=female]');
   assert.ok(await p.isDisabled('[data-commit]'));
   await tap('#archiveCloseBtn');

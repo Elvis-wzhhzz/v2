@@ -60,7 +60,6 @@
 .reforge-actions b {margin-right:auto}
 #vmCustomPanel p {margin:6px 0;color:#bcbcac}
 .vm-2d-frame .vm-zoom {position:absolute;top:10px;left:10px;z-index:3;background:#091719df}
-.vm-2d-frame.zoom-face .vm-portrait canvas {height:385%;max-width:none;top:3%}
 .vm-2d-frame {overflow:hidden}
 @media (pointer:coarse), (max-width:960px), (max-height:560px) {
   #indieHud button,#modalBox button {touch-action:manipulation}
@@ -153,3 +152,12 @@
 }
 
 #vmHomeWrap:not(.is-visible) {display:none!important}
+
+.vm-portrait canvas { image-rendering: pixelated; }
+.vm-2d-frame.zoom-face .vm-portrait canvas { height: 259%; top: 1%; }
+#navHudBar .ribbon-btn .pixel-icon { width: 16px; height: 16px; }
+#topHudBar .res-ico:has(.pixel-icon), #topHudBar .res-ico .pixel-icon { width: 16px; height: 16px; }
+#topHudBar .circle-medallion .pixel-icon { width: 19px; height: 19px; }
+#archiveBody :is(.slot-icon, .gear-row-icon) .pixel-icon { width: 22px !important; height: 22px !important; }
+
+.item-pixel { vertical-align: middle; display: inline-block; flex: none; pointer-events: none; }

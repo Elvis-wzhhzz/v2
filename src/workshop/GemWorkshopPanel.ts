@@ -1,3 +1,4 @@
+import { itemPixel } from '../ui/pixelIcons';
 /**
  * 宝石工坊 (Gem Workshop) UI Panel — replaces 宝石巧弈.
  * Displays concrete randomly generated gem combinations per shelf offer (without disclosing equivalent math),
@@ -200,7 +201,7 @@ export class GemWorkshopPanel {
       .map((row) => {
         const cm = COLOR_META[row.color] || COLOR_META.r;
         return `<div class="gw-req-chip ${row.ok ? 'is-ok' : 'is-miss'}" style="--gc:${cm.hex}">
-          <span class="gw-req-gem"></span>
+          ${itemPixel('gem_' + row.color, 16)}
           <b>${cm.name} Lv.${row.lv}</b>
           <span class="gw-req-cnt">${row.have}/${row.need}</span>
         </div>`;

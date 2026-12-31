@@ -1072,7 +1072,7 @@ function formatCollectionsPane(pane: HTMLElement) {
     } else {
       const rarityClass = rarityEl?.className || '';
       const rawRarityKey = rarityClass.replace(/^r-/, '').trim();
-      const svg = getCollectionSvgByName(itemName, rawRarityKey);
+      const svg = iconEl?.querySelector('.item-pixel')?.outerHTML || getCollectionSvgByName(itemName, rawRarityKey);
       // Extract meaningful effect line(s) from tip
       const lines = rawTip
         .split('\n')
@@ -1105,7 +1105,7 @@ function formatCollectionsPane(pane: HTMLElement) {
     const rarityKey = rarityClass.replace(/^r-/, '').trim();
     if (iconEl && itemName) {
       iconEl.classList.add('wc-card-svg');
-      iconEl.innerHTML = getCollectionSvgByName(itemName, rarityKey);
+      if (!iconEl.querySelector('.item-pixel')) iconEl.innerHTML = getCollectionSvgByName(itemName, rarityKey);
     }
   });
 }
