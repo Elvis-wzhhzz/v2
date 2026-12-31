@@ -1,4 +1,5 @@
-// Bespoke dual-tone RPG vector SVG emblems replacing legacy OS emojis
+import { pixelIcon } from './pixelIcons';
+// Pixel art items and vector controls replacing legacy OS emojis
 // across equipment slots, bag items, shop cards, drop feed, and wild kit.
 
 export type GameIconKey =
@@ -33,61 +34,27 @@ const SVG_ATTR =
   'viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
 
 export const GAME_SVGS: Record<GameIconKey, string> = {
-  pickaxe: `<svg ${SVG_ATTR}>
-    <path d="M5 19L15.5 8.5" stroke="#c99352" stroke-width="2.1"/>
-    <path d="M12.2 4.3c3.5-.3 6.7 1.3 8.5 4.4l-2.4.9c-.7-1.6-2-2.6-3.7-2.9l-2.4-2.4Z" fill="#7fc8f8" fill-opacity=".28" stroke="#cbe6ff" stroke-width="1.6"/>
-    <path d="M11.8 4.6L9.4 7l3.6 3.6 2.4-2.4" fill="#d9a45b" fill-opacity=".35" stroke="#e8c374" stroke-width="1.5"/>
-  </svg>`,
+  pickaxe: pixelIcon('pickaxe'),
 
-  helmet: `<svg ${SVG_ATTR}>
-    <path d="M5.5 14a6.5 6.5 0 0 1 13 0v1.5H5.5V14Z" fill="#d9a45b" fill-opacity=".24" stroke="#f0c874" stroke-width="1.7"/>
-    <path d="M4 15.5h16v2H4z" fill="#8b6938" stroke="#f0c874" stroke-width="1.4"/>
-    <rect x="9.8" y="6.2" width="4.4" height="3.2" rx="1" fill="#ffe17d" stroke="#fff3c2" stroke-width="1.2"/>
-    <path d="M12 9.5v6" stroke="#f0c874" stroke-width="1.3"/>
-  </svg>`,
+  helmet: pixelIcon('helmet'),
 
-  gloves: `<svg ${SVG_ATTR}>
-    <path d="M7.5 12V6.8a1.2 1.2 0 0 1 2.4 0v4.4M9.9 10.6V5.3a1.2 1.2 0 0 1 2.4 0v5.3M12.3 10.6V6a1.2 1.2 0 0 1 2.4 0v5M14.7 11V8a1.1 1.1 0 0 1 2.2 0v5.2a4.8 4.8 0 0 1-4.8 4.8h-1.4a3.8 3.8 0 0 1-3.6-2.9l-.9-3.6a1.3 1.3 0 0 1 1.8-1.4l1.5.7" fill="#c78a52" fill-opacity=".22" stroke="#efb982" stroke-width="1.55"/>
-    <path d="M7.8 18.8h6.4" stroke="#e2c272" stroke-width="1.7"/>
-  </svg>`,
+  gloves: pixelIcon('gloves'),
 
-  boots: `<svg ${SVG_ATTR}>
-    <path d="M6.5 4.5h6v7.4l4.2 1.7A2 2 0 0 1 18 15.5V19H5.5V4.5Z" fill="#a8764c" fill-opacity=".28" stroke="#e6b687" stroke-width="1.65"/>
-    <path d="M5.5 16.3H18" stroke="#d9a45b" stroke-width="1.5"/>
-    <path d="M9 8h2.5M9 10.8h2.5" stroke="#f2d699" stroke-width="1.3"/>
-  </svg>`,
+  boots: pixelIcon('boots'),
 
-  ring: `<svg ${SVG_ATTR}>
-    <circle cx="12" cy="13.5" r="5.6" stroke="#f3c76b" stroke-width="2" fill="#f3c76b" fill-opacity=".12"/>
-    <polygon points="12 3.5 15.2 6.6 12 9.4 8.8 6.6" fill="#70d8ff" fill-opacity=".42" stroke="#b6ecff" stroke-width="1.4"/>
-  </svg>`,
+  ring: pixelIcon('ring'),
 
-  amulet: `<svg ${SVG_ATTR}>
-    <path d="M7.5 4.5C7.5 7.5 9.5 9.5 12 9.5s4.5-2 4.5-5" stroke="#e2c272" stroke-width="1.5"/>
-    <polygon points="12 9.5 16.5 14.2 12 20 7.5 14.2" fill="#cf7bff" fill-opacity=".3" stroke="#eabaff" stroke-width="1.6"/>
-    <circle cx="12" cy="14.4" r="1.4" fill="#fff0ff"/>
-  </svg>`,
+  amulet: pixelIcon('amulet'),
 
-  belt: `<svg ${SVG_ATTR}>
-    <path d="M3.5 9.2h17v5.6h-17z" fill="#8f5d38" fill-opacity=".34" stroke="#d9a45b" stroke-width="1.5"/>
-    <rect x="8.8" y="8" width="6.4" height="8" rx="1.2" fill="#e2c272" fill-opacity=".28" stroke="#ffe18c" stroke-width="1.6"/>
-    <path d="M12 12h2.8" stroke="#ffe18c" stroke-width="1.5"/>
-  </svg>`,
+  belt: pixelIcon('belt'),
 
   speed: `<svg ${SVG_ATTR}>
     <path d="M4 9h9.5a2.5 2.5 0 1 0-2.2-3.7M3 13h13.5a2.5 2.5 0 1 1-2.2 3.7M5.5 16.8h6.5" stroke="#7fd8ff" stroke-width="1.75"/>
   </svg>`,
 
-  bag: `<svg ${SVG_ATTR}>
-    <path d="M6.5 8.5h11l1.3 10.5a1.5 1.5 0 0 1-1.5 1.7H6.7a1.5 1.5 0 0 1-1.5-1.7L6.5 8.5Z" fill="#9c7246" fill-opacity=".3" stroke="#e2b97e" stroke-width="1.6"/>
-    <path d="M9 8.5V6.6a3 3 0 0 1 6 0v1.9" stroke="#e2c272" stroke-width="1.6"/>
-    <path d="M8.5 13h7" stroke="#f2cf7e" stroke-width="1.5"/>
-  </svg>`,
+  bag: pixelIcon('bag'),
 
-  value: `<svg ${SVG_ATTR}>
-    <polygon points="12 3.5 19.2 9.2 12 20.5 4.8 9.2" fill="#5ce1e6" fill-opacity=".24" stroke="#96f2ff" stroke-width="1.6"/>
-    <path d="M4.8 9.2h14.4M9 3.5l3 5.7 3-5.7M12 9.2v11.3" stroke="#c7fbff" stroke-width="1.2"/>
-  </svg>`,
+  value: pixelIcon('gold'),
 
   crit: `<svg ${SVG_ATTR}>
     <circle cx="12" cy="12" r="7.5" stroke="#ff8e72" stroke-width="1.6"/>
@@ -99,10 +66,7 @@ export const GAME_SVGS: Record<GameIconKey, string> = {
     <path d="M13 2.8 6.2 13h5.2l-1.2 8.2 7.6-10.4h-5.3L13 2.8Z" fill="#ffad5c" fill-opacity=".32" stroke="#ffd17a" stroke-width="1.6"/>
   </svg>`,
 
-  luck: `<svg ${SVG_ATTR}>
-    <path d="M12 12c-2.3-4.6-6-4.6-6-1.4S9.7 12 12 12Zm0 0c2.3-4.6 6-4.6 6-1.4S14.3 12 12 12Zm0 0c-4.6 2.3-4.6 6-1.4 6S12 14.3 12 12Zm0 0c4.6 2.3 4.6 6 1.4 6S12 14.3 12 12Z" fill="#7be07b" fill-opacity=".28" stroke="#9df29d" stroke-width="1.45"/>
-    <path d="M12 14.2v6.3" stroke="#7be07b" stroke-width="1.6"/>
-  </svg>`,
+  luck: pixelIcon('luck'),
 
   autosell: `<svg ${SVG_ATTR}>
     <path d="M7.5 6.8A6.5 6.5 0 0 1 18 9.2M16.5 17.2A6.5 6.5 0 0 1 6 14.8" stroke="#85d66b" stroke-width="1.7"/>
@@ -122,53 +86,25 @@ export const GAME_SVGS: Record<GameIconKey, string> = {
     <path d="M8.5 10.2V7.6a3.5 3.5 0 0 1 6.8-1.1" stroke="currentColor" stroke-width="1.6"/>
   </svg>`,
 
-  medkit: `<svg ${SVG_ATTR}>
-    <rect x="4" y="7" width="16" height="12.5" rx="2.2" fill="#ef6e6e" fill-opacity=".2" stroke="#f59595" stroke-width="1.6"/>
-    <path d="M9 7V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2V7" stroke="#f59595" stroke-width="1.5"/>
-    <path d="M12 10.2v6M9 13.2h6" stroke="#ffd2d2" stroke-width="1.8"/>
-  </svg>`,
+  medkit: pixelIcon('medkit'),
 
-  shield: `<svg ${SVG_ATTR}>
-    <path d="M12 3.4 5 6.4v5.2c0 4.6 2.9 8.1 7 9.4 4.1-1.3 7-4.8 7-9.4V6.4l-7-3Z" fill="#70bfff" fill-opacity=".24" stroke="#9cd6ff" stroke-width="1.65"/>
-    <path d="M12 7v9" stroke="#d9f0ff" stroke-width="1.4"/>
-  </svg>`,
+  shield: pixelIcon('shield'),
 
-  potion: `<svg ${SVG_ATTR}>
-    <path d="M9.5 4h5M10.5 4v4.2L6.2 15a3.2 3.2 0 0 0 2.7 4.8h6.2a3.2 3.2 0 0 0 2.7-4.8L13.5 8.2V4" fill="#85e085" fill-opacity=".24" stroke="#a6f2a6" stroke-width="1.6"/>
-    <path d="M7.8 14.5h8.4" stroke="#d1ffd1" stroke-width="1.4"/>
-  </svg>`,
+  potion: pixelIcon('potion'),
 
-  revival: `<svg ${SVG_ATTR}>
-    <polygon points="12 3 19 12 12 21 5 12" fill="#8ee8ff" fill-opacity=".25" stroke="#b5f2ff" stroke-width="1.6"/>
-    <path d="M12 8.5v7M8.5 12h7" stroke="#ffffff" stroke-width="1.6"/>
-  </svg>`,
+  revival: pixelIcon('revival'),
 
-  towerStride: `<svg ${SVG_ATTR}>
-    <path d="M12 12c2.2 0 3.6-1.6 3.6-3.4a4.2 4.2 0 0 0-4.2-4.2 5.4 5.4 0 0 0-5.4 5.4c0 4 3.1 7 7.1 7 3.8 0 6.9-2.8 6.9-6.6" stroke="#c39eff" stroke-width="1.75"/>
-  </svg>`,
+  towerStride: pixelIcon('stride'),
 
-  towerClimb: `<svg ${SVG_ATTR}>
-    <path d="M8 3.8v16.4M16 3.8v16.4M8 7.5h8M8 12h8M8 16.5h8" stroke="#f0c874" stroke-width="1.7"/>
-  </svg>`,
+  towerClimb: pixelIcon('climb'),
 
-  dragonBell: `<svg ${SVG_ATTR}>
-    <path d="M7 15.5c0-4 2-6.8 5-6.8s5 2.8 5 6.8l1.6 2H5.4l1.6-2Z" fill="#ffd257" fill-opacity=".26" stroke="#ffe085" stroke-width="1.6"/>
-    <path d="M12 5v3.5M10.2 19.5a2 2 0 0 0 3.6 0" stroke="#ffe085" stroke-width="1.6"/>
-  </svg>`,
+  dragonBell: pixelIcon('bell'),
 
-  dragonKey: `<svg ${SVG_ATTR}>
-    <circle cx="8" cy="12" r="3.4" fill="#ffb85c" fill-opacity=".25" stroke="#ffd27d" stroke-width="1.6"/>
-    <path d="M11.4 12H20M16.5 12v3.2M19.5 12v2.4" stroke="#ffd27d" stroke-width="1.7"/>
-  </svg>`,
+  dragonKey: pixelIcon('key'),
 
-  spark: `<svg ${SVG_ATTR}>
-    <path d="M12 3.2 14.3 9.7 20.8 12 14.3 14.3 12 20.8 9.7 14.3 3.2 12 9.7 9.7Z" fill="#e2c272" fill-opacity=".26" stroke="#f5d98a" stroke-width="1.5"/>
-  </svg>`,
+  spark: pixelIcon('spark'),
 
-  map: `<svg ${SVG_ATTR}>
-    <polygon points="3.5 6.2 9 4 15 6.2 20.5 4 20.5 17.8 15 20 9 17.8 3.5 20" fill="#82c8b0" fill-opacity=".18" stroke="#c8e2d2" stroke-width="1.55"/>
-    <path d="M9 4v13.8M15 6.2V20" stroke="#c8e2d2" stroke-width="1.4"/>
-  </svg>`
+  map: pixelIcon('map')
 };
 
 export function inferEquipKeyFromName(name: string): GameIconKey {

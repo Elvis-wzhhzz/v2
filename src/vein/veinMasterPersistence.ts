@@ -52,7 +52,7 @@ export type GenderKey = 'female' | 'male';
 export type HairStyleKey = 'ponytail' | 'twintail' | 'bob' | 'longbraid' | 'spiky' | 'swept';
 export type OutfitStyleKey = 'adventurer' | 'scholar' | 'warden' | 'azure';
 export type ShoeStyleKey = 'boots' | 'greaves' | 'loafer';
-export type ToolStyleKey = 'pickaxe' | 'lantern' | 'staff' | 'compass';
+export type ToolStyleKey = 'sword' | 'pickaxe' | 'lantern' | 'staff' | 'compass';
 export type EyeShapeKey = 'round' | 'gentle' | 'sharp' | 'starry' | 'wink';
 export type BrowStyleKey = 'soft' | 'straight' | 'arch' | 'determined';
 export type MouthStyleKey = 'smile' | 'grin' | 'cat' | 'calm' | 'surprised';
@@ -61,6 +61,9 @@ export type FaceAccessoryKey = 'none' | 'glasses' | 'monocle' | 'bandaid' | 'gog
 export type BgAuraKey = 'gold' | 'aqua' | 'sakura' | 'violet' | 'none';
 
 export interface CharacterLook {
+  cape?: 'long' | 'none';
+  capeColor?: string;
+  beard?: 'trim' | 'none';
   jaw?: 'oval' | 'narrow' | 'wide';
   nose?: 'natural' | 'slim' | 'broad';
   hat?: 'none' | 'helmet' | 'band';
@@ -149,12 +152,13 @@ export const RELIC_STAT_ORDER: RelicStatKey[] = [
 ];
 
 export const DEFAULT_LOOK: CharacterLook = {
+  cape:'long', capeColor:'#388358', beard:'none',
   jaw:'oval', nose:'natural', hat:'none', pose:'stand',
   portrait: 'illustrated',
   gender: 'female',
   skinTone: '#f8d9c4',
-  hairStyle: 'spiky',
-  hairColor: '#362922',
+  hairStyle: 'swept',
+  hairColor: '#b64c2a',
   outfitStyle: 'adventurer',
   outfitColor: '#2c5d78',
   shoeStyle: 'boots',

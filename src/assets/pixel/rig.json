@@ -1,0 +1,885 @@
+{
+  "width": 88,
+  "height": 120,
+  "joints": {
+    "root": [
+      44,
+      65
+    ],
+    "chest": [
+      44,
+      39
+    ],
+    "head": [
+      44,
+      21
+    ],
+    "armL": [
+      31,
+      39
+    ],
+    "armR": [
+      57,
+      39
+    ],
+    "handL": [
+      23,
+      63
+    ],
+    "handR": [
+      65,
+      61
+    ],
+    "legL": [
+      36,
+      69
+    ],
+    "legR": [
+      52,
+      69
+    ],
+    "footL": [
+      34,
+      94
+    ],
+    "footR": [
+      55,
+      94
+    ]
+  },
+  "poses": {
+    "stand": {},
+    "stride": {
+      "head": [
+        2,
+        0
+      ],
+      "chest": [
+        1,
+        0
+      ],
+      "armL": [
+        2,
+        0
+      ],
+      "handL": [
+        4,
+        -2
+      ],
+      "armR": [
+        -1,
+        0
+      ],
+      "handR": [
+        -2,
+        3
+      ],
+      "legL": [
+        2,
+        -1
+      ],
+      "footL": [
+        4,
+        -3
+      ],
+      "legR": [
+        3,
+        0
+      ],
+      "footR": [
+        6,
+        0
+      ]
+    },
+    "guard": {
+      "head": [
+        -2,
+        2
+      ],
+      "chest": [
+        -1,
+        2
+      ],
+      "armL": [
+        -2,
+        1
+      ],
+      "armR": [
+        1,
+        1
+      ],
+      "handL": [
+        -2,
+        -4
+      ],
+      "handR": [
+        2,
+        -5
+      ],
+      "legL": [
+        -2,
+        0
+      ],
+      "footL": [
+        -4,
+        0
+      ],
+      "legR": [
+        2,
+        0
+      ],
+      "footR": [
+        4,
+        0
+      ]
+    }
+  },
+  "dyes": {
+    "hairColor": [
+      3676194,
+      6299684,
+      9056808,
+      11947050,
+      14316351,
+      16035688
+    ],
+    "skinTone": [
+      7682106,
+      10835269,
+      13728344,
+      15113844,
+      16301968,
+      16768688
+    ],
+    "outfitColor": [
+      2106169,
+      2506841,
+      3497594,
+      4685472,
+      7251388,
+      10670814
+    ],
+    "shoeColor": [
+      3022377,
+      4466731,
+      6305074,
+      8669492,
+      11364933,
+      13603684
+    ],
+    "eyeColor": [
+      1192008,
+      2118256,
+      3709900,
+      7858413,
+      11204862,
+      15597567
+    ],
+    "capeColor": [
+      1057578,
+      1523769,
+      2449482,
+      3703640,
+      6859092,
+      11129967
+    ]
+  },
+  "parts": [
+    {
+      "id": "mantle",
+      "bone": "chest",
+      "z": 0,
+      "anchor": [
+        26,
+        6
+      ],
+      "match": {
+        "cape": "long"
+      }
+    },
+    {
+      "id": "back-spiky",
+      "bone": "head",
+      "z": 2,
+      "anchor": [
+        14,
+        15
+      ],
+      "match": {
+        "hairStyle": "spiky"
+      }
+    },
+    {
+      "id": "back-swept",
+      "bone": "head",
+      "z": 2,
+      "anchor": [
+        14,
+        15
+      ],
+      "match": {
+        "hairStyle": "swept"
+      }
+    },
+    {
+      "id": "back-bob",
+      "bone": "head",
+      "z": 2,
+      "anchor": [
+        16,
+        15
+      ],
+      "match": {
+        "hairStyle": "bob"
+      }
+    },
+    {
+      "id": "back-longbraid",
+      "bone": "head",
+      "z": 2,
+      "anchor": [
+        23,
+        16
+      ],
+      "match": {
+        "hairStyle": "longbraid"
+      }
+    },
+    {
+      "id": "legL",
+      "bone": "legL",
+      "z": 5,
+      "anchor": [
+        7,
+        7
+      ],
+      "match": {}
+    },
+    {
+      "id": "legR",
+      "bone": "legR",
+      "z": 5,
+      "anchor": [
+        7,
+        7
+      ],
+      "match": {}
+    },
+    {
+      "id": "bootsL",
+      "bone": "footL",
+      "z": 7,
+      "anchor": [
+        12,
+        6
+      ],
+      "match": {
+        "shoeStyle": "boots"
+      }
+    },
+    {
+      "id": "loaferL",
+      "bone": "footL",
+      "z": 7,
+      "anchor": [
+        12,
+        -3
+      ],
+      "match": {
+        "shoeStyle": "loafer"
+      }
+    },
+    {
+      "id": "greavesL",
+      "bone": "footL",
+      "z": 7,
+      "anchor": [
+        12,
+        6
+      ],
+      "match": {
+        "shoeStyle": "greaves"
+      }
+    },
+    {
+      "id": "bootsR",
+      "bone": "footR",
+      "z": 7,
+      "anchor": [
+        7,
+        6
+      ],
+      "match": {
+        "shoeStyle": "boots"
+      }
+    },
+    {
+      "id": "loaferR",
+      "bone": "footR",
+      "z": 7,
+      "anchor": [
+        7,
+        -3
+      ],
+      "match": {
+        "shoeStyle": "loafer"
+      }
+    },
+    {
+      "id": "greavesR",
+      "bone": "footR",
+      "z": 7,
+      "anchor": [
+        7,
+        6
+      ],
+      "match": {
+        "shoeStyle": "greaves"
+      }
+    },
+    {
+      "id": "male",
+      "bone": "chest",
+      "z": 10,
+      "anchor": [
+        15,
+        14
+      ],
+      "match": {
+        "gender": "male"
+      }
+    },
+    {
+      "id": "female",
+      "bone": "chest",
+      "z": 10,
+      "anchor": [
+        13,
+        14
+      ],
+      "match": {
+        "gender": "female"
+      }
+    },
+    {
+      "id": "armL",
+      "bone": "armL",
+      "z": 13,
+      "anchor": [
+        12,
+        7
+      ],
+      "match": {}
+    },
+    {
+      "id": "armR",
+      "bone": "armR",
+      "z": 13,
+      "anchor": [
+        5,
+        7
+      ],
+      "match": {}
+    },
+    {
+      "id": "male-adventurer",
+      "bone": "chest",
+      "z": 15,
+      "anchor": [
+        17,
+        9
+      ],
+      "match": {
+        "gender": "male",
+        "outfitStyle": "adventurer"
+      }
+    },
+    {
+      "id": "male-warden",
+      "bone": "chest",
+      "z": 15,
+      "anchor": [
+        17,
+        9
+      ],
+      "match": {
+        "gender": "male",
+        "outfitStyle": "warden"
+      }
+    },
+    {
+      "id": "male-scholar",
+      "bone": "chest",
+      "z": 15,
+      "anchor": [
+        17,
+        9
+      ],
+      "match": {
+        "gender": "male",
+        "outfitStyle": "scholar"
+      }
+    },
+    {
+      "id": "female-adventurer",
+      "bone": "chest",
+      "z": 15,
+      "anchor": [
+        16,
+        9
+      ],
+      "match": {
+        "gender": "female",
+        "outfitStyle": "adventurer"
+      }
+    },
+    {
+      "id": "female-warden",
+      "bone": "chest",
+      "z": 15,
+      "anchor": [
+        16,
+        9
+      ],
+      "match": {
+        "gender": "female",
+        "outfitStyle": "warden"
+      }
+    },
+    {
+      "id": "female-scholar",
+      "bone": "chest",
+      "z": 15,
+      "anchor": [
+        16,
+        9
+      ],
+      "match": {
+        "gender": "female",
+        "outfitStyle": "scholar"
+      }
+    },
+    {
+      "id": "male-face-oval",
+      "bone": "head",
+      "z": 17,
+      "anchor": [
+        12,
+        12
+      ],
+      "match": {
+        "jaw": "oval",
+        "gender": "male"
+      }
+    },
+    {
+      "id": "male-face-wide",
+      "bone": "head",
+      "z": 17,
+      "anchor": [
+        12,
+        12
+      ],
+      "match": {
+        "jaw": "wide",
+        "gender": "male"
+      }
+    },
+    {
+      "id": "male-face-narrow",
+      "bone": "head",
+      "z": 17,
+      "anchor": [
+        12,
+        12
+      ],
+      "match": {
+        "jaw": "narrow",
+        "gender": "male"
+      }
+    },
+    {
+      "id": "female-face-oval",
+      "bone": "head",
+      "z": 17,
+      "anchor": [
+        12,
+        12
+      ],
+      "match": {
+        "jaw": "oval",
+        "gender": "female"
+      }
+    },
+    {
+      "id": "female-face-wide",
+      "bone": "head",
+      "z": 17,
+      "anchor": [
+        12,
+        12
+      ],
+      "match": {
+        "jaw": "wide",
+        "gender": "female"
+      }
+    },
+    {
+      "id": "female-face-narrow",
+      "bone": "head",
+      "z": 17,
+      "anchor": [
+        12,
+        12
+      ],
+      "match": {
+        "jaw": "narrow",
+        "gender": "female"
+      }
+    },
+    {
+      "id": "eyes-round",
+      "bone": "head",
+      "z": 19,
+      "anchor": [
+        8,
+        1
+      ],
+      "match": {
+        "eyeShape": "round"
+      }
+    },
+    {
+      "id": "eyes-gentle",
+      "bone": "head",
+      "z": 19,
+      "anchor": [
+        8,
+        1
+      ],
+      "match": {
+        "eyeShape": "gentle"
+      }
+    },
+    {
+      "id": "eyes-sharp",
+      "bone": "head",
+      "z": 19,
+      "anchor": [
+        8,
+        2
+      ],
+      "match": {
+        "eyeShape": "sharp"
+      }
+    },
+    {
+      "id": "brow-soft",
+      "bone": "head",
+      "z": 20,
+      "anchor": [
+        8,
+        4
+      ],
+      "match": {
+        "browStyle": "soft"
+      }
+    },
+    {
+      "id": "brow-arch",
+      "bone": "head",
+      "z": 20,
+      "anchor": [
+        8,
+        5
+      ],
+      "match": {
+        "browStyle": "arch"
+      }
+    },
+    {
+      "id": "brow-determined",
+      "bone": "head",
+      "z": 20,
+      "anchor": [
+        8,
+        4
+      ],
+      "match": {
+        "browStyle": "determined"
+      }
+    },
+    {
+      "id": "nose-natural",
+      "bone": "head",
+      "z": 20,
+      "anchor": [
+        0,
+        -2
+      ],
+      "match": {
+        "nose": "natural"
+      }
+    },
+    {
+      "id": "nose-slim",
+      "bone": "head",
+      "z": 20,
+      "anchor": [
+        0,
+        -2
+      ],
+      "match": {
+        "nose": "slim"
+      }
+    },
+    {
+      "id": "nose-broad",
+      "bone": "head",
+      "z": 20,
+      "anchor": [
+        1,
+        -2
+      ],
+      "match": {
+        "nose": "broad"
+      }
+    },
+    {
+      "id": "lips-smile",
+      "bone": "head",
+      "z": 20,
+      "anchor": [
+        2,
+        -6
+      ],
+      "match": {
+        "mouthStyle": "smile"
+      }
+    },
+    {
+      "id": "lips-calm",
+      "bone": "head",
+      "z": 20,
+      "anchor": [
+        2,
+        -7
+      ],
+      "match": {
+        "mouthStyle": "calm"
+      }
+    },
+    {
+      "id": "lips-grin",
+      "bone": "head",
+      "z": 20,
+      "anchor": [
+        2,
+        -6
+      ],
+      "match": {
+        "mouthStyle": "grin"
+      }
+    },
+    {
+      "id": "beard",
+      "bone": "head",
+      "z": 21,
+      "anchor": [
+        9,
+        -2
+      ],
+      "match": {
+        "beard": "trim"
+      }
+    },
+    {
+      "id": "fringe-spiky",
+      "bone": "head",
+      "z": 23,
+      "anchor": [
+        15,
+        17
+      ],
+      "match": {
+        "hairStyle": "spiky"
+      }
+    },
+    {
+      "id": "fringe-swept",
+      "bone": "head",
+      "z": 23,
+      "anchor": [
+        15,
+        17
+      ],
+      "match": {
+        "hairStyle": "swept"
+      }
+    },
+    {
+      "id": "fringe-bob",
+      "bone": "head",
+      "z": 23,
+      "anchor": [
+        15,
+        17
+      ],
+      "match": {
+        "hairStyle": "bob"
+      }
+    },
+    {
+      "id": "fringe-longbraid",
+      "bone": "head",
+      "z": 23,
+      "anchor": [
+        15,
+        17
+      ],
+      "match": {
+        "hairStyle": "longbraid"
+      }
+    },
+    {
+      "id": "helmet",
+      "bone": "head",
+      "z": 25,
+      "anchor": [
+        14,
+        17
+      ],
+      "match": {
+        "hat": "helmet"
+      }
+    },
+    {
+      "id": "band",
+      "bone": "head",
+      "z": 25,
+      "anchor": [
+        12,
+        11
+      ],
+      "match": {
+        "hat": "band"
+      }
+    },
+    {
+      "id": "earring",
+      "bone": "head",
+      "z": 26,
+      "anchor": [
+        12,
+        -3
+      ],
+      "match": {
+        "faceAccessory": "earring"
+      }
+    },
+    {
+      "id": "glasses",
+      "bone": "head",
+      "z": 26,
+      "anchor": [
+        9,
+        3
+      ],
+      "match": {
+        "faceAccessory": "glasses"
+      }
+    },
+    {
+      "id": "monocle",
+      "bone": "head",
+      "z": 26,
+      "anchor": [
+        -1,
+        3
+      ],
+      "match": {
+        "faceAccessory": "monocle"
+      }
+    },
+    {
+      "id": "pickaxe",
+      "bone": "handR",
+      "z": 30,
+      "anchor": [
+        13,
+        27
+      ],
+      "match": {
+        "toolStyle": "pickaxe"
+      }
+    },
+    {
+      "id": "sword",
+      "bone": "handR",
+      "z": 30,
+      "anchor": [
+        10,
+        12
+      ],
+      "match": {
+        "toolStyle": "sword"
+      }
+    },
+    {
+      "id": "lantern",
+      "bone": "handR",
+      "z": 30,
+      "anchor": [
+        6,
+        -3
+      ],
+      "match": {
+        "toolStyle": "lantern"
+      }
+    },
+    {
+      "id": "staff",
+      "bone": "handR",
+      "z": 30,
+      "anchor": [
+        6,
+        40
+      ],
+      "match": {
+        "toolStyle": "staff"
+      }
+    },
+    {
+      "id": "compass",
+      "bone": "handR",
+      "z": 30,
+      "anchor": [
+        8,
+        -2
+      ],
+      "match": {
+        "toolStyle": "compass"
+      }
+    },
+    {
+      "id": "gloveL",
+      "bone": "handL",
+      "z": 36,
+      "anchor": [
+        5,
+        7
+      ],
+      "match": {}
+    },
+    {
+      "id": "gloveR",
+      "bone": "handR",
+      "z": 36,
+      "anchor": [
+        4,
+        5
+      ],
+      "match": {}
+    }
+  ]
+}

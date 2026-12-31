@@ -268,15 +268,18 @@ export class VeinMasterModal {
       ${group('眼型','eyeShape',{round:'自然',gentle:'深邃',sharp:'上挑'})}
       ${group('鼻型','nose',{natural:'自然',slim:'窄鼻',broad:'宽鼻'})}
       ${group('唇形','mouthStyle',{smile:'自然',calm:'薄唇',grin:'宽唇'})}
+      ${group('胡须','beard',{none:'无',trim:'短须'})}
       ${group('发型','hairStyle',{spiky:'短发',swept:'侧分',longbraid:'长辫',bob:'披发'})}
-      ${colors('发色','hairColor',['#362922',...HAIR_SWATCHES])}
+      ${colors('发色','hairColor',['#b64c2a','#362922',...HAIR_SWATCHES])}
       ${group('帽饰','hat',{none:'无',helmet:'矿灯盔',band:'束带'})}
       ${group('配饰','faceAccessory',{none:'无',glasses:'圆框镜',monocle:'测距镜',earring:'耳坠'})}
       ${group('工装','outfitStyle',{adventurer:'勘探服',warden:'护甲',scholar:'斜挎包'})}
       ${colors('衣料','outfitColor',OUTFIT_SWATCHES)}
+      ${group('披风','cape',{long:'长披风',none:'无'})}
+      ${colors('披肩配色','capeColor',['#388358','#86323c','#544085','#225580','#413b4c','#af782d'])}
       ${group('靴型','shoeStyle',{boots:'长靴',greaves:'护胫甲',loafer:'短靴'})}
       ${colors('皮革','shoeColor',SHOE_SWATCHES)}
-      ${group('工具','toolStyle',{pickaxe:'矿镐',lantern:'提灯',staff:'探杖',compass:'罗盘'})}
+      ${group('工具','toolStyle',{pickaxe:'矿镐',sword:'长剑',lantern:'提灯',staff:'探杖',compass:'罗盘'})}
       ${group('姿势','pose',{stand:'站立',stride:'迈步',guard:'戒备'})}`;
   }
 
