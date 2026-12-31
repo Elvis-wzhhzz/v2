@@ -9113,7 +9113,8 @@ function singSyncTip(){
   var it=SING_ITEMS[singSelKey],n=(state.sing&&state.sing.inv&&state.sing.inv[singSelKey])||0;
   if(!it||n<=0){singSelKey=null;singHideTip();return;}
   var tip=singEnsureTipEl();
-  tip.textContent=it.icon+' '+it.name+' · 持有 '+n+' 个\n'+singItemDesc(singSelKey)+'\n再次点击确认使用';
+  tip.innerHTML=itemSprite('sing_'+singSelKey,20);
+  tip.append(' '+it.name+' · 持有 '+n+' 个\n'+singItemDesc(singSelKey)+'\n再次点击确认使用');
   var btn=ss&&ss.querySelector?ss.querySelector('[data-sing-use="'+singSelKey+'"]'):null;
   if(!btn||!btn.getBoundingClientRect){tip.style.display='none';return;}
   tip.style.display='block';tip.style.visibility='hidden';
@@ -9202,7 +9203,7 @@ function renderSingShop(){
     var n=inv[k]||0;
     if(n>0)anyInv=true;
     ih+='<button class="sing-item'+(n>0?'':' zero')+(singSelKey===k&&n>0?' sel':'')+'" data-sing-use="'+k+'"'+(n>0?'':' disabled')+
-        ' title="'+esc(singItemDesc(k))+'"><span class="si-ic">'+SING_ITEMS[k].icon+'</span>'+
+        ' title="'+esc(singItemDesc(k))+'"><span class="si-ic">'+itemSprite('sing_'+k,24)+'</span>'+
         '<span class="si-nm">'+SING_ITEMS[k].name+'</span><span class="si-ct">×'+n+'</span></button>';
   }
   h+='<div class="sing-inv">'+(anyInv?ih:'<span class="sing-empty">暂未持有奇点物品</span>')+'</div>';
@@ -9210,7 +9211,7 @@ function renderSingShop(){
     stock.forEach(function(sk){
       var it=SING_ITEMS[sk];if(!it)return;
       var itemCost=singItemCost(sk),afford=pts>=itemCost;
-      h+='<div class="card sing-stock"><div class="card-icon">'+it.icon+'</div>'+
+      h+='<div class="card sing-stock"><div class="card-icon">'+itemSprite('sing_'+sk,32)+'</div>'+
          '<div class="card-body"><div class="card-title">'+it.name+' <span class="lv">售价 '+itemCost+' 奇点值</span></div>'+
          '<div class="card-desc">'+esc(singItemDesc(sk))+'</div></div>'+
          '<button class="buy" data-sing-buy="'+sk+'"'+(afford?'':' disabled')+'>'+
@@ -11786,7 +11787,7 @@ function wildCollectionIcon(c){
 }
 function wildConsumableIcon(c){
  var icons={medkit:'🩹',shield:'🛡️',potion:'🧪',amulet:'🧿',revival:'💠',towerStride:'🌀',towerClimb:'🪜',dragon_bell:'🔔',dragon_key:'🗝️',broken_dragon_key:'🗝️'};
- return c&&icons[c.type]||'🎒';
+ return c&&(['amulet','revival','towerStride','towerClimb'].includes(c.type)&&itemSprite('sing_'+c.type,22)||icons[c.type])||'🎒';
 }
 function wildHasCollection(id){var w=wildState(),meta=WILD_COLLECTIONS.find(function(x){return x.id===id;}),heart=meta?wildSeriesHeartId(meta.series):null;if(w.homeCollections.indexOf(id)>=0||(w.displaySlots||[]).indexOf(id)>=0||!!(w.trip&&w.trip.lootCollections&&w.trip.lootCollections.some(function(x){return x.id===id;})))return true;return !!(heart&&(w.homeCollections.indexOf(heart)>=0||(w.displaySlots||[]).indexOf(heart)>=0));}
 function wildAttractionCollectionNames(trip){var t=trip||wildState().trip,ids=[];if(!t||!Array.isArray(t.lootCollections))return [];t.lootCollections.forEach(function(x){if(x&&x.id)ids.push(x.id);});var names=[];
@@ -13194,7 +13195,9 @@ function wildCarryMarkup(t){
  function item(text,key,tip){
    var cls='wild-carry-item'+(dropped[key]?' discarded':'');
    var title=tip?' data-wild-tip="'+esc(tip).replace(/\n/g,'&#10;')+'"':'';
-   return '<span class="'+cls+'"'+title+'>'+escWithNumSup(text)+'</span>';
+   var segments=key.split(':'),id=segments[1];
+   var art=segments[0]==='sing'?'sing_'+id:segments[0]==='collection'?'exhibit_'+id:segments[0]==='junk'||segments[0]==='sj'?id:'';
+   return '<span class="'+cls+'"'+title+'>'+itemSprite(art,18)+escWithNumSup(text)+'</span>';
  }
  function empty(){return '<span class="wild-carry-empty">无</span>';}
  var col=(t.lootCollections||[]).map(function(c,i){var meta=WILD_COLLECTIONS.find(function(x){return x.id===c.id;})||WILD_HEARTS[c.id]||c;return item(c.name||meta.name||'陈列品','collection:'+(c.id||i)+':'+(c.obtainedAt||i),wildCollectionTip(meta));}).join('、')||empty();
@@ -14363,7 +14366,7 @@ function marketGoldUnitOptionsHtml(){
 }
 function marketItemSprite(x){
   var color=(x.data&&x.data.c)||String(x.id).split(':')[1];
-  var key=x.kind==='junk'?x.id:x.kind==='gem'?'gem_'+color:x.kind==='gem_shard'?'shard_'+color:'';
+  var key=x.kind==='commodity'?'sing_'+x.id:x.kind==='junk'?x.id:x.kind==='gem'?'gem_'+color:x.kind==='gem_shard'?'shard_'+color:'';
   return itemSprite(key,20)||marketEsc(x.icon||'🎁');
 }
 function marketGemKey(g){return 'gem:'+String(g.c||'')+':'+marketCount(g.lv)+':'+marketCount(g.lu);}
@@ -14788,9 +14791,9 @@ function marketSlotHtml(side,arr){
   var selectedIndex=old?items.findIndex(function(x){return x.id===old.id&&x.kind===old.kind&&(!x.data||!old.data||String(x.data.id)===String(old.data.id));}):0;
   if(p.selectedIndex!=null&&p.selectedIndex>=0&&p.selectedIndex<items.length)selectedIndex=p.selectedIndex;
   if(selectedIndex<0)selectedIndex=0;
-  var itemOptions=items.map(function(x,i){return optionHtml(String(i),(x.kind==='gem_shard'?'':x.icon+' ')+x.label+(isOffer?' · 可用 '+marketQtyText(x.available):'')+(x.detail?' · '+x.detail:''),selectedIndex);}).join('');
+  var itemOptions=items.map(function(x,i){return optionHtml(String(i),(['gem_shard','commodity'].includes(x.kind)?'':x.icon+' ')+x.label+(isOffer?' · 可用 '+marketQtyText(x.available):'')+(x.detail?' · '+x.detail:''),selectedIndex);}).join('');
   var selectedItem=items.length?items[selectedIndex]:null,max=selectedItem&&isOffer?Math.max(1,selectedItem.available):'1e300';
-  h+='<div class="bone-picker-row"><label class="bone-filter-field bone-candidate-field"><span>第二步 · 选择具体物品 '+(selectedItem&&selectedItem.kind==='gem_shard'?marketItemSprite(selectedItem):'')+'</span><select id="boneMarketItem" '+(!items.length?'disabled':'')+'>'+(itemOptions||'<option value="">当前类别没有可选物品</option>')+'</select></label></div>'+
+  h+='<div class="bone-picker-row"><label class="bone-filter-field bone-candidate-field"><span>第二步 · 选择具体物品 '+(selectedItem&&['commodity','gem_shard'].includes(selectedItem.kind)?marketItemSprite(selectedItem):'')+'</span><select id="boneMarketItem" '+(!items.length?'disabled':'')+'>'+(itemOptions||'<option value="">当前类别没有可选物品</option>')+'</select></label></div>'+
     (selectedItem&&selectedItem.kind==='currency'&&selectedItem.id==='gold'?'<div class="bone-gold-amount"><label class="bone-filter-field"><span>金币系数</span><input id="boneMarketQty" type="number" min="0.0000000001" step="any" value="1" inputmode="decimal"></label><label class="bone-filter-field"><span>数量单位</span><select id="boneMarketGoldUnit">'+marketGoldUnitOptionsHtml()+'</select></label><small id="boneMarketGoldPreview">实际数量：1</small></div>':'<div class="bone-picker-row"><label class="bone-filter-field bone-qty-field"><span>数量</span><input id="boneMarketQty" type="number" min="1" max="'+max+'" value="1"></label></div>')+
     '<div class="bone-picker-row bone-picker-actions"><button type="button" class="bone-primary" data-market-add-slot '+(!selectedItem?'disabled':'')+'>加入格子</button><button type="button" class="bone-quiet" data-market-picker-close>取消</button></div>'+(items.length?'':'<div class="bone-filter-hint">当前没有可选择的物品。</div>');
   return h+'</div>';

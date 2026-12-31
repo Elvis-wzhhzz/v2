@@ -57,6 +57,27 @@ async function exercise(page) {
     window.saveGame = window.beep = () => {};
   });
   await checkPageRestore(page);
+  await page.evaluate(()=>{
+    const old=state.sing;
+    const goods=Object.keys(SING_ITEMS);
+    try {
+      state.sing={...old,shop:goods,inv:Object.fromEntries(goods.map(k=>[k,1]))};
+      renderedSingKey='';
+      renderSingShop();
+      for(const k of goods){
+        const sprite='[data-pixel="sing_'+k+'"]';
+        if(!document.querySelector('.sing-stock '+sprite))throw Error('stock '+k);
+        if(SING_ITEMS[k].kind==='use'&&!document.querySelector('.sing-inv '+sprite))throw Error('bag '+k);
+      }
+      for(const [id] of MARKET_SING_ITEMS){
+        if(!marketItemsSummary([{kind:'commodity',id,qty:1}]).includes('data-pixel="sing_'+id+'"'))throw Error('market '+id);
+      }
+      const trip={lootSing:WILD_SINGULARITY_DROP};
+      const html=wildCarryMarkup(trip);
+      for(const {key} of trip.lootSing)if(!html.includes('data-pixel="sing_'+key+'"'))throw Error('loot '+key);
+    } finally {state.sing=old;renderedSingKey='';renderSingShop()}
+  });
+  console.log('Singularity stock, inventory, expeditions and trades passed');
   const open = async id => {
     await page.evaluate(id => document.querySelector('[data-archive-tab="' + id + '"]').click(), id);
     await page.waitForTimeout(350);
@@ -246,6 +267,25 @@ async function exercise(page) {
 
   await page.evaluate(() => {wildState().invites=11;document.getElementById('dockVeinBtn').click();});
   await page.waitForFunction(()=>document.querySelector('#vm2dStage canvas')?.width>300);
+  const doll=page.locator('#vm2dStage canvas');
+  const original=await doll.evaluate(c=>c.toDataURL());
+  const balance=await page.evaluate(()=>state.reforgePoints);
+  await page.click('[data-random]');
+  await page.click('[data-undo]');
+  await page.click('[data-section=武器]');
+  await page.click('[data-vm-val=spear]');
+  await page.click('[data-vm-look=carry][data-vm-val=back]');
+  const directions=new Set();
+  for(const view of ['front','side','back']){
+    await page.click('[data-view-doll='+view+']');
+    await page.waitForSelector('#vm2dStage canvas[data-direction='+view+'][data-layers~="stowed-spear"]');
+    directions.add(await doll.evaluate(c=>c.toDataURL()));
+  }
+  assert.equal(directions.size,3);
+  await page.click('[data-view-doll=front]');
+  await page.click('[data-undo]');
+  assert.equal(await doll.evaluate(c=>c.toDataURL()),original);
+  assert.equal(await page.evaluate(()=>state.reforgePoints),balance);
   await page.click('[data-vm-val=male]');
   assert.ok(await page.isEnabled('[data-commit]'));
   await page.click('[data-undo]');

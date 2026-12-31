@@ -1,930 +1,11166 @@
 {
-  "width": 88,
-  "height": 124,
-  "joints": {
-    "root": [
-      44,
-      68
-    ],
-    "chest": [
-      44,
-      42
-    ],
-    "head": [
-      44,
-      21
-    ],
-    "armL": [
-      31,
-      42
-    ],
-    "armR": [
-      57,
-      42
-    ],
-    "handL": [
-      23,
-      66
-    ],
-    "handR": [
-      65,
-      64
-    ],
-    "legL": [
-      36,
-      72
-    ],
-    "legR": [
-      52,
-      72
-    ],
-    "footL": [
-      34,
-      97
-    ],
-    "footR": [
-      55,
-      97
-    ]
-  },
-  "poses": {
-    "stand": {
-      "head": [
-        1,
-        0
-      ],
-      "armL": [
-        -1,
-        1
-      ],
-      "handL": [
-        -1,
-        1
-      ],
-      "legR": [
-        1,
-        0
-      ],
-      "footR": [
-        2,
-        0
-      ]
-    },
-    "stride": {
-      "head": [
-        2,
-        0
-      ],
-      "chest": [
-        1,
-        0
-      ],
-      "armL": [
-        2,
-        0
-      ],
-      "handL": [
-        4,
-        -2
-      ],
-      "armR": [
-        -1,
-        0
-      ],
-      "handR": [
-        -2,
-        3
-      ],
-      "legL": [
-        2,
-        -1
-      ],
-      "footL": [
-        4,
-        -3
-      ],
-      "legR": [
-        3,
-        0
-      ],
-      "footR": [
-        6,
-        0
-      ]
-    },
-    "guard": {
-      "head": [
-        -2,
-        2
-      ],
-      "chest": [
-        -1,
-        2
-      ],
-      "armL": [
-        -2,
-        1
-      ],
-      "armR": [
-        1,
-        1
-      ],
-      "handL": [
-        -2,
-        -4
-      ],
-      "handR": [
-        2,
-        -5
-      ],
-      "legL": [
-        -2,
-        0
-      ],
-      "footL": [
-        -4,
-        0
-      ],
-      "legR": [
-        2,
-        0
-      ],
-      "footR": [
-        4,
-        0
-      ]
-    }
-  },
-  "dyes": {
-    "hairColor": [
-      3676194,
-      6299684,
-      9056808,
-      11947050,
-      14316351,
-      16035688
-    ],
-    "skinTone": [
-      7682106,
-      10835269,
-      13728344,
-      15113844,
-      16301968,
-      16768688
-    ],
-    "outfitColor": [
-      2106169,
-      2506841,
-      3497594,
-      4685472,
-      7251388,
-      10670814
-    ],
-    "shoeColor": [
-      3022377,
-      4466731,
-      6305074,
-      8669492,
-      11364933,
-      13603684
-    ],
-    "eyeColor": [
-      1192008,
-      2118256,
-      3709900,
-      7858413,
-      11204862,
-      15597567
-    ],
-    "capeColor": [
-      1057578,
-      1523769,
-      2449482,
-      3703640,
-      6859092,
-      11129967
-    ]
-  },
-  "parts": [
-    {
-      "id": "mantle",
-      "bone": "chest",
-      "z": 0,
-      "anchor": [
-        26,
-        6
-      ],
-      "match": {
-        "cape": "long"
-      }
-    },
-    {
-      "id": "back-spiky",
-      "bone": "head",
-      "z": 2,
-      "anchor": [
-        14,
-        15
-      ],
-      "match": {
-        "hairStyle": "spiky"
-      }
-    },
-    {
-      "id": "back-swept",
-      "bone": "head",
-      "z": 2,
-      "anchor": [
-        14,
-        15
-      ],
-      "match": {
-        "hairStyle": "swept"
-      }
-    },
-    {
-      "id": "back-bob",
-      "bone": "head",
-      "z": 2,
-      "anchor": [
-        16,
-        15
-      ],
-      "match": {
-        "hairStyle": "bob"
-      }
-    },
-    {
-      "id": "back-longbraid",
-      "bone": "head",
-      "z": 2,
-      "anchor": [
-        23,
-        16
-      ],
-      "match": {
-        "hairStyle": "longbraid"
-      }
-    },
-    {
-      "id": "legL",
-      "bone": "legL",
-      "z": 5,
-      "anchor": [
-        7,
-        7
-      ],
-      "match": {}
-    },
-    {
-      "id": "legR",
-      "bone": "legR",
-      "z": 5,
-      "anchor": [
-        7,
-        7
-      ],
-      "match": {}
-    },
-    {
-      "id": "bootsL",
-      "bone": "footL",
-      "z": 7,
-      "anchor": [
-        12,
-        6
-      ],
-      "match": {
-        "shoeStyle": "boots"
-      }
-    },
-    {
-      "id": "loaferL",
-      "bone": "footL",
-      "z": 7,
-      "anchor": [
-        12,
-        -3
-      ],
-      "match": {
-        "shoeStyle": "loafer"
-      }
-    },
-    {
-      "id": "greavesL",
-      "bone": "footL",
-      "z": 7,
-      "anchor": [
-        12,
-        6
-      ],
-      "match": {
-        "shoeStyle": "greaves"
-      }
-    },
-    {
-      "id": "bootsR",
-      "bone": "footR",
-      "z": 7,
-      "anchor": [
-        7,
-        6
-      ],
-      "match": {
-        "shoeStyle": "boots"
-      }
-    },
-    {
-      "id": "loaferR",
-      "bone": "footR",
-      "z": 7,
-      "anchor": [
-        7,
-        -3
-      ],
-      "match": {
-        "shoeStyle": "loafer"
-      }
-    },
-    {
-      "id": "greavesR",
-      "bone": "footR",
-      "z": 7,
-      "anchor": [
-        7,
-        6
-      ],
-      "match": {
-        "shoeStyle": "greaves"
-      }
-    },
-    {
-      "id": "male",
-      "bone": "chest",
-      "z": 10,
-      "anchor": [
-        15,
-        9
-      ],
-      "match": {
-        "gender": "male"
-      }
-    },
-    {
-      "id": "female",
-      "bone": "chest",
-      "z": 10,
-      "anchor": [
-        13,
-        9
-      ],
-      "match": {
-        "gender": "female"
-      }
-    },
-    {
-      "id": "male-neck",
-      "bone": "chest",
-      "z": 12,
-      "anchor": [
-        8,
-        16
-      ],
-      "match": {
-        "gender": "male"
-      }
-    },
-    {
-      "id": "female-neck",
-      "bone": "chest",
-      "z": 12,
-      "anchor": [
-        8,
-        16
-      ],
-      "match": {
-        "gender": "female"
-      }
-    },
-    {
-      "id": "armL",
-      "bone": "armL",
-      "z": 13,
-      "anchor": [
-        12,
-        5
-      ],
-      "match": {}
-    },
-    {
-      "id": "armR",
-      "bone": "armR",
-      "z": 13,
-      "anchor": [
-        5,
-        5
-      ],
-      "match": {}
-    },
-    {
-      "id": "male-adventurer",
-      "bone": "chest",
-      "z": 15,
-      "anchor": [
-        17,
-        9
-      ],
-      "match": {
-        "gender": "male",
-        "outfitStyle": "adventurer"
-      }
-    },
-    {
-      "id": "male-warden",
-      "bone": "chest",
-      "z": 15,
-      "anchor": [
-        17,
-        9
-      ],
-      "match": {
-        "gender": "male",
-        "outfitStyle": "warden"
-      }
-    },
-    {
-      "id": "male-scholar",
-      "bone": "chest",
-      "z": 15,
-      "anchor": [
-        17,
-        9
-      ],
-      "match": {
-        "gender": "male",
-        "outfitStyle": "scholar"
-      }
-    },
-    {
-      "id": "female-adventurer",
-      "bone": "chest",
-      "z": 15,
-      "anchor": [
-        16,
-        9
-      ],
-      "match": {
-        "gender": "female",
-        "outfitStyle": "adventurer"
-      }
-    },
-    {
-      "id": "female-warden",
-      "bone": "chest",
-      "z": 15,
-      "anchor": [
-        16,
-        9
-      ],
-      "match": {
-        "gender": "female",
-        "outfitStyle": "warden"
-      }
-    },
-    {
-      "id": "female-scholar",
-      "bone": "chest",
-      "z": 15,
-      "anchor": [
-        16,
-        9
-      ],
-      "match": {
-        "gender": "female",
-        "outfitStyle": "scholar"
-      }
-    },
-    {
-      "id": "male-face-oval",
-      "bone": "head",
-      "z": 17,
-      "anchor": [
-        12,
-        12
-      ],
-      "match": {
-        "jaw": "oval",
-        "gender": "male"
-      }
-    },
-    {
-      "id": "male-face-wide",
-      "bone": "head",
-      "z": 17,
-      "anchor": [
-        12,
-        12
-      ],
-      "match": {
-        "jaw": "wide",
-        "gender": "male"
-      }
-    },
-    {
-      "id": "male-face-narrow",
-      "bone": "head",
-      "z": 17,
-      "anchor": [
-        12,
-        12
-      ],
-      "match": {
-        "jaw": "narrow",
-        "gender": "male"
-      }
-    },
-    {
-      "id": "female-face-oval",
-      "bone": "head",
-      "z": 17,
-      "anchor": [
-        12,
-        12
-      ],
-      "match": {
-        "jaw": "oval",
-        "gender": "female"
-      }
-    },
-    {
-      "id": "female-face-wide",
-      "bone": "head",
-      "z": 17,
-      "anchor": [
-        12,
-        12
-      ],
-      "match": {
-        "jaw": "wide",
-        "gender": "female"
-      }
-    },
-    {
-      "id": "female-face-narrow",
-      "bone": "head",
-      "z": 17,
-      "anchor": [
-        12,
-        12
-      ],
-      "match": {
-        "jaw": "narrow",
-        "gender": "female"
-      }
-    },
-    {
-      "id": "eyes-round",
-      "bone": "head",
-      "z": 19,
-      "anchor": [
-        8,
-        1
-      ],
-      "match": {
-        "eyeShape": "round"
-      }
-    },
-    {
-      "id": "eyes-gentle",
-      "bone": "head",
-      "z": 19,
-      "anchor": [
-        8,
-        1
-      ],
-      "match": {
-        "eyeShape": "gentle"
-      }
-    },
-    {
-      "id": "eyes-sharp",
-      "bone": "head",
-      "z": 19,
-      "anchor": [
-        8,
-        2
-      ],
-      "match": {
-        "eyeShape": "sharp"
-      }
-    },
-    {
-      "id": "brow-soft",
-      "bone": "head",
-      "z": 20,
-      "anchor": [
-        8,
-        4
-      ],
-      "match": {
-        "browStyle": "soft"
-      }
-    },
-    {
-      "id": "brow-arch",
-      "bone": "head",
-      "z": 20,
-      "anchor": [
-        8,
-        5
-      ],
-      "match": {
-        "browStyle": "arch"
-      }
-    },
-    {
-      "id": "brow-determined",
-      "bone": "head",
-      "z": 20,
-      "anchor": [
-        8,
-        4
-      ],
-      "match": {
-        "browStyle": "determined"
-      }
-    },
-    {
-      "id": "nose-natural",
-      "bone": "head",
-      "z": 20,
-      "anchor": [
-        0,
-        -2
-      ],
-      "match": {
-        "nose": "natural"
-      }
-    },
-    {
-      "id": "nose-slim",
-      "bone": "head",
-      "z": 20,
-      "anchor": [
-        0,
-        -2
-      ],
-      "match": {
-        "nose": "slim"
-      }
-    },
-    {
-      "id": "nose-broad",
-      "bone": "head",
-      "z": 20,
-      "anchor": [
-        1,
-        -2
-      ],
-      "match": {
-        "nose": "broad"
-      }
-    },
-    {
-      "id": "lips-smile",
-      "bone": "head",
-      "z": 20,
-      "anchor": [
-        2,
-        -6
-      ],
-      "match": {
-        "mouthStyle": "smile"
-      }
-    },
-    {
-      "id": "lips-calm",
-      "bone": "head",
-      "z": 20,
-      "anchor": [
-        2,
-        -7
-      ],
-      "match": {
-        "mouthStyle": "calm"
-      }
-    },
-    {
-      "id": "lips-grin",
-      "bone": "head",
-      "z": 20,
-      "anchor": [
-        2,
-        -6
-      ],
-      "match": {
-        "mouthStyle": "grin"
-      }
-    },
-    {
-      "id": "beard",
-      "bone": "head",
-      "z": 21,
-      "anchor": [
-        9,
-        -2
-      ],
-      "match": {
-        "beard": "trim"
-      }
-    },
-    {
-      "id": "fringe-spiky",
-      "bone": "head",
-      "z": 23,
-      "anchor": [
-        15,
-        17
-      ],
-      "match": {
-        "hairStyle": "spiky"
-      }
-    },
-    {
-      "id": "fringe-swept",
-      "bone": "head",
-      "z": 23,
-      "anchor": [
-        15,
-        17
-      ],
-      "match": {
-        "hairStyle": "swept"
-      }
-    },
-    {
-      "id": "fringe-bob",
-      "bone": "head",
-      "z": 23,
-      "anchor": [
-        15,
-        17
-      ],
-      "match": {
-        "hairStyle": "bob"
-      }
-    },
-    {
-      "id": "fringe-longbraid",
-      "bone": "head",
-      "z": 23,
-      "anchor": [
-        15,
-        17
-      ],
-      "match": {
-        "hairStyle": "longbraid"
-      }
-    },
-    {
-      "id": "helmet",
-      "bone": "head",
-      "z": 25,
-      "anchor": [
-        14,
-        17
-      ],
-      "match": {
-        "hat": "helmet"
-      }
-    },
-    {
-      "id": "band",
-      "bone": "head",
-      "z": 25,
-      "anchor": [
-        12,
-        11
-      ],
-      "match": {
-        "hat": "band"
-      }
-    },
-    {
-      "id": "earring",
-      "bone": "head",
-      "z": 26,
-      "anchor": [
-        12,
-        -3
-      ],
-      "match": {
-        "faceAccessory": "earring"
-      }
-    },
-    {
-      "id": "glasses",
-      "bone": "head",
-      "z": 26,
-      "anchor": [
-        9,
-        3
-      ],
-      "match": {
-        "faceAccessory": "glasses"
-      }
-    },
-    {
-      "id": "monocle",
-      "bone": "head",
-      "z": 26,
-      "anchor": [
-        -1,
-        3
-      ],
-      "match": {
-        "faceAccessory": "monocle"
-      }
-    },
-    {
-      "id": "pickaxe",
-      "bone": "handR",
-      "z": 30,
-      "anchor": [
-        13,
-        27
-      ],
-      "match": {
-        "toolStyle": "pickaxe"
-      }
-    },
-    {
-      "id": "sword",
-      "bone": "handR",
-      "z": 30,
-      "anchor": [
-        10,
-        12
-      ],
-      "match": {
-        "toolStyle": "sword"
-      }
-    },
-    {
-      "id": "lantern",
-      "bone": "handR",
-      "z": 30,
-      "anchor": [
-        6,
-        -3
-      ],
-      "match": {
-        "toolStyle": "lantern"
-      }
-    },
-    {
-      "id": "staff",
-      "bone": "handR",
-      "z": 30,
-      "anchor": [
-        6,
-        40
-      ],
-      "match": {
-        "toolStyle": "staff"
-      }
-    },
-    {
-      "id": "compass",
-      "bone": "handR",
-      "z": 30,
-      "anchor": [
-        8,
-        -2
-      ],
-      "match": {
-        "toolStyle": "compass"
-      }
-    },
-    {
-      "id": "gloveL",
-      "bone": "handL",
-      "z": 36,
-      "anchor": [
-        5,
-        7
-      ],
-      "match": {}
-    },
-    {
-      "id": "gloveR",
-      "bone": "handR",
-      "z": 36,
-      "anchor": [
-        4,
-        5
-      ],
-      "match": {}
-    }
+ "width": 112,
+ "height": 160,
+ "directions": [
+  "front",
+  "side",
+  "back"
+ ],
+ "joints": {
+  "root": [
+   44,
+   72
+  ],
+  "head": [
+   44,
+   21
+  ],
+  "chest": [
+   44,
+   48
+  ],
+  "armL": [
+   27,
+   44
+  ],
+  "armR": [
+   61,
+   44
+  ],
+  "handL": [
+   22,
+   72
+  ],
+  "handR": [
+   66,
+   72
+  ],
+  "legL": [
+   36,
+   85
+  ],
+  "legR": [
+   52,
+   85
+  ],
+  "footL": [
+   33,
+   117
+  ],
+  "footR": [
+   55,
+   117
   ]
+ },
+ "poses": {
+  "stand": {
+   "head": [
+    1,
+    0
+   ],
+   "armL": [
+    0,
+    1
+   ],
+   "handL": [
+    0,
+    1
+   ]
+  },
+  "stride": {
+   "head": [
+    1,
+    0
+   ],
+   "armL": [
+    1,
+    0
+   ],
+   "handL": [
+    2,
+    -2
+   ],
+   "armR": [
+    -1,
+    0
+   ],
+   "handR": [
+    -2,
+    1
+   ],
+   "legL": [
+    1,
+    -1
+   ],
+   "footL": [
+    2,
+    -3
+   ],
+   "legR": [
+    2,
+    0
+   ],
+   "footR": [
+    3,
+    0
+   ]
+  },
+  "guard": {
+   "head": [
+    -1,
+    1
+   ],
+   "chest": [
+    0,
+    1
+   ],
+   "armL": [
+    -1,
+    0
+   ],
+   "handL": [
+    -1,
+    -4
+   ],
+   "armR": [
+    1,
+    0
+   ],
+   "handR": [
+    1,
+    -4
+   ],
+   "legL": [
+    -1,
+    0
+   ],
+   "footL": [
+    -3,
+    0
+   ],
+   "legR": [
+    1,
+    0
+   ],
+   "footR": [
+    2,
+    0
+   ]
+  }
+ },
+ "dyes": {
+  "hairColor": [
+   3676194,
+   6299684,
+   9056808,
+   11947050,
+   14316351,
+   16035688
+  ],
+  "skinTone": [
+   7682106,
+   10835269,
+   13728344,
+   15113844,
+   16301968,
+   16768688
+  ],
+  "outfitColor": [
+   2106169,
+   2506841,
+   3497594,
+   4685472,
+   7251388,
+   10670814
+  ],
+  "shoeColor": [
+   3022377,
+   4466731,
+   6305074,
+   8669492,
+   11364933,
+   13603684
+  ],
+  "eyeColor": [
+   1192008,
+   2118256,
+   3709900,
+   7858413,
+   11204862,
+   15597567
+  ],
+  "capeColor": [
+   1057578,
+   1523769,
+   2449482,
+   3703640,
+   6859092,
+   11129967
+  ]
+ },
+ "slots": [
+  {
+   "group": "身形",
+   "key": "gender",
+   "name": "体貌",
+   "options": {
+    "female": "女",
+    "male": "男"
+   },
+   "initial": "female"
+  },
+  {
+   "group": "身形",
+   "key": "build",
+   "name": "体格",
+   "options": {
+    "regular": "匀称",
+    "slim": "轻盈",
+    "strong": "健壮"
+   },
+   "initial": "regular"
+  },
+  {
+   "group": "身形",
+   "key": "height",
+   "name": "身高",
+   "options": {
+    "medium": "适中",
+    "tall": "高挑",
+    "petite": "娇小"
+   },
+   "initial": "medium"
+  },
+  {
+   "group": "身形",
+   "key": "ears",
+   "name": "耳形",
+   "options": {
+    "human": "人类",
+    "elf": "精灵",
+    "fin": "海族"
+   },
+   "initial": "human"
+  },
+  {
+   "group": "身形",
+   "key": "pose",
+   "name": "姿势",
+   "options": {
+    "stand": "站立",
+    "stride": "迈步",
+    "guard": "戒备"
+   },
+   "initial": "stand"
+  },
+  {
+   "group": "面容",
+   "key": "face",
+   "name": "脸型",
+   "options": {
+    "classic": "鹅蛋",
+    "heart": "心形",
+    "angular": "棱角"
+   },
+   "initial": "classic"
+  },
+  {
+   "group": "面容",
+   "key": "jaw",
+   "name": "下颌",
+   "options": {
+    "oval": "自然",
+    "narrow": "瘦削",
+    "wide": "方正"
+   },
+   "initial": "oval"
+  },
+  {
+   "group": "面容",
+   "key": "chin",
+   "name": "下巴",
+   "options": {
+    "soft": "柔和",
+    "point": "尖翘",
+    "square": "平直"
+   },
+   "initial": "soft"
+  },
+  {
+   "group": "面容",
+   "key": "cheek",
+   "name": "颧骨",
+   "options": {
+    "natural": "自然",
+    "sculpt": "高颧",
+    "blush": "绯红"
+   },
+   "initial": "natural"
+  },
+  {
+   "group": "面容",
+   "key": "forehead",
+   "name": "额头",
+   "options": {
+    "normal": "标准",
+    "high": "高额",
+    "low": "低额"
+   },
+   "initial": "normal"
+  },
+  {
+   "group": "面容",
+   "key": "nose",
+   "name": "鼻型",
+   "options": {
+    "natural": "自然",
+    "slim": "秀挺",
+    "broad": "宽鼻"
+   },
+   "initial": "natural"
+  },
+  {
+   "group": "面容",
+   "key": "mouthStyle",
+   "name": "表情",
+   "options": {
+    "smile": "微笑",
+    "calm": "平静",
+    "grin": "开朗",
+    "surprised": "惊讶"
+   },
+   "initial": "smile"
+  },
+  {
+   "group": "面容",
+   "key": "lip",
+   "name": "唇色",
+   "options": {
+    "natural": "原色",
+    "rose": "蔷薇",
+    "plum": "梅红"
+   },
+   "initial": "natural"
+  },
+  {
+   "group": "面容",
+   "key": "beard",
+   "name": "胡须",
+   "options": {
+    "none": "无",
+    "trim": "短须",
+    "mustache": "八字",
+    "goatee": "山羊胡"
+   },
+   "initial": "none"
+  },
+  {
+   "group": "眉眼",
+   "key": "eyeShape",
+   "name": "眼型",
+   "options": {
+    "round": "杏眼",
+    "gentle": "垂眸",
+    "sharp": "凤眼",
+    "wink": "眨眼"
+   },
+   "initial": "round"
+  },
+  {
+   "group": "眉眼",
+   "key": "eyeSize",
+   "name": "眼睛",
+   "options": {
+    "normal": "适中",
+    "small": "细长",
+    "large": "明亮"
+   },
+   "initial": "normal"
+  },
+  {
+   "group": "眉眼",
+   "key": "pupil",
+   "name": "瞳孔",
+   "options": {
+    "round": "圆瞳",
+    "slit": "猫瞳",
+    "star": "星芒"
+   },
+   "initial": "round"
+  },
+  {
+   "group": "眉眼",
+   "key": "lash",
+   "name": "睫毛",
+   "options": {
+    "fine": "细密",
+    "wing": "飞扬",
+    "none": "素眼"
+   },
+   "initial": "fine"
+  },
+  {
+   "group": "眉眼",
+   "key": "browStyle",
+   "name": "眉形",
+   "options": {
+    "soft": "自然",
+    "arch": "挑眉",
+    "determined": "剑眉",
+    "straight": "平眉"
+   },
+   "initial": "soft"
+  },
+  {
+   "group": "眉眼",
+   "key": "mark",
+   "name": "印记",
+   "options": {
+    "none": "无",
+    "freckles": "雀斑",
+    "mole": "泪痣",
+    "scar": "伤疤",
+    "tattoo": "刺青",
+    "rune": "星纹"
+   },
+   "initial": "none"
+  },
+  {
+   "group": "发型",
+   "key": "hairStyle",
+   "name": "发型",
+   "options": {
+    "swept": "侧分",
+    "spiky": "短发",
+    "bob": "齐肩",
+    "longbraid": "长辫",
+    "ponytail": "马尾",
+    "twintail": "双尾",
+    "curls": "卷发",
+    "wild": "凌乱",
+    "cascade": "长发",
+    "twist": "盘发",
+    "moon": "月华"
+   },
+   "initial": "swept"
+  },
+  {
+   "group": "发型",
+   "key": "fringe",
+   "name": "刘海",
+   "options": {
+    "swept": "斜分",
+    "blunt": "平刘海",
+    "part": "中分",
+    "wisps": "碎发"
+   },
+   "initial": "swept"
+  },
+  {
+   "group": "发型",
+   "key": "pin",
+   "name": "发饰",
+   "options": {
+    "none": "无",
+    "leaf": "金叶",
+    "flower": "山茶",
+    "crystal": "冰晶"
+   },
+   "initial": "none"
+  },
+  {
+   "group": "衣甲",
+   "key": "outfitStyle",
+   "name": "上衣",
+   "options": {
+    "adventurer": "勘探服",
+    "warden": "板甲",
+    "scholar": "学者袍",
+    "leather": "皮甲",
+    "mail": "锁甲",
+    "azure": "星辰甲",
+    "shirt": "衬衣"
+   },
+   "initial": "adventurer"
+  },
+  {
+   "group": "衣甲",
+   "key": "shoulder",
+   "name": "护肩",
+   "options": {
+    "steel": "银甲",
+    "fur": "毛领",
+    "gilt": "鎏金",
+    "none": "无"
+   },
+   "initial": "steel"
+  },
+  {
+   "group": "衣甲",
+   "key": "chest",
+   "name": "胸饰",
+   "options": {
+    "strap": "斜肩带",
+    "crest": "徽章",
+    "none": "无"
+   },
+   "initial": "strap"
+  },
+  {
+   "group": "衣甲",
+   "key": "lower",
+   "name": "下装",
+   "options": {
+    "trousers": "长裤",
+    "skirt": "战裙",
+    "shorts": "短裤",
+    "armor": "腿甲"
+   },
+   "initial": "trousers"
+  },
+  {
+   "group": "衣甲",
+   "key": "knee",
+   "name": "护膝",
+   "options": {
+    "steel": "钢甲",
+    "leather": "皮革",
+    "none": "无"
+   },
+   "initial": "steel"
+  },
+  {
+   "group": "衣甲",
+   "key": "belt",
+   "name": "腰带",
+   "options": {
+    "buckle": "铜扣",
+    "sash": "绸带",
+    "none": "无"
+   },
+   "initial": "buckle"
+  },
+  {
+   "group": "衣甲",
+   "key": "waist",
+   "name": "腰饰",
+   "options": {
+    "flask": "药瓶",
+    "pouch": "挎包",
+    "key": "钥匙",
+    "none": "无"
+   },
+   "initial": "flask"
+  },
+  {
+   "group": "手足",
+   "key": "gloves",
+   "name": "手套",
+   "options": {
+    "glove": "皮手套",
+    "plate": "重铠",
+    "bare": "露指"
+   },
+   "initial": "glove"
+  },
+  {
+   "group": "手足",
+   "key": "bracer",
+   "name": "护臂",
+   "options": {
+    "leather": "皮腕",
+    "steel": "臂甲",
+    "silk": "缠布",
+    "none": "无"
+   },
+   "initial": "leather"
+  },
+  {
+   "group": "手足",
+   "key": "ring",
+   "name": "戒指",
+   "options": {
+    "none": "无",
+    "gold": "金戒",
+    "ruby": "红宝石"
+   },
+   "initial": "none"
+  },
+  {
+   "group": "手足",
+   "key": "shoeStyle",
+   "name": "鞋履",
+   "options": {
+    "boots": "长靴",
+    "greaves": "护胫甲",
+    "loafer": "短靴",
+    "sandal": "凉鞋"
+   },
+   "initial": "boots"
+  },
+  {
+   "group": "手足",
+   "key": "shin",
+   "name": "胫饰",
+   "options": {
+    "none": "无",
+    "steel": "护胫",
+    "gild": "金边"
+   },
+   "initial": "none"
+  },
+  {
+   "group": "饰品",
+   "key": "hat",
+   "name": "头饰",
+   "options": {
+    "none": "无",
+    "helmet": "矿灯盔",
+    "band": "束带",
+    "hood": "兜帽",
+    "crown": "王冠",
+    "hat": "旅人帽"
+   },
+   "initial": "none"
+  },
+  {
+   "group": "饰品",
+   "key": "faceAccessory",
+   "name": "面饰",
+   "options": {
+    "none": "无",
+    "glasses": "圆框镜",
+    "monocle": "测距镜",
+    "earring": "耳坠",
+    "goggles": "风镜"
+   },
+   "initial": "none"
+  },
+  {
+   "group": "饰品",
+   "key": "earrings",
+   "name": "耳饰",
+   "options": {
+    "none": "无",
+    "hoop": "金环",
+    "drop": "星坠"
+   },
+   "initial": "none"
+  },
+  {
+   "group": "饰品",
+   "key": "necklace",
+   "name": "项链",
+   "options": {
+    "none": "无",
+    "pearl": "珍珠",
+    "jade": "翡翠"
+   },
+   "initial": "none"
+  },
+  {
+   "group": "饰品",
+   "key": "familiar",
+   "name": "浮饰",
+   "options": {
+    "none": "无",
+    "wisp": "灵火",
+    "star": "星石"
+   },
+   "initial": "none"
+  },
+  {
+   "group": "背饰",
+   "key": "cape",
+   "name": "披风",
+   "options": {
+    "long": "长披风",
+    "short": "短斗篷",
+    "none": "无"
+   },
+   "initial": "long"
+  },
+  {
+   "group": "背饰",
+   "key": "back",
+   "name": "背具",
+   "options": {
+    "none": "无",
+    "pack": "行囊",
+    "quiver": "箭囊",
+    "wings": "羽翼",
+    "banner": "战旗"
+   },
+   "initial": "none"
+  },
+  {
+   "group": "武器",
+   "key": "toolStyle",
+   "name": "主手",
+   "options": {
+    "pickaxe": "矿镐",
+    "sword": "长剑",
+    "great": "双手剑",
+    "dagger": "匕首",
+    "spear": "长矛",
+    "axe": "战斧",
+    "bow": "长弓",
+    "staff": "法杖",
+    "orb": "魔晶",
+    "lantern": "提灯",
+    "compass": "罗盘",
+    "none": "空手"
+   },
+   "initial": "pickaxe"
+  },
+  {
+   "group": "武器",
+   "key": "offhand",
+   "name": "副手",
+   "options": {
+    "none": "空手",
+    "shield": "盾牌",
+    "buckler": "圆盾"
+   },
+   "initial": "none"
+  },
+  {
+   "group": "武器",
+   "key": "carry",
+   "name": "佩戴",
+   "options": {
+    "hand": "手持",
+    "back": "背负"
+   },
+   "initial": "hand"
+  }
+ ],
+ "parts": [
+  {
+   "id": "stowed-pickaxe",
+   "path": "front/stowed-pickaxe",
+   "view": "front",
+   "bone": "chest",
+   "z": 0,
+   "match": {
+    "toolStyle": "pickaxe",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "矿镐"
+  },
+  {
+   "id": "stowed-sword",
+   "path": "front/stowed-sword",
+   "view": "front",
+   "bone": "chest",
+   "z": 0,
+   "match": {
+    "toolStyle": "sword",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "长剑"
+  },
+  {
+   "id": "stowed-great",
+   "path": "front/stowed-great",
+   "view": "front",
+   "bone": "chest",
+   "z": 0,
+   "match": {
+    "toolStyle": "great",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "双手剑"
+  },
+  {
+   "id": "stowed-dagger",
+   "path": "front/stowed-dagger",
+   "view": "front",
+   "bone": "chest",
+   "z": 0,
+   "match": {
+    "toolStyle": "dagger",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "匕首"
+  },
+  {
+   "id": "stowed-spear",
+   "path": "front/stowed-spear",
+   "view": "front",
+   "bone": "chest",
+   "z": 0,
+   "match": {
+    "toolStyle": "spear",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "长矛"
+  },
+  {
+   "id": "stowed-axe",
+   "path": "front/stowed-axe",
+   "view": "front",
+   "bone": "chest",
+   "z": 0,
+   "match": {
+    "toolStyle": "axe",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "战斧"
+  },
+  {
+   "id": "stowed-bow",
+   "path": "front/stowed-bow",
+   "view": "front",
+   "bone": "chest",
+   "z": 0,
+   "match": {
+    "toolStyle": "bow",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "长弓"
+  },
+  {
+   "id": "stowed-staff",
+   "path": "front/stowed-staff",
+   "view": "front",
+   "bone": "chest",
+   "z": 0,
+   "match": {
+    "toolStyle": "staff",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "法杖"
+  },
+  {
+   "id": "stowed-orb",
+   "path": "front/stowed-orb",
+   "view": "front",
+   "bone": "chest",
+   "z": 0,
+   "match": {
+    "toolStyle": "orb",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "魔晶"
+  },
+  {
+   "id": "stowed-lantern",
+   "path": "front/stowed-lantern",
+   "view": "front",
+   "bone": "chest",
+   "z": 0,
+   "match": {
+    "toolStyle": "lantern",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "提灯"
+  },
+  {
+   "id": "stowed-compass",
+   "path": "front/stowed-compass",
+   "view": "front",
+   "bone": "chest",
+   "z": 0,
+   "match": {
+    "toolStyle": "compass",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "罗盘"
+  },
+  {
+   "id": "mantle",
+   "path": "front/mantle",
+   "view": "front",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "cape": "long"
+   },
+   "slot": "cape",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "长披风"
+  },
+  {
+   "id": "capelet",
+   "path": "front/capelet",
+   "view": "front",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "cape": "short"
+   },
+   "slot": "cape",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "短斗篷"
+  },
+  {
+   "id": "mantle",
+   "path": "side/mantle",
+   "view": "side",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "cape": "long"
+   },
+   "slot": "cape",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "长披风"
+  },
+  {
+   "id": "capelet",
+   "path": "side/capelet",
+   "view": "side",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "cape": "short"
+   },
+   "slot": "cape",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "短斗篷"
+  },
+  {
+   "id": "back-pack",
+   "path": "front/back-pack",
+   "view": "front",
+   "bone": "chest",
+   "z": 2,
+   "match": {
+    "back": "pack"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "行囊"
+  },
+  {
+   "id": "back-quiver",
+   "path": "front/back-quiver",
+   "view": "front",
+   "bone": "chest",
+   "z": 2,
+   "match": {
+    "back": "quiver"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "箭囊"
+  },
+  {
+   "id": "back-wings",
+   "path": "front/back-wings",
+   "view": "front",
+   "bone": "chest",
+   "z": 2,
+   "match": {
+    "back": "wings"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "羽翼"
+  },
+  {
+   "id": "back-banner",
+   "path": "front/back-banner",
+   "view": "front",
+   "bone": "chest",
+   "z": 2,
+   "match": {
+    "back": "banner"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "战旗"
+  },
+  {
+   "id": "back-pack",
+   "path": "side/back-pack",
+   "view": "side",
+   "bone": "chest",
+   "z": 2,
+   "match": {
+    "back": "pack"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "行囊"
+  },
+  {
+   "id": "back-quiver",
+   "path": "side/back-quiver",
+   "view": "side",
+   "bone": "chest",
+   "z": 2,
+   "match": {
+    "back": "quiver"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "箭囊"
+  },
+  {
+   "id": "back-wings",
+   "path": "side/back-wings",
+   "view": "side",
+   "bone": "chest",
+   "z": 2,
+   "match": {
+    "back": "wings"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "羽翼"
+  },
+  {
+   "id": "back-banner",
+   "path": "side/back-banner",
+   "view": "side",
+   "bone": "chest",
+   "z": 2,
+   "match": {
+    "back": "banner"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "战旗"
+  },
+  {
+   "id": "hair-swept",
+   "path": "front/hair-swept",
+   "view": "front",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "swept"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "侧分"
+  },
+  {
+   "id": "hair-spiky",
+   "path": "front/hair-spiky",
+   "view": "front",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "spiky"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "短发"
+  },
+  {
+   "id": "hair-bob",
+   "path": "front/hair-bob",
+   "view": "front",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "bob"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "齐肩"
+  },
+  {
+   "id": "hair-longbraid",
+   "path": "front/hair-longbraid",
+   "view": "front",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "longbraid"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长辫"
+  },
+  {
+   "id": "hair-ponytail",
+   "path": "front/hair-ponytail",
+   "view": "front",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "ponytail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "马尾"
+  },
+  {
+   "id": "hair-twintail",
+   "path": "front/hair-twintail",
+   "view": "front",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "twintail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "双尾"
+  },
+  {
+   "id": "hair-curls",
+   "path": "front/hair-curls",
+   "view": "front",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "curls"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "卷发"
+  },
+  {
+   "id": "hair-wild",
+   "path": "front/hair-wild",
+   "view": "front",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "wild"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凌乱"
+  },
+  {
+   "id": "hair-cascade",
+   "path": "front/hair-cascade",
+   "view": "front",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "cascade"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长发"
+  },
+  {
+   "id": "hair-twist",
+   "path": "front/hair-twist",
+   "view": "front",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "twist"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "盘发"
+  },
+  {
+   "id": "hair-moon",
+   "path": "front/hair-moon",
+   "view": "front",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "armL",
+   "path": "side/armL",
+   "view": "side",
+   "bone": "armL",
+   "z": 3,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "armL"
+  },
+  {
+   "id": "hair-swept",
+   "path": "side/hair-swept",
+   "view": "side",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "swept"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "侧分"
+  },
+  {
+   "id": "hair-spiky",
+   "path": "side/hair-spiky",
+   "view": "side",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "spiky"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "短发"
+  },
+  {
+   "id": "hair-bob",
+   "path": "side/hair-bob",
+   "view": "side",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "bob"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "齐肩"
+  },
+  {
+   "id": "hair-longbraid",
+   "path": "side/hair-longbraid",
+   "view": "side",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "longbraid"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长辫"
+  },
+  {
+   "id": "hair-ponytail",
+   "path": "side/hair-ponytail",
+   "view": "side",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "ponytail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "马尾"
+  },
+  {
+   "id": "hair-twintail",
+   "path": "side/hair-twintail",
+   "view": "side",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "twintail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "双尾"
+  },
+  {
+   "id": "hair-curls",
+   "path": "side/hair-curls",
+   "view": "side",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "curls"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "卷发"
+  },
+  {
+   "id": "hair-wild",
+   "path": "side/hair-wild",
+   "view": "side",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "wild"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凌乱"
+  },
+  {
+   "id": "hair-cascade",
+   "path": "side/hair-cascade",
+   "view": "side",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "cascade"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长发"
+  },
+  {
+   "id": "hair-twist",
+   "path": "side/hair-twist",
+   "view": "side",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "twist"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "盘发"
+  },
+  {
+   "id": "hair-moon",
+   "path": "side/hair-moon",
+   "view": "side",
+   "bone": "head",
+   "z": 3,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "legL",
+   "path": "front/legL",
+   "view": "front",
+   "bone": "legL",
+   "z": 4,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "legL"
+  },
+  {
+   "id": "legR",
+   "path": "front/legR",
+   "view": "front",
+   "bone": "legR",
+   "z": 4,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "legR"
+  },
+  {
+   "id": "legL",
+   "path": "side/legL",
+   "view": "side",
+   "bone": "legL",
+   "z": 4,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "legL"
+  },
+  {
+   "id": "shoulderL-steel",
+   "path": "side/shoulderL-steel",
+   "view": "side",
+   "bone": "armL",
+   "z": 4,
+   "match": {
+    "shoulder": "steel"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "银甲"
+  },
+  {
+   "id": "shoulderL-fur",
+   "path": "side/shoulderL-fur",
+   "view": "side",
+   "bone": "armL",
+   "z": 4,
+   "match": {
+    "shoulder": "fur"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "毛领"
+  },
+  {
+   "id": "shoulderL-gilt",
+   "path": "side/shoulderL-gilt",
+   "view": "side",
+   "bone": "armL",
+   "z": 4,
+   "match": {
+    "shoulder": "gilt"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "鎏金"
+  },
+  {
+   "id": "legR",
+   "path": "side/legR",
+   "view": "side",
+   "bone": "legR",
+   "z": 4,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "legR"
+  },
+  {
+   "id": "stowed-pickaxe",
+   "path": "side/stowed-pickaxe",
+   "view": "side",
+   "bone": "chest",
+   "z": 4,
+   "match": {
+    "toolStyle": "pickaxe",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "矿镐"
+  },
+  {
+   "id": "stowed-sword",
+   "path": "side/stowed-sword",
+   "view": "side",
+   "bone": "chest",
+   "z": 4,
+   "match": {
+    "toolStyle": "sword",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "长剑"
+  },
+  {
+   "id": "stowed-great",
+   "path": "side/stowed-great",
+   "view": "side",
+   "bone": "chest",
+   "z": 4,
+   "match": {
+    "toolStyle": "great",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "双手剑"
+  },
+  {
+   "id": "stowed-dagger",
+   "path": "side/stowed-dagger",
+   "view": "side",
+   "bone": "chest",
+   "z": 4,
+   "match": {
+    "toolStyle": "dagger",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "匕首"
+  },
+  {
+   "id": "stowed-spear",
+   "path": "side/stowed-spear",
+   "view": "side",
+   "bone": "chest",
+   "z": 4,
+   "match": {
+    "toolStyle": "spear",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "长矛"
+  },
+  {
+   "id": "stowed-axe",
+   "path": "side/stowed-axe",
+   "view": "side",
+   "bone": "chest",
+   "z": 4,
+   "match": {
+    "toolStyle": "axe",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "战斧"
+  },
+  {
+   "id": "stowed-bow",
+   "path": "side/stowed-bow",
+   "view": "side",
+   "bone": "chest",
+   "z": 4,
+   "match": {
+    "toolStyle": "bow",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "长弓"
+  },
+  {
+   "id": "stowed-staff",
+   "path": "side/stowed-staff",
+   "view": "side",
+   "bone": "chest",
+   "z": 4,
+   "match": {
+    "toolStyle": "staff",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "法杖"
+  },
+  {
+   "id": "stowed-orb",
+   "path": "side/stowed-orb",
+   "view": "side",
+   "bone": "chest",
+   "z": 4,
+   "match": {
+    "toolStyle": "orb",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "魔晶"
+  },
+  {
+   "id": "stowed-lantern",
+   "path": "side/stowed-lantern",
+   "view": "side",
+   "bone": "chest",
+   "z": 4,
+   "match": {
+    "toolStyle": "lantern",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "提灯"
+  },
+  {
+   "id": "stowed-compass",
+   "path": "side/stowed-compass",
+   "view": "side",
+   "bone": "chest",
+   "z": 4,
+   "match": {
+    "toolStyle": "compass",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "罗盘"
+  },
+  {
+   "id": "legL",
+   "path": "back/legL",
+   "view": "back",
+   "bone": "legL",
+   "z": 4,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "legL"
+  },
+  {
+   "id": "legR",
+   "path": "back/legR",
+   "view": "back",
+   "bone": "legR",
+   "z": 4,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "legR"
+  },
+  {
+   "id": "lowerL-trousers",
+   "path": "front/lowerL-trousers",
+   "view": "front",
+   "bone": "legL",
+   "z": 5,
+   "match": {
+    "lower": "trousers"
+   },
+   "slot": "lower",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "长裤"
+  },
+  {
+   "id": "lowerL-skirt",
+   "path": "front/lowerL-skirt",
+   "view": "front",
+   "bone": "legL",
+   "z": 5,
+   "match": {
+    "lower": "skirt"
+   },
+   "slot": "lower",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "战裙"
+  },
+  {
+   "id": "lowerL-shorts",
+   "path": "front/lowerL-shorts",
+   "view": "front",
+   "bone": "legL",
+   "z": 5,
+   "match": {
+    "lower": "shorts"
+   },
+   "slot": "lower",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "短裤"
+  },
+  {
+   "id": "lowerL-armor",
+   "path": "front/lowerL-armor",
+   "view": "front",
+   "bone": "legL",
+   "z": 5,
+   "match": {
+    "lower": "armor"
+   },
+   "slot": "lower",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "腿甲"
+  },
+  {
+   "id": "lowerR-trousers",
+   "path": "front/lowerR-trousers",
+   "view": "front",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "trousers"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "长裤"
+  },
+  {
+   "id": "lowerR-skirt",
+   "path": "front/lowerR-skirt",
+   "view": "front",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "skirt"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "战裙"
+  },
+  {
+   "id": "lowerR-shorts",
+   "path": "front/lowerR-shorts",
+   "view": "front",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "shorts"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "短裤"
+  },
+  {
+   "id": "lowerR-armor",
+   "path": "front/lowerR-armor",
+   "view": "front",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "armor"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "腿甲"
+  },
+  {
+   "id": "lowerL-trousers",
+   "path": "side/lowerL-trousers",
+   "view": "side",
+   "bone": "legL",
+   "z": 5,
+   "match": {
+    "lower": "trousers"
+   },
+   "slot": "lower",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "长裤"
+  },
+  {
+   "id": "lowerL-skirt",
+   "path": "side/lowerL-skirt",
+   "view": "side",
+   "bone": "legL",
+   "z": 5,
+   "match": {
+    "lower": "skirt"
+   },
+   "slot": "lower",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "战裙"
+  },
+  {
+   "id": "lowerL-shorts",
+   "path": "side/lowerL-shorts",
+   "view": "side",
+   "bone": "legL",
+   "z": 5,
+   "match": {
+    "lower": "shorts"
+   },
+   "slot": "lower",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "短裤"
+  },
+  {
+   "id": "lowerL-armor",
+   "path": "side/lowerL-armor",
+   "view": "side",
+   "bone": "legL",
+   "z": 5,
+   "match": {
+    "lower": "armor"
+   },
+   "slot": "lower",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "腿甲"
+  },
+  {
+   "id": "bracerL-leather",
+   "path": "side/bracerL-leather",
+   "view": "side",
+   "bone": "armL",
+   "z": 5,
+   "match": {
+    "bracer": "leather"
+   },
+   "slot": "bracer",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "皮腕"
+  },
+  {
+   "id": "bracerL-steel",
+   "path": "side/bracerL-steel",
+   "view": "side",
+   "bone": "armL",
+   "z": 5,
+   "match": {
+    "bracer": "steel"
+   },
+   "slot": "bracer",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "臂甲"
+  },
+  {
+   "id": "bracerL-silk",
+   "path": "side/bracerL-silk",
+   "view": "side",
+   "bone": "armL",
+   "z": 5,
+   "match": {
+    "bracer": "silk"
+   },
+   "slot": "bracer",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "缠布"
+  },
+  {
+   "id": "lowerR-trousers",
+   "path": "side/lowerR-trousers",
+   "view": "side",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "trousers"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "长裤"
+  },
+  {
+   "id": "lowerR-skirt",
+   "path": "side/lowerR-skirt",
+   "view": "side",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "skirt"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "战裙"
+  },
+  {
+   "id": "lowerR-shorts",
+   "path": "side/lowerR-shorts",
+   "view": "side",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "shorts"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "短裤"
+  },
+  {
+   "id": "lowerR-armor",
+   "path": "side/lowerR-armor",
+   "view": "side",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "armor"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "腿甲"
+  },
+  {
+   "id": "lowerL-trousers",
+   "path": "back/lowerL-trousers",
+   "view": "back",
+   "bone": "legL",
+   "z": 5,
+   "match": {
+    "lower": "trousers"
+   },
+   "slot": "lower",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "长裤"
+  },
+  {
+   "id": "lowerL-skirt",
+   "path": "back/lowerL-skirt",
+   "view": "back",
+   "bone": "legL",
+   "z": 5,
+   "match": {
+    "lower": "skirt"
+   },
+   "slot": "lower",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "战裙"
+  },
+  {
+   "id": "lowerL-shorts",
+   "path": "back/lowerL-shorts",
+   "view": "back",
+   "bone": "legL",
+   "z": 5,
+   "match": {
+    "lower": "shorts"
+   },
+   "slot": "lower",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "短裤"
+  },
+  {
+   "id": "lowerL-armor",
+   "path": "back/lowerL-armor",
+   "view": "back",
+   "bone": "legL",
+   "z": 5,
+   "match": {
+    "lower": "armor"
+   },
+   "slot": "lower",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "腿甲"
+  },
+  {
+   "id": "lowerR-trousers",
+   "path": "back/lowerR-trousers",
+   "view": "back",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "trousers"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "长裤"
+  },
+  {
+   "id": "lowerR-skirt",
+   "path": "back/lowerR-skirt",
+   "view": "back",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "skirt"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "战裙"
+  },
+  {
+   "id": "lowerR-shorts",
+   "path": "back/lowerR-shorts",
+   "view": "back",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "shorts"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "短裤"
+  },
+  {
+   "id": "lowerR-armor",
+   "path": "back/lowerR-armor",
+   "view": "back",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "armor"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "腿甲"
+  },
+  {
+   "id": "shoeStyleL-boots",
+   "path": "front/shoeStyleL-boots",
+   "view": "front",
+   "bone": "footL",
+   "z": 7,
+   "match": {
+    "shoeStyle": "boots"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "长靴"
+  },
+  {
+   "id": "shoeStyleL-greaves",
+   "path": "front/shoeStyleL-greaves",
+   "view": "front",
+   "bone": "footL",
+   "z": 7,
+   "match": {
+    "shoeStyle": "greaves"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "护胫甲"
+  },
+  {
+   "id": "shoeStyleL-loafer",
+   "path": "front/shoeStyleL-loafer",
+   "view": "front",
+   "bone": "footL",
+   "z": 7,
+   "match": {
+    "shoeStyle": "loafer"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "短靴"
+  },
+  {
+   "id": "shoeStyleL-sandal",
+   "path": "front/shoeStyleL-sandal",
+   "view": "front",
+   "bone": "footL",
+   "z": 7,
+   "match": {
+    "shoeStyle": "sandal"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "凉鞋"
+  },
+  {
+   "id": "shoeStyleR-boots",
+   "path": "front/shoeStyleR-boots",
+   "view": "front",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shoeStyle": "boots"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "长靴"
+  },
+  {
+   "id": "shoeStyleR-greaves",
+   "path": "front/shoeStyleR-greaves",
+   "view": "front",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shoeStyle": "greaves"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "护胫甲"
+  },
+  {
+   "id": "shoeStyleR-loafer",
+   "path": "front/shoeStyleR-loafer",
+   "view": "front",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shoeStyle": "loafer"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "短靴"
+  },
+  {
+   "id": "shoeStyleR-sandal",
+   "path": "front/shoeStyleR-sandal",
+   "view": "front",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shoeStyle": "sandal"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "凉鞋"
+  },
+  {
+   "id": "shoeStyleL-boots",
+   "path": "side/shoeStyleL-boots",
+   "view": "side",
+   "bone": "footL",
+   "z": 7,
+   "match": {
+    "shoeStyle": "boots"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "长靴"
+  },
+  {
+   "id": "shoeStyleL-greaves",
+   "path": "side/shoeStyleL-greaves",
+   "view": "side",
+   "bone": "footL",
+   "z": 7,
+   "match": {
+    "shoeStyle": "greaves"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "护胫甲"
+  },
+  {
+   "id": "shoeStyleL-loafer",
+   "path": "side/shoeStyleL-loafer",
+   "view": "side",
+   "bone": "footL",
+   "z": 7,
+   "match": {
+    "shoeStyle": "loafer"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "短靴"
+  },
+  {
+   "id": "shoeStyleL-sandal",
+   "path": "side/shoeStyleL-sandal",
+   "view": "side",
+   "bone": "footL",
+   "z": 7,
+   "match": {
+    "shoeStyle": "sandal"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "凉鞋"
+  },
+  {
+   "id": "shoeStyleR-boots",
+   "path": "side/shoeStyleR-boots",
+   "view": "side",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shoeStyle": "boots"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "长靴"
+  },
+  {
+   "id": "shoeStyleR-greaves",
+   "path": "side/shoeStyleR-greaves",
+   "view": "side",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shoeStyle": "greaves"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "护胫甲"
+  },
+  {
+   "id": "shoeStyleR-loafer",
+   "path": "side/shoeStyleR-loafer",
+   "view": "side",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shoeStyle": "loafer"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "短靴"
+  },
+  {
+   "id": "shoeStyleR-sandal",
+   "path": "side/shoeStyleR-sandal",
+   "view": "side",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shoeStyle": "sandal"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "凉鞋"
+  },
+  {
+   "id": "shoeStyleL-boots",
+   "path": "back/shoeStyleL-boots",
+   "view": "back",
+   "bone": "footL",
+   "z": 7,
+   "match": {
+    "shoeStyle": "boots"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "长靴"
+  },
+  {
+   "id": "shoeStyleL-greaves",
+   "path": "back/shoeStyleL-greaves",
+   "view": "back",
+   "bone": "footL",
+   "z": 7,
+   "match": {
+    "shoeStyle": "greaves"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "护胫甲"
+  },
+  {
+   "id": "shoeStyleL-loafer",
+   "path": "back/shoeStyleL-loafer",
+   "view": "back",
+   "bone": "footL",
+   "z": 7,
+   "match": {
+    "shoeStyle": "loafer"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "短靴"
+  },
+  {
+   "id": "shoeStyleL-sandal",
+   "path": "back/shoeStyleL-sandal",
+   "view": "back",
+   "bone": "footL",
+   "z": 7,
+   "match": {
+    "shoeStyle": "sandal"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "凉鞋"
+  },
+  {
+   "id": "shoeStyleR-boots",
+   "path": "back/shoeStyleR-boots",
+   "view": "back",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shoeStyle": "boots"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "长靴"
+  },
+  {
+   "id": "shoeStyleR-greaves",
+   "path": "back/shoeStyleR-greaves",
+   "view": "back",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shoeStyle": "greaves"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "护胫甲"
+  },
+  {
+   "id": "shoeStyleR-loafer",
+   "path": "back/shoeStyleR-loafer",
+   "view": "back",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shoeStyle": "loafer"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "短靴"
+  },
+  {
+   "id": "shoeStyleR-sandal",
+   "path": "back/shoeStyleR-sandal",
+   "view": "back",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shoeStyle": "sandal"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "凉鞋"
+  },
+  {
+   "id": "shinL-steel",
+   "path": "front/shinL-steel",
+   "view": "front",
+   "bone": "footL",
+   "z": 8,
+   "match": {
+    "shin": "steel"
+   },
+   "slot": "shin",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "护胫"
+  },
+  {
+   "id": "shinL-gild",
+   "path": "front/shinL-gild",
+   "view": "front",
+   "bone": "footL",
+   "z": 8,
+   "match": {
+    "shin": "gild"
+   },
+   "slot": "shin",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "金边"
+  },
+  {
+   "id": "shinR-steel",
+   "path": "front/shinR-steel",
+   "view": "front",
+   "bone": "footR",
+   "z": 8,
+   "match": {
+    "shin": "steel"
+   },
+   "slot": "shin",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "护胫"
+  },
+  {
+   "id": "shinR-gild",
+   "path": "front/shinR-gild",
+   "view": "front",
+   "bone": "footR",
+   "z": 8,
+   "match": {
+    "shin": "gild"
+   },
+   "slot": "shin",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "金边"
+  },
+  {
+   "id": "shinL-steel",
+   "path": "side/shinL-steel",
+   "view": "side",
+   "bone": "footL",
+   "z": 8,
+   "match": {
+    "shin": "steel"
+   },
+   "slot": "shin",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "护胫"
+  },
+  {
+   "id": "shinL-gild",
+   "path": "side/shinL-gild",
+   "view": "side",
+   "bone": "footL",
+   "z": 8,
+   "match": {
+    "shin": "gild"
+   },
+   "slot": "shin",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "金边"
+  },
+  {
+   "id": "glovesL-glove",
+   "path": "side/glovesL-glove",
+   "view": "side",
+   "bone": "handL",
+   "z": 8,
+   "match": {
+    "gloves": "glove"
+   },
+   "slot": "gloves",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "皮手套"
+  },
+  {
+   "id": "glovesL-plate",
+   "path": "side/glovesL-plate",
+   "view": "side",
+   "bone": "handL",
+   "z": 8,
+   "match": {
+    "gloves": "plate"
+   },
+   "slot": "gloves",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "重铠"
+  },
+  {
+   "id": "glovesL-bare",
+   "path": "side/glovesL-bare",
+   "view": "side",
+   "bone": "handL",
+   "z": 8,
+   "match": {
+    "gloves": "bare"
+   },
+   "slot": "gloves",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "露指"
+  },
+  {
+   "id": "shinR-steel",
+   "path": "side/shinR-steel",
+   "view": "side",
+   "bone": "footR",
+   "z": 8,
+   "match": {
+    "shin": "steel"
+   },
+   "slot": "shin",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "护胫"
+  },
+  {
+   "id": "shinR-gild",
+   "path": "side/shinR-gild",
+   "view": "side",
+   "bone": "footR",
+   "z": 8,
+   "match": {
+    "shin": "gild"
+   },
+   "slot": "shin",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "金边"
+  },
+  {
+   "id": "shinL-steel",
+   "path": "back/shinL-steel",
+   "view": "back",
+   "bone": "footL",
+   "z": 8,
+   "match": {
+    "shin": "steel"
+   },
+   "slot": "shin",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "护胫"
+  },
+  {
+   "id": "shinL-gild",
+   "path": "back/shinL-gild",
+   "view": "back",
+   "bone": "footL",
+   "z": 8,
+   "match": {
+    "shin": "gild"
+   },
+   "slot": "shin",
+   "anchor": [
+    45,
+    124
+   ],
+   "name": "金边"
+  },
+  {
+   "id": "shinR-steel",
+   "path": "back/shinR-steel",
+   "view": "back",
+   "bone": "footR",
+   "z": 8,
+   "match": {
+    "shin": "steel"
+   },
+   "slot": "shin",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "护胫"
+  },
+  {
+   "id": "shinR-gild",
+   "path": "back/shinR-gild",
+   "view": "back",
+   "bone": "footR",
+   "z": 8,
+   "match": {
+    "shin": "gild"
+   },
+   "slot": "shin",
+   "anchor": [
+    67,
+    124
+   ],
+   "name": "金边"
+  },
+  {
+   "id": "kneeL-steel",
+   "path": "front/kneeL-steel",
+   "view": "front",
+   "bone": "legL",
+   "z": 9,
+   "match": {
+    "knee": "steel"
+   },
+   "slot": "knee",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "钢甲"
+  },
+  {
+   "id": "kneeL-leather",
+   "path": "front/kneeL-leather",
+   "view": "front",
+   "bone": "legL",
+   "z": 9,
+   "match": {
+    "knee": "leather"
+   },
+   "slot": "knee",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "皮革"
+  },
+  {
+   "id": "kneeR-steel",
+   "path": "front/kneeR-steel",
+   "view": "front",
+   "bone": "legR",
+   "z": 9,
+   "match": {
+    "knee": "steel"
+   },
+   "slot": "knee",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "钢甲"
+  },
+  {
+   "id": "kneeR-leather",
+   "path": "front/kneeR-leather",
+   "view": "front",
+   "bone": "legR",
+   "z": 9,
+   "match": {
+    "knee": "leather"
+   },
+   "slot": "knee",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "皮革"
+  },
+  {
+   "id": "kneeL-steel",
+   "path": "side/kneeL-steel",
+   "view": "side",
+   "bone": "legL",
+   "z": 9,
+   "match": {
+    "knee": "steel"
+   },
+   "slot": "knee",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "钢甲"
+  },
+  {
+   "id": "kneeL-leather",
+   "path": "side/kneeL-leather",
+   "view": "side",
+   "bone": "legL",
+   "z": 9,
+   "match": {
+    "knee": "leather"
+   },
+   "slot": "knee",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "皮革"
+  },
+  {
+   "id": "ringL-gold",
+   "path": "side/ringL-gold",
+   "view": "side",
+   "bone": "handL",
+   "z": 9,
+   "match": {
+    "ring": "gold"
+   },
+   "slot": "ring",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "金戒"
+  },
+  {
+   "id": "ringL-ruby",
+   "path": "side/ringL-ruby",
+   "view": "side",
+   "bone": "handL",
+   "z": 9,
+   "match": {
+    "ring": "ruby"
+   },
+   "slot": "ring",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "红宝石"
+  },
+  {
+   "id": "kneeR-steel",
+   "path": "side/kneeR-steel",
+   "view": "side",
+   "bone": "legR",
+   "z": 9,
+   "match": {
+    "knee": "steel"
+   },
+   "slot": "knee",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "钢甲"
+  },
+  {
+   "id": "kneeR-leather",
+   "path": "side/kneeR-leather",
+   "view": "side",
+   "bone": "legR",
+   "z": 9,
+   "match": {
+    "knee": "leather"
+   },
+   "slot": "knee",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "皮革"
+  },
+  {
+   "id": "offhand-shield",
+   "path": "side/offhand-shield",
+   "view": "side",
+   "bone": "handL",
+   "z": 9,
+   "match": {
+    "offhand": "shield"
+   },
+   "slot": "offhand",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "盾牌"
+  },
+  {
+   "id": "offhand-buckler",
+   "path": "side/offhand-buckler",
+   "view": "side",
+   "bone": "handL",
+   "z": 9,
+   "match": {
+    "offhand": "buckler"
+   },
+   "slot": "offhand",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "圆盾"
+  },
+  {
+   "id": "kneeL-steel",
+   "path": "back/kneeL-steel",
+   "view": "back",
+   "bone": "legL",
+   "z": 9,
+   "match": {
+    "knee": "steel"
+   },
+   "slot": "knee",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "钢甲"
+  },
+  {
+   "id": "kneeL-leather",
+   "path": "back/kneeL-leather",
+   "view": "back",
+   "bone": "legL",
+   "z": 9,
+   "match": {
+    "knee": "leather"
+   },
+   "slot": "knee",
+   "anchor": [
+    48,
+    92
+   ],
+   "name": "皮革"
+  },
+  {
+   "id": "kneeR-steel",
+   "path": "back/kneeR-steel",
+   "view": "back",
+   "bone": "legR",
+   "z": 9,
+   "match": {
+    "knee": "steel"
+   },
+   "slot": "knee",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "钢甲"
+  },
+  {
+   "id": "kneeR-leather",
+   "path": "back/kneeR-leather",
+   "view": "back",
+   "bone": "legR",
+   "z": 9,
+   "match": {
+    "knee": "leather"
+   },
+   "slot": "knee",
+   "anchor": [
+    64,
+    92
+   ],
+   "name": "皮革"
+  },
+  {
+   "id": "female",
+   "path": "front/female",
+   "view": "front",
+   "bone": "chest",
+   "z": 10,
+   "match": {
+    "gender": "female"
+   },
+   "slot": "gender",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "女"
+  },
+  {
+   "id": "male",
+   "path": "front/male",
+   "view": "front",
+   "bone": "chest",
+   "z": 10,
+   "match": {
+    "gender": "male"
+   },
+   "slot": "gender",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "男"
+  },
+  {
+   "id": "female",
+   "path": "side/female",
+   "view": "side",
+   "bone": "chest",
+   "z": 10,
+   "match": {
+    "gender": "female"
+   },
+   "slot": "gender",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "女"
+  },
+  {
+   "id": "male",
+   "path": "side/male",
+   "view": "side",
+   "bone": "chest",
+   "z": 10,
+   "match": {
+    "gender": "male"
+   },
+   "slot": "gender",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "男"
+  },
+  {
+   "id": "female",
+   "path": "back/female",
+   "view": "back",
+   "bone": "chest",
+   "z": 10,
+   "match": {
+    "gender": "female"
+   },
+   "slot": "gender",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "女"
+  },
+  {
+   "id": "male",
+   "path": "back/male",
+   "view": "back",
+   "bone": "chest",
+   "z": 10,
+   "match": {
+    "gender": "male"
+   },
+   "slot": "gender",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "男"
+  },
+  {
+   "id": "female-adventurer",
+   "path": "front/female-adventurer",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "adventurer",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "勘探服"
+  },
+  {
+   "id": "female-warden",
+   "path": "front/female-warden",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "warden",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "板甲"
+  },
+  {
+   "id": "female-scholar",
+   "path": "front/female-scholar",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "scholar",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "学者袍"
+  },
+  {
+   "id": "female-leather",
+   "path": "front/female-leather",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "leather",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "皮甲"
+  },
+  {
+   "id": "female-mail",
+   "path": "front/female-mail",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "mail",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "锁甲"
+  },
+  {
+   "id": "female-azure",
+   "path": "front/female-azure",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "azure",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "星辰甲"
+  },
+  {
+   "id": "female-shirt",
+   "path": "front/female-shirt",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "shirt",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "衬衣"
+  },
+  {
+   "id": "male-adventurer",
+   "path": "front/male-adventurer",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "adventurer",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "勘探服"
+  },
+  {
+   "id": "male-warden",
+   "path": "front/male-warden",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "warden",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "板甲"
+  },
+  {
+   "id": "male-scholar",
+   "path": "front/male-scholar",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "scholar",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "学者袍"
+  },
+  {
+   "id": "male-leather",
+   "path": "front/male-leather",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "leather",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "皮甲"
+  },
+  {
+   "id": "male-mail",
+   "path": "front/male-mail",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "mail",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "锁甲"
+  },
+  {
+   "id": "male-azure",
+   "path": "front/male-azure",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "azure",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "星辰甲"
+  },
+  {
+   "id": "male-shirt",
+   "path": "front/male-shirt",
+   "view": "front",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "shirt",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "衬衣"
+  },
+  {
+   "id": "female-adventurer",
+   "path": "side/female-adventurer",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "adventurer",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "勘探服"
+  },
+  {
+   "id": "female-warden",
+   "path": "side/female-warden",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "warden",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "板甲"
+  },
+  {
+   "id": "female-scholar",
+   "path": "side/female-scholar",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "scholar",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "学者袍"
+  },
+  {
+   "id": "female-leather",
+   "path": "side/female-leather",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "leather",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "皮甲"
+  },
+  {
+   "id": "female-mail",
+   "path": "side/female-mail",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "mail",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "锁甲"
+  },
+  {
+   "id": "female-azure",
+   "path": "side/female-azure",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "azure",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "星辰甲"
+  },
+  {
+   "id": "female-shirt",
+   "path": "side/female-shirt",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "shirt",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "衬衣"
+  },
+  {
+   "id": "male-adventurer",
+   "path": "side/male-adventurer",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "adventurer",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "勘探服"
+  },
+  {
+   "id": "male-warden",
+   "path": "side/male-warden",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "warden",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "板甲"
+  },
+  {
+   "id": "male-scholar",
+   "path": "side/male-scholar",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "scholar",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "学者袍"
+  },
+  {
+   "id": "male-leather",
+   "path": "side/male-leather",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "leather",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "皮甲"
+  },
+  {
+   "id": "male-mail",
+   "path": "side/male-mail",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "mail",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "锁甲"
+  },
+  {
+   "id": "male-azure",
+   "path": "side/male-azure",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "azure",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "星辰甲"
+  },
+  {
+   "id": "male-shirt",
+   "path": "side/male-shirt",
+   "view": "side",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "shirt",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "衬衣"
+  },
+  {
+   "id": "female-adventurer",
+   "path": "back/female-adventurer",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "adventurer",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "勘探服"
+  },
+  {
+   "id": "female-warden",
+   "path": "back/female-warden",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "warden",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "板甲"
+  },
+  {
+   "id": "female-scholar",
+   "path": "back/female-scholar",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "scholar",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "学者袍"
+  },
+  {
+   "id": "female-leather",
+   "path": "back/female-leather",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "leather",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "皮甲"
+  },
+  {
+   "id": "female-mail",
+   "path": "back/female-mail",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "mail",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "锁甲"
+  },
+  {
+   "id": "female-azure",
+   "path": "back/female-azure",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "azure",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "星辰甲"
+  },
+  {
+   "id": "female-shirt",
+   "path": "back/female-shirt",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "shirt",
+    "gender": "female"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "衬衣"
+  },
+  {
+   "id": "male-adventurer",
+   "path": "back/male-adventurer",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "adventurer",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "勘探服"
+  },
+  {
+   "id": "male-warden",
+   "path": "back/male-warden",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "warden",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "板甲"
+  },
+  {
+   "id": "male-scholar",
+   "path": "back/male-scholar",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "scholar",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "学者袍"
+  },
+  {
+   "id": "male-leather",
+   "path": "back/male-leather",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "leather",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "皮甲"
+  },
+  {
+   "id": "male-mail",
+   "path": "back/male-mail",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "mail",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "锁甲"
+  },
+  {
+   "id": "male-azure",
+   "path": "back/male-azure",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "azure",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "星辰甲"
+  },
+  {
+   "id": "male-shirt",
+   "path": "back/male-shirt",
+   "view": "back",
+   "bone": "chest",
+   "z": 14,
+   "match": {
+    "outfitStyle": "shirt",
+    "gender": "male"
+   },
+   "slot": "outfitStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "衬衣"
+  },
+  {
+   "id": "skirt",
+   "path": "front/skirt",
+   "view": "front",
+   "bone": "chest",
+   "z": 15,
+   "match": {
+    "lower": "skirt"
+   },
+   "slot": "lower",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "战裙"
+  },
+  {
+   "id": "skirt",
+   "path": "side/skirt",
+   "view": "side",
+   "bone": "chest",
+   "z": 15,
+   "match": {
+    "lower": "skirt"
+   },
+   "slot": "lower",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "战裙"
+  },
+  {
+   "id": "skirt",
+   "path": "back/skirt",
+   "view": "back",
+   "bone": "chest",
+   "z": 15,
+   "match": {
+    "lower": "skirt"
+   },
+   "slot": "lower",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "战裙"
+  },
+  {
+   "id": "chest-strap",
+   "path": "front/chest-strap",
+   "view": "front",
+   "bone": "chest",
+   "z": 16,
+   "match": {
+    "chest": "strap"
+   },
+   "slot": "chest",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "斜肩带"
+  },
+  {
+   "id": "chest-crest",
+   "path": "front/chest-crest",
+   "view": "front",
+   "bone": "chest",
+   "z": 16,
+   "match": {
+    "chest": "crest"
+   },
+   "slot": "chest",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "徽章"
+  },
+  {
+   "id": "chest-strap",
+   "path": "side/chest-strap",
+   "view": "side",
+   "bone": "chest",
+   "z": 16,
+   "match": {
+    "chest": "strap"
+   },
+   "slot": "chest",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "斜肩带"
+  },
+  {
+   "id": "chest-crest",
+   "path": "side/chest-crest",
+   "view": "side",
+   "bone": "chest",
+   "z": 16,
+   "match": {
+    "chest": "crest"
+   },
+   "slot": "chest",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "徽章"
+  },
+  {
+   "id": "collar",
+   "path": "front/collar",
+   "view": "front",
+   "bone": "chest",
+   "z": 18,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "collar"
+  },
+  {
+   "id": "collar",
+   "path": "side/collar",
+   "view": "side",
+   "bone": "chest",
+   "z": 18,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "collar"
+  },
+  {
+   "id": "collar",
+   "path": "back/collar",
+   "view": "back",
+   "bone": "chest",
+   "z": 18,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "collar"
+  },
+  {
+   "id": "necklace-pearl",
+   "path": "front/necklace-pearl",
+   "view": "front",
+   "bone": "chest",
+   "z": 21,
+   "match": {
+    "necklace": "pearl"
+   },
+   "slot": "necklace",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "珍珠"
+  },
+  {
+   "id": "necklace-jade",
+   "path": "front/necklace-jade",
+   "view": "front",
+   "bone": "chest",
+   "z": 21,
+   "match": {
+    "necklace": "jade"
+   },
+   "slot": "necklace",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "翡翠"
+  },
+  {
+   "id": "necklace-pearl",
+   "path": "side/necklace-pearl",
+   "view": "side",
+   "bone": "chest",
+   "z": 21,
+   "match": {
+    "necklace": "pearl"
+   },
+   "slot": "necklace",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "珍珠"
+  },
+  {
+   "id": "necklace-jade",
+   "path": "side/necklace-jade",
+   "view": "side",
+   "bone": "chest",
+   "z": 21,
+   "match": {
+    "necklace": "jade"
+   },
+   "slot": "necklace",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "翡翠"
+  },
+  {
+   "id": "tails-longbraid",
+   "path": "side/tails-longbraid",
+   "view": "side",
+   "bone": "head",
+   "z": 21,
+   "match": {
+    "hairStyle": "longbraid"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长辫"
+  },
+  {
+   "id": "tails-ponytail",
+   "path": "side/tails-ponytail",
+   "view": "side",
+   "bone": "head",
+   "z": 21,
+   "match": {
+    "hairStyle": "ponytail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "马尾"
+  },
+  {
+   "id": "tails-twintail",
+   "path": "side/tails-twintail",
+   "view": "side",
+   "bone": "head",
+   "z": 21,
+   "match": {
+    "hairStyle": "twintail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "双尾"
+  },
+  {
+   "id": "tails-moon",
+   "path": "side/tails-moon",
+   "view": "side",
+   "bone": "head",
+   "z": 21,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "belt-buckle",
+   "path": "front/belt-buckle",
+   "view": "front",
+   "bone": "chest",
+   "z": 22,
+   "match": {
+    "belt": "buckle"
+   },
+   "slot": "belt",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "铜扣"
+  },
+  {
+   "id": "belt-sash",
+   "path": "front/belt-sash",
+   "view": "front",
+   "bone": "chest",
+   "z": 22,
+   "match": {
+    "belt": "sash"
+   },
+   "slot": "belt",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "绸带"
+  },
+  {
+   "id": "tails-longbraid",
+   "path": "front/tails-longbraid",
+   "view": "front",
+   "bone": "head",
+   "z": 22,
+   "match": {
+    "hairStyle": "longbraid"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长辫"
+  },
+  {
+   "id": "tails-ponytail",
+   "path": "front/tails-ponytail",
+   "view": "front",
+   "bone": "head",
+   "z": 22,
+   "match": {
+    "hairStyle": "ponytail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "马尾"
+  },
+  {
+   "id": "tails-twintail",
+   "path": "front/tails-twintail",
+   "view": "front",
+   "bone": "head",
+   "z": 22,
+   "match": {
+    "hairStyle": "twintail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "双尾"
+  },
+  {
+   "id": "tails-moon",
+   "path": "front/tails-moon",
+   "view": "front",
+   "bone": "head",
+   "z": 22,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "belt-buckle",
+   "path": "side/belt-buckle",
+   "view": "side",
+   "bone": "chest",
+   "z": 22,
+   "match": {
+    "belt": "buckle"
+   },
+   "slot": "belt",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "铜扣"
+  },
+  {
+   "id": "belt-sash",
+   "path": "side/belt-sash",
+   "view": "side",
+   "bone": "chest",
+   "z": 22,
+   "match": {
+    "belt": "sash"
+   },
+   "slot": "belt",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "绸带"
+  },
+  {
+   "id": "belt-buckle",
+   "path": "back/belt-buckle",
+   "view": "back",
+   "bone": "chest",
+   "z": 22,
+   "match": {
+    "belt": "buckle"
+   },
+   "slot": "belt",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "铜扣"
+  },
+  {
+   "id": "belt-sash",
+   "path": "back/belt-sash",
+   "view": "back",
+   "bone": "chest",
+   "z": 22,
+   "match": {
+    "belt": "sash"
+   },
+   "slot": "belt",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "绸带"
+  },
+  {
+   "id": "waist-flask",
+   "path": "front/waist-flask",
+   "view": "front",
+   "bone": "chest",
+   "z": 24,
+   "match": {
+    "waist": "flask"
+   },
+   "slot": "waist",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "药瓶"
+  },
+  {
+   "id": "waist-pouch",
+   "path": "front/waist-pouch",
+   "view": "front",
+   "bone": "chest",
+   "z": 24,
+   "match": {
+    "waist": "pouch"
+   },
+   "slot": "waist",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "挎包"
+  },
+  {
+   "id": "waist-key",
+   "path": "front/waist-key",
+   "view": "front",
+   "bone": "chest",
+   "z": 24,
+   "match": {
+    "waist": "key"
+   },
+   "slot": "waist",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "钥匙"
+  },
+  {
+   "id": "waist-flask",
+   "path": "side/waist-flask",
+   "view": "side",
+   "bone": "chest",
+   "z": 24,
+   "match": {
+    "waist": "flask"
+   },
+   "slot": "waist",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "药瓶"
+  },
+  {
+   "id": "waist-pouch",
+   "path": "side/waist-pouch",
+   "view": "side",
+   "bone": "chest",
+   "z": 24,
+   "match": {
+    "waist": "pouch"
+   },
+   "slot": "waist",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "挎包"
+  },
+  {
+   "id": "waist-key",
+   "path": "side/waist-key",
+   "view": "side",
+   "bone": "chest",
+   "z": 24,
+   "match": {
+    "waist": "key"
+   },
+   "slot": "waist",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "钥匙"
+  },
+  {
+   "id": "waist-flask",
+   "path": "back/waist-flask",
+   "view": "back",
+   "bone": "chest",
+   "z": 24,
+   "match": {
+    "waist": "flask"
+   },
+   "slot": "waist",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "药瓶"
+  },
+  {
+   "id": "waist-pouch",
+   "path": "back/waist-pouch",
+   "view": "back",
+   "bone": "chest",
+   "z": 24,
+   "match": {
+    "waist": "pouch"
+   },
+   "slot": "waist",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "挎包"
+  },
+  {
+   "id": "waist-key",
+   "path": "back/waist-key",
+   "view": "back",
+   "bone": "chest",
+   "z": 24,
+   "match": {
+    "waist": "key"
+   },
+   "slot": "waist",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "钥匙"
+  },
+  {
+   "id": "armL",
+   "path": "front/armL",
+   "view": "front",
+   "bone": "armL",
+   "z": 25,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "armL"
+  },
+  {
+   "id": "armR",
+   "path": "front/armR",
+   "view": "front",
+   "bone": "armR",
+   "z": 25,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "armR"
+  },
+  {
+   "id": "armR",
+   "path": "side/armR",
+   "view": "side",
+   "bone": "armR",
+   "z": 25,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "armR"
+  },
+  {
+   "id": "armL",
+   "path": "back/armL",
+   "view": "back",
+   "bone": "armL",
+   "z": 25,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "armL"
+  },
+  {
+   "id": "armR",
+   "path": "back/armR",
+   "view": "back",
+   "bone": "armR",
+   "z": 25,
+   "match": {},
+   "slot": "body",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "armR"
+  },
+  {
+   "id": "shoulderL-steel",
+   "path": "front/shoulderL-steel",
+   "view": "front",
+   "bone": "armL",
+   "z": 26,
+   "match": {
+    "shoulder": "steel"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "银甲"
+  },
+  {
+   "id": "shoulderL-fur",
+   "path": "front/shoulderL-fur",
+   "view": "front",
+   "bone": "armL",
+   "z": 26,
+   "match": {
+    "shoulder": "fur"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "毛领"
+  },
+  {
+   "id": "shoulderL-gilt",
+   "path": "front/shoulderL-gilt",
+   "view": "front",
+   "bone": "armL",
+   "z": 26,
+   "match": {
+    "shoulder": "gilt"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "鎏金"
+  },
+  {
+   "id": "shoulderR-steel",
+   "path": "front/shoulderR-steel",
+   "view": "front",
+   "bone": "armR",
+   "z": 26,
+   "match": {
+    "shoulder": "steel"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "银甲"
+  },
+  {
+   "id": "shoulderR-fur",
+   "path": "front/shoulderR-fur",
+   "view": "front",
+   "bone": "armR",
+   "z": 26,
+   "match": {
+    "shoulder": "fur"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "毛领"
+  },
+  {
+   "id": "shoulderR-gilt",
+   "path": "front/shoulderR-gilt",
+   "view": "front",
+   "bone": "armR",
+   "z": 26,
+   "match": {
+    "shoulder": "gilt"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "鎏金"
+  },
+  {
+   "id": "shoulderR-steel",
+   "path": "side/shoulderR-steel",
+   "view": "side",
+   "bone": "armR",
+   "z": 26,
+   "match": {
+    "shoulder": "steel"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "银甲"
+  },
+  {
+   "id": "shoulderR-fur",
+   "path": "side/shoulderR-fur",
+   "view": "side",
+   "bone": "armR",
+   "z": 26,
+   "match": {
+    "shoulder": "fur"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "毛领"
+  },
+  {
+   "id": "shoulderR-gilt",
+   "path": "side/shoulderR-gilt",
+   "view": "side",
+   "bone": "armR",
+   "z": 26,
+   "match": {
+    "shoulder": "gilt"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "鎏金"
+  },
+  {
+   "id": "shoulderL-steel",
+   "path": "back/shoulderL-steel",
+   "view": "back",
+   "bone": "armL",
+   "z": 26,
+   "match": {
+    "shoulder": "steel"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "银甲"
+  },
+  {
+   "id": "shoulderL-fur",
+   "path": "back/shoulderL-fur",
+   "view": "back",
+   "bone": "armL",
+   "z": 26,
+   "match": {
+    "shoulder": "fur"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "毛领"
+  },
+  {
+   "id": "shoulderL-gilt",
+   "path": "back/shoulderL-gilt",
+   "view": "back",
+   "bone": "armL",
+   "z": 26,
+   "match": {
+    "shoulder": "gilt"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "鎏金"
+  },
+  {
+   "id": "shoulderR-steel",
+   "path": "back/shoulderR-steel",
+   "view": "back",
+   "bone": "armR",
+   "z": 26,
+   "match": {
+    "shoulder": "steel"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "银甲"
+  },
+  {
+   "id": "shoulderR-fur",
+   "path": "back/shoulderR-fur",
+   "view": "back",
+   "bone": "armR",
+   "z": 26,
+   "match": {
+    "shoulder": "fur"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "毛领"
+  },
+  {
+   "id": "shoulderR-gilt",
+   "path": "back/shoulderR-gilt",
+   "view": "back",
+   "bone": "armR",
+   "z": 26,
+   "match": {
+    "shoulder": "gilt"
+   },
+   "slot": "shoulder",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "鎏金"
+  },
+  {
+   "id": "bracerL-leather",
+   "path": "front/bracerL-leather",
+   "view": "front",
+   "bone": "armL",
+   "z": 27,
+   "match": {
+    "bracer": "leather"
+   },
+   "slot": "bracer",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "皮腕"
+  },
+  {
+   "id": "bracerL-steel",
+   "path": "front/bracerL-steel",
+   "view": "front",
+   "bone": "armL",
+   "z": 27,
+   "match": {
+    "bracer": "steel"
+   },
+   "slot": "bracer",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "臂甲"
+  },
+  {
+   "id": "bracerL-silk",
+   "path": "front/bracerL-silk",
+   "view": "front",
+   "bone": "armL",
+   "z": 27,
+   "match": {
+    "bracer": "silk"
+   },
+   "slot": "bracer",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "缠布"
+  },
+  {
+   "id": "bracerR-leather",
+   "path": "front/bracerR-leather",
+   "view": "front",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "leather"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "皮腕"
+  },
+  {
+   "id": "bracerR-steel",
+   "path": "front/bracerR-steel",
+   "view": "front",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "steel"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "臂甲"
+  },
+  {
+   "id": "bracerR-silk",
+   "path": "front/bracerR-silk",
+   "view": "front",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "silk"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "缠布"
+  },
+  {
+   "id": "bracerR-leather",
+   "path": "side/bracerR-leather",
+   "view": "side",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "leather"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "皮腕"
+  },
+  {
+   "id": "bracerR-steel",
+   "path": "side/bracerR-steel",
+   "view": "side",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "steel"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "臂甲"
+  },
+  {
+   "id": "bracerR-silk",
+   "path": "side/bracerR-silk",
+   "view": "side",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "silk"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "缠布"
+  },
+  {
+   "id": "bracerL-leather",
+   "path": "back/bracerL-leather",
+   "view": "back",
+   "bone": "armL",
+   "z": 27,
+   "match": {
+    "bracer": "leather"
+   },
+   "slot": "bracer",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "皮腕"
+  },
+  {
+   "id": "bracerL-steel",
+   "path": "back/bracerL-steel",
+   "view": "back",
+   "bone": "armL",
+   "z": 27,
+   "match": {
+    "bracer": "steel"
+   },
+   "slot": "bracer",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "臂甲"
+  },
+  {
+   "id": "bracerL-silk",
+   "path": "back/bracerL-silk",
+   "view": "back",
+   "bone": "armL",
+   "z": 27,
+   "match": {
+    "bracer": "silk"
+   },
+   "slot": "bracer",
+   "anchor": [
+    39,
+    51
+   ],
+   "name": "缠布"
+  },
+  {
+   "id": "bracerR-leather",
+   "path": "back/bracerR-leather",
+   "view": "back",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "leather"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "皮腕"
+  },
+  {
+   "id": "bracerR-steel",
+   "path": "back/bracerR-steel",
+   "view": "back",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "steel"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "臂甲"
+  },
+  {
+   "id": "bracerR-silk",
+   "path": "back/bracerR-silk",
+   "view": "back",
+   "bone": "armR",
+   "z": 27,
+   "match": {
+    "bracer": "silk"
+   },
+   "slot": "bracer",
+   "anchor": [
+    73,
+    51
+   ],
+   "name": "缠布"
+  },
+  {
+   "id": "female-face-oval",
+   "path": "front/female-face-oval",
+   "view": "front",
+   "bone": "head",
+   "z": 30,
+   "match": {
+    "jaw": "oval",
+    "gender": "female"
+   },
+   "slot": "jaw",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "自然"
+  },
+  {
+   "id": "female-face-narrow",
+   "path": "front/female-face-narrow",
+   "view": "front",
+   "bone": "head",
+   "z": 30,
+   "match": {
+    "jaw": "narrow",
+    "gender": "female"
+   },
+   "slot": "jaw",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "瘦削"
+  },
+  {
+   "id": "female-face-wide",
+   "path": "front/female-face-wide",
+   "view": "front",
+   "bone": "head",
+   "z": 30,
+   "match": {
+    "jaw": "wide",
+    "gender": "female"
+   },
+   "slot": "jaw",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "方正"
+  },
+  {
+   "id": "male-face-oval",
+   "path": "front/male-face-oval",
+   "view": "front",
+   "bone": "head",
+   "z": 30,
+   "match": {
+    "jaw": "oval",
+    "gender": "male"
+   },
+   "slot": "jaw",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "自然"
+  },
+  {
+   "id": "male-face-narrow",
+   "path": "front/male-face-narrow",
+   "view": "front",
+   "bone": "head",
+   "z": 30,
+   "match": {
+    "jaw": "narrow",
+    "gender": "male"
+   },
+   "slot": "jaw",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "瘦削"
+  },
+  {
+   "id": "male-face-wide",
+   "path": "front/male-face-wide",
+   "view": "front",
+   "bone": "head",
+   "z": 30,
+   "match": {
+    "jaw": "wide",
+    "gender": "male"
+   },
+   "slot": "jaw",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "方正"
+  },
+  {
+   "id": "female-face-oval",
+   "path": "side/female-face-oval",
+   "view": "side",
+   "bone": "head",
+   "z": 30,
+   "match": {
+    "jaw": "oval",
+    "gender": "female"
+   },
+   "slot": "jaw",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "自然"
+  },
+  {
+   "id": "female-face-narrow",
+   "path": "side/female-face-narrow",
+   "view": "side",
+   "bone": "head",
+   "z": 30,
+   "match": {
+    "jaw": "narrow",
+    "gender": "female"
+   },
+   "slot": "jaw",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "瘦削"
+  },
+  {
+   "id": "female-face-wide",
+   "path": "side/female-face-wide",
+   "view": "side",
+   "bone": "head",
+   "z": 30,
+   "match": {
+    "jaw": "wide",
+    "gender": "female"
+   },
+   "slot": "jaw",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "方正"
+  },
+  {
+   "id": "male-face-oval",
+   "path": "side/male-face-oval",
+   "view": "side",
+   "bone": "head",
+   "z": 30,
+   "match": {
+    "jaw": "oval",
+    "gender": "male"
+   },
+   "slot": "jaw",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "自然"
+  },
+  {
+   "id": "male-face-narrow",
+   "path": "side/male-face-narrow",
+   "view": "side",
+   "bone": "head",
+   "z": 30,
+   "match": {
+    "jaw": "narrow",
+    "gender": "male"
+   },
+   "slot": "jaw",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "瘦削"
+  },
+  {
+   "id": "male-face-wide",
+   "path": "side/male-face-wide",
+   "view": "side",
+   "bone": "head",
+   "z": 30,
+   "match": {
+    "jaw": "wide",
+    "gender": "male"
+   },
+   "slot": "jaw",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "方正"
+  },
+  {
+   "id": "face-classic",
+   "path": "front/face-classic",
+   "view": "front",
+   "bone": "head",
+   "z": 31,
+   "match": {
+    "face": "classic"
+   },
+   "slot": "face",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "鹅蛋"
+  },
+  {
+   "id": "face-heart",
+   "path": "front/face-heart",
+   "view": "front",
+   "bone": "head",
+   "z": 31,
+   "match": {
+    "face": "heart"
+   },
+   "slot": "face",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "心形"
+  },
+  {
+   "id": "face-angular",
+   "path": "front/face-angular",
+   "view": "front",
+   "bone": "head",
+   "z": 31,
+   "match": {
+    "face": "angular"
+   },
+   "slot": "face",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "棱角"
+  },
+  {
+   "id": "face-classic",
+   "path": "side/face-classic",
+   "view": "side",
+   "bone": "head",
+   "z": 31,
+   "match": {
+    "face": "classic"
+   },
+   "slot": "face",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "鹅蛋"
+  },
+  {
+   "id": "face-heart",
+   "path": "side/face-heart",
+   "view": "side",
+   "bone": "head",
+   "z": 31,
+   "match": {
+    "face": "heart"
+   },
+   "slot": "face",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "心形"
+  },
+  {
+   "id": "face-angular",
+   "path": "side/face-angular",
+   "view": "side",
+   "bone": "head",
+   "z": 31,
+   "match": {
+    "face": "angular"
+   },
+   "slot": "face",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "棱角"
+  },
+  {
+   "id": "chin-soft",
+   "path": "front/chin-soft",
+   "view": "front",
+   "bone": "head",
+   "z": 32,
+   "match": {
+    "chin": "soft"
+   },
+   "slot": "chin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "柔和"
+  },
+  {
+   "id": "chin-point",
+   "path": "front/chin-point",
+   "view": "front",
+   "bone": "head",
+   "z": 32,
+   "match": {
+    "chin": "point"
+   },
+   "slot": "chin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "尖翘"
+  },
+  {
+   "id": "chin-square",
+   "path": "front/chin-square",
+   "view": "front",
+   "bone": "head",
+   "z": 32,
+   "match": {
+    "chin": "square"
+   },
+   "slot": "chin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "平直"
+  },
+  {
+   "id": "cheek-natural",
+   "path": "front/cheek-natural",
+   "view": "front",
+   "bone": "head",
+   "z": 32,
+   "match": {
+    "cheek": "natural"
+   },
+   "slot": "cheek",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "自然"
+  },
+  {
+   "id": "cheek-sculpt",
+   "path": "front/cheek-sculpt",
+   "view": "front",
+   "bone": "head",
+   "z": 32,
+   "match": {
+    "cheek": "sculpt"
+   },
+   "slot": "cheek",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "高颧"
+  },
+  {
+   "id": "cheek-blush",
+   "path": "front/cheek-blush",
+   "view": "front",
+   "bone": "head",
+   "z": 32,
+   "match": {
+    "cheek": "blush"
+   },
+   "slot": "cheek",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "绯红"
+  },
+  {
+   "id": "chin-soft",
+   "path": "side/chin-soft",
+   "view": "side",
+   "bone": "head",
+   "z": 32,
+   "match": {
+    "chin": "soft"
+   },
+   "slot": "chin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "柔和"
+  },
+  {
+   "id": "chin-point",
+   "path": "side/chin-point",
+   "view": "side",
+   "bone": "head",
+   "z": 32,
+   "match": {
+    "chin": "point"
+   },
+   "slot": "chin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "尖翘"
+  },
+  {
+   "id": "chin-square",
+   "path": "side/chin-square",
+   "view": "side",
+   "bone": "head",
+   "z": 32,
+   "match": {
+    "chin": "square"
+   },
+   "slot": "chin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "平直"
+  },
+  {
+   "id": "cheek-natural",
+   "path": "side/cheek-natural",
+   "view": "side",
+   "bone": "head",
+   "z": 32,
+   "match": {
+    "cheek": "natural"
+   },
+   "slot": "cheek",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "自然"
+  },
+  {
+   "id": "cheek-sculpt",
+   "path": "side/cheek-sculpt",
+   "view": "side",
+   "bone": "head",
+   "z": 32,
+   "match": {
+    "cheek": "sculpt"
+   },
+   "slot": "cheek",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "高颧"
+  },
+  {
+   "id": "cheek-blush",
+   "path": "side/cheek-blush",
+   "view": "side",
+   "bone": "head",
+   "z": 32,
+   "match": {
+    "cheek": "blush"
+   },
+   "slot": "cheek",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "绯红"
+  },
+  {
+   "id": "eye-round-normal-round",
+   "path": "front/eye-round-normal-round",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "normal",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-normal-slit",
+   "path": "front/eye-round-normal-slit",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "normal",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-normal-star",
+   "path": "front/eye-round-normal-star",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "normal",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-small-round",
+   "path": "front/eye-round-small-round",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "small",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-small-slit",
+   "path": "front/eye-round-small-slit",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "small",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-small-star",
+   "path": "front/eye-round-small-star",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "small",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-large-round",
+   "path": "front/eye-round-large-round",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "large",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-large-slit",
+   "path": "front/eye-round-large-slit",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "large",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-large-star",
+   "path": "front/eye-round-large-star",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "large",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-gentle-normal-round",
+   "path": "front/eye-gentle-normal-round",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "normal",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-normal-slit",
+   "path": "front/eye-gentle-normal-slit",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "normal",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-normal-star",
+   "path": "front/eye-gentle-normal-star",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "normal",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-small-round",
+   "path": "front/eye-gentle-small-round",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "small",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-small-slit",
+   "path": "front/eye-gentle-small-slit",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "small",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-small-star",
+   "path": "front/eye-gentle-small-star",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "small",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-large-round",
+   "path": "front/eye-gentle-large-round",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "large",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-large-slit",
+   "path": "front/eye-gentle-large-slit",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "large",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-large-star",
+   "path": "front/eye-gentle-large-star",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "large",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-sharp-normal-round",
+   "path": "front/eye-sharp-normal-round",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "normal",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-normal-slit",
+   "path": "front/eye-sharp-normal-slit",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "normal",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-normal-star",
+   "path": "front/eye-sharp-normal-star",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "normal",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-small-round",
+   "path": "front/eye-sharp-small-round",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "small",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-small-slit",
+   "path": "front/eye-sharp-small-slit",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "small",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-small-star",
+   "path": "front/eye-sharp-small-star",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "small",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-large-round",
+   "path": "front/eye-sharp-large-round",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "large",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-large-slit",
+   "path": "front/eye-sharp-large-slit",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "large",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-large-star",
+   "path": "front/eye-sharp-large-star",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "large",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-wink-normal-round",
+   "path": "front/eye-wink-normal-round",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "normal",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-normal-slit",
+   "path": "front/eye-wink-normal-slit",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "normal",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-normal-star",
+   "path": "front/eye-wink-normal-star",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "normal",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-small-round",
+   "path": "front/eye-wink-small-round",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "small",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-small-slit",
+   "path": "front/eye-wink-small-slit",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "small",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-small-star",
+   "path": "front/eye-wink-small-star",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "small",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-large-round",
+   "path": "front/eye-wink-large-round",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "large",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-large-slit",
+   "path": "front/eye-wink-large-slit",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "large",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-large-star",
+   "path": "front/eye-wink-large-star",
+   "view": "front",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "large",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-round-normal-round",
+   "path": "side/eye-round-normal-round",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "normal",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-normal-slit",
+   "path": "side/eye-round-normal-slit",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "normal",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-normal-star",
+   "path": "side/eye-round-normal-star",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "normal",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-small-round",
+   "path": "side/eye-round-small-round",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "small",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-small-slit",
+   "path": "side/eye-round-small-slit",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "small",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-small-star",
+   "path": "side/eye-round-small-star",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "small",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-large-round",
+   "path": "side/eye-round-large-round",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "large",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-large-slit",
+   "path": "side/eye-round-large-slit",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "large",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-round-large-star",
+   "path": "side/eye-round-large-star",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "round",
+    "eyeSize": "large",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "杏眼"
+  },
+  {
+   "id": "eye-gentle-normal-round",
+   "path": "side/eye-gentle-normal-round",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "normal",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-normal-slit",
+   "path": "side/eye-gentle-normal-slit",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "normal",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-normal-star",
+   "path": "side/eye-gentle-normal-star",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "normal",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-small-round",
+   "path": "side/eye-gentle-small-round",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "small",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-small-slit",
+   "path": "side/eye-gentle-small-slit",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "small",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-small-star",
+   "path": "side/eye-gentle-small-star",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "small",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-large-round",
+   "path": "side/eye-gentle-large-round",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "large",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-large-slit",
+   "path": "side/eye-gentle-large-slit",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "large",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-gentle-large-star",
+   "path": "side/eye-gentle-large-star",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "gentle",
+    "eyeSize": "large",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "垂眸"
+  },
+  {
+   "id": "eye-sharp-normal-round",
+   "path": "side/eye-sharp-normal-round",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "normal",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-normal-slit",
+   "path": "side/eye-sharp-normal-slit",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "normal",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-normal-star",
+   "path": "side/eye-sharp-normal-star",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "normal",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-small-round",
+   "path": "side/eye-sharp-small-round",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "small",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-small-slit",
+   "path": "side/eye-sharp-small-slit",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "small",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-small-star",
+   "path": "side/eye-sharp-small-star",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "small",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-large-round",
+   "path": "side/eye-sharp-large-round",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "large",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-large-slit",
+   "path": "side/eye-sharp-large-slit",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "large",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-sharp-large-star",
+   "path": "side/eye-sharp-large-star",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "sharp",
+    "eyeSize": "large",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凤眼"
+  },
+  {
+   "id": "eye-wink-normal-round",
+   "path": "side/eye-wink-normal-round",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "normal",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-normal-slit",
+   "path": "side/eye-wink-normal-slit",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "normal",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-normal-star",
+   "path": "side/eye-wink-normal-star",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "normal",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-small-round",
+   "path": "side/eye-wink-small-round",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "small",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-small-slit",
+   "path": "side/eye-wink-small-slit",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "small",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-small-star",
+   "path": "side/eye-wink-small-star",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "small",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-large-round",
+   "path": "side/eye-wink-large-round",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "large",
+    "pupil": "round"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-large-slit",
+   "path": "side/eye-wink-large-slit",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "large",
+    "pupil": "slit"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "eye-wink-large-star",
+   "path": "side/eye-wink-large-star",
+   "view": "side",
+   "bone": "head",
+   "z": 33,
+   "match": {
+    "eyeShape": "wink",
+    "eyeSize": "large",
+    "pupil": "star"
+   },
+   "slot": "eyeShape",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "眨眼"
+  },
+  {
+   "id": "lash-fine",
+   "path": "front/lash-fine",
+   "view": "front",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "lash": "fine"
+   },
+   "slot": "lash",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "细密"
+  },
+  {
+   "id": "lash-wing",
+   "path": "front/lash-wing",
+   "view": "front",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "lash": "wing"
+   },
+   "slot": "lash",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "飞扬"
+  },
+  {
+   "id": "nose-natural",
+   "path": "front/nose-natural",
+   "view": "front",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "nose": "natural"
+   },
+   "slot": "nose",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "自然"
+  },
+  {
+   "id": "nose-slim",
+   "path": "front/nose-slim",
+   "view": "front",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "nose": "slim"
+   },
+   "slot": "nose",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "秀挺"
+  },
+  {
+   "id": "nose-broad",
+   "path": "front/nose-broad",
+   "view": "front",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "nose": "broad"
+   },
+   "slot": "nose",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "宽鼻"
+  },
+  {
+   "id": "lip-natural",
+   "path": "front/lip-natural",
+   "view": "front",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "lip": "natural"
+   },
+   "slot": "lip",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "原色"
+  },
+  {
+   "id": "lip-rose",
+   "path": "front/lip-rose",
+   "view": "front",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "lip": "rose"
+   },
+   "slot": "lip",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "蔷薇"
+  },
+  {
+   "id": "lip-plum",
+   "path": "front/lip-plum",
+   "view": "front",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "lip": "plum"
+   },
+   "slot": "lip",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "梅红"
+  },
+  {
+   "id": "lash-fine",
+   "path": "side/lash-fine",
+   "view": "side",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "lash": "fine"
+   },
+   "slot": "lash",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "细密"
+  },
+  {
+   "id": "lash-wing",
+   "path": "side/lash-wing",
+   "view": "side",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "lash": "wing"
+   },
+   "slot": "lash",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "飞扬"
+  },
+  {
+   "id": "nose-natural",
+   "path": "side/nose-natural",
+   "view": "side",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "nose": "natural"
+   },
+   "slot": "nose",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "自然"
+  },
+  {
+   "id": "nose-slim",
+   "path": "side/nose-slim",
+   "view": "side",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "nose": "slim"
+   },
+   "slot": "nose",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "秀挺"
+  },
+  {
+   "id": "nose-broad",
+   "path": "side/nose-broad",
+   "view": "side",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "nose": "broad"
+   },
+   "slot": "nose",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "宽鼻"
+  },
+  {
+   "id": "lip-natural",
+   "path": "side/lip-natural",
+   "view": "side",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "lip": "natural"
+   },
+   "slot": "lip",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "原色"
+  },
+  {
+   "id": "lip-rose",
+   "path": "side/lip-rose",
+   "view": "side",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "lip": "rose"
+   },
+   "slot": "lip",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "蔷薇"
+  },
+  {
+   "id": "lip-plum",
+   "path": "side/lip-plum",
+   "view": "side",
+   "bone": "head",
+   "z": 34,
+   "match": {
+    "lip": "plum"
+   },
+   "slot": "lip",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "梅红"
+  },
+  {
+   "id": "browStyle-soft",
+   "path": "front/browStyle-soft",
+   "view": "front",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "browStyle": "soft"
+   },
+   "slot": "browStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "自然"
+  },
+  {
+   "id": "browStyle-arch",
+   "path": "front/browStyle-arch",
+   "view": "front",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "browStyle": "arch"
+   },
+   "slot": "browStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "挑眉"
+  },
+  {
+   "id": "browStyle-determined",
+   "path": "front/browStyle-determined",
+   "view": "front",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "browStyle": "determined"
+   },
+   "slot": "browStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "剑眉"
+  },
+  {
+   "id": "browStyle-straight",
+   "path": "front/browStyle-straight",
+   "view": "front",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "browStyle": "straight"
+   },
+   "slot": "browStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "平眉"
+  },
+  {
+   "id": "mouthStyle-smile",
+   "path": "front/mouthStyle-smile",
+   "view": "front",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "mouthStyle": "smile"
+   },
+   "slot": "mouthStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "微笑"
+  },
+  {
+   "id": "mouthStyle-calm",
+   "path": "front/mouthStyle-calm",
+   "view": "front",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "mouthStyle": "calm"
+   },
+   "slot": "mouthStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "平静"
+  },
+  {
+   "id": "mouthStyle-grin",
+   "path": "front/mouthStyle-grin",
+   "view": "front",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "mouthStyle": "grin"
+   },
+   "slot": "mouthStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "开朗"
+  },
+  {
+   "id": "mouthStyle-surprised",
+   "path": "front/mouthStyle-surprised",
+   "view": "front",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "mouthStyle": "surprised"
+   },
+   "slot": "mouthStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "惊讶"
+  },
+  {
+   "id": "browStyle-soft",
+   "path": "side/browStyle-soft",
+   "view": "side",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "browStyle": "soft"
+   },
+   "slot": "browStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "自然"
+  },
+  {
+   "id": "browStyle-arch",
+   "path": "side/browStyle-arch",
+   "view": "side",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "browStyle": "arch"
+   },
+   "slot": "browStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "挑眉"
+  },
+  {
+   "id": "browStyle-determined",
+   "path": "side/browStyle-determined",
+   "view": "side",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "browStyle": "determined"
+   },
+   "slot": "browStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "剑眉"
+  },
+  {
+   "id": "browStyle-straight",
+   "path": "side/browStyle-straight",
+   "view": "side",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "browStyle": "straight"
+   },
+   "slot": "browStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "平眉"
+  },
+  {
+   "id": "mouthStyle-smile",
+   "path": "side/mouthStyle-smile",
+   "view": "side",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "mouthStyle": "smile"
+   },
+   "slot": "mouthStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "微笑"
+  },
+  {
+   "id": "mouthStyle-calm",
+   "path": "side/mouthStyle-calm",
+   "view": "side",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "mouthStyle": "calm"
+   },
+   "slot": "mouthStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "平静"
+  },
+  {
+   "id": "mouthStyle-grin",
+   "path": "side/mouthStyle-grin",
+   "view": "side",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "mouthStyle": "grin"
+   },
+   "slot": "mouthStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "开朗"
+  },
+  {
+   "id": "mouthStyle-surprised",
+   "path": "side/mouthStyle-surprised",
+   "view": "side",
+   "bone": "head",
+   "z": 35,
+   "match": {
+    "mouthStyle": "surprised"
+   },
+   "slot": "mouthStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "惊讶"
+  },
+  {
+   "id": "beard-trim",
+   "path": "front/beard-trim",
+   "view": "front",
+   "bone": "head",
+   "z": 36,
+   "match": {
+    "beard": "trim"
+   },
+   "slot": "beard",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "短须"
+  },
+  {
+   "id": "beard-mustache",
+   "path": "front/beard-mustache",
+   "view": "front",
+   "bone": "head",
+   "z": 36,
+   "match": {
+    "beard": "mustache"
+   },
+   "slot": "beard",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "八字"
+  },
+  {
+   "id": "beard-goatee",
+   "path": "front/beard-goatee",
+   "view": "front",
+   "bone": "head",
+   "z": 36,
+   "match": {
+    "beard": "goatee"
+   },
+   "slot": "beard",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "山羊胡"
+  },
+  {
+   "id": "beard-trim",
+   "path": "side/beard-trim",
+   "view": "side",
+   "bone": "head",
+   "z": 36,
+   "match": {
+    "beard": "trim"
+   },
+   "slot": "beard",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "短须"
+  },
+  {
+   "id": "beard-mustache",
+   "path": "side/beard-mustache",
+   "view": "side",
+   "bone": "head",
+   "z": 36,
+   "match": {
+    "beard": "mustache"
+   },
+   "slot": "beard",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "八字"
+  },
+  {
+   "id": "beard-goatee",
+   "path": "side/beard-goatee",
+   "view": "side",
+   "bone": "head",
+   "z": 36,
+   "match": {
+    "beard": "goatee"
+   },
+   "slot": "beard",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "山羊胡"
+  },
+  {
+   "id": "mark-freckles",
+   "path": "front/mark-freckles",
+   "view": "front",
+   "bone": "head",
+   "z": 37,
+   "match": {
+    "mark": "freckles"
+   },
+   "slot": "mark",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "雀斑"
+  },
+  {
+   "id": "mark-mole",
+   "path": "front/mark-mole",
+   "view": "front",
+   "bone": "head",
+   "z": 37,
+   "match": {
+    "mark": "mole"
+   },
+   "slot": "mark",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "泪痣"
+  },
+  {
+   "id": "mark-scar",
+   "path": "front/mark-scar",
+   "view": "front",
+   "bone": "head",
+   "z": 37,
+   "match": {
+    "mark": "scar"
+   },
+   "slot": "mark",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "伤疤"
+  },
+  {
+   "id": "mark-tattoo",
+   "path": "front/mark-tattoo",
+   "view": "front",
+   "bone": "head",
+   "z": 37,
+   "match": {
+    "mark": "tattoo"
+   },
+   "slot": "mark",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "刺青"
+  },
+  {
+   "id": "mark-rune",
+   "path": "front/mark-rune",
+   "view": "front",
+   "bone": "head",
+   "z": 37,
+   "match": {
+    "mark": "rune"
+   },
+   "slot": "mark",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "星纹"
+  },
+  {
+   "id": "mark-freckles",
+   "path": "side/mark-freckles",
+   "view": "side",
+   "bone": "head",
+   "z": 37,
+   "match": {
+    "mark": "freckles"
+   },
+   "slot": "mark",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "雀斑"
+  },
+  {
+   "id": "mark-mole",
+   "path": "side/mark-mole",
+   "view": "side",
+   "bone": "head",
+   "z": 37,
+   "match": {
+    "mark": "mole"
+   },
+   "slot": "mark",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "泪痣"
+  },
+  {
+   "id": "mark-scar",
+   "path": "side/mark-scar",
+   "view": "side",
+   "bone": "head",
+   "z": 37,
+   "match": {
+    "mark": "scar"
+   },
+   "slot": "mark",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "伤疤"
+  },
+  {
+   "id": "mark-tattoo",
+   "path": "side/mark-tattoo",
+   "view": "side",
+   "bone": "head",
+   "z": 37,
+   "match": {
+    "mark": "tattoo"
+   },
+   "slot": "mark",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "刺青"
+  },
+  {
+   "id": "mark-rune",
+   "path": "side/mark-rune",
+   "view": "side",
+   "bone": "head",
+   "z": 37,
+   "match": {
+    "mark": "rune"
+   },
+   "slot": "mark",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "星纹"
+  },
+  {
+   "id": "ears-human",
+   "path": "front/ears-human",
+   "view": "front",
+   "bone": "head",
+   "z": 38,
+   "match": {
+    "ears": "human"
+   },
+   "slot": "ears",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "人类"
+  },
+  {
+   "id": "ears-elf",
+   "path": "front/ears-elf",
+   "view": "front",
+   "bone": "head",
+   "z": 38,
+   "match": {
+    "ears": "elf"
+   },
+   "slot": "ears",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "精灵"
+  },
+  {
+   "id": "ears-fin",
+   "path": "front/ears-fin",
+   "view": "front",
+   "bone": "head",
+   "z": 38,
+   "match": {
+    "ears": "fin"
+   },
+   "slot": "ears",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "海族"
+  },
+  {
+   "id": "ears-human",
+   "path": "side/ears-human",
+   "view": "side",
+   "bone": "head",
+   "z": 38,
+   "match": {
+    "ears": "human"
+   },
+   "slot": "ears",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "人类"
+  },
+  {
+   "id": "ears-elf",
+   "path": "side/ears-elf",
+   "view": "side",
+   "bone": "head",
+   "z": 38,
+   "match": {
+    "ears": "elf"
+   },
+   "slot": "ears",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "精灵"
+  },
+  {
+   "id": "ears-fin",
+   "path": "side/ears-fin",
+   "view": "side",
+   "bone": "head",
+   "z": 38,
+   "match": {
+    "ears": "fin"
+   },
+   "slot": "ears",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "海族"
+  },
+  {
+   "id": "crown-swept",
+   "path": "front/crown-swept",
+   "view": "front",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "swept"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "侧分"
+  },
+  {
+   "id": "crown-spiky",
+   "path": "front/crown-spiky",
+   "view": "front",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "spiky"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "短发"
+  },
+  {
+   "id": "crown-bob",
+   "path": "front/crown-bob",
+   "view": "front",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "bob"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "齐肩"
+  },
+  {
+   "id": "crown-longbraid",
+   "path": "front/crown-longbraid",
+   "view": "front",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "longbraid"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长辫"
+  },
+  {
+   "id": "crown-ponytail",
+   "path": "front/crown-ponytail",
+   "view": "front",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "ponytail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "马尾"
+  },
+  {
+   "id": "crown-twintail",
+   "path": "front/crown-twintail",
+   "view": "front",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "twintail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "双尾"
+  },
+  {
+   "id": "crown-curls",
+   "path": "front/crown-curls",
+   "view": "front",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "curls"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "卷发"
+  },
+  {
+   "id": "crown-wild",
+   "path": "front/crown-wild",
+   "view": "front",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "wild"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凌乱"
+  },
+  {
+   "id": "crown-cascade",
+   "path": "front/crown-cascade",
+   "view": "front",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "cascade"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长发"
+  },
+  {
+   "id": "crown-twist",
+   "path": "front/crown-twist",
+   "view": "front",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "twist"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "盘发"
+  },
+  {
+   "id": "crown-moon",
+   "path": "front/crown-moon",
+   "view": "front",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "crown-swept",
+   "path": "side/crown-swept",
+   "view": "side",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "swept"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "侧分"
+  },
+  {
+   "id": "crown-spiky",
+   "path": "side/crown-spiky",
+   "view": "side",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "spiky"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "短发"
+  },
+  {
+   "id": "crown-bob",
+   "path": "side/crown-bob",
+   "view": "side",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "bob"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "齐肩"
+  },
+  {
+   "id": "crown-longbraid",
+   "path": "side/crown-longbraid",
+   "view": "side",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "longbraid"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长辫"
+  },
+  {
+   "id": "crown-ponytail",
+   "path": "side/crown-ponytail",
+   "view": "side",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "ponytail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "马尾"
+  },
+  {
+   "id": "crown-twintail",
+   "path": "side/crown-twintail",
+   "view": "side",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "twintail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "双尾"
+  },
+  {
+   "id": "crown-curls",
+   "path": "side/crown-curls",
+   "view": "side",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "curls"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "卷发"
+  },
+  {
+   "id": "crown-wild",
+   "path": "side/crown-wild",
+   "view": "side",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "wild"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凌乱"
+  },
+  {
+   "id": "crown-cascade",
+   "path": "side/crown-cascade",
+   "view": "side",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "cascade"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长发"
+  },
+  {
+   "id": "crown-twist",
+   "path": "side/crown-twist",
+   "view": "side",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "twist"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "盘发"
+  },
+  {
+   "id": "crown-moon",
+   "path": "side/crown-moon",
+   "view": "side",
+   "bone": "head",
+   "z": 39,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "mantle",
+   "path": "back/mantle",
+   "view": "back",
+   "bone": "chest",
+   "z": 39,
+   "match": {
+    "cape": "long"
+   },
+   "slot": "cape",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "长披风"
+  },
+  {
+   "id": "capelet",
+   "path": "back/capelet",
+   "view": "back",
+   "bone": "chest",
+   "z": 39,
+   "match": {
+    "cape": "short"
+   },
+   "slot": "cape",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "短斗篷"
+  },
+  {
+   "id": "temple-swept",
+   "path": "front/temple-swept",
+   "view": "front",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "swept"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "侧分"
+  },
+  {
+   "id": "temple-spiky",
+   "path": "front/temple-spiky",
+   "view": "front",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "spiky"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "短发"
+  },
+  {
+   "id": "temple-bob",
+   "path": "front/temple-bob",
+   "view": "front",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "bob"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "齐肩"
+  },
+  {
+   "id": "temple-longbraid",
+   "path": "front/temple-longbraid",
+   "view": "front",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "longbraid"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长辫"
+  },
+  {
+   "id": "temple-ponytail",
+   "path": "front/temple-ponytail",
+   "view": "front",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "ponytail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "马尾"
+  },
+  {
+   "id": "temple-twintail",
+   "path": "front/temple-twintail",
+   "view": "front",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "twintail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "双尾"
+  },
+  {
+   "id": "temple-curls",
+   "path": "front/temple-curls",
+   "view": "front",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "curls"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "卷发"
+  },
+  {
+   "id": "temple-wild",
+   "path": "front/temple-wild",
+   "view": "front",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "wild"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凌乱"
+  },
+  {
+   "id": "temple-cascade",
+   "path": "front/temple-cascade",
+   "view": "front",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "cascade"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长发"
+  },
+  {
+   "id": "temple-twist",
+   "path": "front/temple-twist",
+   "view": "front",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "twist"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "盘发"
+  },
+  {
+   "id": "temple-moon",
+   "path": "front/temple-moon",
+   "view": "front",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "temple-swept",
+   "path": "side/temple-swept",
+   "view": "side",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "swept"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "侧分"
+  },
+  {
+   "id": "temple-spiky",
+   "path": "side/temple-spiky",
+   "view": "side",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "spiky"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "短发"
+  },
+  {
+   "id": "temple-bob",
+   "path": "side/temple-bob",
+   "view": "side",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "bob"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "齐肩"
+  },
+  {
+   "id": "temple-longbraid",
+   "path": "side/temple-longbraid",
+   "view": "side",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "longbraid"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长辫"
+  },
+  {
+   "id": "temple-ponytail",
+   "path": "side/temple-ponytail",
+   "view": "side",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "ponytail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "马尾"
+  },
+  {
+   "id": "temple-twintail",
+   "path": "side/temple-twintail",
+   "view": "side",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "twintail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "双尾"
+  },
+  {
+   "id": "temple-curls",
+   "path": "side/temple-curls",
+   "view": "side",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "curls"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "卷发"
+  },
+  {
+   "id": "temple-wild",
+   "path": "side/temple-wild",
+   "view": "side",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "wild"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凌乱"
+  },
+  {
+   "id": "temple-cascade",
+   "path": "side/temple-cascade",
+   "view": "side",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "cascade"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长发"
+  },
+  {
+   "id": "temple-twist",
+   "path": "side/temple-twist",
+   "view": "side",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "twist"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "盘发"
+  },
+  {
+   "id": "temple-moon",
+   "path": "side/temple-moon",
+   "view": "side",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "temple-swept",
+   "path": "back/temple-swept",
+   "view": "back",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "swept"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "侧分"
+  },
+  {
+   "id": "temple-spiky",
+   "path": "back/temple-spiky",
+   "view": "back",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "spiky"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "短发"
+  },
+  {
+   "id": "temple-bob",
+   "path": "back/temple-bob",
+   "view": "back",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "bob"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "齐肩"
+  },
+  {
+   "id": "temple-longbraid",
+   "path": "back/temple-longbraid",
+   "view": "back",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "longbraid"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长辫"
+  },
+  {
+   "id": "temple-ponytail",
+   "path": "back/temple-ponytail",
+   "view": "back",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "ponytail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "马尾"
+  },
+  {
+   "id": "temple-twintail",
+   "path": "back/temple-twintail",
+   "view": "back",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "twintail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "双尾"
+  },
+  {
+   "id": "temple-curls",
+   "path": "back/temple-curls",
+   "view": "back",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "curls"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "卷发"
+  },
+  {
+   "id": "temple-wild",
+   "path": "back/temple-wild",
+   "view": "back",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "wild"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凌乱"
+  },
+  {
+   "id": "temple-cascade",
+   "path": "back/temple-cascade",
+   "view": "back",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "cascade"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长发"
+  },
+  {
+   "id": "temple-twist",
+   "path": "back/temple-twist",
+   "view": "back",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "twist"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "盘发"
+  },
+  {
+   "id": "temple-moon",
+   "path": "back/temple-moon",
+   "view": "back",
+   "bone": "head",
+   "z": 40,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "fringe-swept",
+   "path": "front/fringe-swept",
+   "view": "front",
+   "bone": "head",
+   "z": 41,
+   "match": {
+    "fringe": "swept"
+   },
+   "slot": "fringe",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "斜分"
+  },
+  {
+   "id": "fringe-blunt",
+   "path": "front/fringe-blunt",
+   "view": "front",
+   "bone": "head",
+   "z": 41,
+   "match": {
+    "fringe": "blunt"
+   },
+   "slot": "fringe",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "平刘海"
+  },
+  {
+   "id": "fringe-part",
+   "path": "front/fringe-part",
+   "view": "front",
+   "bone": "head",
+   "z": 41,
+   "match": {
+    "fringe": "part"
+   },
+   "slot": "fringe",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "中分"
+  },
+  {
+   "id": "fringe-wisps",
+   "path": "front/fringe-wisps",
+   "view": "front",
+   "bone": "head",
+   "z": 41,
+   "match": {
+    "fringe": "wisps"
+   },
+   "slot": "fringe",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "碎发"
+  },
+  {
+   "id": "fringe-swept",
+   "path": "side/fringe-swept",
+   "view": "side",
+   "bone": "head",
+   "z": 41,
+   "match": {
+    "fringe": "swept"
+   },
+   "slot": "fringe",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "斜分"
+  },
+  {
+   "id": "fringe-blunt",
+   "path": "side/fringe-blunt",
+   "view": "side",
+   "bone": "head",
+   "z": 41,
+   "match": {
+    "fringe": "blunt"
+   },
+   "slot": "fringe",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "平刘海"
+  },
+  {
+   "id": "fringe-part",
+   "path": "side/fringe-part",
+   "view": "side",
+   "bone": "head",
+   "z": 41,
+   "match": {
+    "fringe": "part"
+   },
+   "slot": "fringe",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "中分"
+  },
+  {
+   "id": "fringe-wisps",
+   "path": "side/fringe-wisps",
+   "view": "side",
+   "bone": "head",
+   "z": 41,
+   "match": {
+    "fringe": "wisps"
+   },
+   "slot": "fringe",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "碎发"
+  },
+  {
+   "id": "locks-curls",
+   "path": "front/locks-curls",
+   "view": "front",
+   "bone": "head",
+   "z": 42,
+   "match": {
+    "hairStyle": "curls"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "卷发"
+  },
+  {
+   "id": "locks-cascade",
+   "path": "front/locks-cascade",
+   "view": "front",
+   "bone": "head",
+   "z": 42,
+   "match": {
+    "hairStyle": "cascade"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长发"
+  },
+  {
+   "id": "locks-moon",
+   "path": "front/locks-moon",
+   "view": "front",
+   "bone": "head",
+   "z": 42,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "locks-curls",
+   "path": "side/locks-curls",
+   "view": "side",
+   "bone": "head",
+   "z": 42,
+   "match": {
+    "hairStyle": "curls"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "卷发"
+  },
+  {
+   "id": "locks-cascade",
+   "path": "side/locks-cascade",
+   "view": "side",
+   "bone": "head",
+   "z": 42,
+   "match": {
+    "hairStyle": "cascade"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长发"
+  },
+  {
+   "id": "locks-moon",
+   "path": "side/locks-moon",
+   "view": "side",
+   "bone": "head",
+   "z": 42,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "back-pack",
+   "path": "back/back-pack",
+   "view": "back",
+   "bone": "chest",
+   "z": 43,
+   "match": {
+    "back": "pack"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "行囊"
+  },
+  {
+   "id": "back-quiver",
+   "path": "back/back-quiver",
+   "view": "back",
+   "bone": "chest",
+   "z": 43,
+   "match": {
+    "back": "quiver"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "箭囊"
+  },
+  {
+   "id": "back-wings",
+   "path": "back/back-wings",
+   "view": "back",
+   "bone": "chest",
+   "z": 43,
+   "match": {
+    "back": "wings"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "羽翼"
+  },
+  {
+   "id": "back-banner",
+   "path": "back/back-banner",
+   "view": "back",
+   "bone": "chest",
+   "z": 43,
+   "match": {
+    "back": "banner"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "战旗"
+  },
+  {
+   "id": "ears-human",
+   "path": "back/ears-human",
+   "view": "back",
+   "bone": "head",
+   "z": 45,
+   "match": {
+    "ears": "human"
+   },
+   "slot": "ears",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "人类"
+  },
+  {
+   "id": "ears-elf",
+   "path": "back/ears-elf",
+   "view": "back",
+   "bone": "head",
+   "z": 45,
+   "match": {
+    "ears": "elf"
+   },
+   "slot": "ears",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "精灵"
+  },
+  {
+   "id": "ears-fin",
+   "path": "back/ears-fin",
+   "view": "back",
+   "bone": "head",
+   "z": 45,
+   "match": {
+    "ears": "fin"
+   },
+   "slot": "ears",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "海族"
+  },
+  {
+   "id": "hair-swept",
+   "path": "back/hair-swept",
+   "view": "back",
+   "bone": "head",
+   "z": 46,
+   "match": {
+    "hairStyle": "swept"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "侧分"
+  },
+  {
+   "id": "hair-spiky",
+   "path": "back/hair-spiky",
+   "view": "back",
+   "bone": "head",
+   "z": 46,
+   "match": {
+    "hairStyle": "spiky"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "短发"
+  },
+  {
+   "id": "hair-bob",
+   "path": "back/hair-bob",
+   "view": "back",
+   "bone": "head",
+   "z": 46,
+   "match": {
+    "hairStyle": "bob"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "齐肩"
+  },
+  {
+   "id": "hair-longbraid",
+   "path": "back/hair-longbraid",
+   "view": "back",
+   "bone": "head",
+   "z": 46,
+   "match": {
+    "hairStyle": "longbraid"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长辫"
+  },
+  {
+   "id": "hair-ponytail",
+   "path": "back/hair-ponytail",
+   "view": "back",
+   "bone": "head",
+   "z": 46,
+   "match": {
+    "hairStyle": "ponytail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "马尾"
+  },
+  {
+   "id": "hair-twintail",
+   "path": "back/hair-twintail",
+   "view": "back",
+   "bone": "head",
+   "z": 46,
+   "match": {
+    "hairStyle": "twintail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "双尾"
+  },
+  {
+   "id": "hair-curls",
+   "path": "back/hair-curls",
+   "view": "back",
+   "bone": "head",
+   "z": 46,
+   "match": {
+    "hairStyle": "curls"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "卷发"
+  },
+  {
+   "id": "hair-wild",
+   "path": "back/hair-wild",
+   "view": "back",
+   "bone": "head",
+   "z": 46,
+   "match": {
+    "hairStyle": "wild"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "凌乱"
+  },
+  {
+   "id": "hair-cascade",
+   "path": "back/hair-cascade",
+   "view": "back",
+   "bone": "head",
+   "z": 46,
+   "match": {
+    "hairStyle": "cascade"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长发"
+  },
+  {
+   "id": "hair-twist",
+   "path": "back/hair-twist",
+   "view": "back",
+   "bone": "head",
+   "z": 46,
+   "match": {
+    "hairStyle": "twist"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "盘发"
+  },
+  {
+   "id": "hair-moon",
+   "path": "back/hair-moon",
+   "view": "back",
+   "bone": "head",
+   "z": 46,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "locks-curls",
+   "path": "back/locks-curls",
+   "view": "back",
+   "bone": "head",
+   "z": 48,
+   "match": {
+    "hairStyle": "curls"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "卷发"
+  },
+  {
+   "id": "locks-cascade",
+   "path": "back/locks-cascade",
+   "view": "back",
+   "bone": "head",
+   "z": 48,
+   "match": {
+    "hairStyle": "cascade"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长发"
+  },
+  {
+   "id": "locks-moon",
+   "path": "back/locks-moon",
+   "view": "back",
+   "bone": "head",
+   "z": 48,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "pickaxe",
+   "path": "side/pickaxe",
+   "view": "side",
+   "bone": "handR",
+   "z": 49,
+   "match": {
+    "toolStyle": "pickaxe",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "矿镐"
+  },
+  {
+   "id": "sword",
+   "path": "side/sword",
+   "view": "side",
+   "bone": "handR",
+   "z": 49,
+   "match": {
+    "toolStyle": "sword",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "长剑"
+  },
+  {
+   "id": "great",
+   "path": "side/great",
+   "view": "side",
+   "bone": "handR",
+   "z": 49,
+   "match": {
+    "toolStyle": "great",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "双手剑"
+  },
+  {
+   "id": "dagger",
+   "path": "side/dagger",
+   "view": "side",
+   "bone": "handR",
+   "z": 49,
+   "match": {
+    "toolStyle": "dagger",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "匕首"
+  },
+  {
+   "id": "spear",
+   "path": "side/spear",
+   "view": "side",
+   "bone": "handR",
+   "z": 49,
+   "match": {
+    "toolStyle": "spear",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "长矛"
+  },
+  {
+   "id": "axe",
+   "path": "side/axe",
+   "view": "side",
+   "bone": "handR",
+   "z": 49,
+   "match": {
+    "toolStyle": "axe",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "战斧"
+  },
+  {
+   "id": "bow",
+   "path": "side/bow",
+   "view": "side",
+   "bone": "handR",
+   "z": 49,
+   "match": {
+    "toolStyle": "bow",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "长弓"
+  },
+  {
+   "id": "staff",
+   "path": "side/staff",
+   "view": "side",
+   "bone": "handR",
+   "z": 49,
+   "match": {
+    "toolStyle": "staff",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "法杖"
+  },
+  {
+   "id": "orb",
+   "path": "side/orb",
+   "view": "side",
+   "bone": "handR",
+   "z": 49,
+   "match": {
+    "toolStyle": "orb",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "魔晶"
+  },
+  {
+   "id": "lantern",
+   "path": "side/lantern",
+   "view": "side",
+   "bone": "handR",
+   "z": 49,
+   "match": {
+    "toolStyle": "lantern",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "提灯"
+  },
+  {
+   "id": "compass",
+   "path": "side/compass",
+   "view": "side",
+   "bone": "handR",
+   "z": 49,
+   "match": {
+    "toolStyle": "compass",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "罗盘"
+  },
+  {
+   "id": "stowed-pickaxe",
+   "path": "back/stowed-pickaxe",
+   "view": "back",
+   "bone": "chest",
+   "z": 49,
+   "match": {
+    "toolStyle": "pickaxe",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "矿镐"
+  },
+  {
+   "id": "stowed-sword",
+   "path": "back/stowed-sword",
+   "view": "back",
+   "bone": "chest",
+   "z": 49,
+   "match": {
+    "toolStyle": "sword",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "长剑"
+  },
+  {
+   "id": "stowed-great",
+   "path": "back/stowed-great",
+   "view": "back",
+   "bone": "chest",
+   "z": 49,
+   "match": {
+    "toolStyle": "great",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "双手剑"
+  },
+  {
+   "id": "stowed-dagger",
+   "path": "back/stowed-dagger",
+   "view": "back",
+   "bone": "chest",
+   "z": 49,
+   "match": {
+    "toolStyle": "dagger",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "匕首"
+  },
+  {
+   "id": "stowed-spear",
+   "path": "back/stowed-spear",
+   "view": "back",
+   "bone": "chest",
+   "z": 49,
+   "match": {
+    "toolStyle": "spear",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "长矛"
+  },
+  {
+   "id": "stowed-axe",
+   "path": "back/stowed-axe",
+   "view": "back",
+   "bone": "chest",
+   "z": 49,
+   "match": {
+    "toolStyle": "axe",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "战斧"
+  },
+  {
+   "id": "stowed-bow",
+   "path": "back/stowed-bow",
+   "view": "back",
+   "bone": "chest",
+   "z": 49,
+   "match": {
+    "toolStyle": "bow",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "长弓"
+  },
+  {
+   "id": "stowed-staff",
+   "path": "back/stowed-staff",
+   "view": "back",
+   "bone": "chest",
+   "z": 49,
+   "match": {
+    "toolStyle": "staff",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "法杖"
+  },
+  {
+   "id": "stowed-orb",
+   "path": "back/stowed-orb",
+   "view": "back",
+   "bone": "chest",
+   "z": 49,
+   "match": {
+    "toolStyle": "orb",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "魔晶"
+  },
+  {
+   "id": "stowed-lantern",
+   "path": "back/stowed-lantern",
+   "view": "back",
+   "bone": "chest",
+   "z": 49,
+   "match": {
+    "toolStyle": "lantern",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "提灯"
+  },
+  {
+   "id": "stowed-compass",
+   "path": "back/stowed-compass",
+   "view": "back",
+   "bone": "chest",
+   "z": 49,
+   "match": {
+    "toolStyle": "compass",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "罗盘"
+  },
+  {
+   "id": "pickaxe",
+   "path": "front/pickaxe",
+   "view": "front",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "pickaxe",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "矿镐"
+  },
+  {
+   "id": "sword",
+   "path": "front/sword",
+   "view": "front",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "sword",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "长剑"
+  },
+  {
+   "id": "great",
+   "path": "front/great",
+   "view": "front",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "great",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "双手剑"
+  },
+  {
+   "id": "dagger",
+   "path": "front/dagger",
+   "view": "front",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "dagger",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "匕首"
+  },
+  {
+   "id": "spear",
+   "path": "front/spear",
+   "view": "front",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "spear",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "长矛"
+  },
+  {
+   "id": "axe",
+   "path": "front/axe",
+   "view": "front",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "axe",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "战斧"
+  },
+  {
+   "id": "bow",
+   "path": "front/bow",
+   "view": "front",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "bow",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "长弓"
+  },
+  {
+   "id": "staff",
+   "path": "front/staff",
+   "view": "front",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "staff",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "法杖"
+  },
+  {
+   "id": "orb",
+   "path": "front/orb",
+   "view": "front",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "orb",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "魔晶"
+  },
+  {
+   "id": "lantern",
+   "path": "front/lantern",
+   "view": "front",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "lantern",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "提灯"
+  },
+  {
+   "id": "compass",
+   "path": "front/compass",
+   "view": "front",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "compass",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "罗盘"
+  },
+  {
+   "id": "tails-longbraid",
+   "path": "back/tails-longbraid",
+   "view": "back",
+   "bone": "head",
+   "z": 50,
+   "match": {
+    "hairStyle": "longbraid"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "长辫"
+  },
+  {
+   "id": "tails-ponytail",
+   "path": "back/tails-ponytail",
+   "view": "back",
+   "bone": "head",
+   "z": 50,
+   "match": {
+    "hairStyle": "ponytail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "马尾"
+  },
+  {
+   "id": "tails-twintail",
+   "path": "back/tails-twintail",
+   "view": "back",
+   "bone": "head",
+   "z": 50,
+   "match": {
+    "hairStyle": "twintail"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "双尾"
+  },
+  {
+   "id": "tails-moon",
+   "path": "back/tails-moon",
+   "view": "back",
+   "bone": "head",
+   "z": 50,
+   "match": {
+    "hairStyle": "moon"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "月华"
+  },
+  {
+   "id": "pickaxe",
+   "path": "back/pickaxe",
+   "view": "back",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "pickaxe",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "矿镐"
+  },
+  {
+   "id": "sword",
+   "path": "back/sword",
+   "view": "back",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "sword",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "长剑"
+  },
+  {
+   "id": "great",
+   "path": "back/great",
+   "view": "back",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "great",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "双手剑"
+  },
+  {
+   "id": "dagger",
+   "path": "back/dagger",
+   "view": "back",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "dagger",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "匕首"
+  },
+  {
+   "id": "spear",
+   "path": "back/spear",
+   "view": "back",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "spear",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "长矛"
+  },
+  {
+   "id": "axe",
+   "path": "back/axe",
+   "view": "back",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "axe",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "战斧"
+  },
+  {
+   "id": "bow",
+   "path": "back/bow",
+   "view": "back",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "bow",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "长弓"
+  },
+  {
+   "id": "staff",
+   "path": "back/staff",
+   "view": "back",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "staff",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "法杖"
+  },
+  {
+   "id": "orb",
+   "path": "back/orb",
+   "view": "back",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "orb",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "魔晶"
+  },
+  {
+   "id": "lantern",
+   "path": "back/lantern",
+   "view": "back",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "lantern",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "提灯"
+  },
+  {
+   "id": "compass",
+   "path": "back/compass",
+   "view": "back",
+   "bone": "handR",
+   "z": 50,
+   "match": {
+    "toolStyle": "compass",
+    "carry": "hand"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "罗盘"
+  },
+  {
+   "id": "hat-helmet",
+   "path": "front/hat-helmet",
+   "view": "front",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "helmet"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "矿灯盔"
+  },
+  {
+   "id": "hat-band",
+   "path": "front/hat-band",
+   "view": "front",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "band"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "束带"
+  },
+  {
+   "id": "hat-hood",
+   "path": "front/hat-hood",
+   "view": "front",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "hood"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "兜帽"
+  },
+  {
+   "id": "hat-crown",
+   "path": "front/hat-crown",
+   "view": "front",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "crown"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "王冠"
+  },
+  {
+   "id": "hat-hat",
+   "path": "front/hat-hat",
+   "view": "front",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "hat"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "旅人帽"
+  },
+  {
+   "id": "hat-helmet",
+   "path": "side/hat-helmet",
+   "view": "side",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "helmet"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "矿灯盔"
+  },
+  {
+   "id": "hat-band",
+   "path": "side/hat-band",
+   "view": "side",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "band"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "束带"
+  },
+  {
+   "id": "hat-hood",
+   "path": "side/hat-hood",
+   "view": "side",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "hood"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "兜帽"
+  },
+  {
+   "id": "hat-crown",
+   "path": "side/hat-crown",
+   "view": "side",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "crown"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "王冠"
+  },
+  {
+   "id": "hat-hat",
+   "path": "side/hat-hat",
+   "view": "side",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "hat"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "旅人帽"
+  },
+  {
+   "id": "hat-helmet",
+   "path": "back/hat-helmet",
+   "view": "back",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "helmet"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "矿灯盔"
+  },
+  {
+   "id": "hat-band",
+   "path": "back/hat-band",
+   "view": "back",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "band"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "束带"
+  },
+  {
+   "id": "hat-hood",
+   "path": "back/hat-hood",
+   "view": "back",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "hood"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "兜帽"
+  },
+  {
+   "id": "hat-crown",
+   "path": "back/hat-crown",
+   "view": "back",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "crown"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "王冠"
+  },
+  {
+   "id": "hat-hat",
+   "path": "back/hat-hat",
+   "view": "back",
+   "bone": "head",
+   "z": 52,
+   "match": {
+    "hat": "hat"
+   },
+   "slot": "hat",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "旅人帽"
+  },
+  {
+   "id": "pin-leaf",
+   "path": "front/pin-leaf",
+   "view": "front",
+   "bone": "head",
+   "z": 53,
+   "match": {
+    "pin": "leaf"
+   },
+   "slot": "pin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "金叶"
+  },
+  {
+   "id": "pin-flower",
+   "path": "front/pin-flower",
+   "view": "front",
+   "bone": "head",
+   "z": 53,
+   "match": {
+    "pin": "flower"
+   },
+   "slot": "pin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "山茶"
+  },
+  {
+   "id": "pin-crystal",
+   "path": "front/pin-crystal",
+   "view": "front",
+   "bone": "head",
+   "z": 53,
+   "match": {
+    "pin": "crystal"
+   },
+   "slot": "pin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "冰晶"
+  },
+  {
+   "id": "pin-leaf",
+   "path": "side/pin-leaf",
+   "view": "side",
+   "bone": "head",
+   "z": 53,
+   "match": {
+    "pin": "leaf"
+   },
+   "slot": "pin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "金叶"
+  },
+  {
+   "id": "pin-flower",
+   "path": "side/pin-flower",
+   "view": "side",
+   "bone": "head",
+   "z": 53,
+   "match": {
+    "pin": "flower"
+   },
+   "slot": "pin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "山茶"
+  },
+  {
+   "id": "pin-crystal",
+   "path": "side/pin-crystal",
+   "view": "side",
+   "bone": "head",
+   "z": 53,
+   "match": {
+    "pin": "crystal"
+   },
+   "slot": "pin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "冰晶"
+  },
+  {
+   "id": "pin-leaf",
+   "path": "back/pin-leaf",
+   "view": "back",
+   "bone": "head",
+   "z": 53,
+   "match": {
+    "pin": "leaf"
+   },
+   "slot": "pin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "金叶"
+  },
+  {
+   "id": "pin-flower",
+   "path": "back/pin-flower",
+   "view": "back",
+   "bone": "head",
+   "z": 53,
+   "match": {
+    "pin": "flower"
+   },
+   "slot": "pin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "山茶"
+  },
+  {
+   "id": "pin-crystal",
+   "path": "back/pin-crystal",
+   "view": "back",
+   "bone": "head",
+   "z": 53,
+   "match": {
+    "pin": "crystal"
+   },
+   "slot": "pin",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "冰晶"
+  },
+  {
+   "id": "earrings-hoop",
+   "path": "front/earrings-hoop",
+   "view": "front",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "earrings": "hoop"
+   },
+   "slot": "earrings",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "金环"
+  },
+  {
+   "id": "earrings-drop",
+   "path": "front/earrings-drop",
+   "view": "front",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "earrings": "drop"
+   },
+   "slot": "earrings",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "星坠"
+  },
+  {
+   "id": "faceAccessory-glasses",
+   "path": "front/faceAccessory-glasses",
+   "view": "front",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "faceAccessory": "glasses"
+   },
+   "slot": "faceAccessory",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "圆框镜"
+  },
+  {
+   "id": "faceAccessory-monocle",
+   "path": "front/faceAccessory-monocle",
+   "view": "front",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "faceAccessory": "monocle"
+   },
+   "slot": "faceAccessory",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "测距镜"
+  },
+  {
+   "id": "faceAccessory-earring",
+   "path": "front/faceAccessory-earring",
+   "view": "front",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "faceAccessory": "earring"
+   },
+   "slot": "faceAccessory",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "耳坠"
+  },
+  {
+   "id": "faceAccessory-goggles",
+   "path": "front/faceAccessory-goggles",
+   "view": "front",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "faceAccessory": "goggles"
+   },
+   "slot": "faceAccessory",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "风镜"
+  },
+  {
+   "id": "earrings-hoop",
+   "path": "side/earrings-hoop",
+   "view": "side",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "earrings": "hoop"
+   },
+   "slot": "earrings",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "金环"
+  },
+  {
+   "id": "earrings-drop",
+   "path": "side/earrings-drop",
+   "view": "side",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "earrings": "drop"
+   },
+   "slot": "earrings",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "星坠"
+  },
+  {
+   "id": "faceAccessory-glasses",
+   "path": "side/faceAccessory-glasses",
+   "view": "side",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "faceAccessory": "glasses"
+   },
+   "slot": "faceAccessory",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "圆框镜"
+  },
+  {
+   "id": "faceAccessory-monocle",
+   "path": "side/faceAccessory-monocle",
+   "view": "side",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "faceAccessory": "monocle"
+   },
+   "slot": "faceAccessory",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "测距镜"
+  },
+  {
+   "id": "faceAccessory-earring",
+   "path": "side/faceAccessory-earring",
+   "view": "side",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "faceAccessory": "earring"
+   },
+   "slot": "faceAccessory",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "耳坠"
+  },
+  {
+   "id": "faceAccessory-goggles",
+   "path": "side/faceAccessory-goggles",
+   "view": "side",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "faceAccessory": "goggles"
+   },
+   "slot": "faceAccessory",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "风镜"
+  },
+  {
+   "id": "earrings-hoop",
+   "path": "back/earrings-hoop",
+   "view": "back",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "earrings": "hoop"
+   },
+   "slot": "earrings",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "金环"
+  },
+  {
+   "id": "earrings-drop",
+   "path": "back/earrings-drop",
+   "view": "back",
+   "bone": "head",
+   "z": 54,
+   "match": {
+    "earrings": "drop"
+   },
+   "slot": "earrings",
+   "anchor": [
+    56,
+    28
+   ],
+   "name": "星坠"
+  },
+  {
+   "id": "glovesL-glove",
+   "path": "front/glovesL-glove",
+   "view": "front",
+   "bone": "handL",
+   "z": 55,
+   "match": {
+    "gloves": "glove"
+   },
+   "slot": "gloves",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "皮手套"
+  },
+  {
+   "id": "glovesL-plate",
+   "path": "front/glovesL-plate",
+   "view": "front",
+   "bone": "handL",
+   "z": 55,
+   "match": {
+    "gloves": "plate"
+   },
+   "slot": "gloves",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "重铠"
+  },
+  {
+   "id": "glovesL-bare",
+   "path": "front/glovesL-bare",
+   "view": "front",
+   "bone": "handL",
+   "z": 55,
+   "match": {
+    "gloves": "bare"
+   },
+   "slot": "gloves",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "露指"
+  },
+  {
+   "id": "glovesR-glove",
+   "path": "front/glovesR-glove",
+   "view": "front",
+   "bone": "handR",
+   "z": 55,
+   "match": {
+    "gloves": "glove"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "皮手套"
+  },
+  {
+   "id": "glovesR-plate",
+   "path": "front/glovesR-plate",
+   "view": "front",
+   "bone": "handR",
+   "z": 55,
+   "match": {
+    "gloves": "plate"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "重铠"
+  },
+  {
+   "id": "glovesR-bare",
+   "path": "front/glovesR-bare",
+   "view": "front",
+   "bone": "handR",
+   "z": 55,
+   "match": {
+    "gloves": "bare"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "露指"
+  },
+  {
+   "id": "glovesR-glove",
+   "path": "side/glovesR-glove",
+   "view": "side",
+   "bone": "handR",
+   "z": 55,
+   "match": {
+    "gloves": "glove"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "皮手套"
+  },
+  {
+   "id": "glovesR-plate",
+   "path": "side/glovesR-plate",
+   "view": "side",
+   "bone": "handR",
+   "z": 55,
+   "match": {
+    "gloves": "plate"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "重铠"
+  },
+  {
+   "id": "glovesR-bare",
+   "path": "side/glovesR-bare",
+   "view": "side",
+   "bone": "handR",
+   "z": 55,
+   "match": {
+    "gloves": "bare"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "露指"
+  },
+  {
+   "id": "glovesL-glove",
+   "path": "back/glovesL-glove",
+   "view": "back",
+   "bone": "handL",
+   "z": 55,
+   "match": {
+    "gloves": "glove"
+   },
+   "slot": "gloves",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "皮手套"
+  },
+  {
+   "id": "glovesL-plate",
+   "path": "back/glovesL-plate",
+   "view": "back",
+   "bone": "handL",
+   "z": 55,
+   "match": {
+    "gloves": "plate"
+   },
+   "slot": "gloves",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "重铠"
+  },
+  {
+   "id": "glovesL-bare",
+   "path": "back/glovesL-bare",
+   "view": "back",
+   "bone": "handL",
+   "z": 55,
+   "match": {
+    "gloves": "bare"
+   },
+   "slot": "gloves",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "露指"
+  },
+  {
+   "id": "glovesR-glove",
+   "path": "back/glovesR-glove",
+   "view": "back",
+   "bone": "handR",
+   "z": 55,
+   "match": {
+    "gloves": "glove"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "皮手套"
+  },
+  {
+   "id": "glovesR-plate",
+   "path": "back/glovesR-plate",
+   "view": "back",
+   "bone": "handR",
+   "z": 55,
+   "match": {
+    "gloves": "plate"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "重铠"
+  },
+  {
+   "id": "glovesR-bare",
+   "path": "back/glovesR-bare",
+   "view": "back",
+   "bone": "handR",
+   "z": 55,
+   "match": {
+    "gloves": "bare"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "露指"
+  },
+  {
+   "id": "ringL-gold",
+   "path": "front/ringL-gold",
+   "view": "front",
+   "bone": "handL",
+   "z": 56,
+   "match": {
+    "ring": "gold"
+   },
+   "slot": "ring",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "金戒"
+  },
+  {
+   "id": "ringL-ruby",
+   "path": "front/ringL-ruby",
+   "view": "front",
+   "bone": "handL",
+   "z": 56,
+   "match": {
+    "ring": "ruby"
+   },
+   "slot": "ring",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "红宝石"
+  },
+  {
+   "id": "ringR-gold",
+   "path": "front/ringR-gold",
+   "view": "front",
+   "bone": "handR",
+   "z": 56,
+   "match": {
+    "ring": "gold"
+   },
+   "slot": "ring",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "金戒"
+  },
+  {
+   "id": "ringR-ruby",
+   "path": "front/ringR-ruby",
+   "view": "front",
+   "bone": "handR",
+   "z": 56,
+   "match": {
+    "ring": "ruby"
+   },
+   "slot": "ring",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "红宝石"
+  },
+  {
+   "id": "ringR-gold",
+   "path": "side/ringR-gold",
+   "view": "side",
+   "bone": "handR",
+   "z": 56,
+   "match": {
+    "ring": "gold"
+   },
+   "slot": "ring",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "金戒"
+  },
+  {
+   "id": "ringR-ruby",
+   "path": "side/ringR-ruby",
+   "view": "side",
+   "bone": "handR",
+   "z": 56,
+   "match": {
+    "ring": "ruby"
+   },
+   "slot": "ring",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "红宝石"
+  },
+  {
+   "id": "ringL-gold",
+   "path": "back/ringL-gold",
+   "view": "back",
+   "bone": "handL",
+   "z": 56,
+   "match": {
+    "ring": "gold"
+   },
+   "slot": "ring",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "金戒"
+  },
+  {
+   "id": "ringL-ruby",
+   "path": "back/ringL-ruby",
+   "view": "back",
+   "bone": "handL",
+   "z": 56,
+   "match": {
+    "ring": "ruby"
+   },
+   "slot": "ring",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "红宝石"
+  },
+  {
+   "id": "ringR-gold",
+   "path": "back/ringR-gold",
+   "view": "back",
+   "bone": "handR",
+   "z": 56,
+   "match": {
+    "ring": "gold"
+   },
+   "slot": "ring",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "金戒"
+  },
+  {
+   "id": "ringR-ruby",
+   "path": "back/ringR-ruby",
+   "view": "back",
+   "bone": "handR",
+   "z": 56,
+   "match": {
+    "ring": "ruby"
+   },
+   "slot": "ring",
+   "anchor": [
+    78,
+    79
+   ],
+   "name": "红宝石"
+  },
+  {
+   "id": "offhand-shield",
+   "path": "front/offhand-shield",
+   "view": "front",
+   "bone": "handL",
+   "z": 58,
+   "match": {
+    "offhand": "shield"
+   },
+   "slot": "offhand",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "盾牌"
+  },
+  {
+   "id": "offhand-buckler",
+   "path": "front/offhand-buckler",
+   "view": "front",
+   "bone": "handL",
+   "z": 58,
+   "match": {
+    "offhand": "buckler"
+   },
+   "slot": "offhand",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "圆盾"
+  },
+  {
+   "id": "offhand-shield",
+   "path": "back/offhand-shield",
+   "view": "back",
+   "bone": "handL",
+   "z": 58,
+   "match": {
+    "offhand": "shield"
+   },
+   "slot": "offhand",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "盾牌"
+  },
+  {
+   "id": "offhand-buckler",
+   "path": "back/offhand-buckler",
+   "view": "back",
+   "bone": "handL",
+   "z": 58,
+   "match": {
+    "offhand": "buckler"
+   },
+   "slot": "offhand",
+   "anchor": [
+    34,
+    79
+   ],
+   "name": "圆盾"
+  },
+  {
+   "id": "familiar-wisp",
+   "path": "front/familiar-wisp",
+   "view": "front",
+   "bone": "chest",
+   "z": 60,
+   "match": {
+    "familiar": "wisp"
+   },
+   "slot": "familiar",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "灵火"
+  },
+  {
+   "id": "familiar-star",
+   "path": "front/familiar-star",
+   "view": "front",
+   "bone": "chest",
+   "z": 60,
+   "match": {
+    "familiar": "star"
+   },
+   "slot": "familiar",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "星石"
+  },
+  {
+   "id": "familiar-wisp",
+   "path": "side/familiar-wisp",
+   "view": "side",
+   "bone": "chest",
+   "z": 60,
+   "match": {
+    "familiar": "wisp"
+   },
+   "slot": "familiar",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "灵火"
+  },
+  {
+   "id": "familiar-star",
+   "path": "side/familiar-star",
+   "view": "side",
+   "bone": "chest",
+   "z": 60,
+   "match": {
+    "familiar": "star"
+   },
+   "slot": "familiar",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "星石"
+  },
+  {
+   "id": "familiar-wisp",
+   "path": "back/familiar-wisp",
+   "view": "back",
+   "bone": "chest",
+   "z": 60,
+   "match": {
+    "familiar": "wisp"
+   },
+   "slot": "familiar",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "灵火"
+  },
+  {
+   "id": "familiar-star",
+   "path": "back/familiar-star",
+   "view": "back",
+   "bone": "chest",
+   "z": 60,
+   "match": {
+    "familiar": "star"
+   },
+   "slot": "familiar",
+   "anchor": [
+    56,
+    55
+   ],
+   "name": "星石"
+  }
+ ]
 }

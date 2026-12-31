@@ -1,4 +1,4 @@
-import { renderPortrait } from './SurveyorPortrait';
+import { renderPortrait, type Direction } from './SurveyorPortrait';
 import type { CharacterLook } from './veinMasterSystem';
 
 export interface VeinMaster2DOptions {
@@ -8,6 +8,11 @@ export interface VeinMaster2DOptions {
 export class VeinMaster2D {
   private container: HTMLElement;
   private look: CharacterLook;
+  private view: Direction = 'front';
+  public setDirection(view:Direction) {
+    this.view=view;
+    this.render();
+  }
   private facingRight = true;
   private disposed = false;
   private label: string;
@@ -37,6 +42,6 @@ export class VeinMaster2D {
   }
 
   private render() {
-    renderPortrait(this.container, this.look, this.facingRight, this.label);
+    renderPortrait(this.container, this.look, this.facingRight, this.label,this.view);
   }
 }

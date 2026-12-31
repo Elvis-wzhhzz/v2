@@ -1,3 +1,14 @@
+import rig from '../assets/pixel/rig.json';
+import type {Direction} from './SurveyorPortrait';
+const sections=[...new Set(rig.slots.map(s=>s.group))];
+const palettes:Record<string,[string,string,string[]]>={
+ gender:['肤色','skinTone',SKIN_SWATCHES],
+ eyeShape:['瞳色','eyeColor',EYE_SWATCHES],
+ hairStyle:['发色','hairColor',['#b64c2a','#362922',...HAIR_SWATCHES]],
+ outfitStyle:['衣料','outfitColor',OUTFIT_SWATCHES],
+ cape:['披肩','capeColor',['#388358','#86323c','#544085','#225580','#413b4c','#af782d']],
+ shoeStyle:['皮革','shoeColor',SHOE_SWATCHES]
+};
 import { reforgePoints, type CharacterLook } from './veinMasterSystem';
 import {
   RELIC_PREFIXES,
@@ -116,9 +127,15 @@ export class VeinMasterModal {
     if (statBox) statBox.innerHTML = this.renderStatTotalsHtml();
     const customBox = this.host.querySelector<HTMLElement>('#vmCustomPanel');
     if (customBox) {
-      const sc = customBox.scrollTop;
-      customBox.innerHTML = this.renderCustomizerHtml();
-      customBox.scrollTop = sc;
+      const look=this.preview;
+      const dirty=JSON.stringify(look)!==JSON.stringify(getVeinMasterState().look);
+      const points=reforgePoints();
+      customBox.querySelector('.reforge-actions b')!.textContent='岁痕重铸 · '+points+'/5';
+      customBox.querySelector<HTMLButtonElement>('[data-undo]')!.disabled=!dirty;
+      customBox.querySelector<HTMLButtonElement>('[data-commit]')!.disabled=!dirty||!points;
+      customBox.querySelectorAll<HTMLElement>('[data-vm-look]').forEach(btn=>{
+        btn.classList.toggle('active',look[btn.dataset.vmLook as keyof CharacterLook]===btn.dataset.vmVal);
+      });
     }
   }
 
@@ -249,7 +266,7 @@ export class VeinMasterModal {
     const look = this.preview;
     const points = reforgePoints();
     const dirty = JSON.stringify(look) !== JSON.stringify(getVeinMasterState().look);
-    const group = (title: string, key: keyof CharacterLook, options: Record<string,string>) =>
+    const group = (title: string, key: keyof CharacterLook, options: Record<string,string|undefined>) =>
       `<div class="vm-cust-group"><div class="vm-cust-label">${title}</div><div class="vm-chip-row">${Object.entries(options).map(([value,label]) =>
         `<button type="button" class="vm-chip${look[key]===value?' active':''}" data-vm-look="${key}" data-vm-val="${value}">${label}</button>`).join('')}</div></div>`;
     const colors = (title:string,key:keyof CharacterLook,palette:string[]) =>
@@ -257,46 +274,35 @@ export class VeinMasterModal {
         `<button type="button" class="vm-swatch${look[key]===c?' active':''}" style="--sw:${c}" data-vm-look="${key}" data-vm-val="${c}" aria-label="${title} ${c}"></button>`).join('')}</div></div>`;
     return `<div class="reforge-actions">
       <b>岁痕重铸 · ${points}/5</b>
+      <button class="vm-chip" data-random>随机</button>
       <button class="vm-chip" data-undo ${dirty?'':'disabled'}>还原</button>
       <button class="vm-chip active" data-commit ${dirty&&points?'':'disabled'}>确认重铸 −1</button>
-      </div><p>试穿免费。转生、飞升、返璞归真各增加 1 点。</p>
-      ${group('体貌','gender',{female:'女',male:'男'})}
-      ${group('脸型','jaw',{oval:'自然',narrow:'瘦削',wide:'方正'})}
-      ${colors('肤色','skinTone',SKIN_SWATCHES)}
-      ${group('眉形','browStyle',{soft:'自然',arch:'挑眉',determined:'剑眉'})}
-      ${colors('瞳色','eyeColor',EYE_SWATCHES)}
-      ${group('眼型','eyeShape',{round:'自然',gentle:'深邃',sharp:'上挑'})}
-      ${group('鼻型','nose',{natural:'自然',slim:'窄鼻',broad:'宽鼻'})}
-      ${group('唇形','mouthStyle',{smile:'自然',calm:'薄唇',grin:'宽唇'})}
-      ${group('胡须','beard',{none:'无',trim:'短须'})}
-      ${group('发型','hairStyle',{spiky:'短发',swept:'侧分',longbraid:'长辫',bob:'披发'})}
-      ${colors('发色','hairColor',['#b64c2a','#362922',...HAIR_SWATCHES])}
-      ${group('帽饰','hat',{none:'无',helmet:'矿灯盔',band:'束带'})}
-      ${group('配饰','faceAccessory',{none:'无',glasses:'圆框镜',monocle:'测距镜',earring:'耳坠'})}
-      ${group('工装','outfitStyle',{adventurer:'勘探服',warden:'护甲',scholar:'斜挎包'})}
-      ${colors('衣料','outfitColor',OUTFIT_SWATCHES)}
-      ${group('披风','cape',{long:'长披风',none:'无'})}
-      ${colors('披肩配色','capeColor',['#388358','#86323c','#544085','#225580','#413b4c','#af782d'])}
-      ${group('靴型','shoeStyle',{boots:'长靴',greaves:'护胫甲',loafer:'短靴'})}
-      ${colors('皮革','shoeColor',SHOE_SWATCHES)}
-      ${group('工具','toolStyle',{pickaxe:'矿镐',sword:'长剑',lantern:'提灯',staff:'探杖',compass:'罗盘'})}
-      ${group('姿势','pose',{stand:'站立',stride:'迈步',guard:'戒备'})}`;
+      </div><div class="doll-options" data-vm-scroll="custom"><p>预览免费。确认后保存，转生、飞升、返璞归真各增加 1 点。</p>
+      ${sections.map(title=>`<section data-part-section="${title}"><h4>${title}</h4>
+        ${rig.slots.filter(s=>s.group===title).map(s=>{
+          const palette=palettes[s.key];
+          return group(s.name,s.key as keyof CharacterLook,s.options)+
+            (palette?colors(palette[0],palette[1] as keyof CharacterLook,palette[2]):'');
+        }).join('')}
+      </section>`).join('')}</div>`;
+
   }
 
   private renderLookTab(): string {
     return `
       <div class="vm-look-grid" data-vm-scroll="appearance">
+        <nav class="doll-nav" aria-label="装扮分类">${sections.map((name,i)=>`<button data-section="${name}" class="vm-chip${i?'':' active'}">${name}</button>`).join('')}</nav>
         <div class="vm-stage-col" data-vm-scroll="stage">
           <div class="vm-2d-frame">
             <div id="vm2dStage" class="vm-2d-stage"></div>
             <button type="button" class="vm-chip vm-zoom" data-zoom>脸部特写</button>
-            <button type="button" class="vm-flip-btn" data-vm-flip="1" title="翻转角色朝向">⇄ 翻转</button>
+            <div class="doll-views">${rig.directions.map((v,i)=>`<button class="vm-chip${i?'':' active'}" data-view-doll="${v}">${['正面','侧面','背面'][i]}</button>`).join('')}</div>
           </div>
           <div id="vmResonanceBox">${this.renderResonanceHtml()}</div>
           <div id="vmStatTotals" class="vm-stat-totals">${this.renderStatTotalsHtml()}</div>
           <div id="vmSlotRack" class="vm-slot-rack">${this.renderSlotRackHtml()}</div>
         </div>
-        <div id="vmCustomPanel" class="vm-custom-col" data-vm-scroll="custom">
+        <div id="vmCustomPanel" class="vm-custom-col">
           ${this.renderCustomizerHtml()}
         </div>
       </div>
@@ -598,12 +604,34 @@ export class VeinMasterModal {
         zoom.textContent = zoom.parentElement?.classList.toggle('zoom-face') ? '全身' : '脸部特写';
         return;
       }
-      const flipBtn = t.closest<HTMLElement>('[data-vm-flip]');
-      if (flipBtn) {
-        this.view2d?.flipFacing();
+      const view=t.closest<HTMLElement>('[data-view-doll]');
+      if(view){
+        this.view2d?.setDirection(view.dataset.viewDoll as Direction);
+        this.host.querySelectorAll('[data-view-doll]').forEach(el=>el.classList.toggle('active',el===view));
         return;
       }
-
+      const section=t.closest<HTMLElement>('[data-section]');
+      if(section){
+        const panel=this.host.querySelector<HTMLElement>('.doll-options')!;
+        const target=panel.querySelector<HTMLElement>(`[data-part-section="${section.dataset.section}"]`)!;
+        panel.scrollTop+=target.getBoundingClientRect().top-panel.getBoundingClientRect().top-4;
+        this.host.querySelectorAll('[data-section]').forEach(el=>el.classList.toggle('active',el===section));
+        return;
+      }
+      if(t.closest('[data-random]')){
+        const pick=(values:string[])=>values[Math.floor(Math.random()*values.length)];
+        const patch:Record<string,string>={};
+        for(const s of rig.slots){
+          patch[s.key]=Object.hasOwn(s.options,'none')&&Math.random()<0.52?'none':pick(Object.keys(s.options));
+        }
+        for(const [,key,swatches] of Object.values(palettes))patch[key]=pick(swatches);
+        if(patch.gender==='female')patch.beard='none';
+        this.original=getVeinMasterState().look;
+        this.draft={...this.original,...patch};
+        this.view2d?.updateLook(this.draft);
+        this.updateLookSummaryOnly();
+        return;
+      }
       const lookBtn = t.closest<HTMLElement>('[data-vm-look]');
       if (lookBtn?.dataset.vmLook && lookBtn.dataset.vmVal) {
         const next = { ...this.preview, [lookBtn.dataset.vmLook]: lookBtn.dataset.vmVal };
