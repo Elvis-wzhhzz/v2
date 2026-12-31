@@ -49,10 +49,10 @@ export interface RelicItem {
 }
 
 export type GenderKey = 'female' | 'male';
-export type HairStyleKey = 'ponytail' | 'twintail' | 'bob' | 'longbraid' | 'spiky' | 'swept';
-export type OutfitStyleKey = 'adventurer' | 'scholar' | 'warden' | 'azure';
-export type ShoeStyleKey = 'boots' | 'greaves' | 'loafer';
-export type ToolStyleKey = 'sword' | 'pickaxe' | 'lantern' | 'staff' | 'compass';
+export type HairStyleKey = 'swept' | 'spiky' | 'bob' | 'longbraid' | 'ponytail' | 'twintail' | 'curls' | 'wild' | 'cascade' | 'twist' | 'moon';
+export type OutfitStyleKey = 'adventurer' | 'warden' | 'scholar' | 'leather' | 'mail' | 'azure' | 'shirt';
+export type ShoeStyleKey = 'boots' | 'greaves' | 'loafer' | 'sandal';
+export type ToolStyleKey = 'pickaxe' | 'sword' | 'great' | 'dagger' | 'spear' | 'axe' | 'bow' | 'staff' | 'orb' | 'lantern' | 'compass' | 'none';
 export type EyeShapeKey = 'round' | 'gentle' | 'sharp' | 'starry' | 'wink';
 export type BrowStyleKey = 'soft' | 'straight' | 'arch' | 'determined';
 export type MouthStyleKey = 'smile' | 'grin' | 'cat' | 'calm' | 'surprised';
@@ -61,12 +61,42 @@ export type FaceAccessoryKey = 'none' | 'glasses' | 'monocle' | 'bandaid' | 'gog
 export type BgAuraKey = 'gold' | 'aqua' | 'sakura' | 'violet' | 'none';
 
 export interface CharacterLook {
-  cape?: 'long' | 'none';
+  carry?: 'hand' | 'back';
+  offhand?: 'none' | 'shield' | 'buckler';
+  back?: 'none' | 'pack' | 'quiver' | 'wings' | 'banner';
+  familiar?: 'none' | 'wisp' | 'star';
+  necklace?: 'none' | 'pearl' | 'jade';
+  earrings?: 'none' | 'hoop' | 'drop';
+  shin?: 'none' | 'steel' | 'gild';
+  ring?: 'none' | 'gold' | 'ruby';
+  bracer?: 'leather' | 'steel' | 'silk' | 'none';
+  gloves?: 'glove' | 'plate' | 'bare';
+  waist?: 'flask' | 'pouch' | 'key' | 'none';
+  belt?: 'buckle' | 'sash' | 'none';
+  knee?: 'steel' | 'leather' | 'none';
+  lower?: 'trousers' | 'skirt' | 'shorts' | 'armor';
+  chest?: 'strap' | 'crest' | 'none';
+  shoulder?: 'steel' | 'fur' | 'gilt' | 'none';
+  pin?: 'none' | 'leaf' | 'flower' | 'crystal';
+  fringe?: 'swept' | 'blunt' | 'part' | 'wisps';
+  mark?: 'none' | 'freckles' | 'mole' | 'scar' | 'tattoo' | 'rune';
+  lash?: 'fine' | 'wing' | 'none';
+  pupil?: 'round' | 'slit' | 'star';
+  eyeSize?: 'normal' | 'small' | 'large';
+  lip?: 'natural' | 'rose' | 'plum';
+  forehead?: 'normal' | 'high' | 'low';
+  cheek?: 'natural' | 'sculpt' | 'blush';
+  chin?: 'soft' | 'point' | 'square';
+  face?: 'classic' | 'heart' | 'angular';
+  ears?: 'human' | 'elf' | 'fin';
+  height?: 'medium' | 'tall' | 'petite';
+  build?: 'regular' | 'slim' | 'strong';
+  cape?: 'long' | 'short' | 'none';
   capeColor?: string;
-  beard?: 'trim' | 'none';
+  beard?: 'none' | 'trim' | 'mustache' | 'goatee';
   jaw?: 'oval' | 'narrow' | 'wide';
   nose?: 'natural' | 'slim' | 'broad';
-  hat?: 'none' | 'helmet' | 'band';
+  hat?: 'none' | 'helmet' | 'band' | 'hood' | 'crown' | 'hat';
   pose?: 'stand' | 'stride' | 'guard';
   portrait?: 'illustrated' | 'classic';
   framing?: 'full' | 'bust';
@@ -152,15 +182,45 @@ export const RELIC_STAT_ORDER: RelicStatKey[] = [
 ];
 
 export const DEFAULT_LOOK: CharacterLook = {
-  cape:'long', capeColor:'#388358', beard:'none',
+  carry: 'hand',
+  offhand: 'none',
+  back: 'none',
+  familiar: 'none',
+  necklace: 'none',
+  earrings: 'none',
+  shin: 'none',
+  ring: 'none',
+  bracer: 'leather',
+  gloves: 'glove',
+  waist: 'flask',
+  belt: 'buckle',
+  knee: 'steel',
+  lower: 'trousers',
+  chest: 'strap',
+  shoulder: 'steel',
+  pin: 'none',
+  fringe: 'swept',
+  mark: 'none',
+  lash: 'fine',
+  pupil: 'round',
+  eyeSize: 'normal',
+  lip: 'natural',
+  forehead: 'normal',
+  cheek: 'natural',
+  chin: 'soft',
+  face: 'classic',
+  ears: 'human',
+  height: 'medium',
+  build: 'regular',
+  cape:'long', capeColor:'#465175', beard:'none',
   jaw:'oval', nose:'natural', hat:'none', pose:'stand',
   portrait: 'illustrated',
   gender: 'female',
   skinTone: '#f8d9c4',
   hairStyle: 'swept',
-  hairColor: '#b64c2a',
+  hairColor: '#754b47',
   outfitStyle: 'adventurer',
-  outfitColor: '#2c5d78',
+  outfitColor: '#494660',
   shoeStyle: 'boots',
   shoeColor: '#3a2c24',
   toolStyle: 'pickaxe',

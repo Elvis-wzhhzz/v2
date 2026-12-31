@@ -203,4 +203,31 @@ export function drawItems({dot,line,box,poly,oval,palette,ink,ivory,steel:S,bras
   ice_seed:()=>seed(I),iceheart:()=>heart(I),dragon_casket(){chest(P);oval(R,12,12,4,5);star(11,10)}
  };
  for(const [id,draw] of Object.entries(exhibits))save('exhibit_'+id,draw);
+ const goods={
+  clone(){jar(T);star(16,14);star(4,6)},
+  double(){oval(G,8,9,7,7);oval(A,15,15,7,7);star(14,14)},
+  gravity(){oval(B,12,12,9,9);poly(J,5,7,11,5,15,8,11,10,9,15);line(G[4],2,11,1,16,8,16,19,11,22,7,19,6)},
+  inspire(){oval(G,12,10,8,8);line(ivory,9,9,12,15,15,9);rect(S,9,16,7,6);star(3,4)},
+  judas(){oval(G,12,10,9,9);rect(L,3,9,19,14);rect(P,6,8,13,14);star(15,14)},
+  mars(){poly(A,3,18,6,8,8,11,15,2,14,7,22,2,17,15,9,20);oval(R,9,15,7,7);star(7,13)},
+  supreme(){crown(G);oval(R,12,14,3,4);star(11,13)},
+  shield(){poly(B,3,4,12,2,21,4,19,16,12,22,5,16);line(G[4],6,8,12,6,18,8);line(G[4],12,6,12,17);star(12,7)},
+  tomato(){oval(R,10,13,9,8);poly(J,5,6,12,2,10,6,16,5,12,9);oval(I,16,16,6,5);oval(A,16,16,3,3)},
+  duo(){for(const [x,y,c] of [[8,14,P],[16,10,T]]){oval(c,x,y,7,7);oval(D,x,y,3,3);star(x-3,y-4)}},
+  cdReset(){dial(T);rect(G,9,1,7,4);star(18,6)},
+  satellite(){rod(S,11,14,11,21);rect(K,5,20,15,3);poly(I,3,6,17,17,10,18,4,15);line(G[3],9,13,16,6);star(16,5);line(B[4],16,1,21,3,22,7)},
+  rename(){rect(I,2,5,20,15);oval(B,8,12,4,4);for(const y of [10,13,16])line(D[1],14,y,19,y)},
+  craftsman(){hammer(G);star(18,15);star(21,10)},
+  dye(){oval(L,12,12,10,9);for(const [x,y,c] of [[6,10,R],[11,6,G],[17,9,B],[8,16,J],[16,16,D]])oval(c,x,y,3,3)},
+  thanos(){crystal(P);star(12,11);star(5,5)},
+  endless(){for(const x of [7,17]){oval(J,x,12,6,7);oval(D,x,12,3,4)}line(G[4],6,8,9,9,15,15,18,16)},
+  needle(){rect(R,4,6,11,14);for(const y of [4,18])rect(G,2,y,15,4);rod(I,10,20,20,3);star(19,5)},
+  wisdomScroll(){rect(G,5,3,14,18);for(const y of [2,18])rect(L,3,y,18,4);for(const y of [8,11,14])line(L[2],8,y,14,y);oval(R,16,15,4,4)},
+  slotMorph(){for(let i=0;i<6;i++)line(S[3],6,4+i*3,18,4+i*3);line(P[4],5,2,7,6,18,16,19,22);line(T[4],19,2,17,6,6,16,5,22);star(17,5)},
+  originReforge(){rod(G,4,21,16,8);oval(P,16,8,6,6);star(15,7);star(6,5);star(20,16)},
+  timeAmber(){hourglass(A);star(11,8)},
+  threeCobblers(){poly(L,5,3,15,3,14,13,21,15,22,21,3,21);rect(G,4,6,12,4);line(G[4],5,19,20,19);star(12,7)},
+  fortuneTeller(){oval(P,12,10,9,9);star(9,7);star(15,12);rect(G,5,18,15,4)}
+ };
+ for(const [id,draw] of Object.entries(goods))save('sing_'+id,draw);
 }

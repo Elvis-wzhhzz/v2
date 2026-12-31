@@ -1,0 +1,4985 @@
+[
+ {
+  "colors": [
+   "skinTone"
+  ],
+  "id": "gender:female",
+  "name": "女",
+  "category": "身形",
+  "slot": "gender",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-long",
+   "front/female-scarf-tail-long",
+   "front/female-short",
+   "front/female-scarf-tail-short",
+   "front/female-base",
+   "front/female-adventurer",
+   "front/female-warden",
+   "front/female-scholar",
+   "front/female-leather",
+   "front/female-mail",
+   "front/female-azure",
+   "front/female-shirt",
+   "front/female-cowl",
+   "front/female-chest-chest-strap",
+   "front/female-chest-chest-crest",
+   "front/female-belt-chest-buckle",
+   "front/female-belt-chest-sash",
+   "front/female-waist-chest-flask",
+   "front/female-waist-chest-pouch",
+   "front/female-waist-chest-key",
+   "front/female-legL",
+   "front/female-lower-legL-trousers",
+   "front/female-lower-legL-skirt",
+   "front/female-lower-legL-shorts",
+   "front/female-lower-legL-armor",
+   "front/female-knee-legL-steel",
+   "front/female-knee-legL-leather",
+   "front/female-shoeStyle-footL-boots",
+   "front/female-shoeStyle-footL-greaves",
+   "front/female-shoeStyle-footL-loafer",
+   "front/female-shoeStyle-footL-sandal",
+   "front/female-shin-footL-steel",
+   "front/female-shin-footL-gild",
+   "front/female-armL",
+   "front/female-shoulder-armL-steel",
+   "front/female-shoulder-armL-fur",
+   "front/female-shoulder-armL-gilt",
+   "front/female-bracer-armL-leather",
+   "front/female-bracer-armL-steel",
+   "front/female-bracer-armL-silk",
+   "front/female-gloves-handL-glove",
+   "front/female-gloves-handL-plate",
+   "front/female-gloves-handL-bare",
+   "front/female-ring-handL-gold",
+   "front/female-ring-handL-ruby",
+   "front/female-legR",
+   "front/female-lower-legR-trousers",
+   "front/female-lower-legR-skirt",
+   "front/female-lower-legR-shorts",
+   "front/female-lower-legR-armor",
+   "front/female-knee-legR-steel",
+   "front/female-knee-legR-leather",
+   "front/female-shoeStyle-footR-boots",
+   "front/female-shoeStyle-footR-greaves",
+   "front/female-shoeStyle-footR-loafer",
+   "front/female-shoeStyle-footR-sandal",
+   "front/female-shin-footR-steel",
+   "front/female-shin-footR-gild",
+   "front/female-armR",
+   "front/female-shoulder-armR-steel",
+   "front/female-shoulder-armR-fur",
+   "front/female-shoulder-armR-gilt",
+   "front/female-bracer-armR-leather",
+   "front/female-bracer-armR-steel",
+   "front/female-bracer-armR-silk",
+   "front/female-gloves-handR-glove-closed",
+   "front/female-gloves-handR-glove-open",
+   "front/female-gloves-handR-plate-closed",
+   "front/female-gloves-handR-plate-open",
+   "front/female-gloves-handR-bare-closed",
+   "front/female-gloves-handR-bare-open",
+   "front/female-ring-handR-gold",
+   "front/female-ring-handR-ruby",
+   "front/female-skirt",
+   "front/female-face-oval",
+   "front/female-face-narrow",
+   "front/female-face-wide",
+   "front/expression-female",
+   "front/swept-nape-female",
+   "front/swept-crown-female",
+   "front/swept-sides-female",
+   "side/female-long",
+   "side/female-scarf-tail-long",
+   "side/female-short",
+   "side/female-scarf-tail-short",
+   "side/female-base",
+   "side/female-adventurer",
+   "side/female-warden",
+   "side/female-scholar",
+   "side/female-leather",
+   "side/female-mail",
+   "side/female-azure",
+   "side/female-shirt",
+   "side/female-cowl",
+   "side/female-chest-chest-strap",
+   "side/female-chest-chest-crest",
+   "side/female-belt-chest-buckle",
+   "side/female-belt-chest-sash",
+   "side/female-waist-chest-flask",
+   "side/female-waist-chest-pouch",
+   "side/female-waist-chest-key",
+   "side/female-legL",
+   "side/female-lower-legL-trousers",
+   "side/female-lower-legL-skirt",
+   "side/female-lower-legL-shorts",
+   "side/female-lower-legL-armor",
+   "side/female-knee-legL-steel",
+   "side/female-knee-legL-leather",
+   "side/female-shoeStyle-footL-boots",
+   "side/female-shoeStyle-footL-greaves",
+   "side/female-shoeStyle-footL-loafer",
+   "side/female-shoeStyle-footL-sandal",
+   "side/female-shin-footL-steel",
+   "side/female-shin-footL-gild",
+   "side/female-armL",
+   "side/female-shoulder-armL-steel",
+   "side/female-shoulder-armL-fur",
+   "side/female-shoulder-armL-gilt",
+   "side/female-bracer-armL-leather",
+   "side/female-bracer-armL-steel",
+   "side/female-bracer-armL-silk",
+   "side/female-gloves-handL-glove",
+   "side/female-gloves-handL-plate",
+   "side/female-gloves-handL-bare",
+   "side/female-ring-handL-gold",
+   "side/female-ring-handL-ruby",
+   "side/female-legR",
+   "side/female-lower-legR-trousers",
+   "side/female-lower-legR-skirt",
+   "side/female-lower-legR-shorts",
+   "side/female-lower-legR-armor",
+   "side/female-knee-legR-steel",
+   "side/female-knee-legR-leather",
+   "side/female-shoeStyle-footR-boots",
+   "side/female-shoeStyle-footR-greaves",
+   "side/female-shoeStyle-footR-loafer",
+   "side/female-shoeStyle-footR-sandal",
+   "side/female-shin-footR-steel",
+   "side/female-shin-footR-gild",
+   "side/female-armR",
+   "side/female-shoulder-armR-steel",
+   "side/female-shoulder-armR-fur",
+   "side/female-shoulder-armR-gilt",
+   "side/female-bracer-armR-leather",
+   "side/female-bracer-armR-steel",
+   "side/female-bracer-armR-silk",
+   "side/female-gloves-handR-glove-closed",
+   "side/female-gloves-handR-glove-open",
+   "side/female-gloves-handR-plate-closed",
+   "side/female-gloves-handR-plate-open",
+   "side/female-gloves-handR-bare-closed",
+   "side/female-gloves-handR-bare-open",
+   "side/female-ring-handR-gold",
+   "side/female-ring-handR-ruby",
+   "side/female-skirt",
+   "side/female-face-oval",
+   "side/female-face-narrow",
+   "side/female-face-wide",
+   "side/expression-female",
+   "side/swept-nape-female",
+   "side/swept-crown-female",
+   "side/swept-sides-female",
+   "back/female-long",
+   "back/female-scarf-tail-long",
+   "back/female-short",
+   "back/female-scarf-tail-short",
+   "back/female-base",
+   "back/female-adventurer",
+   "back/female-warden",
+   "back/female-scholar",
+   "back/female-leather",
+   "back/female-mail",
+   "back/female-azure",
+   "back/female-shirt",
+   "back/female-cowl",
+   "back/female-belt-chest-buckle",
+   "back/female-belt-chest-sash",
+   "back/female-waist-chest-flask",
+   "back/female-waist-chest-pouch",
+   "back/female-waist-chest-key",
+   "back/female-legL",
+   "back/female-lower-legL-trousers",
+   "back/female-lower-legL-skirt",
+   "back/female-lower-legL-shorts",
+   "back/female-lower-legL-armor",
+   "back/female-knee-legL-steel",
+   "back/female-knee-legL-leather",
+   "back/female-shoeStyle-footL-boots",
+   "back/female-shoeStyle-footL-greaves",
+   "back/female-shoeStyle-footL-loafer",
+   "back/female-shoeStyle-footL-sandal",
+   "back/female-shin-footL-steel",
+   "back/female-shin-footL-gild",
+   "back/female-armL",
+   "back/female-shoulder-armL-steel",
+   "back/female-shoulder-armL-fur",
+   "back/female-shoulder-armL-gilt",
+   "back/female-bracer-armL-leather",
+   "back/female-bracer-armL-steel",
+   "back/female-bracer-armL-silk",
+   "back/female-gloves-handL-glove",
+   "back/female-gloves-handL-plate",
+   "back/female-gloves-handL-bare",
+   "back/female-ring-handL-gold",
+   "back/female-ring-handL-ruby",
+   "back/female-legR",
+   "back/female-lower-legR-trousers",
+   "back/female-lower-legR-skirt",
+   "back/female-lower-legR-shorts",
+   "back/female-lower-legR-armor",
+   "back/female-knee-legR-steel",
+   "back/female-knee-legR-leather",
+   "back/female-shoeStyle-footR-boots",
+   "back/female-shoeStyle-footR-greaves",
+   "back/female-shoeStyle-footR-loafer",
+   "back/female-shoeStyle-footR-sandal",
+   "back/female-shin-footR-steel",
+   "back/female-shin-footR-gild",
+   "back/female-armR",
+   "back/female-shoulder-armR-steel",
+   "back/female-shoulder-armR-fur",
+   "back/female-shoulder-armR-gilt",
+   "back/female-bracer-armR-leather",
+   "back/female-bracer-armR-steel",
+   "back/female-bracer-armR-silk",
+   "back/female-gloves-handR-glove-closed",
+   "back/female-gloves-handR-glove-open",
+   "back/female-gloves-handR-plate-closed",
+   "back/female-gloves-handR-plate-open",
+   "back/female-gloves-handR-bare-closed",
+   "back/female-gloves-handR-bare-open",
+   "back/female-ring-handR-gold",
+   "back/female-ring-handR-ruby",
+   "back/female-skirt",
+   "back/swept-nape-female",
+   "back/swept-crown-female",
+   "back/swept-back-female"
+  ],
+  "bodies": [
+   "female"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "skinTone"
+  ],
+  "id": "gender:male",
+  "name": "男",
+  "category": "身形",
+  "slot": "gender",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/male-long",
+   "front/male-scarf-tail-long",
+   "front/male-short",
+   "front/male-scarf-tail-short",
+   "front/male-base",
+   "front/male-adventurer",
+   "front/male-warden",
+   "front/male-scholar",
+   "front/male-leather",
+   "front/male-mail",
+   "front/male-azure",
+   "front/male-shirt",
+   "front/male-cowl",
+   "front/male-chest-chest-strap",
+   "front/male-chest-chest-crest",
+   "front/male-belt-chest-buckle",
+   "front/male-belt-chest-sash",
+   "front/male-waist-chest-flask",
+   "front/male-waist-chest-pouch",
+   "front/male-waist-chest-key",
+   "front/male-legL",
+   "front/male-lower-legL-trousers",
+   "front/male-lower-legL-skirt",
+   "front/male-lower-legL-shorts",
+   "front/male-lower-legL-armor",
+   "front/male-knee-legL-steel",
+   "front/male-knee-legL-leather",
+   "front/male-shoeStyle-footL-boots",
+   "front/male-shoeStyle-footL-greaves",
+   "front/male-shoeStyle-footL-loafer",
+   "front/male-shoeStyle-footL-sandal",
+   "front/male-shin-footL-steel",
+   "front/male-shin-footL-gild",
+   "front/male-armL",
+   "front/male-shoulder-armL-steel",
+   "front/male-shoulder-armL-fur",
+   "front/male-shoulder-armL-gilt",
+   "front/male-bracer-armL-leather",
+   "front/male-bracer-armL-steel",
+   "front/male-bracer-armL-silk",
+   "front/male-gloves-handL-glove",
+   "front/male-gloves-handL-plate",
+   "front/male-gloves-handL-bare",
+   "front/male-ring-handL-gold",
+   "front/male-ring-handL-ruby",
+   "front/male-legR",
+   "front/male-lower-legR-trousers",
+   "front/male-lower-legR-skirt",
+   "front/male-lower-legR-shorts",
+   "front/male-lower-legR-armor",
+   "front/male-knee-legR-steel",
+   "front/male-knee-legR-leather",
+   "front/male-shoeStyle-footR-boots",
+   "front/male-shoeStyle-footR-greaves",
+   "front/male-shoeStyle-footR-loafer",
+   "front/male-shoeStyle-footR-sandal",
+   "front/male-shin-footR-steel",
+   "front/male-shin-footR-gild",
+   "front/male-armR",
+   "front/male-shoulder-armR-steel",
+   "front/male-shoulder-armR-fur",
+   "front/male-shoulder-armR-gilt",
+   "front/male-bracer-armR-leather",
+   "front/male-bracer-armR-steel",
+   "front/male-bracer-armR-silk",
+   "front/male-gloves-handR-glove-closed",
+   "front/male-gloves-handR-glove-open",
+   "front/male-gloves-handR-plate-closed",
+   "front/male-gloves-handR-plate-open",
+   "front/male-gloves-handR-bare-closed",
+   "front/male-gloves-handR-bare-open",
+   "front/male-ring-handR-gold",
+   "front/male-ring-handR-ruby",
+   "front/male-skirt",
+   "front/male-face-oval",
+   "front/male-face-narrow",
+   "front/male-face-wide",
+   "front/expression-male",
+   "front/swept-nape-male",
+   "front/swept-crown-male",
+   "front/swept-sides-male",
+   "side/male-long",
+   "side/male-scarf-tail-long",
+   "side/male-short",
+   "side/male-scarf-tail-short",
+   "side/male-base",
+   "side/male-adventurer",
+   "side/male-warden",
+   "side/male-scholar",
+   "side/male-leather",
+   "side/male-mail",
+   "side/male-azure",
+   "side/male-shirt",
+   "side/male-cowl",
+   "side/male-chest-chest-strap",
+   "side/male-chest-chest-crest",
+   "side/male-belt-chest-buckle",
+   "side/male-belt-chest-sash",
+   "side/male-waist-chest-flask",
+   "side/male-waist-chest-pouch",
+   "side/male-waist-chest-key",
+   "side/male-legL",
+   "side/male-lower-legL-trousers",
+   "side/male-lower-legL-skirt",
+   "side/male-lower-legL-shorts",
+   "side/male-lower-legL-armor",
+   "side/male-knee-legL-steel",
+   "side/male-knee-legL-leather",
+   "side/male-shoeStyle-footL-boots",
+   "side/male-shoeStyle-footL-greaves",
+   "side/male-shoeStyle-footL-loafer",
+   "side/male-shoeStyle-footL-sandal",
+   "side/male-shin-footL-steel",
+   "side/male-shin-footL-gild",
+   "side/male-armL",
+   "side/male-shoulder-armL-steel",
+   "side/male-shoulder-armL-fur",
+   "side/male-shoulder-armL-gilt",
+   "side/male-bracer-armL-leather",
+   "side/male-bracer-armL-steel",
+   "side/male-bracer-armL-silk",
+   "side/male-gloves-handL-glove",
+   "side/male-gloves-handL-plate",
+   "side/male-gloves-handL-bare",
+   "side/male-ring-handL-gold",
+   "side/male-ring-handL-ruby",
+   "side/male-legR",
+   "side/male-lower-legR-trousers",
+   "side/male-lower-legR-skirt",
+   "side/male-lower-legR-shorts",
+   "side/male-lower-legR-armor",
+   "side/male-knee-legR-steel",
+   "side/male-knee-legR-leather",
+   "side/male-shoeStyle-footR-boots",
+   "side/male-shoeStyle-footR-greaves",
+   "side/male-shoeStyle-footR-loafer",
+   "side/male-shoeStyle-footR-sandal",
+   "side/male-shin-footR-steel",
+   "side/male-shin-footR-gild",
+   "side/male-armR",
+   "side/male-shoulder-armR-steel",
+   "side/male-shoulder-armR-fur",
+   "side/male-shoulder-armR-gilt",
+   "side/male-bracer-armR-leather",
+   "side/male-bracer-armR-steel",
+   "side/male-bracer-armR-silk",
+   "side/male-gloves-handR-glove-closed",
+   "side/male-gloves-handR-glove-open",
+   "side/male-gloves-handR-plate-closed",
+   "side/male-gloves-handR-plate-open",
+   "side/male-gloves-handR-bare-closed",
+   "side/male-gloves-handR-bare-open",
+   "side/male-ring-handR-gold",
+   "side/male-ring-handR-ruby",
+   "side/male-skirt",
+   "side/male-face-oval",
+   "side/male-face-narrow",
+   "side/male-face-wide",
+   "side/expression-male",
+   "side/swept-nape-male",
+   "side/swept-crown-male",
+   "side/swept-sides-male",
+   "back/male-long",
+   "back/male-scarf-tail-long",
+   "back/male-short",
+   "back/male-scarf-tail-short",
+   "back/male-base",
+   "back/male-adventurer",
+   "back/male-warden",
+   "back/male-scholar",
+   "back/male-leather",
+   "back/male-mail",
+   "back/male-azure",
+   "back/male-shirt",
+   "back/male-cowl",
+   "back/male-belt-chest-buckle",
+   "back/male-belt-chest-sash",
+   "back/male-waist-chest-flask",
+   "back/male-waist-chest-pouch",
+   "back/male-waist-chest-key",
+   "back/male-legL",
+   "back/male-lower-legL-trousers",
+   "back/male-lower-legL-skirt",
+   "back/male-lower-legL-shorts",
+   "back/male-lower-legL-armor",
+   "back/male-knee-legL-steel",
+   "back/male-knee-legL-leather",
+   "back/male-shoeStyle-footL-boots",
+   "back/male-shoeStyle-footL-greaves",
+   "back/male-shoeStyle-footL-loafer",
+   "back/male-shoeStyle-footL-sandal",
+   "back/male-shin-footL-steel",
+   "back/male-shin-footL-gild",
+   "back/male-armL",
+   "back/male-shoulder-armL-steel",
+   "back/male-shoulder-armL-fur",
+   "back/male-shoulder-armL-gilt",
+   "back/male-bracer-armL-leather",
+   "back/male-bracer-armL-steel",
+   "back/male-bracer-armL-silk",
+   "back/male-gloves-handL-glove",
+   "back/male-gloves-handL-plate",
+   "back/male-gloves-handL-bare",
+   "back/male-ring-handL-gold",
+   "back/male-ring-handL-ruby",
+   "back/male-legR",
+   "back/male-lower-legR-trousers",
+   "back/male-lower-legR-skirt",
+   "back/male-lower-legR-shorts",
+   "back/male-lower-legR-armor",
+   "back/male-knee-legR-steel",
+   "back/male-knee-legR-leather",
+   "back/male-shoeStyle-footR-boots",
+   "back/male-shoeStyle-footR-greaves",
+   "back/male-shoeStyle-footR-loafer",
+   "back/male-shoeStyle-footR-sandal",
+   "back/male-shin-footR-steel",
+   "back/male-shin-footR-gild",
+   "back/male-armR",
+   "back/male-shoulder-armR-steel",
+   "back/male-shoulder-armR-fur",
+   "back/male-shoulder-armR-gilt",
+   "back/male-bracer-armR-leather",
+   "back/male-bracer-armR-steel",
+   "back/male-bracer-armR-silk",
+   "back/male-gloves-handR-glove-closed",
+   "back/male-gloves-handR-glove-open",
+   "back/male-gloves-handR-plate-closed",
+   "back/male-gloves-handR-plate-open",
+   "back/male-gloves-handR-bare-closed",
+   "back/male-gloves-handR-bare-open",
+   "back/male-ring-handR-gold",
+   "back/male-ring-handR-ruby",
+   "back/male-skirt",
+   "back/swept-nape-male",
+   "back/swept-crown-male",
+   "back/swept-back-male"
+  ],
+  "bodies": [
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "build:regular",
+  "name": "匀称",
+  "category": "身形",
+  "slot": "build",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "build:slim",
+  "name": "轻盈",
+  "category": "身形",
+  "slot": "build",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "build:strong",
+  "name": "健壮",
+  "category": "身形",
+  "slot": "build",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "height:medium",
+  "name": "适中",
+  "category": "身形",
+  "slot": "height",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "height:tall",
+  "name": "高挑",
+  "category": "身形",
+  "slot": "height",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "height:petite",
+  "name": "娇小",
+  "category": "身形",
+  "slot": "height",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "ears:human",
+  "name": "人类",
+  "category": "身形",
+  "slot": "ears",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/ears-human",
+   "side/ears-human",
+   "back/ears-human"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "ears:elf",
+  "name": "精灵",
+  "category": "身形",
+  "slot": "ears",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/ears-elf",
+   "side/ears-elf",
+   "back/ears-elf"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "ears:fin",
+  "name": "海族",
+  "category": "身形",
+  "slot": "ears",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/ears-fin",
+   "side/ears-fin",
+   "back/ears-fin"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "pose:stand",
+  "name": "站立",
+  "category": "身形",
+  "slot": "pose",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "pose:stride",
+  "name": "迈步",
+  "category": "身形",
+  "slot": "pose",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "pose:guard",
+  "name": "戒备",
+  "category": "身形",
+  "slot": "pose",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "face:classic",
+  "name": "鹅蛋",
+  "category": "面容",
+  "slot": "face",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/face-classic",
+   "side/face-classic"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "face:heart",
+  "name": "心形",
+  "category": "面容",
+  "slot": "face",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/face-heart",
+   "side/face-heart"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "face:angular",
+  "name": "棱角",
+  "category": "面容",
+  "slot": "face",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/face-angular",
+   "side/face-angular"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "jaw:oval",
+  "name": "自然",
+  "category": "面容",
+  "slot": "jaw",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/female-face-oval",
+   "front/male-face-oval",
+   "side/female-face-oval",
+   "side/male-face-oval"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "jaw:narrow",
+  "name": "瘦削",
+  "category": "面容",
+  "slot": "jaw",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/female-face-narrow",
+   "front/male-face-narrow",
+   "side/female-face-narrow",
+   "side/male-face-narrow"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "jaw:wide",
+  "name": "方正",
+  "category": "面容",
+  "slot": "jaw",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/female-face-wide",
+   "front/male-face-wide",
+   "side/female-face-wide",
+   "side/male-face-wide"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "chin:soft",
+  "name": "柔和",
+  "category": "面容",
+  "slot": "chin",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/chin-soft",
+   "side/chin-soft"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "chin:point",
+  "name": "尖翘",
+  "category": "面容",
+  "slot": "chin",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/chin-point",
+   "side/chin-point"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "chin:square",
+  "name": "平直",
+  "category": "面容",
+  "slot": "chin",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/chin-square",
+   "side/chin-square"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "cheek:natural",
+  "name": "自然",
+  "category": "面容",
+  "slot": "cheek",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/cheek-natural",
+   "side/cheek-natural"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "cheek:sculpt",
+  "name": "高颧",
+  "category": "面容",
+  "slot": "cheek",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/cheek-sculpt",
+   "side/cheek-sculpt"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "cheek:blush",
+  "name": "绯红",
+  "category": "面容",
+  "slot": "cheek",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/cheek-blush",
+   "side/cheek-blush"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "forehead:normal",
+  "name": "标准",
+  "category": "面容",
+  "slot": "forehead",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "forehead:high",
+  "name": "高额",
+  "category": "面容",
+  "slot": "forehead",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "forehead:low",
+  "name": "低额",
+  "category": "面容",
+  "slot": "forehead",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "nose:natural",
+  "name": "自然",
+  "category": "面容",
+  "slot": "nose",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/nose-natural",
+   "side/nose-natural"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "nose:slim",
+  "name": "秀挺",
+  "category": "面容",
+  "slot": "nose",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/nose-slim",
+   "side/nose-slim"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "nose:broad",
+  "name": "宽鼻",
+  "category": "面容",
+  "slot": "nose",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/nose-broad",
+   "side/nose-broad"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "mouthStyle:smile",
+  "name": "微笑",
+  "category": "面容",
+  "slot": "mouthStyle",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/mouthStyle-smile",
+   "side/mouthStyle-smile"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "mouthStyle:calm",
+  "name": "平静",
+  "category": "面容",
+  "slot": "mouthStyle",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/mouthStyle-calm",
+   "side/mouthStyle-calm"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "mouthStyle:grin",
+  "name": "开朗",
+  "category": "面容",
+  "slot": "mouthStyle",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/mouthStyle-grin",
+   "side/mouthStyle-grin"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "mouthStyle:surprised",
+  "name": "惊讶",
+  "category": "面容",
+  "slot": "mouthStyle",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/mouthStyle-surprised",
+   "side/mouthStyle-surprised"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "lip:natural",
+  "name": "原色",
+  "category": "面容",
+  "slot": "lip",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/lip-natural",
+   "side/lip-natural"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "lip:rose",
+  "name": "蔷薇",
+  "category": "面容",
+  "slot": "lip",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/lip-rose",
+   "side/lip-rose"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "lip:plum",
+  "name": "梅红",
+  "category": "面容",
+  "slot": "lip",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/lip-plum",
+   "side/lip-plum"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "beard:none",
+  "name": "无",
+  "category": "面容",
+  "slot": "beard",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "beard:trim",
+  "name": "短须",
+  "category": "面容",
+  "slot": "beard",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/beard-trim",
+   "side/beard-trim"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "beard:mustache",
+  "name": "八字",
+  "category": "面容",
+  "slot": "beard",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/beard-mustache",
+   "side/beard-mustache"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "beard:goatee",
+  "name": "山羊胡",
+  "category": "面容",
+  "slot": "beard",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/beard-goatee",
+   "side/beard-goatee"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "eyeColor"
+  ],
+  "id": "eyeShape:round",
+  "name": "杏眼",
+  "category": "眉眼",
+  "slot": "eyeShape",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/eye-round-normal-round",
+   "front/eye-round-normal-slit",
+   "front/eye-round-normal-star",
+   "front/eye-round-small-round",
+   "front/eye-round-small-slit",
+   "front/eye-round-small-star",
+   "front/eye-round-large-round",
+   "front/eye-round-large-slit",
+   "front/eye-round-large-star",
+   "side/eye-round-normal-round",
+   "side/eye-round-normal-slit",
+   "side/eye-round-normal-star",
+   "side/eye-round-small-round",
+   "side/eye-round-small-slit",
+   "side/eye-round-small-star",
+   "side/eye-round-large-round",
+   "side/eye-round-large-slit",
+   "side/eye-round-large-star"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "eyeColor"
+  ],
+  "id": "eyeShape:gentle",
+  "name": "垂眸",
+  "category": "眉眼",
+  "slot": "eyeShape",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/eye-gentle-normal-round",
+   "front/eye-gentle-normal-slit",
+   "front/eye-gentle-normal-star",
+   "front/eye-gentle-small-round",
+   "front/eye-gentle-small-slit",
+   "front/eye-gentle-small-star",
+   "front/eye-gentle-large-round",
+   "front/eye-gentle-large-slit",
+   "front/eye-gentle-large-star",
+   "side/eye-gentle-normal-round",
+   "side/eye-gentle-normal-slit",
+   "side/eye-gentle-normal-star",
+   "side/eye-gentle-small-round",
+   "side/eye-gentle-small-slit",
+   "side/eye-gentle-small-star",
+   "side/eye-gentle-large-round",
+   "side/eye-gentle-large-slit",
+   "side/eye-gentle-large-star"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "eyeColor"
+  ],
+  "id": "eyeShape:sharp",
+  "name": "凤眼",
+  "category": "眉眼",
+  "slot": "eyeShape",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/eye-sharp-normal-round",
+   "front/eye-sharp-normal-slit",
+   "front/eye-sharp-normal-star",
+   "front/eye-sharp-small-round",
+   "front/eye-sharp-small-slit",
+   "front/eye-sharp-small-star",
+   "front/eye-sharp-large-round",
+   "front/eye-sharp-large-slit",
+   "front/eye-sharp-large-star",
+   "side/eye-sharp-normal-round",
+   "side/eye-sharp-normal-slit",
+   "side/eye-sharp-normal-star",
+   "side/eye-sharp-small-round",
+   "side/eye-sharp-small-slit",
+   "side/eye-sharp-small-star",
+   "side/eye-sharp-large-round",
+   "side/eye-sharp-large-slit",
+   "side/eye-sharp-large-star"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "eyeColor"
+  ],
+  "id": "eyeShape:wink",
+  "name": "眨眼",
+  "category": "眉眼",
+  "slot": "eyeShape",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/eye-wink-normal-round",
+   "front/eye-wink-normal-slit",
+   "front/eye-wink-normal-star",
+   "front/eye-wink-small-round",
+   "front/eye-wink-small-slit",
+   "front/eye-wink-small-star",
+   "front/eye-wink-large-round",
+   "front/eye-wink-large-slit",
+   "front/eye-wink-large-star",
+   "side/eye-wink-normal-round",
+   "side/eye-wink-normal-slit",
+   "side/eye-wink-normal-star",
+   "side/eye-wink-small-round",
+   "side/eye-wink-small-slit",
+   "side/eye-wink-small-star",
+   "side/eye-wink-large-round",
+   "side/eye-wink-large-slit",
+   "side/eye-wink-large-star"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "eyeSize:normal",
+  "name": "适中",
+  "category": "眉眼",
+  "slot": "eyeSize",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/eye-round-normal-round",
+   "front/eye-round-normal-slit",
+   "front/eye-round-normal-star",
+   "front/eye-gentle-normal-round",
+   "front/eye-gentle-normal-slit",
+   "front/eye-gentle-normal-star",
+   "front/eye-sharp-normal-round",
+   "front/eye-sharp-normal-slit",
+   "front/eye-sharp-normal-star",
+   "front/eye-wink-normal-round",
+   "front/eye-wink-normal-slit",
+   "front/eye-wink-normal-star",
+   "side/eye-round-normal-round",
+   "side/eye-round-normal-slit",
+   "side/eye-round-normal-star",
+   "side/eye-gentle-normal-round",
+   "side/eye-gentle-normal-slit",
+   "side/eye-gentle-normal-star",
+   "side/eye-sharp-normal-round",
+   "side/eye-sharp-normal-slit",
+   "side/eye-sharp-normal-star",
+   "side/eye-wink-normal-round",
+   "side/eye-wink-normal-slit",
+   "side/eye-wink-normal-star"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "eyeSize:small",
+  "name": "细长",
+  "category": "眉眼",
+  "slot": "eyeSize",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/eye-round-small-round",
+   "front/eye-round-small-slit",
+   "front/eye-round-small-star",
+   "front/eye-gentle-small-round",
+   "front/eye-gentle-small-slit",
+   "front/eye-gentle-small-star",
+   "front/eye-sharp-small-round",
+   "front/eye-sharp-small-slit",
+   "front/eye-sharp-small-star",
+   "front/eye-wink-small-round",
+   "front/eye-wink-small-slit",
+   "front/eye-wink-small-star",
+   "side/eye-round-small-round",
+   "side/eye-round-small-slit",
+   "side/eye-round-small-star",
+   "side/eye-gentle-small-round",
+   "side/eye-gentle-small-slit",
+   "side/eye-gentle-small-star",
+   "side/eye-sharp-small-round",
+   "side/eye-sharp-small-slit",
+   "side/eye-sharp-small-star",
+   "side/eye-wink-small-round",
+   "side/eye-wink-small-slit",
+   "side/eye-wink-small-star"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "eyeSize:large",
+  "name": "明亮",
+  "category": "眉眼",
+  "slot": "eyeSize",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/eye-round-large-round",
+   "front/eye-round-large-slit",
+   "front/eye-round-large-star",
+   "front/eye-gentle-large-round",
+   "front/eye-gentle-large-slit",
+   "front/eye-gentle-large-star",
+   "front/eye-sharp-large-round",
+   "front/eye-sharp-large-slit",
+   "front/eye-sharp-large-star",
+   "front/eye-wink-large-round",
+   "front/eye-wink-large-slit",
+   "front/eye-wink-large-star",
+   "side/eye-round-large-round",
+   "side/eye-round-large-slit",
+   "side/eye-round-large-star",
+   "side/eye-gentle-large-round",
+   "side/eye-gentle-large-slit",
+   "side/eye-gentle-large-star",
+   "side/eye-sharp-large-round",
+   "side/eye-sharp-large-slit",
+   "side/eye-sharp-large-star",
+   "side/eye-wink-large-round",
+   "side/eye-wink-large-slit",
+   "side/eye-wink-large-star"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "pupil:round",
+  "name": "圆瞳",
+  "category": "眉眼",
+  "slot": "pupil",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/eye-round-normal-round",
+   "front/eye-round-small-round",
+   "front/eye-round-large-round",
+   "front/eye-gentle-normal-round",
+   "front/eye-gentle-small-round",
+   "front/eye-gentle-large-round",
+   "front/eye-sharp-normal-round",
+   "front/eye-sharp-small-round",
+   "front/eye-sharp-large-round",
+   "front/eye-wink-normal-round",
+   "front/eye-wink-small-round",
+   "front/eye-wink-large-round",
+   "side/eye-round-normal-round",
+   "side/eye-round-small-round",
+   "side/eye-round-large-round",
+   "side/eye-gentle-normal-round",
+   "side/eye-gentle-small-round",
+   "side/eye-gentle-large-round",
+   "side/eye-sharp-normal-round",
+   "side/eye-sharp-small-round",
+   "side/eye-sharp-large-round",
+   "side/eye-wink-normal-round",
+   "side/eye-wink-small-round",
+   "side/eye-wink-large-round"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "pupil:slit",
+  "name": "猫瞳",
+  "category": "眉眼",
+  "slot": "pupil",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/eye-round-normal-slit",
+   "front/eye-round-small-slit",
+   "front/eye-round-large-slit",
+   "front/eye-gentle-normal-slit",
+   "front/eye-gentle-small-slit",
+   "front/eye-gentle-large-slit",
+   "front/eye-sharp-normal-slit",
+   "front/eye-sharp-small-slit",
+   "front/eye-sharp-large-slit",
+   "front/eye-wink-normal-slit",
+   "front/eye-wink-small-slit",
+   "front/eye-wink-large-slit",
+   "side/eye-round-normal-slit",
+   "side/eye-round-small-slit",
+   "side/eye-round-large-slit",
+   "side/eye-gentle-normal-slit",
+   "side/eye-gentle-small-slit",
+   "side/eye-gentle-large-slit",
+   "side/eye-sharp-normal-slit",
+   "side/eye-sharp-small-slit",
+   "side/eye-sharp-large-slit",
+   "side/eye-wink-normal-slit",
+   "side/eye-wink-small-slit",
+   "side/eye-wink-large-slit"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "pupil:star",
+  "name": "星芒",
+  "category": "眉眼",
+  "slot": "pupil",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/eye-round-normal-star",
+   "front/eye-round-small-star",
+   "front/eye-round-large-star",
+   "front/eye-gentle-normal-star",
+   "front/eye-gentle-small-star",
+   "front/eye-gentle-large-star",
+   "front/eye-sharp-normal-star",
+   "front/eye-sharp-small-star",
+   "front/eye-sharp-large-star",
+   "front/eye-wink-normal-star",
+   "front/eye-wink-small-star",
+   "front/eye-wink-large-star",
+   "side/eye-round-normal-star",
+   "side/eye-round-small-star",
+   "side/eye-round-large-star",
+   "side/eye-gentle-normal-star",
+   "side/eye-gentle-small-star",
+   "side/eye-gentle-large-star",
+   "side/eye-sharp-normal-star",
+   "side/eye-sharp-small-star",
+   "side/eye-sharp-large-star",
+   "side/eye-wink-normal-star",
+   "side/eye-wink-small-star",
+   "side/eye-wink-large-star"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "lash:fine",
+  "name": "细密",
+  "category": "眉眼",
+  "slot": "lash",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/lash-fine",
+   "side/lash-fine"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "lash:wing",
+  "name": "飞扬",
+  "category": "眉眼",
+  "slot": "lash",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/lash-wing",
+   "side/lash-wing"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "lash:none",
+  "name": "素眼",
+  "category": "眉眼",
+  "slot": "lash",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "browStyle:soft",
+  "name": "自然",
+  "category": "眉眼",
+  "slot": "browStyle",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/browStyle-soft",
+   "side/browStyle-soft"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "browStyle:arch",
+  "name": "挑眉",
+  "category": "眉眼",
+  "slot": "browStyle",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/browStyle-arch",
+   "side/browStyle-arch"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "browStyle:determined",
+  "name": "剑眉",
+  "category": "眉眼",
+  "slot": "browStyle",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/browStyle-determined",
+   "side/browStyle-determined"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "browStyle:straight",
+  "name": "平眉",
+  "category": "眉眼",
+  "slot": "browStyle",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/browStyle-straight",
+   "side/browStyle-straight"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "mark:none",
+  "name": "无",
+  "category": "眉眼",
+  "slot": "mark",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "mark:freckles",
+  "name": "雀斑",
+  "category": "眉眼",
+  "slot": "mark",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/mark-freckles",
+   "side/mark-freckles"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "mark:mole",
+  "name": "泪痣",
+  "category": "眉眼",
+  "slot": "mark",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/mark-mole",
+   "side/mark-mole"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "mark:scar",
+  "name": "伤疤",
+  "category": "眉眼",
+  "slot": "mark",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/mark-scar",
+   "side/mark-scar"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "mark:tattoo",
+  "name": "刺青",
+  "category": "眉眼",
+  "slot": "mark",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/mark-tattoo",
+   "side/mark-tattoo"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "mark:rune",
+  "name": "星纹",
+  "category": "眉眼",
+  "slot": "mark",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/mark-rune",
+   "side/mark-rune"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "hairStyle:swept",
+  "name": "侧分",
+  "category": "发型",
+  "slot": "hairStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/swept-nape-female",
+   "front/swept-crown-female",
+   "front/swept-sides-female",
+   "front/swept-nape-male",
+   "front/swept-crown-male",
+   "front/swept-sides-male",
+   "side/swept-nape-female",
+   "side/swept-crown-female",
+   "side/swept-sides-female",
+   "side/swept-nape-male",
+   "side/swept-crown-male",
+   "side/swept-sides-male",
+   "back/swept-nape-female",
+   "back/swept-crown-female",
+   "back/swept-back-female",
+   "back/swept-nape-male",
+   "back/swept-crown-male",
+   "back/swept-back-male"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "hairStyle:spiky",
+  "name": "短发",
+  "category": "发型",
+  "slot": "hairStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hair-spiky",
+   "front/temple-spiky",
+   "front/crown-spiky",
+   "side/hair-spiky",
+   "side/temple-spiky",
+   "side/crown-spiky",
+   "back/hair-spiky",
+   "back/temple-spiky"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "hairStyle:bob",
+  "name": "齐肩",
+  "category": "发型",
+  "slot": "hairStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hair-bob",
+   "front/temple-bob",
+   "front/crown-bob",
+   "side/hair-bob",
+   "side/temple-bob",
+   "side/crown-bob",
+   "back/hair-bob",
+   "back/temple-bob"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "hairStyle:longbraid",
+  "name": "长辫",
+  "category": "发型",
+  "slot": "hairStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hair-longbraid",
+   "front/tails-longbraid",
+   "front/temple-longbraid",
+   "front/crown-longbraid",
+   "side/hair-longbraid",
+   "side/tails-longbraid",
+   "side/temple-longbraid",
+   "side/crown-longbraid",
+   "back/hair-longbraid",
+   "back/tails-longbraid",
+   "back/temple-longbraid"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "hairStyle:ponytail",
+  "name": "马尾",
+  "category": "发型",
+  "slot": "hairStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hair-ponytail",
+   "front/tails-ponytail",
+   "front/temple-ponytail",
+   "front/crown-ponytail",
+   "side/hair-ponytail",
+   "side/tails-ponytail",
+   "side/temple-ponytail",
+   "side/crown-ponytail",
+   "back/hair-ponytail",
+   "back/tails-ponytail",
+   "back/temple-ponytail"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "hairStyle:twintail",
+  "name": "双尾",
+  "category": "发型",
+  "slot": "hairStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hair-twintail",
+   "front/tails-twintail",
+   "front/temple-twintail",
+   "front/crown-twintail",
+   "side/hair-twintail",
+   "side/tails-twintail",
+   "side/temple-twintail",
+   "side/crown-twintail",
+   "back/hair-twintail",
+   "back/tails-twintail",
+   "back/temple-twintail"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "hairStyle:curls",
+  "name": "卷发",
+  "category": "发型",
+  "slot": "hairStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hair-curls",
+   "front/temple-curls",
+   "front/locks-curls",
+   "front/crown-curls",
+   "side/hair-curls",
+   "side/temple-curls",
+   "side/locks-curls",
+   "side/crown-curls",
+   "back/hair-curls",
+   "back/temple-curls",
+   "back/locks-curls"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "hairStyle:wild",
+  "name": "凌乱",
+  "category": "发型",
+  "slot": "hairStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hair-wild",
+   "front/temple-wild",
+   "front/crown-wild",
+   "side/hair-wild",
+   "side/temple-wild",
+   "side/crown-wild",
+   "back/hair-wild",
+   "back/temple-wild"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "hairStyle:cascade",
+  "name": "长发",
+  "category": "发型",
+  "slot": "hairStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hair-cascade",
+   "front/temple-cascade",
+   "front/locks-cascade",
+   "front/crown-cascade",
+   "side/hair-cascade",
+   "side/temple-cascade",
+   "side/locks-cascade",
+   "side/crown-cascade",
+   "back/hair-cascade",
+   "back/temple-cascade",
+   "back/locks-cascade"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "hairStyle:twist",
+  "name": "盘发",
+  "category": "发型",
+  "slot": "hairStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hair-twist",
+   "front/temple-twist",
+   "front/crown-twist",
+   "side/hair-twist",
+   "side/temple-twist",
+   "side/crown-twist",
+   "back/hair-twist",
+   "back/temple-twist"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "hairStyle:moon",
+  "name": "月华",
+  "category": "发型",
+  "slot": "hairStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hair-moon",
+   "front/tails-moon",
+   "front/temple-moon",
+   "front/locks-moon",
+   "front/crown-moon",
+   "side/hair-moon",
+   "side/tails-moon",
+   "side/temple-moon",
+   "side/locks-moon",
+   "side/crown-moon",
+   "back/hair-moon",
+   "back/tails-moon",
+   "back/temple-moon",
+   "back/locks-moon"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "fringe:swept",
+  "name": "斜分",
+  "category": "发型",
+  "slot": "fringe",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/fringe-swept",
+   "side/fringe-swept"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "fringe:blunt",
+  "name": "平刘海",
+  "category": "发型",
+  "slot": "fringe",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/fringe-blunt",
+   "side/fringe-blunt"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "fringe:part",
+  "name": "中分",
+  "category": "发型",
+  "slot": "fringe",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/fringe-part",
+   "side/fringe-part"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "hairColor"
+  ],
+  "id": "fringe:wisps",
+  "name": "碎发",
+  "category": "发型",
+  "slot": "fringe",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/fringe-wisps",
+   "side/fringe-wisps"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "pin:none",
+  "name": "无",
+  "category": "发型",
+  "slot": "pin",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "pin:leaf",
+  "name": "金叶",
+  "category": "发型",
+  "slot": "pin",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/pin-leaf",
+   "side/pin-leaf",
+   "back/pin-leaf"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "pin:flower",
+  "name": "山茶",
+  "category": "发型",
+  "slot": "pin",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/pin-flower",
+   "side/pin-flower",
+   "back/pin-flower"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "pin:crystal",
+  "name": "冰晶",
+  "category": "发型",
+  "slot": "pin",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/pin-crystal",
+   "side/pin-crystal",
+   "back/pin-crystal"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "outfitColor"
+  ],
+  "id": "outfitStyle:adventurer",
+  "name": "勘探服",
+  "category": "衣甲",
+  "slot": "outfitStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-adventurer",
+   "front/male-adventurer",
+   "side/female-adventurer",
+   "side/male-adventurer",
+   "back/female-adventurer",
+   "back/male-adventurer"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "outfitColor"
+  ],
+  "id": "outfitStyle:warden",
+  "name": "板甲",
+  "category": "衣甲",
+  "slot": "outfitStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-warden",
+   "front/male-warden",
+   "side/female-warden",
+   "side/male-warden",
+   "back/female-warden",
+   "back/male-warden"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "outfitColor"
+  ],
+  "id": "outfitStyle:scholar",
+  "name": "学者袍",
+  "category": "衣甲",
+  "slot": "outfitStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-scholar",
+   "front/male-scholar",
+   "side/female-scholar",
+   "side/male-scholar",
+   "back/female-scholar",
+   "back/male-scholar"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "outfitColor"
+  ],
+  "id": "outfitStyle:leather",
+  "name": "皮甲",
+  "category": "衣甲",
+  "slot": "outfitStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-leather",
+   "front/male-leather",
+   "side/female-leather",
+   "side/male-leather",
+   "back/female-leather",
+   "back/male-leather"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "outfitColor"
+  ],
+  "id": "outfitStyle:mail",
+  "name": "锁甲",
+  "category": "衣甲",
+  "slot": "outfitStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-mail",
+   "front/male-mail",
+   "side/female-mail",
+   "side/male-mail",
+   "back/female-mail",
+   "back/male-mail"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "outfitColor"
+  ],
+  "id": "outfitStyle:azure",
+  "name": "星辰甲",
+  "category": "衣甲",
+  "slot": "outfitStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-azure",
+   "front/male-azure",
+   "side/female-azure",
+   "side/male-azure",
+   "back/female-azure",
+   "back/male-azure"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "outfitColor"
+  ],
+  "id": "outfitStyle:shirt",
+  "name": "衬衣",
+  "category": "衣甲",
+  "slot": "outfitStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-shirt",
+   "front/male-shirt",
+   "side/female-shirt",
+   "side/male-shirt",
+   "back/female-shirt",
+   "back/male-shirt"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "shoulder:steel",
+  "name": "银甲",
+  "category": "衣甲",
+  "slot": "shoulder",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-shoulder-armL-steel",
+   "front/female-shoulder-armR-steel",
+   "front/male-shoulder-armL-steel",
+   "front/male-shoulder-armR-steel",
+   "side/female-shoulder-armL-steel",
+   "side/female-shoulder-armR-steel",
+   "side/male-shoulder-armL-steel",
+   "side/male-shoulder-armR-steel",
+   "back/female-shoulder-armL-steel",
+   "back/female-shoulder-armR-steel",
+   "back/male-shoulder-armL-steel",
+   "back/male-shoulder-armR-steel"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "shoulder:fur",
+  "name": "毛领",
+  "category": "衣甲",
+  "slot": "shoulder",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-shoulder-armL-fur",
+   "front/female-shoulder-armR-fur",
+   "front/male-shoulder-armL-fur",
+   "front/male-shoulder-armR-fur",
+   "side/female-shoulder-armL-fur",
+   "side/female-shoulder-armR-fur",
+   "side/male-shoulder-armL-fur",
+   "side/male-shoulder-armR-fur",
+   "back/female-shoulder-armL-fur",
+   "back/female-shoulder-armR-fur",
+   "back/male-shoulder-armL-fur",
+   "back/male-shoulder-armR-fur"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "shoulder:gilt",
+  "name": "鎏金",
+  "category": "衣甲",
+  "slot": "shoulder",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-shoulder-armL-gilt",
+   "front/female-shoulder-armR-gilt",
+   "front/male-shoulder-armL-gilt",
+   "front/male-shoulder-armR-gilt",
+   "side/female-shoulder-armL-gilt",
+   "side/female-shoulder-armR-gilt",
+   "side/male-shoulder-armL-gilt",
+   "side/male-shoulder-armR-gilt",
+   "back/female-shoulder-armL-gilt",
+   "back/female-shoulder-armR-gilt",
+   "back/male-shoulder-armL-gilt",
+   "back/male-shoulder-armR-gilt"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "shoulder:none",
+  "name": "无",
+  "category": "衣甲",
+  "slot": "shoulder",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "chest:strap",
+  "name": "斜肩带",
+  "category": "衣甲",
+  "slot": "chest",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/female-chest-chest-strap",
+   "front/male-chest-chest-strap",
+   "side/female-chest-chest-strap",
+   "side/male-chest-chest-strap"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "chest:crest",
+  "name": "徽章",
+  "category": "衣甲",
+  "slot": "chest",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/female-chest-chest-crest",
+   "front/male-chest-chest-crest",
+   "side/female-chest-chest-crest",
+   "side/male-chest-chest-crest"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "chest:none",
+  "name": "无",
+  "category": "衣甲",
+  "slot": "chest",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "lower:trousers",
+  "name": "长裤",
+  "category": "衣甲",
+  "slot": "lower",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-lower-legL-trousers",
+   "front/female-lower-legR-trousers",
+   "front/male-lower-legL-trousers",
+   "front/male-lower-legR-trousers",
+   "side/female-lower-legL-trousers",
+   "side/female-lower-legR-trousers",
+   "side/male-lower-legL-trousers",
+   "side/male-lower-legR-trousers",
+   "back/female-lower-legL-trousers",
+   "back/female-lower-legR-trousers",
+   "back/male-lower-legL-trousers",
+   "back/male-lower-legR-trousers"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "lower:skirt",
+  "name": "战裙",
+  "category": "衣甲",
+  "slot": "lower",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-lower-legL-skirt",
+   "front/female-lower-legR-skirt",
+   "front/female-skirt",
+   "front/male-lower-legL-skirt",
+   "front/male-lower-legR-skirt",
+   "front/male-skirt",
+   "side/female-lower-legL-skirt",
+   "side/female-lower-legR-skirt",
+   "side/female-skirt",
+   "side/male-lower-legL-skirt",
+   "side/male-lower-legR-skirt",
+   "side/male-skirt",
+   "back/female-lower-legL-skirt",
+   "back/female-lower-legR-skirt",
+   "back/female-skirt",
+   "back/male-lower-legL-skirt",
+   "back/male-lower-legR-skirt",
+   "back/male-skirt"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "lower:shorts",
+  "name": "短裤",
+  "category": "衣甲",
+  "slot": "lower",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-lower-legL-shorts",
+   "front/female-lower-legR-shorts",
+   "front/male-lower-legL-shorts",
+   "front/male-lower-legR-shorts",
+   "side/female-lower-legL-shorts",
+   "side/female-lower-legR-shorts",
+   "side/male-lower-legL-shorts",
+   "side/male-lower-legR-shorts",
+   "back/female-lower-legL-shorts",
+   "back/female-lower-legR-shorts",
+   "back/male-lower-legL-shorts",
+   "back/male-lower-legR-shorts"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "lower:armor",
+  "name": "腿甲",
+  "category": "衣甲",
+  "slot": "lower",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-lower-legL-armor",
+   "front/female-lower-legR-armor",
+   "front/male-lower-legL-armor",
+   "front/male-lower-legR-armor",
+   "side/female-lower-legL-armor",
+   "side/female-lower-legR-armor",
+   "side/male-lower-legL-armor",
+   "side/male-lower-legR-armor",
+   "back/female-lower-legL-armor",
+   "back/female-lower-legR-armor",
+   "back/male-lower-legL-armor",
+   "back/male-lower-legR-armor"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "knee:steel",
+  "name": "钢甲",
+  "category": "衣甲",
+  "slot": "knee",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-knee-legL-steel",
+   "front/female-knee-legR-steel",
+   "front/male-knee-legL-steel",
+   "front/male-knee-legR-steel",
+   "side/female-knee-legL-steel",
+   "side/female-knee-legR-steel",
+   "side/male-knee-legL-steel",
+   "side/male-knee-legR-steel",
+   "back/female-knee-legL-steel",
+   "back/female-knee-legR-steel",
+   "back/male-knee-legL-steel",
+   "back/male-knee-legR-steel"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "knee:leather",
+  "name": "皮革",
+  "category": "衣甲",
+  "slot": "knee",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-knee-legL-leather",
+   "front/female-knee-legR-leather",
+   "front/male-knee-legL-leather",
+   "front/male-knee-legR-leather",
+   "side/female-knee-legL-leather",
+   "side/female-knee-legR-leather",
+   "side/male-knee-legL-leather",
+   "side/male-knee-legR-leather",
+   "back/female-knee-legL-leather",
+   "back/female-knee-legR-leather",
+   "back/male-knee-legL-leather",
+   "back/male-knee-legR-leather"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "knee:none",
+  "name": "无",
+  "category": "衣甲",
+  "slot": "knee",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "belt:buckle",
+  "name": "铜扣",
+  "category": "衣甲",
+  "slot": "belt",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-belt-chest-buckle",
+   "front/male-belt-chest-buckle",
+   "side/female-belt-chest-buckle",
+   "side/male-belt-chest-buckle",
+   "back/female-belt-chest-buckle",
+   "back/male-belt-chest-buckle"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "belt:sash",
+  "name": "绸带",
+  "category": "衣甲",
+  "slot": "belt",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-belt-chest-sash",
+   "front/male-belt-chest-sash",
+   "side/female-belt-chest-sash",
+   "side/male-belt-chest-sash",
+   "back/female-belt-chest-sash",
+   "back/male-belt-chest-sash"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "belt:none",
+  "name": "无",
+  "category": "衣甲",
+  "slot": "belt",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "waist:flask",
+  "name": "药瓶",
+  "category": "衣甲",
+  "slot": "waist",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-waist-chest-flask",
+   "front/male-waist-chest-flask",
+   "side/female-waist-chest-flask",
+   "side/male-waist-chest-flask",
+   "back/female-waist-chest-flask",
+   "back/male-waist-chest-flask"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "waist:pouch",
+  "name": "挎包",
+  "category": "衣甲",
+  "slot": "waist",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-waist-chest-pouch",
+   "front/male-waist-chest-pouch",
+   "side/female-waist-chest-pouch",
+   "side/male-waist-chest-pouch",
+   "back/female-waist-chest-pouch",
+   "back/male-waist-chest-pouch"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "waist:key",
+  "name": "钥匙",
+  "category": "衣甲",
+  "slot": "waist",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-waist-chest-key",
+   "front/male-waist-chest-key",
+   "side/female-waist-chest-key",
+   "side/male-waist-chest-key",
+   "back/female-waist-chest-key",
+   "back/male-waist-chest-key"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "waist:none",
+  "name": "无",
+  "category": "衣甲",
+  "slot": "waist",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "gloves:glove",
+  "name": "皮手套",
+  "category": "手足",
+  "slot": "gloves",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-gloves-handL-glove",
+   "front/female-gloves-handR-glove-closed",
+   "front/female-gloves-handR-glove-open",
+   "front/male-gloves-handL-glove",
+   "front/male-gloves-handR-glove-closed",
+   "front/male-gloves-handR-glove-open",
+   "side/female-gloves-handL-glove",
+   "side/female-gloves-handR-glove-closed",
+   "side/female-gloves-handR-glove-open",
+   "side/male-gloves-handL-glove",
+   "side/male-gloves-handR-glove-closed",
+   "side/male-gloves-handR-glove-open",
+   "back/female-gloves-handL-glove",
+   "back/female-gloves-handR-glove-closed",
+   "back/female-gloves-handR-glove-open",
+   "back/male-gloves-handL-glove",
+   "back/male-gloves-handR-glove-closed",
+   "back/male-gloves-handR-glove-open"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "gloves:plate",
+  "name": "重铠",
+  "category": "手足",
+  "slot": "gloves",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-gloves-handL-plate",
+   "front/female-gloves-handR-plate-closed",
+   "front/female-gloves-handR-plate-open",
+   "front/male-gloves-handL-plate",
+   "front/male-gloves-handR-plate-closed",
+   "front/male-gloves-handR-plate-open",
+   "side/female-gloves-handL-plate",
+   "side/female-gloves-handR-plate-closed",
+   "side/female-gloves-handR-plate-open",
+   "side/male-gloves-handL-plate",
+   "side/male-gloves-handR-plate-closed",
+   "side/male-gloves-handR-plate-open",
+   "back/female-gloves-handL-plate",
+   "back/female-gloves-handR-plate-closed",
+   "back/female-gloves-handR-plate-open",
+   "back/male-gloves-handL-plate",
+   "back/male-gloves-handR-plate-closed",
+   "back/male-gloves-handR-plate-open"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "gloves:bare",
+  "name": "露指",
+  "category": "手足",
+  "slot": "gloves",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-gloves-handL-bare",
+   "front/female-gloves-handR-bare-closed",
+   "front/female-gloves-handR-bare-open",
+   "front/male-gloves-handL-bare",
+   "front/male-gloves-handR-bare-closed",
+   "front/male-gloves-handR-bare-open",
+   "side/female-gloves-handL-bare",
+   "side/female-gloves-handR-bare-closed",
+   "side/female-gloves-handR-bare-open",
+   "side/male-gloves-handL-bare",
+   "side/male-gloves-handR-bare-closed",
+   "side/male-gloves-handR-bare-open",
+   "back/female-gloves-handL-bare",
+   "back/female-gloves-handR-bare-closed",
+   "back/female-gloves-handR-bare-open",
+   "back/male-gloves-handL-bare",
+   "back/male-gloves-handR-bare-closed",
+   "back/male-gloves-handR-bare-open"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "bracer:leather",
+  "name": "皮腕",
+  "category": "手足",
+  "slot": "bracer",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-bracer-armL-leather",
+   "front/female-bracer-armR-leather",
+   "front/male-bracer-armL-leather",
+   "front/male-bracer-armR-leather",
+   "side/female-bracer-armL-leather",
+   "side/female-bracer-armR-leather",
+   "side/male-bracer-armL-leather",
+   "side/male-bracer-armR-leather",
+   "back/female-bracer-armL-leather",
+   "back/female-bracer-armR-leather",
+   "back/male-bracer-armL-leather",
+   "back/male-bracer-armR-leather"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "bracer:steel",
+  "name": "臂甲",
+  "category": "手足",
+  "slot": "bracer",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-bracer-armL-steel",
+   "front/female-bracer-armR-steel",
+   "front/male-bracer-armL-steel",
+   "front/male-bracer-armR-steel",
+   "side/female-bracer-armL-steel",
+   "side/female-bracer-armR-steel",
+   "side/male-bracer-armL-steel",
+   "side/male-bracer-armR-steel",
+   "back/female-bracer-armL-steel",
+   "back/female-bracer-armR-steel",
+   "back/male-bracer-armL-steel",
+   "back/male-bracer-armR-steel"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "bracer:silk",
+  "name": "缠布",
+  "category": "手足",
+  "slot": "bracer",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-bracer-armL-silk",
+   "front/female-bracer-armR-silk",
+   "front/male-bracer-armL-silk",
+   "front/male-bracer-armR-silk",
+   "side/female-bracer-armL-silk",
+   "side/female-bracer-armR-silk",
+   "side/male-bracer-armL-silk",
+   "side/male-bracer-armR-silk",
+   "back/female-bracer-armL-silk",
+   "back/female-bracer-armR-silk",
+   "back/male-bracer-armL-silk",
+   "back/male-bracer-armR-silk"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "bracer:none",
+  "name": "无",
+  "category": "手足",
+  "slot": "bracer",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "ring:none",
+  "name": "无",
+  "category": "手足",
+  "slot": "ring",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "ring:gold",
+  "name": "金戒",
+  "category": "手足",
+  "slot": "ring",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-ring-handL-gold",
+   "front/female-ring-handR-gold",
+   "front/male-ring-handL-gold",
+   "front/male-ring-handR-gold",
+   "side/female-ring-handL-gold",
+   "side/female-ring-handR-gold",
+   "side/male-ring-handL-gold",
+   "side/male-ring-handR-gold",
+   "back/female-ring-handL-gold",
+   "back/female-ring-handR-gold",
+   "back/male-ring-handL-gold",
+   "back/male-ring-handR-gold"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "ring:ruby",
+  "name": "红宝石",
+  "category": "手足",
+  "slot": "ring",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-ring-handL-ruby",
+   "front/female-ring-handR-ruby",
+   "front/male-ring-handL-ruby",
+   "front/male-ring-handR-ruby",
+   "side/female-ring-handL-ruby",
+   "side/female-ring-handR-ruby",
+   "side/male-ring-handL-ruby",
+   "side/male-ring-handR-ruby",
+   "back/female-ring-handL-ruby",
+   "back/female-ring-handR-ruby",
+   "back/male-ring-handL-ruby",
+   "back/male-ring-handR-ruby"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "shoeColor"
+  ],
+  "id": "shoeStyle:boots",
+  "name": "长靴",
+  "category": "手足",
+  "slot": "shoeStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-shoeStyle-footL-boots",
+   "front/female-shoeStyle-footR-boots",
+   "front/male-shoeStyle-footL-boots",
+   "front/male-shoeStyle-footR-boots",
+   "side/female-shoeStyle-footL-boots",
+   "side/female-shoeStyle-footR-boots",
+   "side/male-shoeStyle-footL-boots",
+   "side/male-shoeStyle-footR-boots",
+   "back/female-shoeStyle-footL-boots",
+   "back/female-shoeStyle-footR-boots",
+   "back/male-shoeStyle-footL-boots",
+   "back/male-shoeStyle-footR-boots"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "shoeColor"
+  ],
+  "id": "shoeStyle:greaves",
+  "name": "护胫甲",
+  "category": "手足",
+  "slot": "shoeStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-shoeStyle-footL-greaves",
+   "front/female-shoeStyle-footR-greaves",
+   "front/male-shoeStyle-footL-greaves",
+   "front/male-shoeStyle-footR-greaves",
+   "side/female-shoeStyle-footL-greaves",
+   "side/female-shoeStyle-footR-greaves",
+   "side/male-shoeStyle-footL-greaves",
+   "side/male-shoeStyle-footR-greaves",
+   "back/female-shoeStyle-footL-greaves",
+   "back/female-shoeStyle-footR-greaves",
+   "back/male-shoeStyle-footL-greaves",
+   "back/male-shoeStyle-footR-greaves"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "shoeColor"
+  ],
+  "id": "shoeStyle:loafer",
+  "name": "短靴",
+  "category": "手足",
+  "slot": "shoeStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-shoeStyle-footL-loafer",
+   "front/female-shoeStyle-footR-loafer",
+   "front/male-shoeStyle-footL-loafer",
+   "front/male-shoeStyle-footR-loafer",
+   "side/female-shoeStyle-footL-loafer",
+   "side/female-shoeStyle-footR-loafer",
+   "side/male-shoeStyle-footL-loafer",
+   "side/male-shoeStyle-footR-loafer",
+   "back/female-shoeStyle-footL-loafer",
+   "back/female-shoeStyle-footR-loafer",
+   "back/male-shoeStyle-footL-loafer",
+   "back/male-shoeStyle-footR-loafer"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "shoeColor"
+  ],
+  "id": "shoeStyle:sandal",
+  "name": "凉鞋",
+  "category": "手足",
+  "slot": "shoeStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-shoeStyle-footL-sandal",
+   "front/female-shoeStyle-footR-sandal",
+   "front/male-shoeStyle-footL-sandal",
+   "front/male-shoeStyle-footR-sandal",
+   "side/female-shoeStyle-footL-sandal",
+   "side/female-shoeStyle-footR-sandal",
+   "side/male-shoeStyle-footL-sandal",
+   "side/male-shoeStyle-footR-sandal",
+   "back/female-shoeStyle-footL-sandal",
+   "back/female-shoeStyle-footR-sandal",
+   "back/male-shoeStyle-footL-sandal",
+   "back/male-shoeStyle-footR-sandal"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "shin:none",
+  "name": "无",
+  "category": "手足",
+  "slot": "shin",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "shin:steel",
+  "name": "护胫",
+  "category": "手足",
+  "slot": "shin",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-shin-footL-steel",
+   "front/female-shin-footR-steel",
+   "front/male-shin-footL-steel",
+   "front/male-shin-footR-steel",
+   "side/female-shin-footL-steel",
+   "side/female-shin-footR-steel",
+   "side/male-shin-footL-steel",
+   "side/male-shin-footR-steel",
+   "back/female-shin-footL-steel",
+   "back/female-shin-footR-steel",
+   "back/male-shin-footL-steel",
+   "back/male-shin-footR-steel"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "shin:gild",
+  "name": "金边",
+  "category": "手足",
+  "slot": "shin",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-shin-footL-gild",
+   "front/female-shin-footR-gild",
+   "front/male-shin-footL-gild",
+   "front/male-shin-footR-gild",
+   "side/female-shin-footL-gild",
+   "side/female-shin-footR-gild",
+   "side/male-shin-footL-gild",
+   "side/male-shin-footR-gild",
+   "back/female-shin-footL-gild",
+   "back/female-shin-footR-gild",
+   "back/male-shin-footL-gild",
+   "back/male-shin-footR-gild"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "hat:none",
+  "name": "无",
+  "category": "饰品",
+  "slot": "hat",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "hat:helmet",
+  "name": "矿灯盔",
+  "category": "饰品",
+  "slot": "hat",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hat-helmet",
+   "side/hat-helmet",
+   "back/hat-helmet"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "hat:band",
+  "name": "束带",
+  "category": "饰品",
+  "slot": "hat",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hat-band",
+   "side/hat-band",
+   "back/hat-band"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "hat:hood",
+  "name": "兜帽",
+  "category": "饰品",
+  "slot": "hat",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hat-hood",
+   "side/hat-hood",
+   "back/hat-hood"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "hat:crown",
+  "name": "王冠",
+  "category": "饰品",
+  "slot": "hat",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hat-crown",
+   "side/hat-crown",
+   "back/hat-crown"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "hat:hat",
+  "name": "旅人帽",
+  "category": "饰品",
+  "slot": "hat",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/hat-hat",
+   "side/hat-hat",
+   "back/hat-hat"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "faceAccessory:none",
+  "name": "无",
+  "category": "饰品",
+  "slot": "faceAccessory",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "faceAccessory:glasses",
+  "name": "圆框镜",
+  "category": "饰品",
+  "slot": "faceAccessory",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/faceAccessory-glasses",
+   "side/faceAccessory-glasses"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "faceAccessory:monocle",
+  "name": "测距镜",
+  "category": "饰品",
+  "slot": "faceAccessory",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/faceAccessory-monocle",
+   "side/faceAccessory-monocle"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "faceAccessory:earring",
+  "name": "耳坠",
+  "category": "饰品",
+  "slot": "faceAccessory",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/faceAccessory-earring",
+   "side/faceAccessory-earring"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "faceAccessory:goggles",
+  "name": "风镜",
+  "category": "饰品",
+  "slot": "faceAccessory",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/faceAccessory-goggles",
+   "side/faceAccessory-goggles"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "earrings:none",
+  "name": "无",
+  "category": "饰品",
+  "slot": "earrings",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "earrings:hoop",
+  "name": "金环",
+  "category": "饰品",
+  "slot": "earrings",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/earrings-hoop",
+   "side/earrings-hoop",
+   "back/earrings-hoop"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "earrings:drop",
+  "name": "星坠",
+  "category": "饰品",
+  "slot": "earrings",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/earrings-drop",
+   "side/earrings-drop",
+   "back/earrings-drop"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "necklace:none",
+  "name": "无",
+  "category": "饰品",
+  "slot": "necklace",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "necklace:pearl",
+  "name": "珍珠",
+  "category": "饰品",
+  "slot": "necklace",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/necklace-pearl",
+   "side/necklace-pearl"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "necklace:jade",
+  "name": "翡翠",
+  "category": "饰品",
+  "slot": "necklace",
+  "directions": [
+   "front",
+   "side"
+  ],
+  "layers": [
+   "front/necklace-jade",
+   "side/necklace-jade"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "familiar:none",
+  "name": "无",
+  "category": "饰品",
+  "slot": "familiar",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "familiar:wisp",
+  "name": "灵火",
+  "category": "饰品",
+  "slot": "familiar",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/familiar-wisp",
+   "side/familiar-wisp",
+   "back/familiar-wisp"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "familiar:star",
+  "name": "星石",
+  "category": "饰品",
+  "slot": "familiar",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/familiar-star",
+   "side/familiar-star",
+   "back/familiar-star"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "capeColor"
+  ],
+  "id": "cape:long",
+  "name": "长披风",
+  "category": "背饰",
+  "slot": "cape",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-long",
+   "front/female-scarf-tail-long",
+   "front/male-long",
+   "front/male-scarf-tail-long",
+   "side/female-long",
+   "side/female-scarf-tail-long",
+   "side/male-long",
+   "side/male-scarf-tail-long",
+   "back/female-long",
+   "back/female-scarf-tail-long",
+   "back/male-long",
+   "back/male-scarf-tail-long"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "capeColor"
+  ],
+  "id": "cape:short",
+  "name": "短斗篷",
+  "category": "背饰",
+  "slot": "cape",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/female-short",
+   "front/female-scarf-tail-short",
+   "front/male-short",
+   "front/male-scarf-tail-short",
+   "side/female-short",
+   "side/female-scarf-tail-short",
+   "side/male-short",
+   "side/male-scarf-tail-short",
+   "back/female-short",
+   "back/female-scarf-tail-short",
+   "back/male-short",
+   "back/male-scarf-tail-short"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [
+   "capeColor"
+  ],
+  "id": "cape:none",
+  "name": "无",
+  "category": "背饰",
+  "slot": "cape",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "back:none",
+  "name": "无",
+  "category": "背饰",
+  "slot": "back",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "back:pack",
+  "name": "行囊",
+  "category": "背饰",
+  "slot": "back",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/back-pack",
+   "side/back-pack",
+   "back/back-pack"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "back:quiver",
+  "name": "箭囊",
+  "category": "背饰",
+  "slot": "back",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/back-quiver",
+   "side/back-quiver",
+   "back/back-quiver"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "back:wings",
+  "name": "羽翼",
+  "category": "背饰",
+  "slot": "back",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/back-wings",
+   "side/back-wings",
+   "back/back-wings"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "back:banner",
+  "name": "战旗",
+  "category": "背饰",
+  "slot": "back",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/back-banner",
+   "side/back-banner",
+   "back/back-banner"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "toolStyle:pickaxe",
+  "name": "矿镐",
+  "category": "武器",
+  "slot": "toolStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/pickaxe",
+   "front/stowed-pickaxe",
+   "side/pickaxe",
+   "side/stowed-pickaxe",
+   "back/pickaxe",
+   "back/stowed-pickaxe"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "toolStyle:sword",
+  "name": "长剑",
+  "category": "武器",
+  "slot": "toolStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/sword",
+   "front/stowed-sword",
+   "side/sword",
+   "side/stowed-sword",
+   "back/sword",
+   "back/stowed-sword"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "toolStyle:great",
+  "name": "双手剑",
+  "category": "武器",
+  "slot": "toolStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/great",
+   "front/stowed-great",
+   "side/great",
+   "side/stowed-great",
+   "back/great",
+   "back/stowed-great"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "toolStyle:dagger",
+  "name": "匕首",
+  "category": "武器",
+  "slot": "toolStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/dagger",
+   "front/stowed-dagger",
+   "side/dagger",
+   "side/stowed-dagger",
+   "back/dagger",
+   "back/stowed-dagger"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "toolStyle:spear",
+  "name": "长矛",
+  "category": "武器",
+  "slot": "toolStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/spear",
+   "front/stowed-spear",
+   "side/spear",
+   "side/stowed-spear",
+   "back/spear",
+   "back/stowed-spear"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "toolStyle:axe",
+  "name": "战斧",
+  "category": "武器",
+  "slot": "toolStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/axe",
+   "front/stowed-axe",
+   "side/axe",
+   "side/stowed-axe",
+   "back/axe",
+   "back/stowed-axe"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "toolStyle:bow",
+  "name": "长弓",
+  "category": "武器",
+  "slot": "toolStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/bow",
+   "front/stowed-bow",
+   "side/bow",
+   "side/stowed-bow",
+   "back/bow",
+   "back/stowed-bow"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "toolStyle:staff",
+  "name": "法杖",
+  "category": "武器",
+  "slot": "toolStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/staff",
+   "front/stowed-staff",
+   "side/staff",
+   "side/stowed-staff",
+   "back/staff",
+   "back/stowed-staff"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "toolStyle:orb",
+  "name": "魔晶",
+  "category": "武器",
+  "slot": "toolStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/orb",
+   "front/stowed-orb",
+   "side/orb",
+   "side/stowed-orb",
+   "back/orb",
+   "back/stowed-orb"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "toolStyle:lantern",
+  "name": "提灯",
+  "category": "武器",
+  "slot": "toolStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/lantern",
+   "front/stowed-lantern",
+   "side/lantern",
+   "side/stowed-lantern",
+   "back/lantern",
+   "back/stowed-lantern"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "toolStyle:compass",
+  "name": "罗盘",
+  "category": "武器",
+  "slot": "toolStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/compass",
+   "front/stowed-compass",
+   "side/compass",
+   "side/stowed-compass",
+   "back/compass",
+   "back/stowed-compass"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "toolStyle:none",
+  "name": "空手",
+  "category": "武器",
+  "slot": "toolStyle",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "offhand:none",
+  "name": "空手",
+  "category": "武器",
+  "slot": "offhand",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "offhand:shield",
+  "name": "盾牌",
+  "category": "武器",
+  "slot": "offhand",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/offhand-shield",
+   "side/offhand-shield",
+   "back/offhand-shield"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "offhand:buckler",
+  "name": "圆盾",
+  "category": "武器",
+  "slot": "offhand",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/offhand-buckler",
+   "side/offhand-buckler",
+   "back/offhand-buckler"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "carry:hand",
+  "name": "手持",
+  "category": "武器",
+  "slot": "carry",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/pickaxe",
+   "front/sword",
+   "front/great",
+   "front/dagger",
+   "front/spear",
+   "front/axe",
+   "front/bow",
+   "front/staff",
+   "front/orb",
+   "front/lantern",
+   "front/compass",
+   "side/pickaxe",
+   "side/sword",
+   "side/great",
+   "side/dagger",
+   "side/spear",
+   "side/axe",
+   "side/bow",
+   "side/staff",
+   "side/orb",
+   "side/lantern",
+   "side/compass",
+   "back/pickaxe",
+   "back/sword",
+   "back/great",
+   "back/dagger",
+   "back/spear",
+   "back/axe",
+   "back/bow",
+   "back/staff",
+   "back/orb",
+   "back/lantern",
+   "back/compass"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
+  "id": "carry:back",
+  "name": "背负",
+  "category": "武器",
+  "slot": "carry",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/stowed-pickaxe",
+   "front/stowed-sword",
+   "front/stowed-great",
+   "front/stowed-dagger",
+   "front/stowed-spear",
+   "front/stowed-axe",
+   "front/stowed-bow",
+   "front/stowed-staff",
+   "front/stowed-orb",
+   "front/stowed-lantern",
+   "front/stowed-compass",
+   "side/stowed-pickaxe",
+   "side/stowed-sword",
+   "side/stowed-great",
+   "side/stowed-dagger",
+   "side/stowed-spear",
+   "side/stowed-axe",
+   "side/stowed-bow",
+   "side/stowed-staff",
+   "side/stowed-orb",
+   "side/stowed-lantern",
+   "side/stowed-compass",
+   "back/stowed-pickaxe",
+   "back/stowed-sword",
+   "back/stowed-great",
+   "back/stowed-dagger",
+   "back/stowed-spear",
+   "back/stowed-axe",
+   "back/stowed-bow",
+   "back/stowed-staff",
+   "back/stowed-orb",
+   "back/stowed-lantern",
+   "back/stowed-compass"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ }
+]
