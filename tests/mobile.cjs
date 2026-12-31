@@ -148,6 +148,6 @@ async function check(p) {
 }
 (async()=>{
   const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--disable-gpu']});
-  try {await check(await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true}));}
+  try {await check(await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'}));}
   finally {await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,13 +1,26 @@
+import {drawBody} from './surveyor-body.mjs';
 import {writeFileSync,mkdirSync} from 'node:fs';
 import {slots} from './wardrobe.mjs';
 export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,jade:J,ruby:R,blue:B,hair:A,skin:F,cloth:C,boot:K,iris:I,dyes,pixels,dot,line,box,poly,oval,png}){
+ // Cooler steel, muted indigo and warm leather are local to the paper doll.
+ const ramp=s=>s.split(' ').map(x=>parseInt(x,16));
+ S=ramp('282436 484457 706a79 98919a c3b9b2 fff4df');
+ G=ramp('362536 644437 976344 c08e58 e9bf87 ffeac0');
+ L=ramp('241926 392636 52363a 774e43 a77558 d9a57a');
+ K=ramp('1c1826 312331 472f37 634441 90645a c89972');
+ D=ramp('1d1927 302737 403544 594755 7d6470 b19188');
+ C=ramp('191725 282437 393449 494660 6a6380 9586a2');
+ J=ramp('191a2b 24263e 333857 465175 626f99 98a2c4');
+ A=ramp('241725 39222c 53333a 754b47 9c6851 e6ac78');
+ F=ramp('6f373d a2574c c87c60 eca47b f7c7a3 ffe0bc');
+ dyes={...dyes,hairColor:A,skinTone:F,outfitColor:C,shoeColor:K,capeColor:J};
  const parts=[],directions=['front','side','back'];
  const options=key=>Object.keys(slots.find(s=>s.key===key).options);
  const joints={root:[44,72],head:[44,21],chest:[44,48],armL:[27,44],armR:[61,44],handL:[22,72],handR:[66,72],legL:[36,85],legR:[52,85],footL:[33,117],footR:[55,117]};
  const poses={
-  stand:{head:[1,0],armL:[0,1],handL:[0,1]},
-  stride:{head:[1,0],armL:[1,0],handL:[2,-2],armR:[-1,0],handR:[-2,1],legL:[1,-1],footL:[2,-3],legR:[2,0],footR:[3,0]},
-  guard:{head:[-1,1],chest:[0,1],armL:[-1,0],handL:[-1,-4],armR:[1,0],handR:[1,-4],legL:[-1,0],footL:[-3,0],legR:[1,0],footR:[2,0]}
+  stand:{head:[0,0]},
+  stride:{head:[1,0],armL:[1,0],handL:[3,-3],armR:[-1,0],handR:[-2,2],legL:[-2,-1],footL:[-3,-4],legR:[2,0],footR:[4,0]},
+  guard:{head:[-1,1],chest:[0,1],armL:[-1,0],handL:[-1,-4],armR:[1,0],handR:[2,-5],legL:[-1,0],footL:[-4,0],legR:[1,0],footR:[3,1]}
  };
  for(const view of directions){
   const side=view==='side',rear=view==='back',front=view==='front';
@@ -18,7 +31,7 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
    const path=view+'/'+id;
    png('parts/'+path,0,0,W,H);
    const slot=slots.find(s=>s.key===Object.keys(match)[0]);
-   parts.push({id,path,view,bone,z,match,slot:slot?.key||'body',...extra});
+   parts.push({path,bone,z,match,slot:slot?.key||'body',...extra});
   }
   function each(key,bone,z,draw,extra={}){
    for(const value of options(key))if(value!=='none')
@@ -28,20 +41,6 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
   const star=(x,y,c)=>{line(c,x-2,y,x+2,y);line(c,x,y-3,x,y+3);dot(x,y,ivory)};
   const fold=(c,x,y,u,v)=>{line(c[1],x,y,u,v);line(c[4],x+1,y,u+1,v)};
   const fx=side?48:44;
-  for(const cape of ['long','short'])part(cape==='long'?'mantle':'capelet','chest',rear?39:1,{cape},()=>{
-   const h=cape==='long'?119:76;
-   if(side){
-    poly(J,35,35,46,39,38,70,31,h-3,10,h,24,76);
-    for(const x of [13,19,27])fold(J,34,44,x,h-4);
-    line(G[4],12,h-3,29,h-6);return;
-   }
-   poly(J,30,38,44,34,58,38,64,64,73,h-4,66,h,51,h-3,38,h,23,h-2,14,h,24,64);
-   for(const [x,u] of [[30,18],[34,26],[40,35],[48,54],[53,63],[57,70]]){
-    poly(J[1],x,43,u,h-5,u+2,h-6);line(J[3],x+1,51,u+3,h-9);
-   }
-   for(const d of [3,6])line(G[d===3?3:1],16,h-d,23,h-d-2,39,h-d,51,h-d-3,66,h-d,71,h-d-3);
-   if(rear){line(G[4],29,48,44,63,59,48);gem(44,59);star(44,72,G[4])}
-  });
   each('back','chest',rear?43:2,k=>{
    const x=side?26:44;
    if(k==='pack'){
@@ -64,124 +63,9 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
    poly(L,u+1,34,u+17,30,x+10,72,x,75);line(G[4],u+2,37,u+17,33);
   });
   for(const gender of options('gender')){
-   const m=gender==='male',w=side?11:m?17:14,l=44-w,r=44+w;
-   part(gender,'chest',10,{gender},()=>{
-    poly(F,40,23,48,23,49,34,r,41,r-3,65,56,78,32,78,l+3,65,l,40,39,34);
-    poly(F[1],40,29,48,29,48,34,43,37,40,36);line(F[4],41,34,41,37,44,39);
-   });
-   for(const outfitStyle of options('outfitStyle'))part(gender+'-'+outfitStyle,'chest',14,{outfitStyle,gender},()=>{
-    const plate=outfitStyle==='warden'||outfitStyle==='azure',robe=outfitStyle==='scholar';
-    const c=plate?outfitStyle==='azure'?B:S:outfitStyle==='leather'?L:outfitStyle==='mail'?D:outfitStyle==='shirt'?J:C;
-    const hem=robe?98:outfitStyle==='shirt'?72:79,h=side?10:13;
-    poly(c,l,41,37,36,44,41,51,36,r,41,r-1,52,44+h-2,65,44+h+3,hem-3,44,hem,41-h,hem-3,46-h,65,l+1,53);
-    if(outfitStyle==='adventurer'){
-     poly(C[1],l+3,54,44,59,r-3,53,54,61,44,64,34,61);
-     line(C[4],l+4,54,44,57,r-4,52);
-     for(let i=0;i<4;i++){line(L[1],42,45+i*3,46,47+i*3);line(G[4],46,45+i*3,42,47+i*3)}
-    }
-    if(plate){
-     for(const y of [56,61,66]){poly(c,44-h,y-3,44,y,44+h,y-3,43+h,y+2,44,y+5,45-h,y+2);line(c[5],46-h,y+1,44,y+4)}
-     line(S[5],l+3,44,l+5,52,44,56,r-4,52);line(G[3],l+4,43,44,48,r-4,43);
-     if(outfitStyle==='azure')gem(44,49,R);
-    }else{
-     for(let j=0;j<4;j++)fold(c,l+4+j*6,47,36+j*5,64);
-     if(outfitStyle==='mail')for(let y=42;y<66;y+=3)for(let x=l+5+(y%2)*2;x<r-3;x+=4)line(S[3],x,y,x+1,y+1,x+2,y);
-     if(robe){for(const x of [32,37,50,54])fold(C,x,71,x+(x<44?-1:1)*3,93);line(G[3],30,93,44,96,58,93)}
-    }
-    line(G[3],42-h,hem-5,44,hem-2,46+h,hem-5);
-    if(rear)line(c[1],44,41,44,66);
-   });
+   drawBody({part,options,side,rear,gender,ink,ivory,S,G,L,D,J,R,B,A,F,C,K,dot,line,box,poly,oval});
   }
-  part('collar','chest',18,{},()=>{
-   poly(J,30,39,36,34,44,38,52,34,58,39,49,44,43,45,35,43);
-   line(J[4],33,38,43,42,54,38);line(G[3],33,41,43,44,55,41);gem(side?54:53,40,B,2);
-  });
-  if(!rear){
-   each('chest','chest',16,k=>{
-    if(k==='crest'){gem(fx,50,R,4);line(G[4],fx-8,44,fx,54,fx+8,44);return}
-    poly(L,54,39,58,42,36,69,31,66);line(L[5],54,41,33,66);line(G[4],45,51,49,54,46,58,42,55,45,51);
-   });
-   each('necklace','chest',21,k=>{line(G[4],35,41,fx,51,54,42);gem(fx,51,k==='jade'?J:S,2)});
-  }
-  each('belt','chest',22,k=>{
-   const c=k==='sash'?R:L,w=side?11:14;
-   poly(c,44-w,65,44+w,64,45+w,70,44,73,43-w,71);line(c[4],45-w,67,43+w,66);
-   if(!rear){box(ink,fx-4,65,9,7);box(G[4],fx-3,66,7,5);box(c[1],fx-2,67,5,3);dot(fx+2,68,ivory)}
-   for(const d of [-1,1])box(G[2],44+d*(w-2),66,2,5);
-  });
-  each('waist','chest',24,k=>{
-   const x=side?39:rear?33:54;
-   if(k==='flask'){oval(B,x,77,5,6);box(G[2],x-2,70,5,3);star(x-1,76,ivory)}
-   if(k==='pouch'){poly(K,x-7,69,x+6,68,x+8,81,x-6,83);line(ink,x-6,73,x,76,x+6,72);gem(x,76,G,1)}
-   if(k==='key'){oval(G,x,72,3,4);line(G[4],x,75,x,83,x+3,83);dot(x,72,ink)}
-  });
-  for(const d of [-1,1]){
-   const right=d===1,b=right?'R':'L',sign=rear?-d:d;
-   const hip=44+sign*(side?4:8),x=44+sign*(side?7:11),foot='foot'+b,leg='leg'+b;
-   const hem=side?1:sign;
-   const piece=(key,bone,z,draw)=>{
-    for(const k of options(key))if(k!=='none')part(key+b+'-'+k,bone,z,{[key]:k},()=>draw(k));
-   };
-   part(leg,leg,4,{},()=>poly(F,hip-6,72,hip+6,72,x+5,99,x+4,130,x-4,130,x-5,98));
-   piece('lower',leg,5,k=>{
-    const c=k==='armor'?S:D,y=k==='shorts'?87:k==='skirt'?91:111;
-    poly(c,hip-8,70,hip+8,70,x+6,y-1,x-6,y);
-    line(c[4],hip-5,78,x-4,y-3);line(c[1],hip+3,77,x+5,y-1);
-    if(k==='armor')for(const a of [84,90,96])line(G[3],x-5,a,x,a+2,x+5,a);
-   });
-   piece('knee',leg,9,k=>{
-    const c=k==='steel'?S:L;
-    poly(c,x-6,94,x,91,x+6,94,x+6,101,x,105,x-6,101);
-    line(rear?L[1]:c[5],x-4,96,x,93,x+4,96);line(G[3],x-5,100,x,103,x+5,100);
-   });
-   piece('shoeStyle',foot,7,k=>{
-    const c=k==='greaves'?S:k==='sandal'?F:K,y=['sandal','loafer'].includes(k)?123:104;
-    const toe=x+hem*(rear?7:side?17:13);
-    if(hem>0)poly(c,x-5,y,x+5,y,x+5,125,toe,130,toe,135,x-hem*6,135,x-hem*5,125);
-    if(hem<0)poly(c,x+5,y,x-5,y,x-5,125,toe,130,toe,135,x+6,135,x+5,125);
-    line(ink,x-hem*6,134,toe,134);line(L[2],x-hem*5,133,toe-hem,133);
-    line(c[5],x-hem*2,125,x+hem*4,129,toe-hem*2,130);
-    for(const a of [y+1,y+4])line(k==='sandal'?K[1]:G[2],x-5,a,x+5,a+1);
-    if(k==='sandal')line(K[2],x+hem*4,127,x+hem*7,132);
-    if(y<120){fold(c,x-3,111,x-3,122);line(c[1],x-4,121,x+4,119)}
-   });
-   piece('shin',foot,8,k=>{poly(k==='steel'?S:G,x-5,106,x+5,106,x+4,118,x,123,x-4,118);line(ivory,x-2,108,x-1,118)});
-   const hand='hand'+b,arm='arm'+b,hx=side?right?56:60:44+22*sign,ax=side?right?42:51:44+17*sign;
-   const near=!side||right,az=near?25:3,hz=near?55:8;
-   const elbow=side?ax+1:ax+sign*4;
-   part(arm,arm,az,{},()=>{
-    poly(C,ax-5,41,ax+5,41,elbow+5,57,hx+4,70,hx-4,71,elbow-5,58);
-    line(C[4],ax-3,45,elbow-3,55);line(C[0],elbow-4,56,elbow+3,54);
-   });
-   piece('shoulder',arm,az+1,k=>{
-    const c=k==='fur'?K:k==='gilt'?G:S;
-    poly(c,ax-7,45,ax-5,40,ax,37,ax+6,40,ax+8,47,ax+2,51,ax-7,48);
-    line(c[5],ax-5,43,ax,39,ax+4,41);line(G[3],ax-6,46,ax+2,49,ax+6,46);
-    if(k==='fur')for(let n=-5;n<7;n+=3)poly(K,ax+n-2,43,ax+n+2,42,ax+n,51+n%2);
-    else{
-     line(c[1],ax+3,40,ax+3,46,ax+1,48);
-     line(c[4],ax-3,42,ax-3,46,ax+1,48);
-     dot(ax,46,ivory);line(S[1],ax-5,48,ax,51,ax+6,49)}
-   });
-   piece('bracer',arm,az+2,k=>{
-    const c=k==='steel'?S:k==='silk'?J:L;
-    if(side)poly(c,elbow-4,60,elbow+3,54,hx+5,67,hx-3,73);
-    else poly(c,elbow-5,56,elbow+5,54,hx+5,68,hx-4,69);
-    for(const y of [0,4,8]){const a=Math.round(elbow+(hx-elbow)*y/12);line(y?c[4]:G[4],a-3,side?61+y:58+y,a+4,56+y)}
-   });
-   piece('gloves',hand,hz,k=>{
-    const c=k==='plate'?S:k==='bare'?F:K;
-    poly(c,hx-4,68,hx+4,67,hx+5,73,hx+3,78,hx-3,78,hx-5,75);
-    for(let i=0;i<3;i++)line(c[1],hx-3,71+2*i,hx+2,72+2*i);
-    line(c[4],hx-4,71,hx-2,69,hx+1,69);dot(hx-3,73,c[5]);
-   });
-   piece('ring',hand,hz+1,k=>{line(G[4],hx,72,hx,75);dot(hx,73,k==='ruby'?R[3]:ivory)});
-  }
-  part('skirt','chest',15,{lower:'skirt'},()=>{
-   poly(C,31,69,57,69,65,89,44,92,23,89);
-   for(let x=26;x<64;x+=6)fold(C,44+Math.round((x-44)*.65),72,x,88);
-   line(G[4],25,87,44,90,63,87);
-  });
+  if(!rear)each('necklace','chest',21,k=>{line(G[4],35,41,fx,51,54,42);gem(fx,51,k==='jade'?J:S,2)});
   // Heads share eye, ear and temple landmarks. The profile has a projecting nose and a recessed jaw.
   if(!rear){
    for(const gender of options('gender'))for(const jaw of options('jaw'))part(gender+'-face-'+jaw,'head',30,{jaw,gender},()=>{
@@ -189,13 +73,20 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
     if(side){
      poly(F,34,12,50,8,55,14,55,22,57,25,55,27,54,32,49-j,33,39,28,34,22);
      poly(F[4],40,16,53,13,54,21,52,25,54,29,51,31,43,27);
-     line(F[2],41,26,48,31,53,31);return;
+     line(F[2],41,26,48,31,53,31);
+     if(m)line(F[1],41,26,45,30,50,32,54,32);
+     else line(F[3],46,27,50,30,53,30);
+     return;
     }
     poly(F,34,14,41,9,50,10,55,15,53,24,50+j,28,46+(m?2:0),32,42-(m?2:0),32,38-j,28,35,23);
     poly(F[4],36,16,44,13,52,16,51,24,48,28,46,30,42,30,37,25);
     poly(F[3],49,16,52,18,51,25,48,28,46,30,49,25);
     line(F[5],38,18,41,16,46,16);line(F[5],38,25,41,25);
-    if(m)line(F[2],36,24,38-j,27,41,31,47,31,50+j,27,52,24);
+    if(m){
+     poly(F[2],35,23,39,26,43,30,47,30,53,23,51,28,47,32,41,32,37,28);
+     line(F[1],36,24,38-j,27,41,31,47,31,50+j,27,52,24);
+     line(F[3],40,28,43,30,47,30);
+    }else{line(F[3],36,24,39,25);line(F[3],49,25,51,24)}
    });
    each('face','head',31,k=>{
     for(const d of side?[-1]:[-1,1]){
@@ -225,7 +116,7 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
       if(pupil==='star')line(ivory,x-1,y+1,x+1,y+1);
       const tip=eyeShape==='sharp'?-1:eyeShape==='gentle'?1:0;
       line(ink,x-2*d,y,x-d,y-1,x+d,y-1,x+3*d,y-1+tip);
-      dot(x-1,y,0xffffff);dot(x+2*d,y+h-1,F[3]);dot(x+1,y+1,I[0]);
+      dot(x-1,y,0xffffff);dot(x+2*d,y+h-1,F[3]);dot(x+1,y+1,I[0]);dot(x,y+1,ink);
      }
     });
    }
@@ -233,16 +124,40 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
    each('browStyle','head',35,k=>{for(const x of eyes){
     const d=x===39||side?-1:1;line(A[0],x-3*d,k==='determined'?19:18,x+d,k==='arch'?16:k==='straight'?18:17,x+3*d,18);
    }});
+   for(const gender of options('gender'))part('expression-'+gender,'head',35,{gender},()=>{
+    const m=gender==='male';
+    for(const x of eyes){
+     const d=x===39||side?-1:1;
+     if(m){
+      line(A[0],x-2*d,19,x+d,18,x+3*d,17);
+      line(ink,x-2*d,21,x+d,20,x+2*d,20);dot(x+2*d,19,A[0]);
+      line(F[3],x-2,23,x+2,23);dot(x,23,I[1]);dot(x-1,21,0xffffff);
+      dot(x-2*d,20,F[1]);dot(x+2*d,19,A[1]);
+      line(F[3],x-1,24,x+1,24);
+     }else{
+      line(A[0],x+d,20,x+3*d,19);dot(x+2*d,21,ink);dot(x+3*d,21,A[1]);
+      dot(x+d,25,F[3]);
+     }
+    }
+   });
+   part('blink','head',36,{},()=>{
+    for(const x of eyes){
+     const d=x===39||side?-1:1;
+     box(F[4],x-3,20,7,5);
+     line(F[3],x-2,21,x+2,21);
+     line(ink,x-2*d,22,x,23,x+2*d,22,x+3*d,21);
+    }
+   });
    each('nose','head',34,k=>{
     if(side){line(F[2],54,22,k==='broad'?58:56,25,54,26);dot(54,24,k==='slim'?F[4]:F[5]);return}
     line(F[2],45,23,45,25,44,26);dot(44,24,F[5]);if(k==='broad')line(F[1],43,25,46,25);if(k==='slim')line(F[4],45,23,45,24);
    });
-   const lipX=side?53:44;
+   const lipX=side?52:44;
    each('lip','head',34,k=>line(k==='rose'?R[3]:k==='plum'?R[1]:F[3],lipX-1,29,lipX+1,29));
    each('mouthStyle','head',35,k=>{
     const x=lipX;
     line(F[0],x-2,28,x+2,28);
-    if(k==='smile')dot(x+(side?-2:3),27,F[0]);
+    if(k==='smile')dot(x+(side?-2:3),27,F[2]);
     if(k==='grin'){line(ivory,x-1,28,x+2,28);line(F[0],x-1,29,x+2,29)}
     if(k==='surprised')oval(F[0],x,28,1,2);
    });
@@ -280,7 +195,101 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
    line(A[4],x-1,y+1,m-1,n,u,v-2);line(A[1],x+w-1,y+2,m+w-1,n);
    line(A[5],m-2,n,m,n-1);
   }
+  // The side part is cut over the temple, with a lifted crown and a broken
+  // contour at the nape. The two cuts share the fringe and all hat sockets.
+  for(const gender of options('gender')){
+   const m=gender==='male',hairStyle='swept',match={hairStyle,gender};
+   const p=(i,...pts)=>poly(i<0?A:A[i],...pts);
+   const t=(i,...pts)=>line(A[i],...pts);
+   part('swept-nape-'+gender,'head',rear?46:3,match,()=>{
+    p(-1,30,19,32,12,38,7,46,6,53,8,57,15,57,22,55,26,56,28,52,27,49,32,43,30,37,32,35,27,30,28);
+    if(m){
+     p(1,31,16,55,17,54,24,51,27,51,31,45,29,41,31,39,28,36,30,36,26,32,26);
+     t(3,34,22,35,25,38,27);t(2,46,23,42,27,44,30);
+    }else{
+     if(side){
+      p(-1,33,10,44,8,51,10,50,18,44,24,39,33,35,36,32,34,30,36,25,33,27,29,21,32,25,26,22,25,27,22);
+      p(2,32,14,44,10,38,20,34,29,28,32,30,26,24,28);
+      t(3,37,13,30,22,29,25,25,29);t(4,31,19,30,21);t(1,32,26,32,32,29,34);
+      return;
+     }
+     p(-1,31,12,46,7,55,11,59,22,64,24,60,25,63,31,59,29,60,34,56,33,52,39,47,35,40,35,35,38,29,36,26,32,27,28,23,29,26,24);
+     p(1,36,15,52,14,56,25,58,30,55,28,53,32,42,29,35,31,33,27,28,30,34,22);
+     t(4,29,17,28,23,30,26,29,30);t(3,54,14,57,23,62,27,59,27);
+     t(2,51,19,52,24,56,29);t(4,57,23,60,25);
+     p(2,30,21,36,24,33,30,35,35,29,32,32,30);
+     t(3,28,26,29,31,32,34);t(4,30,30,32,32);
+     t(3,55,24,57,30,54,35);t(4,56,27,56,30);
+     t(1,52,25,54,32,52,36);
+    }
+    if(rear||side){
+     const x=side?40:44;
+     for(const d of [-1,1]){
+      if(side&&d===1)continue;
+      for(let i=0;i<3;i++){
+       const a=x+d*(i*4);
+       p(2,a-3,12,a+3,13,a+4*d,22,a+2*d,28-i,a-d,23);
+       t(3,a,13,a+d*2,17,a+2*d,21,a+d,24);
+       t(1,a-d,18,a,23,a+3*d,26);
+       dot(a,17,A[4]);
+      }
+     }
+    }
+   });
+   part('swept-crown-'+gender,'head',rear?47:39,match,()=>{
+    const x=side?48:44;
+    p(-1,29,18,30,13,28,14,32,10,34,7,39,6,38,4,44,5,49,3,48,5,54,7,57,11,59,11,57,13,59,18,56,22,53,17,48,13,45,12,39,16,34,18,32,23);
+    p(2,30,16,34,10,41,7,x,8,x-5,13,35,16,32,20);
+    p(3,32,14,35,9,40,8,38,10,41,9,37,13);
+    t(1,30,19,36,15,x-2,9,x,8,49,9,55,15);
+    t(4,32,13,35,10,39,9);t(4,38,12,41,9,44,8);
+    t(5,35,11,36,11);t(2,48,7,52,8,56,13);t(4,49,10,52,11,54,14);
+    t(1,46,6,50,5,53,6);t(3,41,6,44,3,48,2,51,4);t(0,42,6,44,4,48,3);
+    if(m){
+     p(-1,31,16,27,17,31,12,28,11,35,9,38,6,36,12);
+     t(3,31,13,34,10,37,9);t(4,34,11,36,9);
+     p(-1,49,8,55,7,54,9,60,13,56,13,59,18,54,15);
+     t(3,51,9,56,12);t(2,55,11,58,12);
+    }else{
+     t(4,28,17,31,11,35,8,41,7);t(5,32,11,33,10);
+     t(3,46,6,52,4,59,6,60,10,58,11);
+    }
+    if(rear){
+     for(let i=0;i<4;i++){
+      const u=34+i*6;
+      p(2,u,10,u+4,13,u+4,20,u+2,24-i%2*4,u-2,17);
+      t(3,u,11,u+2,15,u+2,19);t(4,u+1,13,u+2,14);t(1,u,15,u-1,18,u+2,22);
+     }
+    }
+    if(side){p(2,31,14,42,10,38,18,31,22,28,21);t(3,31,18,39,13,37,16,33,19)}
+   });
+   if(rear)part('swept-back-'+gender,'head',48,match,()=>{
+    for(const [x,y,dx] of [[33,12,3],[39,10,2],[46,9,-2],[51,12,1]]){
+     t(1,x,y,x-1,y+5,x+dx,y+11,x+dx-1,y+15);
+     t(3,x+1,y,x,y+5,x+dx+1,y+11);
+     t(4,x+1,y+3,x+1,y+5);
+    }
+    t(3,47,20,49,25,48,28);t(2,42,22,42,26,45,29);
+    t(3,39,9,41,8,46,7,48,8);t(4,35,12,38,11);t(4,48,11,51,13);
+    if(!m){
+     t(2,37,23,38,29,36,33);t(3,33,25,35,30,33,32);
+     t(3,49,22,53,27,52,32);t(4,54,24,55,28,54,31);
+    }
+   });
+   if(!rear)part('swept-sides-'+gender,'head',40,match,()=>{
+    const x=side?44:35;
+    p(-1,x-3,14,x+3,12,x+1,18,x,24,x-2,21);
+    t(4,x-2,16,x+1,14);t(1,x,16,x-1,20);
+    if(!side){p(-1,51,12,55,15,55,20,53,23,52,17);t(3,52,15,54,17)}
+    if(!m){
+     p(-1,x-3,15,x+2,13,x-1,20,x-2,25,x,31,x-4,28,x-5,23);
+     t(3,x-2,17,x-4,24,x-2,29);t(4,x-3,21,x-3,24);t(1,x-1,20,x-2,26,x,29);
+     if(!side){p(-1,53,14,57,16,57,26,55,31,53,33,55,25);t(4,55,17,56,22,55,25)}
+    }
+   });
+  }
   for(const hairStyle of options('hairStyle')){
+   if(hairStyle==='swept')continue;
    const k=hairStyle,long=['moon','cascade','curls'].includes(k),cropped=['spiky','wild'].includes(k);
    part('hair-'+k,'head',rear?46:3,{hairStyle},()=>{
     const h=long?62:k==='bob'?40:cropped?31:34;
@@ -297,11 +306,7 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
     if(k==='wild'){
      lock(40,8,29,12,4);lock(48,7,56,14,4);lock(38,11,33,23,3);
     }
-    if(k==='swept'&&!rear){
-     poly(A,30,17,30,12,36,6,44,4,48,7,41,11,36,17,32,22);
-     line(A[4],31,14,35,9,42,6,46,6);line(A[5],33,12,36,10,38,10);
-     line(A[1],32,18,38,13,41,9);line(A[3],34,16,36,14,40,12);
-    }
+
     }
     if(side){
      poly(A,31,14,40,10,41,22,38,30,32,32,28,29);
@@ -351,18 +356,19 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
     if(k==='wild'){
      lock(40,8,29,12,4);lock(48,7,56,14,4);lock(38,11,33,23,3);
     }
-    if(k==='swept'&&!rear){
-     poly(A,30,17,30,12,36,6,44,4,48,7,41,11,36,17,32,22);
-     line(A[4],31,14,35,9,42,6,46,6);line(A[5],33,12,36,10,38,10);
-     line(A[1],32,18,38,13,41,9);line(A[3],34,16,36,14,40,12);
-    }
+
    });
   }
   if(!rear)each('fringe','head',41,k=>{
    const x=side?51:44;
    if(k==='swept'||k==='part'){
-    lock(x,8,x-9,18,4);lock(x+2,8,x+(k==='part'?8:-5),17,3);
-    if(!side)lock(49,9,54,18,3);
+    if(k==='swept'){
+     poly(A[2],x-5,10,x+2,9,x+4,16,x+3,19,x-1,13,x-7,18,x-5,14,x-10,16);
+     line(A[0],x-7,18,x-2,13,x,11,x+1,16,x+3,18);
+     line(A[4],x-6,14,x-2,10,x,10);line(A[3],x+1,11,x+3,15);
+     dot(x-3,12,A[5]);dot(x+2,13,A[4]);
+    }else {lock(x,8,x-9,18,4);lock(x+2,8,x+8,17,3)}
+    if(!side&&k==='part')lock(49,9,54,18,3);
    }else for(let i=0;i<(side?3:5);i++)lock(x+(side?-5:-8)+4*i,10,x+(side?-6:-9)+4*i,k==='blunt'?17:15+i%3*2,2);
   });
   each('hat','head',52,k=>{
@@ -393,7 +399,7 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
   });
   each('familiar','chest',60,k=>{const x=rear?80:9;gem(x,43,k==='star'?G:B,4);star(x,42,ivory);star(x+3,35,G[4])});
   each('offhand','handL',side?9:58,k=>{
-   const x=side?68:rear?69:19;
+   const x=side?63:rear?69:19;
    if(k==='shield')poly(S,x-13,60,x,56,x+13,60,x+10,82,x,94,x-10,82);
    else oval(S,x,73,14,15);
    oval(J,x,72,10,11);gem(x,72,G,5);line(G[5],x-8,67,x,63,x+8,67);
@@ -401,15 +407,17 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
   for(const toolStyle of options('toolStyle'))if(toolStyle!=='none'){
    for(const carry of ['hand','back']){
     const stowed=carry==='back';
-    const x=stowed?side?19:44:side?56:rear?22:66;
-    const y=stowed?53:72;
+    const x=stowed?side?19:44:side?51:rear?20:68;
+    const y=stowed?53:69;
     const sign=rear?-1:1;
     // Draw the working edge in profile and incline stowed weapons across the back.
     function path(fn,c,...p){
      const pts=[];
      for(let i=0;i<p.length;i+=2){
       const v=p[i+1];
-      pts.push(x+sign*Math.round(p[i]*(side?.8:1)-(stowed&&!side?v*.48:side&&!stowed&&v<0?v*.26:0)),y+v);
+      const sword=['sword','great','dagger'].includes(toolStyle);
+      const slope=stowed?(side?0:.48):sword?(side?-.35:-.18):(side?.50:.11);
+      pts.push(x+sign*Math.round(p[i]*(side?.8:1)-v*slope),y+v);
      }
      fn(c,...pts);
     }
@@ -422,7 +430,8 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
       P(L,-2+t,-34,2+t,-34,2,0,0,end,-3,end,-2,0);
       T(G[4],-1,0,t-1,-32);T(G[3],-3,end-3,0,end-3);
       if(k==='pickaxe'){
-       P(S,-12,-23,-7,-29,0,-33,7,-33,15,-29,19,-23,10,-27,3,-28,-5,-27);
+       P(S,-12,-23,-8,-29,0,-33,7,-33,15,-29,19,-23,11,-27,3,-28,-5,-27);
+       T(S[2],-7,-28,2,-31,9,-30,15,-27);T(L[4],1,-5,4,-26);
        T(S[5],-8,-28,0,-32,7,-32,13,-29);P(G,2,-34,8,-34,8,-26,2,-26);
       }
       if(k==='spear'){P(S,0,-49,5,-34,0,-26,-5,-34);T(ivory,0,-47,0,-29);P(R,-2,-26,10,-25,16,-18,0,-21)}
@@ -444,14 +453,12 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
   }
  }
  for(const p of parts){
-  const slot=slots.find(s=>s.key===p.slot);
   p.anchor=joints[p.bone].map((n,i)=>n+(i?7:12));
-  p.name=slot?.options[p.match[p.slot]]||p.id;
  }
  const assets=slots.flatMap(s=>Object.entries(s.options).map(([value,name])=>{
   const layers=parts.filter(p=>p.match[s.key]===value);
   const colorKeys={hairStyle:['hairColor'],fringe:['hairColor'],gender:['skinTone'],eyeShape:['eyeColor'],cape:['capeColor'],outfitStyle:['outfitColor'],shoeStyle:['shoeColor']};
-  return {colors:colorKeys[s.key]||[],id:s.key+':'+value,name,category:s.group,slot:s.key,directions:layers.length?[...new Set(layers.map(p=>p.view))]:directions,layers:layers.map(p=>p.path),bodies:options('gender'),rarity:'common',unlock:null};
+  return {colors:colorKeys[s.key]||[],id:s.key+':'+value,name,category:s.group,slot:s.key,directions:layers.length?[...new Set(layers.map(p=>p.path.split('/')[0]))]:directions,layers:layers.map(p=>p.path),bodies:s.key==='gender'?[value]:options('gender'),rarity:'common',unlock:null};
  }));
  writeFileSync(new URL('catalog.json',root),JSON.stringify(assets,null,1)+'\n');
  const rig={width:W,height:H,directions,joints,poses,dyes,slots,parts:parts.sort((a,b)=>a.z-b.z)};

@@ -11,7 +11,7 @@ test('Every directional layer has a common transparent frame and fits its poses'
   const paths=rig.directions.flatMap(view=>fs.readdirSync(path.join(folder,'parts',view)).map(file=>view+'/'+file));
   assert.deepEqual(rig.parts.map(p=>p.path+'.png').sort(),paths.sort());
   let last=-1;
-  for(const {path:id,z,anchor:[ax,ay],bone,view} of rig.parts){
+  for(const {path:id,z,anchor:[ax,ay],bone} of rig.parts){
     assert.ok(z>=last,id);
     last=z;
     const [x,y]=rig.joints[bone];
@@ -29,7 +29,7 @@ test('Every directional layer has a common transparent frame and fits its poses'
     assert.ok(left<=right && top<=bottom && left>0 && right<width-1,id);
     for(const [pose,offsets] of Object.entries(rig.poses)){
       const [dx,dy]=offsets[bone]||[0,0];
-      const d=view==='back'?-dx:dx;
+      const d=id.startsWith('back/')?-dx:dx;
       assert.ok(left+d>=0&&right+d<width&&top+dy>=4&&bottom+dy<height-4,id+' '+pose);
     }
   }
@@ -37,7 +37,7 @@ test('Every directional layer has a common transparent frame and fits its poses'
 
 test('Each gender, viewing angle and carry position has matching equipment and hair',()=>{
   for(const view of rig.directions)for(const gender of ['female','male']){
-    const parts=rig.parts.filter(p=>p.view===view&&(!p.match.gender||p.match.gender===gender));
+    const parts=rig.parts.filter(p=>p.path.startsWith(view+'/')&&(!p.match.gender||p.match.gender===gender));
     for(const slot of rig.slots){
       for(const key of Object.keys(slot.options)){
         if(slot.key==='gender'&&key!==gender)continue;
@@ -51,6 +51,24 @@ test('Each gender, viewing angle and carry position has matching equipment and h
           assert.equal(matches.find(p=>p.match.carry==='hand').bone,'handR');
           assert.equal(matches.find(p=>p.match.carry==='back').bone,'chest');
         }
+      }
+    }
+  }
+});
+
+test('Both silhouettes use their own limb art and a single grip for each loadout',()=>{
+  const read=part=>fs.readFileSync(path.join(folder,'parts',part.path+'.png'));
+  for(const view of rig.directions){
+    const parts=rig.parts.filter(p=>p.path.startsWith(view+'/'));
+    for(const bone of ['armL','armR','legL','legR','footL','footR']){
+      const base=gender=>parts.find(p=>p.bone===bone&&p.match.gender===gender&&
+        (bone.startsWith('foot')?p.match.shoeStyle==='boots':p.slot==='gender'));
+      assert.notDeepEqual(read(base('male')),read(base('female')),view+' '+bone);
+    }
+    for(const gender of ['male','female'])for(const gloves of ['plate','glove','bare']){
+      for(const grip of ['open','closed']){
+        const hands=parts.filter(p=>p.bone==='handR'&&p.match.gender===gender&&p.match.gloves===gloves&&p.match.grip===grip);
+        assert.equal(hands.length,1);
       }
     }
   }

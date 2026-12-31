@@ -268,7 +268,16 @@ async function exercise(page) {
   await page.evaluate(() => {wildState().invites=11;document.getElementById('dockVeinBtn').click();});
   await page.waitForFunction(()=>document.querySelector('#vm2dStage canvas')?.width>300);
   const doll=page.locator('#vm2dStage canvas');
-  const original=await doll.evaluate(c=>c.toDataURL());
+  // Capture the frame in the same task that checks the phase. A blink can
+  // otherwise land between Playwright's selector and canvas reads.
+  const snapshot=async phase=>(await page.waitForFunction(phase=>{
+    const canvas=document.querySelector('#vm2dStage canvas');
+    return canvas?.dataset.phase===phase && canvas.toDataURL();
+  },phase)).jsonValue();
+  const inhaling=await snapshot('inhale');
+  const original=await snapshot('rest');
+  assert.notEqual(original,inhaling);
+  await page.emulateMedia({reducedMotion:'reduce'});
   const balance=await page.evaluate(()=>state.reforgePoints);
   await page.click('[data-random]');
   await page.click('[data-undo]');
@@ -284,7 +293,7 @@ async function exercise(page) {
   assert.equal(directions.size,3);
   await page.click('[data-view-doll=front]');
   await page.click('[data-undo]');
-  assert.equal(await doll.evaluate(c=>c.toDataURL()),original);
+  assert.equal(await snapshot('rest'),original);
   assert.equal(await page.evaluate(()=>state.reforgePoints),balance);
   await page.click('[data-vm-val=male]');
   assert.ok(await page.isEnabled('[data-commit]'));
