@@ -42,3 +42,26 @@ test('Each body fits all faces, hair, outfits, boots and tools',()=>{
     }
   }
 });
+
+test('Every junk item, exhibit, gem and shard has its own 24px PNG',()=>{
+  const source=fs.readFileSync(path.resolve(__dirname,'../public/js/game-core.js'),'utf8');
+  const recipes=JSON.parse(source.match(/var WILD_JUNK_RECIPES=(.*);/)[1]);
+  const fillers=JSON.parse(source.match(/var WILD_JUNK_FILLERS=(.*);/)[1]);
+  const ids=recipes.flatMap(r=>r.parts.map(p=>p.id));
+  for(const [rarity,items] of Object.entries(fillers)){
+    items.forEach((_,i)=>ids.push('junk_filler_'+rarity+'_'+String(i+1).padStart(2,'0')));
+  }
+  ids.push('snowball');
+  const exhibits=source.split('var WILD_COLLECTIONS=[')[1].split('function wildCollectionMeta')[0];
+  for(const [,id] of exhibits.matchAll(/\bid:'([^']+)'/g))ids.push('exhibit_'+id);
+  for(const c of 'rbgypk')ids.push('gem_'+c,'shard_'+c);
+  const dir=path.join(folder,'items');
+  assert.deepEqual(ids.map(id=>id+'.png').sort(),fs.readdirSync(dir).sort());
+  const art=new Set();
+  for(const id of ids){
+    const png=fs.readFileSync(path.join(dir,id+'.png'));
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20),png[25]],[24,24,6],id);
+    art.add(png.toString('base64'));
+  }
+  assert.equal(art.size,ids.length);
+});

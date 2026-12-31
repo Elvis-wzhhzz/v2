@@ -37,9 +37,20 @@ async function check(p) {
     for(const part of WILD_JUNK_ITEMS){
       w.junkInventory={[part.id]:1};
       const slot=marketGetCatalog(true).find(x=>x.kind==='junk');
+      if(!marketItemsSummary([slot]).includes('data-pixel="'+part.id+'"'))throw Error('missing '+part.id);
       if(slot.rarity!==part.rarity||!marketItemsSummary([{...slot,rarity:'normal'}]).includes('rarity-'+part.rarity))throw Error(part.name);
     }
     w.junkInventory=original;
+    const index=document.createElement('div');
+    index.innerHTML=wildRenderJunkIndex({...w,junkFound:{[WILD_JUNK_ITEMS[0].id]:1}});
+    if(index.querySelector('.unknown .item-pixel')||!index.querySelector('.wild-junk-icon .item-pixel'))throw Error('junk visibility');
+    for(const c of [...WILD_COLLECTIONS,...Object.values(WILD_HEARTS),...Object.values(WILD_EXTRA_COLLECTIONS)]){
+      if(!wildCollectionIcon(c).includes('data-pixel="exhibit_'+c.id+'"'))throw Error(c.id);
+    }
+    for(const c of GEM_COLOR_KEYS){
+      const summary=marketItemsSummary([{kind:'gem',id:'gem:'+c+':2:6',qty:1},{kind:'gem_shard',id:'shard:'+c,qty:1}]);
+      if(!summary.includes('data-pixel="gem_'+c+'"')||!summary.includes('data-pixel="shard_'+c+'"'))throw Error(c);
+    }
     const soil=WILD_JUNK_ITEMS.find(x=>x.shortName==='营养土');
     if(soil.rarity!=='epic')throw Error('soil');
     const random=Math.random;

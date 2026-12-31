@@ -1,19 +1,19 @@
+import { itemPixel } from './pixelIcons';
+
 interface GemColorMeta {
   key: 'r' | 'b' | 'g' | 'y' | 'p' | 'k';
   short: string;
   name: string;
   hex: string;
-  hi: string;
-  lo: string;
 }
 
 const GEM_META: GemColorMeta[] = [
-  { key: 'r', short: '红', name: '红宝石', hex: '#ff5a6a', hi: '#ffb0b8', lo: '#6d1320' },
-  { key: 'b', short: '蓝', name: '蓝宝石', hex: '#4ea3ff', hi: '#a8d5ff', lo: '#12336e' },
-  { key: 'g', short: '绿', name: '绿宝石', hex: '#62db5b', hi: '#b8f7b0', lo: '#114d20' },
-  { key: 'y', short: '黄', name: '黄宝石', hex: '#ffd24c', hi: '#ffec9e', lo: '#6e450b' },
-  { key: 'p', short: '紫', name: '紫水晶', hex: '#c87eff', hi: '#e7c6ff', lo: '#44166d' },
-  { key: 'k', short: '黑', name: '黑曜石', hex: '#8c96a8', hi: '#cbd5e6', lo: '#1e2430' }
+  { key: 'r', short: '红', name: '红宝石', hex: '#ff5a6a' },
+  { key: 'b', short: '蓝', name: '蓝宝石', hex: '#4ea3ff' },
+  { key: 'g', short: '绿', name: '绿宝石', hex: '#62db5b' },
+  { key: 'y', short: '黄', name: '黄宝石', hex: '#ffd24c' },
+  { key: 'p', short: '紫', name: '紫水晶', hex: '#c87eff' },
+  { key: 'k', short: '黑', name: '黑曜石', hex: '#8c96a8' }
 ];
 
 const GEM_RULE_EFFECTS: Record<string, string> = {
@@ -29,15 +29,7 @@ type GemTabId = 'wash' | 'craft' | 'stones';
 let activeGemTab: GemTabId = 'craft';
 
 function facetedGemSvg(meta: GemColorMeta, size = 20, active = true): string {
-  const op = active ? '1' : '0.42';
-  return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="opacity:${op}" aria-hidden="true">
-    <polygon points="12,2 20,8 17,21 7,21 4,8" fill="${meta.lo}" stroke="${meta.hex}" stroke-width="1.4" stroke-linejoin="round"/>
-    <polygon points="12,2 20,8 12,11 4,8" fill="${meta.hi}" fill-opacity="0.55"/>
-    <polygon points="4,8 12,11 7,21" fill="${meta.hex}" fill-opacity="0.72"/>
-    <polygon points="20,8 12,11 17,21" fill="${meta.lo}" fill-opacity="0.65"/>
-    <polygon points="7,21 12,11 17,21" fill="${meta.hex}" fill-opacity="0.45"/>
-    <polygon points="12,5 15.5,8.5 12,11 8.5,8.5" fill="#ffffff" fill-opacity="0.35"/>
-  </svg>`;
+  return itemPixel('gem_' + meta.key, size, active);
 }
 
 function getGemMaxByColor(key: string): number {
@@ -366,7 +358,7 @@ function showGemWashReveal(res: any[], gemNews: any[], shardNews: Record<string,
             const isRare = isGem && (Number(r.lv) || 0) >= 3;
             return `<div class="gr-card${isGem ? ' is-gem' : ' is-shard'}${isRare ? ' is-supreme' : ''}" data-idx="${i}" style="--gc:${meta.hex}">
               <div class="gr-card-glow"></div>
-              <div class="gr-card-icon">${facetedGemSvg(meta, isGem ? 38 : 28, true)}</div>
+              <div class="gr-card-icon">${itemPixel((isGem ? 'gem_' : 'shard_') + meta.key, isGem ? 38 : 28)}</div>
               <div class="gr-card-name">${isGem ? `${meta.name} Lv.${r.lv}` : `${meta.short}碎片 ×${r.n}`}</div>
               <div class="gr-card-sub">${isGem ? `光泽度 ${r.lu}${r.pity ? ' · 保底' : ''}` : '凝练原料'}</div>
             </div>`;

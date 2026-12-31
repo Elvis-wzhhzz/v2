@@ -2446,7 +2446,7 @@ function gemRenderSelInfo(){
     hint+=' · '+(protectedCraft?'大国工匠就位，本次不降光泽':risk?chance+' 概率碎裂':chance+' 概率光泽 −1，归零碎裂');
   }
   var slots=[a,b].map(function(g,i){
-    return g?'<span style="--gem:'+GEM_COLORS[g.c].hex+'"><b>'+GEM_COLORS[g.c].name+' Lv.'+g.lv+'</b>光泽 '+g.lu+'</span>':'<span>材料 '+(i+1)+'</span>';
+    return g?'<span style="--gem:'+GEM_COLORS[g.c].hex+'">'+itemSprite('gem_'+g.c,16)+'<b>'+GEM_COLORS[g.c].name+' Lv.'+g.lv+'</b>光泽 '+g.lu+'</span>':'<span>材料 '+(i+1)+'</span>';
   });
   var html='<div class="fusion-row">'+slots.join('<i>＋</i>')+
     '<button type="button" id="btnGemCraft" data-gem-act="craft"'+(ready?'':' disabled')+'>合成'+(ready?' → Lv.'+(a.lv+1):'')+'</button>'+
@@ -2659,7 +2659,7 @@ function renderGem(){
             GEM_COLOR_KEYS.map(function(k){
               var ok=(gs.shards[k]||0)>=GEM_SHARD_CRAFT;
               return '<button class="gem-craft-btn" data-gem-shard="'+k+'"'+(ok?'':' disabled')+' title="'+GEM_SHARD_CRAFT+' 块'+GEM_COLORS[k].name+'碎片 → 1 级'+GEM_COLORS[k].name+'">'+
-                '<i style="background:'+GEM_COLORS[k].hex+'"></i>'+GEM_COLORS[k].name+'<small>'+(gs.shards[k]||0)+'/'+GEM_SHARD_CRAFT+'</small></button>';
+                itemSprite('shard_'+k,18)+GEM_COLORS[k].name+'<small>'+(gs.shards[k]||0)+'/'+GEM_SHARD_CRAFT+'</small></button>';
             }).join('')+
           '</div>'+
         '</div>';
@@ -2683,14 +2683,14 @@ function renderGem(){
         list.forEach(function(i){
           var g=gs.gems[i],sel=gemSel.indexOf(i)>=0;
           cells+='<div class="gem-cell'+(sel?' sel':'')+(gemCrushSel===i?' crush-armed':'')+(g.lv>=10?' max':'')+(g.lv>=7?' hi':'')+'" data-gem-idx="'+i+'" style="--gc:'+GEM_COLORS[k].hex+'" title="'+esc(gemTip(g))+'">'+
-            '<i style="background:'+GEM_COLORS[k].hex+'"></i><b>'+g.lv+'</b><u>'+gemLusterDots(g.lu)+'</u></div>';
+            itemSprite('gem_'+k,16)+'<b>'+g.lv+'</b><u>'+gemLusterDots(g.lu)+'</u></div>';
         });
         var gemShortName={r:'红',b:'蓝',g:'绿',y:'黄',p:'紫',k:'黑'}[k]||GEM_COLORS[k].name;
         cols+='<div class="gem-col" style="--gc:'+GEM_COLORS[k].hex+'"><div class="gem-col-head">'+
           '<span class="gem-col-name" title="'+GEM_COLORS[k].name+'">'+gemShortName+'</span>'+
           '<span class="gem-col-count">×'+list.length+'</span>'+
           (topG
-            ?'<span class="gem-col-top" title="最高等级：'+esc(gemTip(topG))+'"><i style="background:'+GEM_COLORS[k].hex+'"></i><b>'+topG.lv+'</b><u>'+gemLusterDots(topG.lu)+'</u></span>'
+            ?'<span class="gem-col-top" title="最高等级：'+esc(gemTip(topG))+'">'+itemSprite('gem_'+k,16)+'<b>'+topG.lv+'</b><u>'+gemLusterDots(topG.lu)+'</u></span>'
             :'<span class="gem-col-none">—</span>')+
           '</div>'+
           '<div class="gem-col-grid">'+(cells||'<span class="gem-col-empty">暂无</span>')+'</div></div>';
@@ -11205,7 +11205,7 @@ function wildRenderJunkIndex(w){
      var clickable=!!(rw&&!already&&inv>=need);
      var tip=esc(sj.name+'（'+WILD_RNAME[sj.rarity]+'特殊杂物）\n'+sj.desc).replace(/\n/g,'&#10;');
      var subTxt=already?'已化形':(clickable?(wildIsAway()?'⛏️ 返家后可合成':'✨ 点击试试看？'):'冰冰凉凉');
-     h+='<button type="button" class="wild-junk-tile'+(clickable?' craftable':'')+'" data-wild-tip="'+tip+'" '+(clickable?'data-wcmd="craft-special-junk" data-id="'+sj.id+'"':'')+'><span class="wild-junk-icon">'+sj.icon+'</span><b class="r-'+wildRarityCssClass(sj.rarity)+'">'+esc(sj.shortName)+'</b><small>掉落 ×'+f+' · 库存 '+inv+' · 消耗 '+c+'</small><em>'+subTxt+'</em></button>';
+     h+='<button type="button" class="wild-junk-tile'+(clickable?' craftable':'')+'" data-wild-tip="'+tip+'" '+(clickable?'data-wcmd="craft-special-junk" data-id="'+sj.id+'"':'')+'><span class="wild-junk-icon">'+(itemSprite(sj.id,26)||sj.icon)+'</span><b class="r-'+wildRarityCssClass(sj.rarity)+'">'+esc(sj.shortName)+'</b><small>掉落 ×'+f+' · 库存 '+inv+' · 消耗 '+c+'</small><em>'+subTxt+'</em></button>';
    });
    h+='</div>';
  }
@@ -11220,7 +11220,7 @@ function wildRenderJunkIndex(w){
      if(!found){h+='<div class="wild-junk-tile unknown" aria-label="尚未发现的'+rarityNames[rarity]+'杂物"><span class="wild-junk-icon">?</span><b>？？？</b></div>';return;}
      var tip=esc(wildJunkTooltip(item)).replace(/\n/g,'&#10;');
      var clickable=item.rarity==='artifact'&&item.recipeKey&&!w.junkRelics[item.recipeKey];
-     h+='<button type="button" class="wild-junk-tile'+(clickable?' craftable':'')+'" data-wild-tip="'+tip+'" '+(clickable?'data-wcmd="craft-junk" data-id="'+item.id+'"':'')+'><span class="wild-junk-icon">'+item.icon+'</span><b class="r-'+wildRarityCssClass(item.rarity)+'">'+esc(item.shortName)+'</b><small>掉落 ×'+found+' · 库存 '+inv+' · 消耗 '+consumed+'</small>'+(clickable?'<em>'+(returned>0?'点击尝试合成':'带回后可尝试合成')+'</em>':'')+'</button>';
+     h+='<button type="button" class="wild-junk-tile'+(clickable?' craftable':'')+'" data-wild-tip="'+tip+'" '+(clickable?'data-wcmd="craft-junk" data-id="'+item.id+'"':'')+'><span class="wild-junk-icon">'+(itemSprite(item.id,26)||item.icon)+'</span><b class="r-'+wildRarityCssClass(item.rarity)+'">'+esc(item.shortName)+'</b><small>掉落 ×'+found+' · 库存 '+inv+' · 消耗 '+consumed+'</small>'+(clickable?'<em>'+(returned>0?'点击尝试合成':'带回后可尝试合成')+'</em>':'')+'</button>';
    });
    h+='</div>';
  });
@@ -11557,7 +11557,7 @@ function showWildOffering(){
  wildPruneDragonOffering();var w=wildState(),o=w.dragonOffering;if(!o){toast('当前没有有效的供奉清单','#a89a86');return;}
  var counts=wildOfferCounts(),ids=Object.keys(counts).sort(function(a,b){var A=wildJunkItemById(a),B=wildJunkItemById(b);return WILD_JUNK_RARITY_ORDER.indexOf(A&&A.rarity)-WILD_JUNK_RARITY_ORDER.indexOf(B&&B.rarity)||String(A&&A.shortName||'').localeCompare(String(B&&B.shortName||''));});
  var missing=[],ready=[],haveKinds=0,missingUnits=0;
- ids.forEach(function(id){var it=wildJunkItemById(id),need=counts[id],have=Number(w.junkInventory[id])||0,ok=have>=need,row='<div class="wild-offer-row"><span>'+esc(it.icon||'🧩')+' <b class="r-'+it.rarity+'">'+esc(it.shortName||it.name)+'</b><small>'+esc(WILD_RNAME[it.rarity]||it.rarity)+'</small></span><strong style="color:'+(ok?'#8bd58a':'#ff8585')+'">'+(ok?'已满足 ×'+need:'还差 '+(need-have)+' 件 · '+have+'/'+need)+'</strong></div>';
+ ids.forEach(function(id){var it=wildJunkItemById(id),need=counts[id],have=Number(w.junkInventory[id])||0,ok=have>=need,row='<div class="wild-offer-row"><span>'+(itemSprite(it.id,22)||esc(it.icon||'🧩'))+' <b class="r-'+it.rarity+'">'+esc(it.shortName||it.name)+'</b><small>'+esc(WILD_RNAME[it.rarity]||it.rarity)+'</small></span><strong style="color:'+(ok?'#8bd58a':'#ff8585')+'">'+(ok?'已满足 ×'+need:'还差 '+(need-have)+' 件 · '+have+'/'+need)+'</strong></div>';
    if(ok){ready.push((it.shortName||it.name)+' ×'+need);haveKinds++;}else{missing.push(row);missingUnits+=need-have;}
  });
  var enough=missing.length===0;
@@ -11771,6 +11771,9 @@ function wildLog(text,kind,delayMs){var w=wildState();kind=kind||'';if(typeof wi
 function wildNum(n){if(!isFinite(n))return '0';return Math.abs(n)>=1000?fmt(n):Number(n).toFixed(1);}
 function wildRarityRank(r){return WILD_RARITIES.indexOf(r);}
 function wildRarityCssClass(r){return r==='unique+'?'unique-plus':(r||'normal');}
+function itemSprite(id,size){
+ return typeof window.__itemPixel==='function'?window.__itemPixel(id,size):'';
+}
 function wildCollectionIcon(c){
  var id=c&&c.id;
  var icons={shell:'🐚',pink_sand:'🏖️',jellyfish:'🪼',pearl:'🦪',wreck:'⚓',sail:'⛵',water_seed:'💧',moss:'🌿',glow_cap:'🍄',dew_bead:'💎',butterfly:'🦋',root_remnant:'🌳',treant_arm:'🪵',wood_seed:'🌱',waterheart:'💧',woodheart:'🌳',
@@ -11779,7 +11782,7 @@ function wildCollectionIcon(c){
   volcano_glass:'🖤',volcano_shard:'🔶',volcano_sulfur:'🟡',volcano_core:'🧲',volcano_gold:'🥇',volcano_shell:'🪨',volcano_seed:'❤️‍🔥',volcanoheart:'🌋',
   ice_bell:'🔔',ice_amulet:'🧿',ice_watch:'⌛',ice_prism:'🔮',ice_cloak:'🔥',ice_moss:'🪨',ice_seed:'🧊',iceheart:'❄️',
   xmas_bell:'🔔',xmas_candy:'🍬',xmas_wreath:'🎄',xmas_globe:'🔮',xmas_saddle:'🦌',xmas_sock:'🧦',xmas_crown:'👑',xmasheart:'🎄',big_snowman:'⛄',dragon_casket:'⚱️'};
- return icons[id]||'✨';
+ return itemSprite('exhibit_'+id,22)||icons[id]||'✨';
 }
 function wildConsumableIcon(c){
  var icons={medkit:'🩹',shield:'🛡️',potion:'🧪',amulet:'🧿',revival:'💠',towerStride:'🌀',towerClimb:'🪜',dragon_bell:'🔔',dragon_key:'🗝️',broken_dragon_key:'🗝️'};
@@ -14358,6 +14361,11 @@ function marketGoldUnitOptionsHtml(){
   }
   return h;
 }
+function marketItemSprite(x){
+  var color=(x.data&&x.data.c)||String(x.id).split(':')[1];
+  var key=x.kind==='junk'?x.id:x.kind==='gem'?'gem_'+color:x.kind==='gem_shard'?'shard_'+color:'';
+  return itemSprite(key,20)||marketEsc(x.icon||'🎁');
+}
 function marketGemKey(g){return 'gem:'+String(g.c||'')+':'+marketCount(g.lv)+':'+marketCount(g.lu);}
 function marketGearPrefix(g){return typeof itemWord==='function'?String(itemWord(g)||''):String((g&&g.word)||'');}
 function marketSetFromPrefix(word){
@@ -14620,7 +14628,7 @@ function marketSlotHtml(side,arr){
     var x=arr[i],rarity=x&&((x.data&&x.data.rarity)||x.rarity||(/rarity:unique/.test(String(x.id))?'unique':/rarity:artifact/.test(String(x.id))?'artifact':''));
     var rc=rarity==='unique'?' rarity-unique':rarity==='artifact'?' rarity-artifact':'';
     var tip=x?((rarity==='unique'?'无上':rarity==='artifact'?'至宝':'')+(x.detail?' · '+x.detail:'')):'';
-    h+='<div class="bone-slot-wrap"><button type="button" class="bone-slot'+(x?' filled':'')+rc+'" '+(x?'data-bone-tip="'+marketEsc(tip||x.label)+'"':'')+' data-market-pick="'+side+'" data-index="'+i+'">'+(x?'<span class="bone-slot-icon">'+marketEsc(x.icon||'🎁')+'</span><b>'+marketEsc(x.label)+'</b><small>×'+marketQtyText(x.qty)+'</small>':'<span class="bone-plus">＋</span><small>空槽位</small>')+'</button>'+(x?'<button type="button" class="bone-slot-clear" data-market-clear="'+side+'" data-index="'+i+'" title="清空此格" aria-label="清空此格">×</button>':'')+'</div>';
+    h+='<div class="bone-slot-wrap"><button type="button" class="bone-slot'+(x?' filled':'')+rc+'" '+(x?'data-bone-tip="'+marketEsc(tip||x.label)+'"':'')+' data-market-pick="'+side+'" data-index="'+i+'">'+(x?'<span class="bone-slot-icon">'+marketItemSprite(x)+'</span><b>'+marketEsc(x.label)+'</b><small>×'+marketQtyText(x.qty)+'</small>':'<span class="bone-plus">＋</span><small>空槽位</small>')+'</button>'+(x?'<button type="button" class="bone-slot-clear" data-market-clear="'+side+'" data-index="'+i+'" title="清空此格" aria-label="清空此格">×</button>':'')+'</div>';
   }
   return '<div class="bone-slot-grid">'+h+'</div>';
 }function marketOpenPicker(side,index){
@@ -14650,7 +14658,7 @@ function marketSlotHtml(side,arr){
   var old=arr[p.index],ownedOnly=p.side!=='request',catalog=marketGetCatalog(ownedOnly),cats=[['currency','通货类'],['commodity','商品类'],['consumable','消耗品'],['equipment','装备类'],['junk','杂物'],['gem','宝石'],['gem_shard','宝石碎片']];
   var cat=p.cat||'currency',isOffer=ownedOnly;
   function optionHtml(value,label,selected){return '<option value="'+marketEsc(value)+'" '+(String(value)===String(selected)?'selected':'')+'>'+marketEsc(label)+'</option>';}
-  function selectField(label,id,options,value,disabled){return '<label class="bone-filter-field"><span>'+marketEsc(label)+'</span><select id="'+id+'" data-market-filter="'+id+'" '+(disabled?'disabled':'')+'>'+options+'</select></label>';}
+  function selectField(label,id,options,value,disabled){return '<label class="bone-filter-field"><span>'+marketEsc(label)+(id==='boneMarketGemColor'?itemSprite('gem_'+value,18):'')+'</span><select id="'+id+'" data-market-filter="'+id+'" '+(disabled?'disabled':'')+'>'+options+'</select></label>';}
   var h='<div class="bone-picker"><div class="bone-section-head">'+(p.side==='offer'?'选择要提供的物品':p.side==='bargain'?'选择你的还价物品':'选择希望获得的物品')+'</div>'+
     '<div class="bone-picker-row bone-category-row"><label class="bone-filter-field"><span>第一步 · 选择大类</span><select id="boneMarketCategory">'+cats.map(function(c){return optionHtml(c[0],c[1],cat);}).join('')+'</select></label></div>';
 
@@ -14761,10 +14769,10 @@ function marketSlotHtml(side,arr){
     var rarityOptions='<option value="">先选择稀有度</option>'+rarities.map(function(r){return optionHtml(r,marketJunkRarityName(r),rarityJ);}).join('');
     var junkEntries=catalog.filter(function(x){if(x.cat!=='junk')return false;var meta=WILD_JUNK_ITEMS.find(function(j){return j.id===x.id;});return meta&&meta.rarity===rarityJ;});
     var oldIndex=junkEntries.findIndex(function(x){return old&&x.id===old.id;});
-    var junkOptions=junkEntries.map(function(x,i){return optionHtml(String(i),x.icon+' '+x.label+(isOffer?' · 库存 '+x.available:''),oldIndex>=0?oldIndex:0);}).join('');
+    var junkOptions=junkEntries.map(function(x,i){return optionHtml(String(i),x.label+(isOffer?' · 库存 '+x.available:''),oldIndex>=0?oldIndex:0);}).join('');
     var selectedJunk=junkEntries.length?junkEntries[(oldIndex>=0?oldIndex:0)]:null;
     h+='<div class="bone-filter-grid bone-junk-filters">'+selectField('第二步 · 稀有度','boneMarketJunkRarity',rarityOptions,rarityJ,false)+'</div>'+
-      '<div class="bone-picker-row"><label class="bone-filter-field bone-candidate-field"><span>第三步 · 选择具体杂物</span><select id="boneMarketJunkItem" '+(!junkEntries.length?'disabled':'')+'>'+(junkOptions||'<option value="">请先选择稀有度</option>')+'</select></label></div>'+
+      '<div class="bone-picker-row"><label class="bone-filter-field bone-candidate-field"><span>第三步 · 选择具体杂物 <span id="marketJunkPreview">'+(selectedJunk?itemSprite(selectedJunk.id,18):'')+'</span></span><select id="boneMarketJunkItem" '+(!junkEntries.length?'disabled':'')+'>'+(junkOptions||'<option value="">请先选择稀有度</option>')+'</select></label></div>'+
       (p.side==='request'?'<div class="bone-filter-hint">需求列表包含全部杂物，尚未发现、图鉴仍显示为问号的物品也可以选择。</div>':'');
     var maxQty=isOffer&&selectedJunk?Math.max(1,selectedJunk.available):'1e300';
     h+='<div class="bone-picker-row"><label class="bone-filter-field bone-qty-field"><span>数量</span><input id="boneMarketQty" type="number" min="1" max="'+maxQty+'" value="1"></label><button type="button" class="bone-primary" data-market-add-special="junk" '+(!selectedJunk?'disabled':'')+'>加入格子</button><button type="button" class="bone-quiet" data-market-picker-close>取消</button></div>';
@@ -14780,9 +14788,9 @@ function marketSlotHtml(side,arr){
   var selectedIndex=old?items.findIndex(function(x){return x.id===old.id&&x.kind===old.kind&&(!x.data||!old.data||String(x.data.id)===String(old.data.id));}):0;
   if(p.selectedIndex!=null&&p.selectedIndex>=0&&p.selectedIndex<items.length)selectedIndex=p.selectedIndex;
   if(selectedIndex<0)selectedIndex=0;
-  var itemOptions=items.map(function(x,i){return optionHtml(String(i),x.icon+' '+x.label+(isOffer?' · 可用 '+marketQtyText(x.available):'')+(x.detail?' · '+x.detail:''),selectedIndex);}).join('');
+  var itemOptions=items.map(function(x,i){return optionHtml(String(i),(x.kind==='gem_shard'?'':x.icon+' ')+x.label+(isOffer?' · 可用 '+marketQtyText(x.available):'')+(x.detail?' · '+x.detail:''),selectedIndex);}).join('');
   var selectedItem=items.length?items[selectedIndex]:null,max=selectedItem&&isOffer?Math.max(1,selectedItem.available):'1e300';
-  h+='<div class="bone-picker-row"><label class="bone-filter-field bone-candidate-field"><span>第二步 · 选择具体物品</span><select id="boneMarketItem" '+(!items.length?'disabled':'')+'>'+(itemOptions||'<option value="">当前类别没有可选物品</option>')+'</select></label></div>'+
+  h+='<div class="bone-picker-row"><label class="bone-filter-field bone-candidate-field"><span>第二步 · 选择具体物品 '+(selectedItem&&selectedItem.kind==='gem_shard'?marketItemSprite(selectedItem):'')+'</span><select id="boneMarketItem" '+(!items.length?'disabled':'')+'>'+(itemOptions||'<option value="">当前类别没有可选物品</option>')+'</select></label></div>'+
     (selectedItem&&selectedItem.kind==='currency'&&selectedItem.id==='gold'?'<div class="bone-gold-amount"><label class="bone-filter-field"><span>金币系数</span><input id="boneMarketQty" type="number" min="0.0000000001" step="any" value="1" inputmode="decimal"></label><label class="bone-filter-field"><span>数量单位</span><select id="boneMarketGoldUnit">'+marketGoldUnitOptionsHtml()+'</select></label><small id="boneMarketGoldPreview">实际数量：1</small></div>':'<div class="bone-picker-row"><label class="bone-filter-field bone-qty-field"><span>数量</span><input id="boneMarketQty" type="number" min="1" max="'+max+'" value="1"></label></div>')+
     '<div class="bone-picker-row bone-picker-actions"><button type="button" class="bone-primary" data-market-add-slot '+(!selectedItem?'disabled':'')+'>加入格子</button><button type="button" class="bone-quiet" data-market-picker-close>取消</button></div>'+(items.length?'':'<div class="bone-filter-hint">当前没有可选择的物品。</div>');
   return h+'</div>';
@@ -14805,7 +14813,7 @@ function marketSlotHtml(side,arr){
     else if(x.kind==='consumable'&&d.type&&typeof wildConsumableEffectText==='function')lines.push('效果：'+wildConsumableEffectText(d));
     var tip=lines.join('\n')||((x.label||x.id)+' · 点击查看物品信息');
     var cls=rarity==='unique'?' rarity-unique':rarity==='artifact'?' rarity-artifact':rarity==='legend'?' rarity-legend':rarity==='epic'?' rarity-epic':rarity==='rare'?' rarity-rare':rarity==='normal'?' rarity-normal':'';
-    return '<span class="bone-trade-item'+cls+'" data-bone-tip="'+marketEsc(tip)+'"><span class="bone-trade-icon">'+marketEsc(x.icon||'🎁')+'</span><span class="bone-trade-copy"><b>'+marketEsc(x.label||x.id)+'</b><small>×'+marketQtyText(x.qty||1)+(rarityName?' · '+rarityName:'')+'</small></span></span>';
+    return '<span class="bone-trade-item'+cls+'" data-bone-tip="'+marketEsc(tip)+'"><span class="bone-trade-icon">'+marketItemSprite(x)+'</span><span class="bone-trade-copy"><b>'+marketEsc(x.label||x.id)+'</b><small>×'+marketQtyText(x.qty||1)+(rarityName?' · '+rarityName:'')+'</small></span></span>';
   }).join('')||'<div class="bone-muted">无物品</div>';
 }
 function marketTime(t){var d=new Date(t);return isNaN(d.getTime())?'':d.toLocaleString('zh-CN',{hour12:false});}
@@ -15309,11 +15317,13 @@ document.addEventListener('change',function(e){
   if(e.target.id==='boneMarketGoldUnit'||e.target.id==='boneMarketQty'){var qg=$('boneMarketQty'),ug=$('boneMarketGoldUnit'),pg=$('boneMarketGoldPreview');if(pg&&qg&&ug){var val=Number(qg.value)*Number(ug.value);pg.textContent='实际数量：'+(Number.isFinite(val)?fmtText(val):'无效数值');}return;}
   if(e.target.id==='boneMarketItem'){p.selectedIndex=Number(e.target.value)||0;marketRender();return;}
   if(e.target.id==='boneMarketJunkItem'){
-    var q=$('boneMarketQty'),cat=$('boneMarketCategory');if(q&&p.side!=='request'){
-      var a=marketGetCatalog(true).filter(function(x){return x.cat===(cat?cat.value:'currency');});
-      if(e.target.id==='boneMarketJunkItem')a=a.filter(function(x){var meta=WILD_JUNK_ITEMS.find(function(j){return j.id===x.id;});return meta&&meta.rarity===f.rarity;});
-      var it=a[Number(e.target.value)||0];if(it)q.max=Math.max(1,it.available);
-    }
+    var q=$('boneMarketQty'),preview=$('marketJunkPreview');
+    var a=marketGetCatalog(p.side!=='request').filter(function(x){
+      return x.kind==='junk'&&x.rarity===f.rarity;
+    });
+    var it=a[Number(e.target.value)||0];
+    if(preview)preview.innerHTML=it?itemSprite(it.id,18):'';
+    if(q&&it&&p.side!=='request')q.max=Math.max(1,it.available);
   }
 });
 

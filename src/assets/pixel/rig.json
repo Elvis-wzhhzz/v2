@@ -1,14 +1,14 @@
 {
   "width": 88,
-  "height": 120,
+  "height": 124,
   "joints": {
     "root": [
       44,
-      65
+      68
     ],
     "chest": [
       44,
-      39
+      42
     ],
     "head": [
       44,
@@ -16,39 +16,60 @@
     ],
     "armL": [
       31,
-      39
+      42
     ],
     "armR": [
       57,
-      39
+      42
     ],
     "handL": [
       23,
-      63
+      66
     ],
     "handR": [
       65,
-      61
+      64
     ],
     "legL": [
       36,
-      69
+      72
     ],
     "legR": [
       52,
-      69
+      72
     ],
     "footL": [
       34,
-      94
+      97
     ],
     "footR": [
       55,
-      94
+      97
     ]
   },
   "poses": {
-    "stand": {},
+    "stand": {
+      "head": [
+        1,
+        0
+      ],
+      "armL": [
+        -1,
+        1
+      ],
+      "handL": [
+        -1,
+        1
+      ],
+      "legR": [
+        1,
+        0
+      ],
+      "footR": [
+        2,
+        0
+      ]
+    },
     "stride": {
       "head": [
         2,
@@ -343,7 +364,7 @@
       "z": 10,
       "anchor": [
         15,
-        14
+        9
       ],
       "match": {
         "gender": "male"
@@ -355,7 +376,31 @@
       "z": 10,
       "anchor": [
         13,
-        14
+        9
+      ],
+      "match": {
+        "gender": "female"
+      }
+    },
+    {
+      "id": "male-neck",
+      "bone": "chest",
+      "z": 12,
+      "anchor": [
+        8,
+        16
+      ],
+      "match": {
+        "gender": "male"
+      }
+    },
+    {
+      "id": "female-neck",
+      "bone": "chest",
+      "z": 12,
+      "anchor": [
+        8,
+        16
       ],
       "match": {
         "gender": "female"
@@ -367,7 +412,7 @@
       "z": 13,
       "anchor": [
         12,
-        7
+        5
       ],
       "match": {}
     },
@@ -377,7 +422,7 @@
       "z": 13,
       "anchor": [
         5,
-        7
+        5
       ],
       "match": {}
     },

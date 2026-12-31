@@ -3,7 +3,7 @@
 import {writeFileSync} from 'node:fs';
 import {crc32,deflateSync} from 'node:zlib';
 const root = new URL('../src/assets/pixel/',import.meta.url);
-const W=88,H=120;
+const W=88,H=124;
 const palette = s=>s.split(' ').map(x=>parseInt(x,16));
 const ink=0x211826, ivory=0xfff5cd;
 const steel=palette('273048 374965 527099 799dc0 a8cbe0 e3f7fc'),
@@ -70,7 +70,7 @@ function png(path,x,y,w,h){
 }
 const joints={root:[44,65],chest:[44,39],head:[44,21],armL:[31,39],armR:[57,39],handL:[23,63],handR:[65,61],legL:[36,69],legR:[52,69],footL:[34,94],footR:[55,94]};
 const poses={
- stand:{},
+ stand:{head:[1,0],armL:[-1,1],handL:[-1,1],legR:[1,0],footR:[2,0]},
  stride:{head:[2,0],chest:[1,0],armL:[2,0],handL:[4,-2],armR:[-1,0],handR:[-2,3],legL:[2,-1],footL:[4,-3],legR:[3,0],footR:[6,0]},
  guard:{head:[-2,2],chest:[-1,2],armL:[-2,1],armR:[1,1],handL:[-2,-4],handR:[2,-5],legL:[-2,0],footL:[-4,0],legR:[2,0],footR:[4,0]}
 };
@@ -112,8 +112,8 @@ for(const side of ['L','R']){
  });
  part('arm'+side,'arm'+side,13,{},()=>{
   P(cloth,53,37,61,36,63,44,64,50,68,60,61,64,57,54,54,48);
-  P(steel,52,35,56,32,61,34,64,41,63,44,54,43);
-  L(steel[5],54,36,56,34,59,34);L(brass[4],54,41,62,42);
+  P(steel,52,36,56,34,61,36,65,42,63,45,54,43);
+  L(steel[5],54,37,56,35,60,37);L(brass[4],54,41,62,42);
   P(steel,55,43,63,44,64,47,56,46);
   P(leather,57,51,64,48,68,58,61,62);
   L(brass[3],59,52,64,50);L(leather[4],60,54,62,59);
@@ -129,7 +129,13 @@ for(const gender of ['male','female']){
  const m=gender==='male',s=m?2:0;
  part(gender,'chest',10,{gender},()=>{
   poly(cloth,31-s,35,40,30,48,30,57+s,35,54+s,57,57,71,32,71,35-s,55);
-  poly(skin,39,25,49,25,49,33,44,38,39,33);
+  });
+ part(gender+'-neck','chest',12,{gender},()=>{
+  const edge=m?1:0;
+  poly(skin,40-edge,23,48+edge,23,48+edge,31,52,34,45,38,36,34,40-edge,31);
+  poly(skin[1],41-edge,25,48+edge,24,47+edge,29,42,32);
+  line(skin[4],41-edge,30,40-edge,33,43,35);
+  line(skin[2],47+edge,31,46,34);
  });
  for(const outfitStyle of ['adventurer','warden','scholar'])part(gender+'-'+outfitStyle,'chest',15,{gender,outfitStyle},()=>{
   const heavy=outfitStyle==='warden', scholar=outfitStyle==='scholar';
@@ -148,8 +154,8 @@ for(const gender of ['male','female']){
   poly(leather,30-s,59,38,60,37,68,29-s,67);line(ink,30,62,34,64,37,63);dot(34,64,brass[4]);
   if(scholar){poly(leather,46,57,58,55,61,69,48,71);line(ink,47,61,54,64,59,60);box(brass[4],53,63,2,2)}
   else {box(ink,50,59,4,6);oval(blue,52,66,4,4);box(brass[3],50,61,4,2);dot(51,65,ivory)}
-  poly(jade,34,30,41,33,48,33,54,30,59,35,51,39,45,40,37,37,29,36);
-  line(jade[4],33,32,42,36,49,36,53,33);line(brass[4],31,35,39,37,45,39,52,37);
+  poly(jade,34,30,40,33,45,35,50,33,53,30,59,36,51,39,44,41,36,38,29,36);
+  line(jade[4],33,33,41,35,45,37,53,33);line(brass[4],31,35,39,38,44,40,52,37);
   oval(brass,53,36,2,2);dot(53,36,blue[4]);
  });
 }
@@ -173,6 +179,7 @@ for(const eyeShape of ['round','gentle','sharp'])part('eyes-'+eyeShape,'head',19
   dot(x,22,iris[0]);dot(x-1,21,0xffffff);
   line(ink,x-2*d,20,x+2*d,20,x+3*d,eyeShape==='sharp'?19:21);
   dot(x-1,21,0xffffff);
+  dot(x+2*d,23,skin[3]);
   if(eyeShape==='gentle')line(skin[3],x-2,23,x+2,23);
   if(eyeShape==='sharp')line(ink,x-2*d,21,x,20,x+3*d,19);
  }
@@ -258,6 +265,8 @@ part('staff','handR',30,{toolStyle:'staff'},()=>{
 part('compass','handR',30,{toolStyle:'compass'},()=>{
  oval(brass,65,71,8,8);oval(steel,65,71,6,6);line(ivory,63,75,68,67);line(ruby[4],65,71,68,67);dot(65,71,ink);
 });
+// Leave room for a visible neck between the chin and the lowered collar.
+for (const [bone,position] of Object.entries(joints)) if (bone!=='head') position[1]+=3;
 writeFileSync(new URL('rig.json',root),JSON.stringify({width:W,height:H,joints,poses,dyes,parts:parts.sort((a,b)=>a.z-b.z)},null,2)+'\n');
 
 // Inventory and HUD share the character's metal, enamel and leather ramps.
@@ -427,4 +436,9 @@ icon('forge',()=>{
  poly(steel,1,6,22,6,22,11,16,12,14,16,18,20,6,20,9,16,8,13,4,11);
  line(steel[5],3,7,20,7);line(brass[3],10,12,14,12);
  line(brass[4],8,3,12,5);line(brass[4],14,4,16,1);
+});
+
+import {drawItems} from './item-art.mjs';
+drawItems({dot,line,box,poly,oval,palette,ink,ivory,steel,brass,leather,jade,ruby,blue,shade,
+  save(id,draw){pixels.fill(0);draw();png('items/'+id,0,0,24,24);}
 });
