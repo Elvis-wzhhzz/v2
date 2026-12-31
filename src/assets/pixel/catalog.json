@@ -4522,6 +4522,29 @@
  },
  {
   "colors": [],
+  "id": "back:twin",
+  "name": "双剑",
+  "category": "背饰",
+  "slot": "back",
+  "directions": [
+   "front",
+   "side",
+   "back"
+  ],
+  "layers": [
+   "front/back-twin",
+   "side/back-twin",
+   "back/back-twin"
+  ],
+  "bodies": [
+   "female",
+   "male"
+  ],
+  "rarity": "common",
+  "unlock": null
+ },
+ {
+  "colors": [],
   "id": "toolStyle:pickaxe",
   "name": "矿镐",
   "category": "武器",

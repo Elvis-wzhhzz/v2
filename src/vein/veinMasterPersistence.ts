@@ -63,7 +63,7 @@ export type BgAuraKey = 'gold' | 'aqua' | 'sakura' | 'violet' | 'none';
 export interface CharacterLook {
   carry?: 'hand' | 'back';
   offhand?: 'none' | 'shield' | 'buckler';
-  back?: 'none' | 'pack' | 'quiver' | 'wings' | 'banner';
+  back?: 'none' | 'pack' | 'quiver' | 'wings' | 'banner' | 'twin';
   familiar?: 'none' | 'wisp' | 'star';
   necklace?: 'none' | 'pearl' | 'jade';
   earrings?: 'none' | 'hoop' | 'drop';
@@ -233,6 +233,20 @@ export const DEFAULT_LOOK: CharacterLook = {
   bgAura: 'gold'
 };
 
+// Explicit preset, separate from migration defaults for existing saved looks.
+export const RANGER_LOOK: CharacterLook = {
+  ...DEFAULT_LOOK, gender:'male', beard:'trim', browStyle:'straight', mouthStyle:'calm',
+  eyeColor:'#46333a', hairColor:'#703825', capeColor:'#676650', outfitColor:'#f5efd8',
+  shoulder:'none', waist:'pouch', back:'twin', offhand:'buckler', toolStyle:'none'
+};
+
+export const SCOUT_LOOK: CharacterLook = {
+  ...RANGER_LOOK, gender:'female', beard:'none', hairStyle:'ponytail', browStyle:'soft',
+  mouthStyle:'smile', cape:'long', capeColor:'#792c40', outfitStyle:'leather',
+  outfitColor:'#424362', lower:'skirt', waist:'pouch', chest:'none', knee:'steel',
+  bracer:'leather', back:'none', offhand:'none', toolStyle:'none'
+};
+
 const VALID_PREFIX_SET = new Set<string>(RELIC_PREFIXES);
 const VALID_SET_SET = new Set<string>(RELIC_SETS);
 const VALID_SLOT_SET = new Set<string>(RELIC_SLOTS);
@@ -241,7 +255,7 @@ const VALID_STAT_SET = new Set<string>(RELIC_STAT_ORDER);
 export function createDefaultVeinMasterSave(): VeinMasterSave {
   return {
     version: 1,
-    look: { ...DEFAULT_LOOK },
+    look: { ...RANGER_LOOK },
     showOnHome: true,
     pity: 0,
     totalPulls: 0,

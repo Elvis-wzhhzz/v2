@@ -681,7 +681,8 @@
     "pack": "行囊",
     "quiver": "箭囊",
     "wings": "羽翼",
-    "banner": "战旗"
+    "banner": "战旗",
+    "twin": "双剑"
    },
    "initial": "none"
   },
@@ -1047,6 +1048,19 @@
    ]
   },
   {
+   "path": "front/back-twin",
+   "bone": "chest",
+   "z": 2,
+   "match": {
+    "back": "twin"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
    "path": "front/female-legR",
    "bone": "legR",
    "z": 2,
@@ -1117,6 +1131,19 @@
    "z": 2,
    "match": {
     "back": "banner"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "side/back-twin",
+   "bone": "chest",
+   "z": 2,
+   "match": {
+    "back": "twin"
    },
    "slot": "back",
    "anchor": [
@@ -10307,6 +10334,19 @@
    "z": 43,
    "match": {
     "back": "banner"
+   },
+   "slot": "back",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "back/back-twin",
+   "bone": "chest",
+   "z": 43,
+   "match": {
+    "back": "twin"
    },
    "slot": "back",
    "anchor": [

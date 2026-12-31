@@ -284,18 +284,31 @@ async function exercise(page) {
   await page.click('[data-section=武器]');
   await page.click('[data-vm-val=spear]');
   await page.click('[data-vm-look=carry][data-vm-val=back]');
-  const directions=new Set();
-  for(const view of ['front','side','back']){
-    await page.click('[data-view-doll='+view+']');
-    await page.waitForSelector('#vm2dStage canvas[data-direction='+view+'][data-layers~="stowed-spear"]');
-    directions.add(await doll.evaluate(c=>c.toDataURL()));
-  }
-  assert.equal(directions.size,3);
-  await page.click('[data-view-doll=front]');
+  assert.equal(await page.locator('[data-view-doll],.doll-views').count(),0);
+  await page.waitForSelector('#vm2dStage canvas[data-direction=front][data-layers~="stowed-spear"]');
   await page.click('[data-undo]');
   assert.equal(await snapshot('rest'),original);
   assert.equal(await page.evaluate(()=>state.reforgePoints),balance);
-  await page.click('[data-vm-val=male]');
+  await page.click('[data-scout]');
+  await page.click('[data-section=武器]');
+  await page.click('[data-vm-look=toolStyle][data-vm-val=sword]');
+  await page.waitForSelector('#vm2dStage canvas[data-layers~="ranger-scout-face"][data-layers~="ranger-scout-sword"]');
+  await page.click('[data-vm-look=offhand][data-vm-val=buckler]');
+  await page.waitForSelector('#vm2dStage canvas[data-layers~="ranger-scout-buckler"]:not([data-layers~="ranger-scout-fist"])');
+  const armed=await snapshot('rest');
+  await page.click('[data-vm-look=offhand][data-vm-val=none]');
+  await page.click('[data-section=武器]');
+  await page.click('[data-vm-look=toolStyle][data-vm-val=staff]');
+  await page.waitForSelector('#vm2dStage canvas[data-layers~="ranger-scout-face"][data-layers~="ranger-scout-staff"]');
+  const staff=await snapshot('rest');
+  assert.notEqual(staff,armed);
+  await page.click('[data-section=背饰]');
+  await page.click('[data-vm-look=capeColor][data-vm-val="#32795e"]');
+  await page.waitForFunction(previous=>{
+    const c=document.querySelector('#vm2dStage canvas[data-layers~="ranger-scout-staff"]');
+    return c&&c.toDataURL()!==previous;
+  },staff);
+  assert.equal(await page.evaluate(()=>state.reforgePoints),balance);
   assert.ok(await page.isEnabled('[data-commit]'));
   await page.click('[data-undo]');
   assert.ok(await page.isDisabled('[data-commit]'));

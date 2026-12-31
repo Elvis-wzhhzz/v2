@@ -44,6 +44,27 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
   const fx=side?48:44;
   each('back','chest',rear?43:2,k=>{
    const x=side?26:44;
+   if(k==='twin'){
+    const dir=front?1:-1;
+    for(let i=0;i<2;i++){
+     const u=side?26-i*10:44+dir*(22+i*13),v=12+i*10;
+     const draw=(c,...pts)=>poly(c,...pts.map((a,j)=>j%2?v+a:u+dir*a));
+     if(side){
+      draw(K,-11,16,-7,19,-19,44,-23,43);
+      draw(S,-21,39,-18,41,-20,46,-24,44);
+     }
+     if(rear){
+      draw(K,-9,18,-4,22,-38,78,-43,78,-43,73);
+      draw(S,-39,72,-37,74,-39,79,-44,78,-44,75);
+     }
+     draw(L,-2,0,2,2,-7,20,-11,18);
+     for(let j=4;j<18;j+=3)line(K[4],u-dir*Math.floor(j/2),v+j,u+dir*(2-Math.floor(j/2)),v+j+1);
+     draw(S,-15,13,0,21,-1,24,-16,16);
+     draw(S,-3,-3,2,-3,4,-1,3,3,-2,4,-4,1);
+     line(S[4],u-2,v-2,u+1,v-2,u+2,v);dot(u-1,v-2,ivory);
+    }
+    return;
+   }
    if(k==='pack'){
     const w=side?9:21;
     poly(L,x-w,38,x+w,38,x+w+1,70,x+w-4,75,x-w,72);
@@ -309,6 +330,20 @@ export function drawDolls({root,W,H,ink,ivory,steel:S,brass:G,leather:L,shade:D,
   each('familiar','chest',60,k=>{const x=rear?80:9;gem(x,43,k==='star'?G:B,4);star(x,42,ivory);star(x+3,35,G[4])});
   each('offhand','handL',side?9:58,k=>{
    const x=side?63:rear?69:19;
+   if(k==='buckler'){
+    const r=side?5:19;
+    oval(S,x,79,r+2,22);oval(K,x,79,r,20);
+    for(let j=-r+4;j<r;j+=6){
+     const dy=Math.floor(18*Math.sqrt(1-j*j/(r*r)));
+     line(K[1],x+j,79-dy,x+j,79+dy);
+    }
+    for(let j=-r+2;j<r;j+=6){
+     const dy=Math.floor(16*Math.sqrt(1-j*j/(r*r)));
+     line(K[2],x+j,77-dy,x+j,79+dy);
+    }
+    line(K[1],x-r,79,x+r,79);line(K[4],x-r,80,x+r,80);
+    gem(x,79,S,4);return;
+   }
    if(k==='shield')poly(S,x-13,60,x,56,x+13,60,x+10,82,x,94,x-10,82);
    else oval(S,x,73,14,15);
    oval(J,x,72,10,11);gem(x,72,G,5);line(G[5],x-8,67,x,63,x+8,67);

@@ -126,3 +126,10 @@ test('Hair covers the crown and both boots touch the ground in each view',()=>{
     }
   }
 });
+
+test('Ranger textures share the full resolution portrait frame',()=>{
+  for(const region of ['cloak','blades','shield','boots','legs','coat','left','right','head','scout-face','scout-tunic','scout-fist','scout-cuff','scout-boots','scout-skirt','scout-mantle','scout-knees','scout-buckler','scout-sword','scout-staff','scout-pickaxe']){
+    const png=fs.readFileSync(path.join(folder,'ranger',region+'.png'));
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20),png[25]],[rig.width*4,rig.height*4,6],region);
+  }
+});
