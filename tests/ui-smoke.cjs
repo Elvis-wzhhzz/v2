@@ -246,9 +246,10 @@ async function exercise(page) {
 
   await page.evaluate(() => {wildState().invites=11;document.getElementById('dockVeinBtn').click();});
   await page.waitForFunction(()=>document.querySelector('#vm2dStage canvas')?.width>300);
-  await page.click('[data-vm-val=classic]');
-  assert.ok(await page.isVisible('#vm2dStage .vm2d-svg'));
-  await page.click('[data-vm-val=illustrated]');
+  await page.click('[data-vm-val=male]');
+  assert.ok(await page.isEnabled('[data-commit]'));
+  await page.click('[data-undo]');
+  assert.ok(await page.isDisabled('[data-commit]'));
   await page.click('[data-vm-tab=relics]');
   const stats = page.locator('.vm-relics-worn-col .vm-stat-cell');
   assert.equal(await stats.count(),8);

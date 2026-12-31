@@ -375,10 +375,24 @@ export function getVeinMasterState(): VeinMasterSave {
   return vmState;
 }
 
-export function updateCharacterLook(patch: Partial<CharacterLook>) {
+export function reforgePoints(): number {
+  const w = window as any;
+  return w.state ? w.reforgeBalance(w.state) : 0;
+}
+
+export function updateCharacterLook(patch: Partial<CharacterLook>): boolean {
+  const w = window as any;
+  const points = reforgePoints();
+  if (!points || !canPersistVeinMaster({
+    isHydrated, hydratedUid, currentUid: w.cloudUser?.id || null,
+    pulling: !!w._as?.pulling, saveBlocked: !!w.saveBlocked, hasState: !!w.state
+  })) return false;
+  if (!Object.entries(patch).some(([key,value]) => vmState.look[key as keyof CharacterLook] !== value)) return false;
+  w.state.reforgePoints = points - 1;
   vmState.look = { ...vmState.look, ...patch };
   vmState.lookCustomized = true;
   notify();
+  return true;
 }
 
 export function grantWorkshopRelic(): RelicItem {

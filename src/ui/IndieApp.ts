@@ -961,16 +961,10 @@ export class IndieApp {
         <span id="worldHoverSub"></span>
       </div>
 
-      <!-- Mobile Portrait Soft Landscape Prompt (shown only on coarse-pointer portrait screens) -->
-      <div class="mobile-rotate-pill hud-interactive" id="mobileRotatePill" hidden>
-        <span>横屏视野更佳</span>
-        <button type="button" id="mobileRotateBtn">一键横屏</button>
-        <button type="button" id="mobileRotateClose" aria-label="忽略横屏提示">×</button>
-      </div>
     `;
 
     const ids = [
-      'crestCard', 'crestEmblem', 'hudPlayerName', 'locIco', 'crestLocationLabel',
+      'navHudBar', 'crestCard', 'crestEmblem', 'hudPlayerName', 'locIco', 'crestLocationLabel',
       'sceneRibbonLeft', 'sceneRibbonRight',
       'hudGold', 'hudIncome', 'hudPrestige', 'hudAmberBtn', 'hudAmber', 'hudMult', 'hudLuck',
       'resGoldCell', 'resIncomeCell', 'resPrestigeCell', 'resMultCell', 'resLuckCell',
@@ -2291,41 +2285,6 @@ export class IndieApp {
     }
   }
 
-  private initMobileRotatePrompt() {
-    const pill = document.getElementById('mobileRotatePill');
-    const goBtn = document.getElementById('mobileRotateBtn');
-    const closeBtn = document.getElementById('mobileRotateClose');
-    if (!pill) return;
-
-    let dismissed = false;
-    const sync = () => {
-      const isCoarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
-      const isPortrait = window.innerHeight > window.innerWidth && window.innerWidth <= 760;
-      pill.hidden = dismissed || !isCoarse || !isPortrait;
-    };
-    closeBtn?.addEventListener('click', () => {
-      dismissed = true;
-      pill.hidden = true;
-    });
-    goBtn?.addEventListener('click', async () => {
-      try {
-        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-          await document.documentElement.requestFullscreen();
-        }
-        const orient: any = screen.orientation;
-        if (orient && typeof orient.lock === 'function') {
-          await orient.lock('landscape');
-        }
-      } catch {
-        window.toast?.('请开启手机自动旋转并横持设备', '#ffcf5c');
-      }
-      sync();
-    });
-    window.addEventListener('resize', sync);
-    window.addEventListener('orientationchange', sync);
-    sync();
-  }
-
   private applyHomeVeinScale() {
     const wrap = this.els.vmHomeWrap;
     if (!wrap) return;
@@ -2365,12 +2324,10 @@ export class IndieApp {
   }
 
   private initHomeVeinMaster() {
-    this.initMobileRotatePrompt();
     const actor = this.els.vmHomeActor;
     const wrap = this.els.vmHomeWrap;
     if (!actor || !wrap) return;
     this.homeVein2d = new VeinMaster2D(actor, getVeinMasterState().look, {
-      showPedestal: false,
       label: '探脉长 · 点击对话，拖动移动位置'
     });
     this.applyHomeVeinScale();
@@ -2389,7 +2346,11 @@ export class IndieApp {
       const w = rect.width || 168;
       const h = rect.height || 232;
       const cx = Math.max(8, Math.min(Math.max(8, vw - w - 8), left));
-      const cy = Math.max(56, Math.min(Math.max(56, vh - h - 8), top));
+      const mobile = vw <= 960 || vh <= 560;
+      const bottom = vh - h - (mobile ? 94 : 8);
+      const navBottom = this.els.navHudBar?.getBoundingClientRect().bottom || (vw <= 760 ? 190 : 112);
+      const minTop = mobile ? Math.max(0, Math.min(navBottom, bottom)) : 56;
+      const cy = Math.max(minTop, Math.min(bottom, top));
       wrap.style.left = `${Math.round(cx)}px`;
       wrap.style.top = `${Math.round(cy)}px`;
       wrap.style.right = 'auto';
@@ -2418,7 +2379,7 @@ export class IndieApp {
     let originTop = 0;
 
     actor.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
+      if (!e.isPrimary || e.button !== 0) return;
       dragging = true;
       moved = false;
       startX = e.clientX;
@@ -2456,7 +2417,7 @@ export class IndieApp {
         } catch {
           // ignore storage quota errors
         }
-      } else {
+      } else if (e.type === 'pointerup') {
         e.stopPropagation();
         this.triggerHomeVeinDialogue();
       }

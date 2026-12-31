@@ -61,6 +61,10 @@ export type FaceAccessoryKey = 'none' | 'glasses' | 'monocle' | 'bandaid' | 'gog
 export type BgAuraKey = 'gold' | 'aqua' | 'sakura' | 'violet' | 'none';
 
 export interface CharacterLook {
+  jaw?: 'oval' | 'narrow' | 'wide';
+  nose?: 'natural' | 'slim' | 'broad';
+  hat?: 'none' | 'helmet' | 'band';
+  pose?: 'stand' | 'stride' | 'guard';
   portrait?: 'illustrated' | 'classic';
   framing?: 'full' | 'bust';
   halo?: 'star' | 'orbit';
@@ -145,11 +149,12 @@ export const RELIC_STAT_ORDER: RelicStatKey[] = [
 ];
 
 export const DEFAULT_LOOK: CharacterLook = {
+  jaw:'oval', nose:'natural', hat:'none', pose:'stand',
   portrait: 'illustrated',
   gender: 'female',
   skinTone: '#f8d9c4',
-  hairStyle: 'ponytail',
-  hairColor: '#e8c47a',
+  hairStyle: 'spiky',
+  hairColor: '#362922',
   outfitStyle: 'adventurer',
   outfitColor: '#2c5d78',
   shoeStyle: 'boots',

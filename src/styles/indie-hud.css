@@ -12867,7 +12867,7 @@ select option {
 /* Surveyor portrait and astrolabe */
 .vm-2d-frame:has(.vm-portrait) {
   height: clamp(340px, 52vh, 540px);
-  background: radial-gradient(ellipse at 50% 36%, #25404c, #0c171e 70%, #070e12);
+  background: linear-gradient(#182a33, #0c171e);
 }
 .vm-portrait {
   position: relative;
@@ -12876,7 +12876,6 @@ select option {
   height: 100%;
   place-items: center;
   isolation: isolate;
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--aura) 22%, transparent), transparent 68%);
 }
 .vm-portrait canvas {
   position: absolute;
@@ -12885,21 +12884,8 @@ select option {
   object-fit: contain;
   pointer-events: none;
 }
-.vm-portrait.is-bust canvas { height: 190%; top: 4%; max-width: none; }
-.vm-orbit {
-  width: 94%;
-  position: absolute;
-  top: 6%;
-  color: var(--aura);
-  filter: drop-shadow(0 0 5px currentColor);
-  opacity: .68;
-}
 .vm-home-actor .vm-portrait canvas { filter: drop-shadow(0 5px 4px #070f16aa); }
 .vm-2d-frame .vm-flip-btn { z-index: 2; }
-@media (prefers-reduced-motion: no-preference) {
-  .vm-orbit { animation: vmSidereal 100s linear infinite; }
-  @keyframes vmSidereal { to { transform: rotate(360deg); } }
-}
 @media (max-width: 820px) {
   .vm-2d-frame:has(.vm-portrait) { height: 320px; }
   .vm-look-grid { grid-auto-rows: max-content; grid-template-columns: minmax(0, 1fr) !important; }

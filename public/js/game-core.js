@@ -403,6 +403,18 @@ function cmpVer(a,b){
   }
   return 0;
 }
+// Mouse presses stay immediate. Let the browser cancel touch clicks on scroll/pinch.
+function bindGamePress(el,handler){
+  var mouseDown=false;
+  el.addEventListener('pointerdown',function(e){
+    mouseDown=e.pointerType==='mouse';
+    if(mouseDown)handler(e);
+  });
+  el.addEventListener('click',function(e){
+    if(!mouseDown||e.detail===0)handler(e);
+    mouseDown=false;
+  });
+}
 function $(id){return document.getElementById(id);}
 /* V11-6：按钮文本安全更新——只改稳定子元素的 textContent，绝不 innerHTML 整体重写。
  * 根因：mousedown→mouseup 之间若渲染把按钮 innerHTML 替换掉，目标子节点被摧毁，
@@ -970,7 +982,7 @@ function needleShowFirst(){
       else{tip.style.display='none';tip.innerHTML='';}
     }
   }
-  m.querySelector('.smelt-grid').addEventListener('pointerdown',function(ev){
+  bindGamePress(m.querySelector('.smelt-grid'),function(ev){
     if(ev.button!==undefined&&ev.button!==0)return;
     var el=ev.target.closest?ev.target.closest('[data-nref]'):null;
     if(!el)return;
@@ -1023,7 +1035,7 @@ function needleShowSecond(){
       else{tip.style.display='none';tip.innerHTML='';}
     }
   }
-  m.querySelector('.smelt-grid').addEventListener('pointerdown',function(ev){
+  bindGamePress(m.querySelector('.smelt-grid'),function(ev){
     if(ev.button!==undefined&&ev.button!==0)return;
     var el=ev.target.closest?ev.target.closest('[data-nref]'):null;
     if(!el)return;
@@ -1287,7 +1299,7 @@ function showBagTransformModal(mode){
       btn.textContent=ok?(isMorph?'🧬 确认易形':'🪄 确认重塑'):'请先选择 1 件装备';
     }
   }
-  m.querySelector('.smelt-grid').addEventListener('pointerdown',function(ev){
+  bindGamePress(m.querySelector('.smelt-grid'),function(ev){
     if(ev.button!==undefined&&ev.button!==0)return;
     var el=ev.target.closest?ev.target.closest('[data-si]'):null;
     if(!el)return;
@@ -1382,7 +1394,7 @@ function showThreeCobblersModal(){
       btn.textContent=ok?('👞 融合为 '+RARITIES[nextRarity].name):('选择 3 件同稀有度 ('+sel.length+'/3)');
     }
   }
-  m.querySelector('.smelt-grid').addEventListener('pointerdown',function(ev){
+  bindGamePress(m.querySelector('.smelt-grid'),function(ev){
     if(ev.button!==undefined&&ev.button!==0)return;
     var el=ev.target.closest?ev.target.closest('[data-si]'):null;
     if(!el)return;
@@ -1774,7 +1786,7 @@ async function doAscend(){
   if(!g||(state.spirits&&state.spirits[g.set]))return;
   var d=SPIRIT_DEFS[g.set];
   if(!(await marketPrepareProgressReset('ascend',24)))return;
-  var _ascendCost=ascendEffectiveCost();state.prestige=Math.max(0,Math.floor((Number(state.prestige)||0)-_ascendCost));state.prestigeCount++;state.ascensions++;state.runPrestigeCount=(state.runPrestigeCount||0)+1; // 黑曜二阶免除飞升声望消耗；飞升后首次普通转生免冷却
+  var _ascendCost=ascendEffectiveCost();state.prestige=Math.max(0,Math.floor((Number(state.prestige)||0)-_ascendCost));grantReforge(state);state.prestigeCount++;state.ascensions++;state.runPrestigeCount=(state.runPrestigeCount||0)+1; // 黑曜二阶免除飞升声望消耗；飞升后首次普通转生免冷却
   if(!state.spirits)state.spirits={};
   state.spirits[g.set]=true;
   state.prestigeCdUntil=0;state.ascensionPrestigeFree=true; // 飞升清空旧 CD，并标记下一次普通转生免冷却。
@@ -2941,6 +2953,7 @@ function defaultState(){
     trophyAt:{win:0,grand:0,ki:0,zenith:0},    // 四奖杯「本轮」达成用时（本轮在线秒，返璞归真归零；只记当前轮次，不记历史）
     settings:{sound:true,anim:true,shortNum:true,autoSellEquip:null},
     buyQty:1,
+    reforgePoints:1,
     veinMaster:null, // 圣物匣完整存档（并入主存档，随本地缓冲与云端存档同步）
     gemWorkshop:null, // 宝石工坊完整存档（并入主存档，随本地缓冲与云端存档同步）
     wild:{
@@ -4912,8 +4925,9 @@ function _svcTimeout(){
 function svcShowLoading(){
   freezeGame(); // 加载期硬锁：无论调用方是谁，游戏循环立即停下
   var box=_svcBox();
-  box.innerHTML='<h3>💾 正在读取存档</h3>'+
-    '<div class="svc-sub">登录成功 · 正在从云端读取你的存档，请稍候…</div>'+
+  _svc.noticeUntil=Date.now()+2400;
+  box.innerHTML='<section class="health-notice" role="status"><small>MINER LEGEND · HEALTHY GAMING NOTICE</small><h3>健康游戏忠告</h3>'+
+    '<p>抵制不良游戏，拒绝盗版游戏。<br>注意自我保护，谨防受骗上当。<br>适度游戏益脑，沉迷游戏伤身。<br>合理安排时间，享受健康生活。</p></section>'+
     '<div class="svc-loading"><div class="svc-spin"></div><span>正在读取存档…</span></div>'+
     '<div class="svc-foot">读取完成前不会开始游戏，也无法进行任何操作</div>';
   _svcEl().classList.add('show');
@@ -4974,7 +4988,7 @@ function _svcRenderChoices(){
   var loadOff=(!cur||cur.off)?' disabled':'';
   var title=(cur&&!cur.off)?('确认载入「'+({auto:'自动保存存档',bak:'保底存档',local:'本地存档'}[_svc.selected]||'')+'」'):'请选择一个存档';
   box.innerHTML=
-    '<h3>💾 选择要载入的存档</h3>'+
+    '<h3>矿脉档案 · 选择进度</h3>'+
     '<div class="svc-sub">登录成功 · 请确认要载入的进度。载入完成前游戏不会开始。</div>'+
     _svcCard('auto','自动保存存档',_svcDefault(c)==='auto'?'推荐':'云端',c.auto.st,c.auto.ts,c.auto.extra,c.auto.off)+
     _svcCard('bak','保底存档',_svcDefault(c)==='bak'?'推荐':'回滚',c.bak.st,c.bak.ts,c.bak.extra,c.bak.off)+
@@ -5126,6 +5140,11 @@ async function _svcApplyNew(){
 /* 组装三个候选存档并展示选择界面。所有有效来源均交由玩家选择，不自动裁决。 */
 function svcShowChoices(r,localBuf,askName){
   if(!_svc.loading)return;
+  var until=_svc.noticeUntil;
+  if(until>Date.now()){
+    setTimeout(function(){if(_svc.noticeUntil===until)svcShowChoices(r,localBuf,askName);},until-Date.now());
+    return;
+  }
   _svcClearTimer();
   _svc.loading=false;
   var c={};
@@ -5330,14 +5349,11 @@ function forceLoginModal(resumeEmail,first){
   var remembered=_rememberLoad();
   var preEmail=(remembered&&remembered.e)||resumeEmail||'';
   var prePwd=(remembered&&remembered.p)||'';
-  var lockTip=first
-    ?'🎮 请先登录后开始游戏：进度保存在云端，换设备不丢档。未登录无法进入游戏。'
-    :'⚠️ 你已退出登录，游戏已凝固。请重新登录后继续 · 不登录无法操作游戏。';
   var body='<div class="cloud-modal">'+
-    '<div style="margin-bottom:12px;color:var(--dim);font-size:12.5px">☁️ 游戏进度通过云端账号保存，可以换设备继续游戏。<br><b style="color:var(--gold)">为保护存档，同一时间仅允许一台设备登录。</b></div>'+
-    '<div style="margin-bottom:10px;padding:8px 10px;background:rgba(255,92,92,.08);border:1px solid rgba(255,92,92,.35);border-radius:9px;font-size:12.5px">'+lockTip+'</div>'+
+    '<div class="guild-intro">MINER LEGEND &nbsp; / &nbsp; 探脉公会</div>'+
+    '<p>'+(first?'登录后可跨设备继续探矿。':'已退出，进度已暂停。')+'同一时间仅限一台设备登录。</p>'+
     (resumeEmail&&!remembered?('<div style="margin-bottom:10px;padding:8px 10px;background:rgba(224,64,251,.08);border:1px solid rgba(224,64,251,.3);border-radius:9px;font-size:12.5px">💡 检测到上次登录：<b>'+esc(resumeEmail)+'</b>，已预填邮箱。输入密码点「登录」继续 · 不会自动登录。</div>'):'')+
-    '<label>邮箱</label><input id="floginEmail" autocomplete="off" placeholder="your@email.com">'+
+    '<label>邮箱</label><input id="floginEmail" inputmode="email" autocomplete="username" placeholder="your@email.com">'+
     '<label>密码 · ≥6 位</label><input id="floginPwd" type="password" autocomplete="off" placeholder="••••••">'+
     '<label class="remember-row">'+
       '<input type="checkbox" id="floginRemember"'+(remembered?' checked':'')+'> <span>记住用户名密码</span></label>'+
@@ -5346,7 +5362,7 @@ function forceLoginModal(resumeEmail,first){
     '<div id="floginMsg" class="cloud-status" style="margin-top:10px"></div>'+
     '</div>';
   // v13.3：hideActions——底部按钮整块不渲染（红线：没有"离线试玩"出口）
-  showModal({_login:true,locked:true,hideActions:true,title:'⛏️ 矿工传说 · 云端登录',body:body});
+  showModal({_login:true,locked:true,hideActions:true,title:'矿工传说 · 云端登录',body:body});
   var msg=$('floginMsg');
   if(preEmail&&$('floginEmail'))$('floginEmail').value=preEmail;
   if(prePwd&&$('floginPwd'))$('floginPwd').value=prePwd;
@@ -6634,6 +6650,12 @@ function showKiPoemModal(){
  * ④ 账号偏好（矿工名/设置/托管开关）保留。
  * 关键：playtime 全程单调累计，是整份主存档的唯一裁决依据。云端、保底档、本机缓冲只比较时长，
  * 较长者完整胜出；不同存档之间禁止合并任何字段，返璞归真不会改变累计在线时长。 */
+function reforgeBalance(s){
+  return Number.isFinite(s.reforgePoints)?Math.max(0,Math.min(5,Math.floor(s.reforgePoints))):1;
+}
+function grantReforge(s){
+  s.reforgePoints=Math.min(5,reforgeBalance(s)+1);
+}
 function doKiReset(keepIdx){
   if(typeof wildIsAway==='function'&&(wildIsAway()||(typeof wildTowerIsComa==='function'&&wildTowerIsComa()))){toast('💫 探险者仍在昏迷休养或正在探险','#ffb020','恢复满血并结束探险后才能返璞归真。');return false;}
   var _o=state;
@@ -6710,6 +6732,8 @@ function doKiReset(keepIdx){
   _n.bestDrop=_o.bestDrop||null;
   _n.ach=_o.ach||{};_n.achFeed=_o.achFeed||[];_n.inviteStepClaimed=Math.max(Number(_n.inviteStepClaimed)||0,Math.floor(Number(_o.inviteStepClaimed)||0));
   _n.checkin=_o.checkin?JSON.parse(JSON.stringify(_o.checkin)):_n.checkin;
+  _n.reforgePoints=reforgeBalance(_o);
+  grantReforge(_n);
   _n.veinMaster=_o.veinMaster?JSON.parse(JSON.stringify(_o.veinMaster)):null;
   _n.gemWorkshop=_o.gemWorkshop?JSON.parse(JSON.stringify(_o.gemWorkshop)):null;
   /* 本轮计数与奖杯用时从 0 开始；極中極状态本身跨轮保留 */
@@ -7346,6 +7370,7 @@ function normalizeStateAfterMigration(s){
   /* V15.2 · P1-5 轻量防脏档：顶层字段白名单，剔除伪造档塞进来的未知字段。 */
   var _d0=defaultState();
   for(var _uk in s){ if(!(_uk in _d0)&&_uk!=='_timeBaseV')delete s[_uk]; }
+  s.reforgePoints=reforgeBalance(s);
   if(s.veinMaster!==null&&(typeof s.veinMaster!=='object'||Array.isArray(s.veinMaster)))s.veinMaster=null;
   if(s.gemWorkshop!==null&&(typeof s.gemWorkshop!=='object'||Array.isArray(s.gemWorkshop)))s.gemWorkshop=null;
   /* P1-4：旧档里的截止时间戳是"本机时钟"口径，按服务器偏移平移一次；
@@ -7827,7 +7852,7 @@ function renderSmeltModal(){
   $('overlay').onclick=null;
   $('mCancel').onclick=function(){$('overlay').classList.remove('show');};
   var grid=m.querySelector('.smelt-grid');
-  grid.addEventListener('pointerdown',function(ev){
+  bindGamePress(grid,function(ev){
     if(ev.button!==undefined&&ev.button!==0)return;
     var el=ev.target.closest?ev.target.closest('[data-si]'):null;
     if(!el)return;
@@ -8286,7 +8311,7 @@ async function doPrestige(){
   if(wasSing&&hasStone('emerald')&&stoneTier('g')>=1)singGain+=1;
   state.prestige=Math.min(PRESTIGE_CAP,(state.prestige||0)+g); // 声望达到上限即封顶，不再增加
   state.totalPrestige=(state.totalPrestige||0)+g;             // 统计口径：全游戏已获取声望
-  state.prestigeCount++;state.runPrestigeCount=(state.runPrestigeCount||0)+1;
+  grantReforge(state);state.prestigeCount++;state.runPrestigeCount=(state.runPrestigeCount||0)+1;
   if(_freePrestigeThisTurn)state.ascensionPrestigeFree=false; // 免冷却名额仅使用一次。
   // 按转生后的矿工等级上限决定冷却，与声望状态无关。
   var cdH=(!_freePrestigeThisTurn&&minerLevelCap()>=50)?prestigeCdHours(minerLevelCap()):0;
@@ -9681,7 +9706,7 @@ function renderBet(force){
   betDirty=false;
   if(!betBound){ // pointerdown 委托只绑一次 · 容器不替换，监听持久
     betBound=true;
-    el.addEventListener('pointerdown',function(ev){
+    bindGamePress(el,function(ev){
       if(ev.button!==undefined&&ev.button!==0)return;
       var t=ev.target;
       var yb=t.closest?t.closest('#betYes'):null;
@@ -9979,15 +10004,14 @@ function bindUI(){
    * "点击没反应 / 要疯狂点很多下"。pointerdown 在按下瞬间就触发，不受影响。 */
   function leftOnly(e){return e.button===undefined||e.button===0;}
   // 舞台：按下最高等级矿工图示即手动收获 · 无需等 mouseup
-  $('miners').addEventListener('pointerdown',function(ev){
+  bindGamePress($('miners'),function(ev){
     if(!leftOnly(ev))return;
     var g=ev.target&&ev.target.closest?ev.target.closest('.mgroup.tap'):null;
     if(g)tapTopMiner();
   });
-  // 装备背包：按下锁图标上锁；按物品装备
   // 装备背包：锁图标单击直接上锁/解锁；物品两步确认——单击选中，再点同一件才装备
   // v11.1.1：修复上锁后误点物品主体直接装到身上/误触卸下的问题
-  $('bagGrid').addEventListener('pointerdown',function(ev){
+  bindGamePress($('bagGrid'),function(ev){
     if(!leftOnly(ev))return;
     var lock=ev.target.closest?ev.target.closest('.lock'):null;
     if(lock){ev.stopPropagation();toggleBagLock(+lock.dataset.lock);return;}
@@ -9997,7 +10021,7 @@ function bindUI(){
     if(selBagId!==null||selSlot!==null){clearEquipSel();renderEquip(true);}
   });
   // 已装配槽位：锁图标单击直接锁定/解锁槽位；槽位两步确认——单击选中，再点同一槽才卸下
-  $('equipSlots').addEventListener('pointerdown',function(ev){
+  bindGamePress($('equipSlots'),function(ev){
     if(!leftOnly(ev))return;
     var lock=ev.target.closest?ev.target.closest('.slotlock'):null;
     if(lock){ev.stopPropagation();toggleSlotLock(lock.id.replace('sl-',''));return;}
@@ -10006,12 +10030,12 @@ function bindUI(){
     // 点空槽/空白处 = 取消选中
     if(selBagId!==null||selSlot!==null){clearEquipSel();renderEquip(true);}
   });
-  /* v14.9.1：宝石页事件委托——pointerdown 一次性绑定在静态容器 #pane-gem 上，
+  /* 宝石页事件委托——鼠标按下或触屏轻点 一次性绑定在静态容器 #pane-gem 上，
    * 按 data-gem-act/data-gem-shard/data-gem-idx 分发。宝石页每 tick 重渲染会整体
    * 换掉 #gemHead/#gemBag 内的按钮节点，旧代码把 onclick 绑在这些"短命节点"上，
    * mousedown 后节点被替换导致 click 永不触发 · 表现为点击没反应/要疯狂点。
    * 委托绑在不被替换的 pane 上，且按下即触发，连点也可靠。 */
-  $('pane-gem').addEventListener('pointerdown',function(ev){
+  bindGamePress($('pane-gem'),function(ev){
     if(!leftOnly(ev))return;
     var se=ev.target&&ev.target.closest?ev.target.closest('[data-stone-enh]'):null;
     if(se){if(!se.disabled)stoneEnhance(se.dataset.stoneEnh);return;}
@@ -10078,7 +10102,7 @@ function bindUI(){
     saveGame(false);gemSyncAutoRow(gs);
   });
   // 矿工团队统计块内的"训练维护成本"说明 · V11-11：原商店摘要已移除，统计块移至 crewStats
-  $('crewStats').addEventListener('pointerdown',function(ev){
+  bindGamePress($('crewStats'),function(ev){
     var mh=ev.target.closest?ev.target.closest('.maint-help'):null;
     if(mh)showMaintHelp();
   });
@@ -11204,11 +11228,11 @@ function wildRenderJunkIndex(w){
 }
 function wildAllowedConsumableRarities(diff){var a={hike:['rare'],explore:['rare','epic'],thrilling:['rare','epic','legend'],despair:['rare','epic','legend','artifact']};return a[diff]||['rare'];}
 function wildRandomConsumableRarity(diff){var a=wildAllowedConsumableRarities(diff);return a[Math.floor(Math.random()*a.length)];}
-function wildPotionItem(diff){var ranks=['normal','rare','epic','legend','artifact'],cap=WILD_DIFF[diff||wildState().trip.diff].cap,max=Math.min(4,Math.max(0,ranks.indexOf(cap))),rarity=ranks[Math.floor(Math.random()*(max+1))],stat=WILD_KEYS[Math.floor(Math.random()*6)],val={normal:2,rare:5,epic:10,legend:15,artifact:20}[rarity];return {id:'c'+gameNow()+'_'+Math.random().toString(36).slice(2),type:'potion',stat:stat,amount:val,rarity:rarity,name:WILD_RNAME[rarity]+WILD_LABEL[stat]+'药剂'};}
+function wildPotionItem(diff){var ranks=['normal','rare','epic','legend','artifact'],cap=WILD_DIFF[diff||wildState().trip.diff].cap,max=Math.min(4,Math.max(0,ranks.indexOf(cap))),rarity=ranks[Math.floor(Math.random()*(max+1))],stat=WILD_KEYS[Math.floor(Math.random()*6)],val=MARKET_POTION_TIERS[rarity];return {id:'c'+gameNow()+'_'+Math.random().toString(36).slice(2),type:'potion',stat:stat,amount:val,rarity:rarity,name:WILD_RNAME[rarity]+WILD_LABEL[stat]+'药剂'};}
 function wildConsumableDrop(trip){
  var r=Math.random(),item;
- if(r<1/3){var mr=wildRandomConsumableRarity(trip.diff),heal={rare:8,epic:16,legend:24,artifact:32}[mr];item={type:'medkit',rarity:mr,healPct:heal,name:(WILD_RNAME[mr]||'稀有')+'应急医疗包',id:'c'+gameNow()+Math.random()};}
- else if(r<2/3){var sr=wildRandomConsumableRarity(trip.diff),shields={rare:{name:'简易护盾',hits:2,reduce:.10},epic:{name:'木质护盾',hits:3,reduce:.20},legend:{name:'铁质护盾',hits:4,reduce:.30},artifact:{name:'合金护盾',hits:5,reduce:.40}},sc=shields[sr];item={type:'shield',rarity:sr,name:sc.name,shieldHits:sc.hits,shieldReduce:sc.reduce,id:'c'+gameNow()+Math.random()};}
+ if(r<1/3){var mr=wildRandomConsumableRarity(trip.diff),heal=MARKET_MEDKIT_TIERS[mr];item={type:'medkit',rarity:mr,healPct:heal,name:(WILD_RNAME[mr]||'稀有')+'应急医疗包',id:'c'+gameNow()+Math.random()};}
+ else if(r<2/3){var sr=wildRandomConsumableRarity(trip.diff),sc=MARKET_SHIELD_TIERS[sr];item={type:'shield',rarity:sr,name:sc.name,shieldHits:sc.hits,shieldReduce:sc.reduce,id:'c'+gameNow()+Math.random()};}
  else item=wildPotionItem(trip.diff);
  item.obtainedAt=++trip.lootSeq;trip.lootConsumables.push(item);
  wildLog('🎒 发现消耗品：'+item.name+'（'+WILD_RNAME[item.rarity]+'）。','good');
@@ -13526,7 +13550,6 @@ function wildShowHoverTip(target){
  wildHoverTipNode.style.left=left+'px';wildHoverTipNode.style.top=top+'px';
 }
 function wildHideHoverTip(target){if(target&&wildHoverTipTarget&&target!==wildHoverTipTarget&&!wildHoverTipTarget.contains(target))return;if(wildHoverTipNode)wildHoverTipNode.style.display='none';wildHoverTipTarget=null;}
-var wildLastTouchCommandAt=0;
 function initWildUI(){
  document.addEventListener('click',function(e){
    if(e.target&&e.target.closest&&e.target.closest('#hAmberChip')){momentAmberMenu();return;}
@@ -13572,19 +13595,6 @@ function initWildUI(){
    order.splice(a,1);order.splice(b,0,from);wildState().carryPriority=order;wildUiDirty=true;saveGame(false);renderWild();
  });
  document.addEventListener('pointercancel',clearPriorityDrag);
- document.addEventListener('pointerdown',function(e){
-   if(e.pointerType==='mouse')return;
-   var b=e.target&&e.target.closest?e.target.closest('#wildView [data-wcmd],.wing-body [data-wcmd],.bottom-dock-drawer [data-wcmd],.scene-toggle [data-wcmd]'):null;
-   if(!b||b.disabled)return;
-   wildLastTouchCommandAt=Date.now();
-   e.preventDefault();
-   b.click();
- },true);
- document.addEventListener('click',function(e){
-   if(e.detail>0&&Date.now()-wildLastTouchCommandAt<650&&e.target&&e.target.closest&&e.target.closest('#wildView [data-wcmd],.wing-body [data-wcmd],.bottom-dock-drawer [data-wcmd],.scene-toggle [data-wcmd]')){
-     e.preventDefault();e.stopImmediatePropagation();
-   }
- },true);
  document.addEventListener('pointerover',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-wild-tip],[data-bone-tip]'):null;if(t&&t!==wildHoverTipTarget)wildShowHoverTip(t);});document.addEventListener('pointerout',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-wild-tip],[data-bone-tip]'):null;if(t&&(!e.relatedTarget||!t.contains(e.relatedTarget)))wildHideHoverTip(t);});document.addEventListener('focusin',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-wild-tip],[data-bone-tip]'):null;if(t)wildShowHoverTip(t);});document.addEventListener('focusout',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-wild-tip],[data-bone-tip]'):null;if(t)wildHideHoverTip(t);});document.addEventListener('visibilitychange',function(){if(document.hidden)return;var logs=wildState().logs||[];logs.forEach(function(x){if(x.revealAt)x.revealAt=0;});if(wildRevealTimer){clearTimeout(wildRevealTimer);wildRevealTimer=null;wildRevealAt=0;}wildLogDirty=true;if(wildState().mode==='wild')renderWild();});document.addEventListener('click',function(e){var action=e.target.closest('#btnPrestige,#btnAscend,#btnKiReset');if(action&&wildIsAway()){if(action.id==='btnPrestige'&&wildBondActive('green'))return;e.preventDefault();e.stopImmediatePropagation();showModal({title:'⛏️ 探险尚未结束',confirmText:'知道了',cancelText:'',body:action.id==='btnPrestige'?'探险途中转生需要先合成绿色遗物并拥有永耀绿宝石。飞升与返璞归真仍需等待探险者返家。':'探险期间不能飞升或返璞归真，请等待探险者安全返程。'});return;}},true);document.addEventListener('click',function(e){var b=e.target.closest('[data-wcmd]');if(!b)return;var w=wildState(),ex=w.explorer,cmd=b.dataset.wcmd;if(wildIsAway()&&['book','prayer','bagitem','unequip','explorer-slot','take-miner','usecons','unuse','drink-consumable','delete-consumable','display-slot','display-item','toggle-wild-lock'].indexOf(cmd)>=0)return;if(cmd==='mode'){w.mode=b.dataset.mode;wildUiDirty=true;renderWild();return;}else if(cmd==='toggle-kit'){if(wildIsAway()){toast('探险期间矿野之笈保持收起，装备已锁定','#a89a86');return;}wildKitCollapsed=!wildKitCollapsed;wildUiDirty=true;renderWild();return;}else if(cmd==='sort-consumables'){w.consumableSortMode=b.dataset.sort==='rarity'?'rarity':'type';wildUiDirty=true;saveGame(false);renderWild();return;}else if(cmd==='explorer-slot'){if(wildKitCollapsed||wildIsAway()){toast('请先展开矿野之笈，再调整装备','#a89a86');return;}var slot=b.dataset.slot;var gear=wildGear();if(gear[slot]){if(wildEquipSelected!==slot){wildEquipSelected=slot;wildUiDirty=true;toast('已选中装备槽，再次点击即可脱下','#a89a86');}else{wildEquipSelected=null;wildUnequip(slot);}}else{wildEquipSelected=slot;wildUiDirty=true;} } if(cmd==='hire')wildPromptHire();else if(cmd==='dismiss-explorer')wildDismissExplorer();else if(cmd==='buy-invite'){wildBuyInvite(+b.dataset.qty);renderTavernShelf();}else if(cmd==='buy-tavern-special'){wildBuyTavernSpecial();renderTavernShelf();}else if(cmd==='delete-consumable'){wildConfirmDeleteConsumable(b.dataset.id);}else if(cmd==='book')wildBookUpgrade(b.dataset.key);else if(cmd==='prayer')wildPrayer();else if(cmd==='bagitem')wildEquipFromBag(b.dataset.id);else if(cmd==='unequip')wildUnequip(b.dataset.slot);else if(cmd==='take-miner')wildTakeMinerGear(b.dataset.slot);else if(cmd==='usecons')wildEquipConsumable(b.dataset.id);else if(cmd==='unuse'){if(w.equippedConsumable){wildCarryConsumable(w.equippedConsumable,1);w.equippedConsumable=null;wildUiDirty=true;saveGame(false);}}else if(cmd==='display-slot'){
   var s=+b.dataset.slot,id=w.displaySlots[s];
   if(id){
@@ -14117,7 +14127,7 @@ function marketConsumableEntry(id){
   else if(m.type==='shield'){data.shieldHits=m.shieldHits;data.shieldReduce=m.shieldReduce;detail=(WILD_RNAME[m.rarity]||'')+' · 抵挡 '+m.shieldHits+' 次，每次减伤 '+Math.round(m.shieldReduce*100)+'%';}
   else if(m.type==='potion'){data.stat=m.stat;data.amount=m.amount;detail=(WILD_RNAME[m.rarity]||'')+' · '+(WILD_LABEL[m.stat]||'')+' +'+m.amount;}
   else if(m.type==='dragon_bell'){detail='无上消耗品';}
-  else{detail='至宝消耗品';}
+  else{detail=(WILD_RNAME[m.rarity]||m.rarity)+'消耗品';}
   var label=(m.type==='shield')?(m.name+'（'+WILD_RNAME[m.rarity]+'）'):m.name;
   return {cat:'consumable',kind:'consumable',id:String(id),label:label,icon:m.icon,qty:0,available:0,stackable:true,rarity:m.rarity,data:data,detail:detail};
 }
@@ -14382,10 +14392,10 @@ function marketGemOfferCandidates(filters,side,index){
 }
 function marketGetCatalog(ownedOnly){
   var out=[],s=state,w=wildState(),inv=s.sing&&s.sing.inv||{};
-  function add(cat,kind,id,label,icon,qty,stackable,data,detail){
+  function add(cat,kind,id,label,icon,qty,stackable,data,detail,rarity){
     if(ownedOnly&&!(Number(qty)>0))return;
     out.push({cat:cat,kind:kind,id:String(id),label:label,icon:icon||'🎁',qty:ownedOnly?marketCount(qty):0,
-      available:marketCount(qty),stackable:stackable!==false,data:data?marketCopy(data):null,detail:detail||''});
+      rarity:rarity||(data&&data.rarity)||null,available:marketCount(qty),stackable:stackable!==false,data:data?marketCopy(data):null,detail:detail||''});
   }
   add('currency','currency','gold','金币','💰',s.gold,true);
   add('currency','currency','ore','矿渣原石','🪨',s.gem&&s.gem.ore,true);
@@ -14402,8 +14412,7 @@ function marketGetCatalog(ownedOnly){
   Object.keys(consTotals).forEach(function(cid){
     var total=consTotals[cid];if(!(total>0))return;
     var ce=marketConsumableEntry(cid);
-    add('consumable','consumable',ce.id,ce.label,ce.icon,total,true,ce.data,ce.detail);
-    out[out.length-1].rarity=ce.rarity;
+    add('consumable','consumable',ce.id,ce.label,ce.icon,total,true,ce.data,ce.detail,ce.rarity);
   });
   if(ownedOnly){
     if(Array.isArray(s.bag))s.bag.forEach(function(it){
@@ -14416,7 +14425,7 @@ function marketGetCatalog(ownedOnly){
     out.push({cat:'equipment',kind:'gear',id:'rarity:artifact',label:'至宝装备（任意一件）',icon:'💎',qty:0,available:0,stackable:false,data:null,rarity:'artifact'});
     out.push({cat:'equipment',kind:'gear',id:'rarity:unique',label:'无上装备（任意一件）',icon:'👑',qty:0,available:0,stackable:false,data:null,rarity:'unique'});
   }
-  WILD_JUNK_ITEMS.forEach(function(it){add('junk','junk',it.id,it.shortName||it.name,it.icon,(w.junkInventory||{})[it.id]||0,true,null,it.name+' · '+(WILD_RNAME[it.rarity]||it.rarity));out[out.length-1].rarity=it.rarity;});
+  WILD_JUNK_ITEMS.forEach(function(it){add('junk','junk',it.id,it.shortName||it.name,it.icon,(w.junkInventory||{})[it.id]||0,true,null,it.name+' · '+(WILD_RNAME[it.rarity]||it.rarity),it.rarity);});
   (s.gem&&s.gem.gems||[]).forEach(function(g){
     var key=marketGemKey(g),color=(GEM_COLORS[g.c]&&GEM_COLORS[g.c].name)||g.c;
     add('gem','gem',key,color+'宝石 Lv.'+marketCount(g.lv)+' · 光泽 '+marketCount(g.lu),'💎',1,false,g,color+' · Lv.'+marketCount(g.lv)+' · 光泽度 '+marketCount(g.lu));
@@ -14781,15 +14790,17 @@ function marketSlotHtml(side,arr){
   return (items||[]).map(function(x){
     var d=x.data||{},isDragonBell=!!(x.kind==='consumable'&&(x.id==='dragon_bell'||d.type==='dragon_bell'||x.label==='眠龙之钟'||d.name==='眠龙之钟'));
     var rarity=isDragonBell?'unique':(d.rarity||x.rarity||(/rarity:unique/.test(String(x.id))?'unique':/rarity:artifact/.test(String(x.id))?'artifact':'')),junkMeta=x.kind==='junk'?WILD_JUNK_ITEMS.find(function(j){return j.id===x.id;}):null;
-    if(!rarity&&junkMeta)rarity=junkMeta.rarity;
+    if(junkMeta)rarity=junkMeta.rarity;
+    if(x.kind==='consumable'&&!isDragonBell)rarity=marketConsumableMetaFromId(x.id,d).rarity;
     var rarityName=rarity==='unique'?'无上':rarity==='artifact'?'至宝':rarity==='legend'?'传说':rarity==='epic'?'史诗':rarity==='rare'?'稀有':rarity==='normal'?'普通':'';
     var lines=[];
     if(rarityName)lines.push('稀有度：'+rarityName);
     if(d.rank!=null)lines.push('阶位：'+d.rank+'阶');
-    if(d.type&&typeof EQUIP_TYPES!=='undefined')lines.push('部位：'+((EQUIP_TYPES[d.type]&&EQUIP_TYPES[d.type].name)||d.type));
-    var prefix=typeof marketGearPrefix==='function'?marketGearPrefix(d):'';if(prefix)lines.push('前缀：'+prefix);
-    if(d.statText)lines.push('属性：'+d.statText);
-    if(isDragonBell)lines.push('无上消耗品');else if(x.detail&&lines.indexOf(x.detail)<0)lines.push(x.detail);
+    if(x.kind==='gear'&&d.type&&typeof EQUIP_TYPES!=='undefined')lines.push('部位：'+((EQUIP_TYPES[d.type]&&EQUIP_TYPES[d.type].name)||d.type));
+    var prefix=x.kind==='gear'?marketGearPrefix(d):'';if(prefix)lines.push('前缀：'+prefix);
+    var stat=x.kind==='gear'&&EQUIP_TYPES[d.type]&&Number.isFinite(d.value)?needleStatText(d,d.value):d.statText;
+    if(stat)lines.push('属性：'+stat);
+    if(junkMeta)lines.push(junkMeta.name);else if(isDragonBell)lines.push('无上消耗品');else if(!junkMeta&&!(stat&&x.kind==='gear')&&x.detail&&lines.indexOf(x.detail)<0)lines.push(x.detail);
     if(d.effectText)lines.push('效果：'+d.effectText);
     else if(x.kind==='consumable'&&d.type&&typeof wildConsumableEffectText==='function')lines.push('效果：'+wildConsumableEffectText(d));
     var tip=lines.join('\n')||((x.label||x.id)+' · 点击查看物品信息');
