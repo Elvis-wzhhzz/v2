@@ -1,4 +1,4 @@
-import { dyes } from './SurveyorPortrait';
+import { reforgePoints, type CharacterLook } from './veinMasterSystem';
 import {
   RELIC_PREFIXES,
   RELIC_SETS,
@@ -7,8 +7,8 @@ import {
   RELIC_STAT_META,
   RELIC_UPGRADE_COST,
   RELIC_SALVAGE_YIELD,
-  SKIN_SWATCHES,
   HAIR_SWATCHES,
+  SKIN_SWATCHES,
   EYE_SWATCHES,
   OUTFIT_SWATCHES,
   SHOE_SWATCHES,
@@ -33,17 +33,6 @@ import {
   type RelicSlot,
   type RelicSetName,
   type PullOutcome,
-  type GenderKey,
-  type HairStyleKey,
-  type OutfitStyleKey,
-  type ShoeStyleKey,
-  type ToolStyleKey,
-  type EyeShapeKey,
-  type BrowStyleKey,
-  type MouthStyleKey,
-  type BlushStyleKey,
-  type FaceAccessoryKey,
-  type BgAuraKey,
   type RelicStatKey
 } from './veinMasterSystem';
 import { VeinMaster2D } from './VeinMaster2D';
@@ -69,6 +58,14 @@ const UNLOCK_ICON_SVG = `<svg viewBox="0 0 18 18" width="13" height="13" fill="n
 </svg>`;
 
 export class VeinMasterModal {
+  private draft?: CharacterLook;
+  private original?: CharacterLook;
+
+  private get preview() {
+    const saved = getVeinMasterState().look;
+    return this.original === saved && this.draft ? this.draft : saved;
+  }
+
   private host: HTMLElement;
   private tab: VMTab = 'look';
   private filterSlots = new Set<RelicSlot>();
@@ -84,7 +81,7 @@ export class VeinMasterModal {
     this.host = host;
     this.unsub = subscribeVeinMaster(() => {
       if (this.tab === 'look' && this.view2d) {
-        this.view2d.updateLook(getVeinMasterState().look);
+        this.view2d.updateLook(this.preview);
       }
       this.renderBodyPreserveScroll();
     });
@@ -126,6 +123,8 @@ export class VeinMasterModal {
   }
 
   public onShow() {
+    this.draft = undefined;
+    this.view2d?.updateLook(this.preview);
     if (this.tab === 'look') {
       const stage = this.host.querySelector<HTMLElement>('#vm2dStage');
       if (stage && !this.view2d) {
@@ -178,7 +177,7 @@ export class VeinMasterModal {
           this.view2d.dispose();
           this.view2d = null;
         }
-        this.view2d = new VeinMaster2D(stage, st.look);
+        this.view2d = new VeinMaster2D(stage, this.preview);
       }
     }
   }
@@ -247,179 +246,38 @@ export class VeinMasterModal {
   }
 
   private renderCustomizerHtml(): string {
-    const look = getVeinMasterState().look;
-    const chip = (active: boolean, attr: string, val: string, label: string) =>
-      `<button type="button" class="vm-chip${active ? ' active' : ''}" data-vm-look="${attr}" data-vm-val="${val}">${label}</button>`;
-    const swatch = (active: boolean, attr: string, color: string) =>
-      `<button type="button" class="vm-swatch${active ? ' active' : ''}" style="--sw:${color}" data-vm-look="${attr}" data-vm-val="${color}" aria-label="${color}"></button>`;
-
-    const genders: Array<[GenderKey, string]> = [
-      ['female', '女'],
-      ['male', '男']
-    ];
-    const hairs: Array<[HairStyleKey, string]> = [
-      ['ponytail', '高马尾'],
-      ['twintail', '双马尾'],
-      ['longbraid', '长辫'],
-      ['bob', '齐肩'],
-      ['spiky', '碎发'],
-      ['swept', '侧分']
-    ];
-    const outfits: Array<[OutfitStyleKey, string]> = [
-      ['adventurer', '探脉劲装'],
-      ['scholar', '星学礼袍'],
-      ['warden', '重甲披风'],
-      ['azure', '沧岚轻衫']
-    ];
-    const shoes: Array<[ShoeStyleKey, string]> = [
-      ['boots', '长筒靴'],
-      ['greaves', '护胫甲'],
-      ['loafer', '轻履']
-    ];
-    const tools: Array<[ToolStyleKey, string]> = [
-      ['pickaxe', '星晶镐'],
-      ['lantern', '勘脉灯'],
-      ['staff', '地脉杖'],
-      ['compass', '罗盘']
-    ];
-
-    const eyeShapes: Array<[EyeShapeKey, string]> = [
-      ['round', '圆润'],
-      ['gentle', '温柔'],
-      ['sharp', '锐利'],
-      ['starry', '星眸'],
-      ['wink', '眨眼']
-    ];
-    const brows: Array<[BrowStyleKey, string]> = [
-      ['soft', '柔眉'],
-      ['straight', '一字'],
-      ['arch', '挑眉'],
-      ['determined', '剑眉']
-    ];
-    const mouths: Array<[MouthStyleKey, string]> = [
-      ['smile', '微笑'],
-      ['grin', '露齿'],
-      ['cat', '猫嘴'],
-      ['calm', '抿嘴'],
-      ['surprised', '惊讶']
-    ];
-    const blushes: Array<[BlushStyleKey, string]> = [
-      ['soft', '淡红'],
-      ['heart', '爱心'],
-      ['freckle', '雀斑'],
-      ['none', '无']
-    ];
-    const accessories: Array<[FaceAccessoryKey, string]> = [
-      ['none', '无'],
-      ['glasses', '圆框镜'],
-      ['monocle', '单片镜'],
-      ['goggles', '护目镜'],
-      ['bandaid', '创可贴'],
-      ['earring', '晶耳坠']
-    ];
-    const auras: Array<[BgAuraKey, string]> = [
-      ['gold', '星金'],
-      ['aqua', '沧蓝'],
-      ['sakura', '绯樱'],
-      ['violet', '星紫'],
-      ['none', '无']
-    ];
-
-    const illustrated = look.portrait === 'illustrated';
-    const modes = `<div class="vm-cust-head"><span>角色风格</span><div class="vm-chip-row">
-      ${chip(illustrated, 'portrait', 'illustrated', '星轨绘卷')}
-      ${chip(!illustrated, 'portrait', 'classic', '经典捏脸')}</div></div>`;
-    if (illustrated) {
-      const palette = (key: keyof typeof dyes, name: string) =>
-        `<div class="vm-cust-group"><div class="vm-cust-label">${name}</div>
-          <div class="vm-swatch-row">${dyes[key].map(c => swatch((look[key] || dyes[key][0]) === c, key, c)).join('')}</div>
-        </div>`;
-      return `${modes}
-        <div class="vm-cust-section-tag">探脉公会 · 星轨礼装</div>
-        <div class="vm-cust-group"><div class="vm-cust-label">造型</div><div class="vm-chip-row">
-          ${chip(look.gender === 'female', 'gender', 'female', '银月领航者')}
-          ${chip(look.gender === 'male', 'gender', 'male', '曜金守望者')}
-        </div></div>
-        ${palette('mantle','披风染色')}${palette('jewel','晶石光泽')}
-        <div class="vm-cust-group"><div class="vm-cust-label">光环</div><div class="vm-chip-row">
-          ${auras.map(([k,l]) => chip(look.bgAura === k, 'bgAura', k, l)).join('')}
-        </div></div>
-        <div class="vm-cust-section-tag">绘卷预览</div>
-        ${look.bgAura === 'none' ? '' : `<div class="vm-cust-group"><div class="vm-cust-label">星盘</div><div class="vm-chip-row">
-          ${chip(look.halo !== 'star', 'halo', 'orbit', '罗盘')}${chip(look.halo === 'star', 'halo', 'star', '八芒星')}
-        </div></div>`}
-        <div class="vm-cust-group"><div class="vm-cust-label">景别</div><div class="vm-chip-row">
-          ${chip(look.framing !== 'bust', 'framing', 'full', '全身')}${chip(look.framing === 'bust', 'framing', 'bust', '特写')}
-        </div></div>`;
-    }
-    return `${modes}
-      <div class="vm-cust-section-tag">基础与脸部精捏</div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">性别</div>
-        <div class="vm-chip-row">${genders.map(([k, l]) => chip(look.gender === k, 'gender', k, l)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">肤色</div>
-        <div class="vm-swatch-row">${SKIN_SWATCHES.map((c) => swatch(look.skinTone === c, 'skinTone', c)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">眼型</div>
-        <div class="vm-chip-row">${eyeShapes.map(([k, l]) => chip((look.eyeShape || 'round') === k, 'eyeShape', k, l)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">瞳色</div>
-        <div class="vm-swatch-row">${EYE_SWATCHES.map((c) => swatch((look.eyeColor || '#58b4e8') === c, 'eyeColor', c)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">眉形</div>
-        <div class="vm-chip-row">${brows.map(([k, l]) => chip((look.browStyle || 'soft') === k, 'browStyle', k, l)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">表情嘴型</div>
-        <div class="vm-chip-row">${mouths.map(([k, l]) => chip((look.mouthStyle || 'smile') === k, 'mouthStyle', k, l)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">腮红印记</div>
-        <div class="vm-chip-row">${blushes.map(([k, l]) => chip((look.blushStyle || 'soft') === k, 'blushStyle', k, l)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">脸部配饰</div>
-        <div class="vm-chip-row">${accessories.map(([k, l]) => chip((look.faceAccessory || 'none') === k, 'faceAccessory', k, l)).join('')}</div>
-      </div>
-      <div class="vm-cust-section-tag">发型与穿搭</div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">发型</div>
-        <div class="vm-chip-row">${hairs.map(([k, l]) => chip(look.hairStyle === k, 'hairStyle', k, l)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">发色</div>
-        <div class="vm-swatch-row">${HAIR_SWATCHES.map((c) => swatch(look.hairColor === c, 'hairColor', c)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">服装款式</div>
-        <div class="vm-chip-row">${outfits.map(([k, l]) => chip(look.outfitStyle === k, 'outfitStyle', k, l)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">服装颜色</div>
-        <div class="vm-swatch-row">${OUTFIT_SWATCHES.map((c) => swatch(look.outfitColor === c, 'outfitColor', c)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">鞋子款式</div>
-        <div class="vm-chip-row">${shoes.map(([k, l]) => chip(look.shoeStyle === k, 'shoeStyle', k, l)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">鞋子颜色</div>
-        <div class="vm-swatch-row">${SHOE_SWATCHES.map((c) => swatch(look.shoeColor === c, 'shoeColor', c)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">手持工具</div>
-        <div class="vm-chip-row">${tools.map(([k, l]) => chip(look.toolStyle === k, 'toolStyle', k, l)).join('')}</div>
-      </div>
-      <div class="vm-cust-group">
-        <div class="vm-cust-label">背景光环</div>
-        <div class="vm-chip-row">${auras.map(([k, l]) => chip((look.bgAura || 'gold') === k, 'bgAura', k, l)).join('')}</div>
-      </div>
-    `;
+    const look = this.preview;
+    const points = reforgePoints();
+    const dirty = JSON.stringify(look) !== JSON.stringify(getVeinMasterState().look);
+    const group = (title: string, key: keyof CharacterLook, options: Record<string,string>) =>
+      `<div class="vm-cust-group"><div class="vm-cust-label">${title}</div><div class="vm-chip-row">${Object.entries(options).map(([value,label]) =>
+        `<button type="button" class="vm-chip${look[key]===value?' active':''}" data-vm-look="${key}" data-vm-val="${value}">${label}</button>`).join('')}</div></div>`;
+    const colors = (title:string,key:keyof CharacterLook,palette:string[]) =>
+      `<div class="vm-cust-group"><div class="vm-cust-label">${title}</div><div class="vm-swatch-row">${palette.map(c =>
+        `<button type="button" class="vm-swatch${look[key]===c?' active':''}" style="--sw:${c}" data-vm-look="${key}" data-vm-val="${c}" aria-label="${title} ${c}"></button>`).join('')}</div></div>`;
+    return `<div class="reforge-actions">
+      <b>岁痕重铸 · ${points}/5</b>
+      <button class="vm-chip" data-undo ${dirty?'':'disabled'}>还原</button>
+      <button class="vm-chip active" data-commit ${dirty&&points?'':'disabled'}>确认重铸 −1</button>
+      </div><p>试穿免费。转生、飞升、返璞归真各增加 1 点。</p>
+      ${group('体貌','gender',{female:'女',male:'男'})}
+      ${group('脸型','jaw',{oval:'自然',narrow:'瘦削',wide:'方正'})}
+      ${colors('肤色','skinTone',SKIN_SWATCHES)}
+      ${group('眉形','browStyle',{soft:'自然',arch:'挑眉',determined:'剑眉'})}
+      ${colors('瞳色','eyeColor',EYE_SWATCHES)}
+      ${group('眼型','eyeShape',{round:'自然',gentle:'深邃',sharp:'上挑'})}
+      ${group('鼻型','nose',{natural:'自然',slim:'窄鼻',broad:'宽鼻'})}
+      ${group('唇形','mouthStyle',{smile:'自然',calm:'薄唇',grin:'宽唇'})}
+      ${group('发型','hairStyle',{spiky:'短发',swept:'侧分',longbraid:'长辫',bob:'披发'})}
+      ${colors('发色','hairColor',['#362922',...HAIR_SWATCHES])}
+      ${group('帽饰','hat',{none:'无',helmet:'矿灯盔',band:'束带'})}
+      ${group('配饰','faceAccessory',{none:'无',glasses:'圆框镜',monocle:'测距镜',earring:'耳坠'})}
+      ${group('工装','outfitStyle',{adventurer:'勘探服',warden:'护甲',scholar:'斜挎包'})}
+      ${colors('衣料','outfitColor',OUTFIT_SWATCHES)}
+      ${group('靴型','shoeStyle',{boots:'长靴',greaves:'护胫甲',loafer:'短靴'})}
+      ${colors('皮革','shoeColor',SHOE_SWATCHES)}
+      ${group('工具','toolStyle',{pickaxe:'矿镐',lantern:'提灯',staff:'探杖',compass:'罗盘'})}
+      ${group('姿势','pose',{stand:'站立',stride:'迈步',guard:'戒备'})}`;
   }
 
   private renderLookTab(): string {
@@ -428,6 +286,7 @@ export class VeinMasterModal {
         <div class="vm-stage-col" data-vm-scroll="stage">
           <div class="vm-2d-frame">
             <div id="vm2dStage" class="vm-2d-stage"></div>
+            <button type="button" class="vm-chip vm-zoom" data-zoom>脸部特写</button>
             <button type="button" class="vm-flip-btn" data-vm-flip="1" title="翻转角色朝向">⇄ 翻转</button>
           </div>
           <div id="vmResonanceBox">${this.renderResonanceHtml()}</div>
@@ -731,6 +590,11 @@ export class VeinMasterModal {
         return;
       }
 
+      const zoom = t.closest<HTMLElement>('[data-zoom]');
+      if (zoom) {
+        zoom.textContent = zoom.parentElement?.classList.toggle('zoom-face') ? '全身' : '脸部特写';
+        return;
+      }
       const flipBtn = t.closest<HTMLElement>('[data-vm-flip]');
       if (flipBtn) {
         this.view2d?.flipFacing();
@@ -739,7 +603,25 @@ export class VeinMasterModal {
 
       const lookBtn = t.closest<HTMLElement>('[data-vm-look]');
       if (lookBtn?.dataset.vmLook && lookBtn.dataset.vmVal) {
-        updateCharacterLook({ [lookBtn.dataset.vmLook]: lookBtn.dataset.vmVal } as any);
+        const next = { ...this.preview, [lookBtn.dataset.vmLook]: lookBtn.dataset.vmVal };
+        this.original = getVeinMasterState().look;
+        this.draft = next;
+        this.view2d?.updateLook(next);
+        this.updateLookSummaryOnly();
+        return;
+      }
+      if (t.closest('[data-undo], [data-commit]')) {
+        if (t.closest('[data-commit]')) {
+          if (!this.draft || this.original !== getVeinMasterState().look ||
+              !window.confirm('消耗 1 点岁痕重铸，保存当前形象？')) return;
+          if (!updateCharacterLook(this.draft)) {
+            window.alert('暂时无法保存。请检查存档状态和重铸点数。');
+            return;
+          }
+        }
+        this.draft = undefined;
+        this.view2d?.updateLook(this.preview);
+        this.updateLookSummaryOnly();
         return;
       }
 

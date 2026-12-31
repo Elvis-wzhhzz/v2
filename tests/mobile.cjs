@@ -1,0 +1,126 @@
+// Serve dist on 4188. All sessions, items and saves stay in this browser.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const origin='http://127.0.0.1:4188';
+async function check(p) {
+  p.setDefaultTimeout(4500);
+  const errors=[];
+  p.on('pageerror', e=>errors.push(e.message));
+  await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+  await p.goto(origin);
+  await p.waitForSelector('#archiveDrawer',{state:'attached'});
+  await p.waitForTimeout(500);
+  const devtools=await p.context().newCDPSession(p);
+  await devtools.send('Emulation.setPageScaleFactor',{pageScaleFactor:1.75});
+  assert.ok(await p.evaluate(()=>visualViewport.scale>1.6));
+  await devtools.send('Emulation.setPageScaleFactor',{pageScaleFactor:1});
+  await p.evaluate(()=>{
+    forceLoginModal('',true);
+    document.querySelector('#overlay').classList.remove('show');
+    window.saveGame=window.beep=()=>{};
+    svcShowLoading();
+    svcShowChoices({ok:true,decoded:state,marketSeq:0},null,()=>{});
+  });
+  await p.waitForSelector('.health-notice');
+  await p.waitForSelector('#svcLoadBtn');
+  await p.evaluate(()=>{
+    _svcClose();
+    cloudUser={id:'test'};
+    _as.pulling=false;saveBlocked=false;
+    window.__veinMasterSyncFromState({fromEngine:true});
+    if(reforgeBalance({})!==1||reforgeBalance({reforgePoints:0})!==0)throw Error('migration');
+    const old={};
+    for(let i=0;i<9;i++)grantReforge(old);
+    if(old.reforgePoints!==5)throw Error('cap');
+    const w=wildState();
+    const original=w.junkInventory;
+    for(const part of WILD_JUNK_ITEMS){
+      w.junkInventory={[part.id]:1};
+      const slot=marketGetCatalog(true).find(x=>x.kind==='junk');
+      if(slot.rarity!==part.rarity||!marketItemsSummary([{...slot,rarity:'normal'}]).includes('rarity-'+part.rarity))throw Error(part.name);
+    }
+    w.junkInventory=original;
+    const soil=WILD_JUNK_ITEMS.find(x=>x.shortName==='营养土');
+    if(soil.rarity!=='epic')throw Error('soil');
+    const random=Math.random;
+    try {
+      const types=Object.keys(EQUIP_TYPES);
+      for(const [rarity,r] of Object.entries(RARITIES))for(const [i,type] of types.entries()){
+        Math.random=()=> (i+.5)/types.length;
+        const gear=genEquipOfRarity(rarity,6);
+        const base=EQUIP_TYPES[type].max;
+        if(gear.type!==type||gear.rarity!==rarity||!Number.isFinite(gear.value)||
+           gear.value<base*r.lo-.05||gear.value>base*r.hi+.05||gear.statText!==needleStatText(gear,gear.value))throw Error(type+rarity);
+      }
+    } finally {Math.random=random;}
+    const catalog=marketGetCatalog(false);
+    for(const item of catalog){
+      if(item.rarity && !WILD_RNAME[item.rarity])throw Error(item.id);
+      if(item.kind==='consumable'){
+        const d=item.data;
+        if(marketConsumableIdOf(d)!==item.id||d.rarity!==item.rarity||
+          (d.type==='shield'&&!(d.shieldHits>0&&d.shieldReduce>0&&d.shieldReduce<=1))||
+          (d.type==='potion'&&!(d.amount>0&&WILD_LABEL[d.stat]))||
+          (d.type==='medkit'&&!(d.healPct>0)))throw Error(item.id);
+      }
+    }
+    window.counts=[WILD_JUNK_ITEMS.length,catalog.length,Object.keys(EQUIP_TYPES).length*Object.keys(RARITIES).length];
+  });
+  console.log('Junk, catalog and equipment cases',await p.evaluate(()=>window.counts));
+  const tap=async selector=>{await p.tap(selector);await p.waitForTimeout(240)};
+  await tap('#dockVeinBtn');
+  assert.equal(await p.locator('.vm-orbit, [data-vm-look=bgAura]').count(),0);
+  await tap('[data-vm-val=male]');
+  await tap('[data-vm-val=wide]');
+  await tap('[data-zoom]');
+  assert.equal(await p.evaluate(()=>state.reforgePoints),1);
+  p.once('dialog',d=>d.accept());
+  await tap('[data-commit]');
+  assert.deepEqual(await p.evaluate(()=>[state.reforgePoints,state.veinMaster.look.jaw]),[0,'wide']);
+  await tap('[data-vm-val=female]');
+  assert.ok(await p.isDisabled('[data-commit]'));
+  await tap('#archiveCloseBtn');
+  for(const [width,height] of [[320,568],[390,844],[568,320],[844,390]]){
+    await p.setViewportSize({width,height});
+    await p.waitForTimeout(400);
+    await tap('#dockTapBtn');
+    await tap('#dockVeinBtn');
+    await tap('[data-vm-val=lantern]');
+    await tap('#archiveCloseBtn');
+    for(const id of ['shop','equip','gem','workshop']){
+      await tap('[data-archive-tab='+id+']');
+      await p.waitForSelector('#archiveDrawer[aria-hidden=false]');
+      await tap('#archiveCloseBtn');
+    }
+    await tap('#modeFlipBtn');
+    await tap('[data-archive-tab=wildProfile]');
+    await tap('#archiveCloseBtn');
+    await tap('#modeFlipBtn');
+    console.log('Touch passed',width,height);
+  }
+  const balances=await p.evaluate(async()=>{
+    window.lbPush=window.milestoneSave=window.localSave=window.showModal=()=>{};
+    const result=[];
+    state.runGold=80000;
+    window.marketPrepareProgressReset=async()=>false;
+    await doPrestige();result.push(state.reforgePoints);
+    window.marketPrepareProgressReset=async()=>true;
+    await doPrestige();result.push(state.reforgePoints);
+    const victory=window.victoryInfo;
+    window.victoryInfo=()=>({...victory(),grand:{set:Object.keys(SPIRIT_DEFS)[0]}});
+    await doAscend();result.push(state.reforgePoints);
+    window.victoryInfo=victory;
+    window.marketRpc=async()=>({data:{deliveries:[],pending_events:[]}});
+    window.marketClaimDeliveries=async()=>true;
+    if(!await doKiReset(-1))throw Error('ki reset');
+    result.push(state.reforgePoints,state.veinMaster.look.jaw);
+    return result;
+  });
+  assert.deepEqual(balances,[0,1,2,3,'wide']);
+  assert.deepEqual(errors,[]);
+}
+(async()=>{
+  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--disable-gpu']});
+  try {await check(await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true}));}
+  finally {await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});
