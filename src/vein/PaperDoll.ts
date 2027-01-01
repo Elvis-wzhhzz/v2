@@ -293,8 +293,8 @@ export function buildPaperDollPlan(look: CharacterLook): PaperDollPlanItem[] {
     items.push({
       name: `acc-wpn-${r.weapon}`,
       kind: 'acc',
-      dx: r.isMale ? 6 : 0,
-      dy: r.isMale ? 4 : 0,
+      dx: r.isMale ? -11 : 0,
+      dy: r.isMale ? 3 : 0,
       lift: false
     });
   }
