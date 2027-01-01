@@ -284,10 +284,11 @@ export function buildPaperDollPlan(look: CharacterLook): PaperDollPlanItem[] {
     items.push({ name: 'm-face-clean', kind: 'face', dx: 0, dy: 0, lift: true });
   }
   if (r.goggles && r.hat !== 'helmet') {
-    items.push({ name: 'acc-face-goggles', kind: 'acc', dx: r.isMale ? 2 : 0, dy: r.isMale ? 4 : 0, lift: true });
+    items.push({ name: 'acc-face-goggles', kind: 'acc', dx: r.isMale ? 2 : 0, dy: 0, lift: true });
   }
   if (r.hat !== 'none') {
-    items.push({ name: `acc-hat-${r.hat}`, kind: 'acc', dx: r.isMale ? 2 : 0, dy: r.isMale ? 4 : 0, lift: true });
+    const hatDy = r.hat === 'hat' ? (r.isMale ? -3 : -1) : (r.isMale ? -1 : 0);
+    items.push({ name: `acc-hat-${r.hat}`, kind: 'acc', dx: r.isMale ? 2 : 0, dy: hatDy, lift: true });
   }
   if (r.weapon !== 'none') {
     items.push({
