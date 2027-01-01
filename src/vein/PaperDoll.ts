@@ -316,6 +316,17 @@ export async function loadPaperDollComposer(look: CharacterLook) {
     })
   );
 
+  // Load pixel-art closed-eye overlay matched to gender & skinTone (for natural blink without flat boxes)
+  let blinkDrawable: HTMLCanvasElement | HTMLImageElement | null = null;
+  if (!r.wink) {
+    try {
+      const rawBlink = await loadDollLayer(`${r.g}-face-blink`);
+      blinkDrawable = tintCanvasLayer(rawBlink, 'face', look, r.outfit, r.hair, r.isMale);
+    } catch {
+      blinkDrawable = null;
+    }
+  }
+
   const layerIds = plan.map((p) => p.name);
   if (r.weapon !== 'none') layerIds.push(`ranger-scout-${r.weapon}`);
   if (r.offhand === 'buckler') layerIds.push('ranger-scout-buckler');
@@ -347,18 +358,9 @@ export async function loadPaperDollComposer(look: CharacterLook) {
       } else {
         ctx.drawImage(drawable, item.dx, dy);
       }
-    }
-
-    // Subtle pixel-art blink on blink phase when not already winking
-    if (phase === 'blink' && !r.wink) {
-      const skinHex = look.skinTone || '#f8d9c4';
-      const ey = r.isMale ? 105 : 102;
-      ctx.fillStyle = skinHex;
-      ctx.fillRect(192, ey - 4, 20, 14);
-      ctx.fillRect(226, ey - 4, 20, 14);
-      ctx.fillStyle = '#2a1820';
-      ctx.fillRect(194, ey + 4, 16, 4);
-      ctx.fillRect(228, ey + 4, 16, 4);
+      if (phase === 'blink' && blinkDrawable && item.kind === 'hair') {
+        ctx.drawImage(blinkDrawable, 0, liftY);
+      }
     }
 
     return frame;
