@@ -142,52 +142,52 @@
  },
  "dyes": {
   "hairColor": [
-   2495778,
-   4596529,
-   7615793,
-   10438704,
-   13200187,
-   15834201
+   2757910,
+   4793116,
+   7485734,
+   10113844,
+   12547146,
+   14918254
   ],
   "skinTone": [
-   7288637,
-   10639180,
-   13139040,
-   15508603,
-   16238499,
-   16769212
+   7157299,
+   10245444,
+   13139807,
+   15116159,
+   16173988,
+   16769989
   ],
   "outfitColor": [
-   3351342,
-   6508630,
-   10191220,
-   13742228,
-   16310447,
-   16775130
+   2237752,
+   3356754,
+   4871027,
+   7042454,
+   10069182,
+   13818856
   ],
   "shoeColor": [
-   2299171,
-   4464683,
-   6762538,
-   9913649,
-   12282431,
-   16099943
+   2758424,
+   4662303,
+   6960936,
+   9522742,
+   12022094,
+   14393460
   ],
   "eyeColor": [
-   1192008,
-   2118256,
-   3709900,
-   7858413,
-   11204862,
-   15597567
+   1314583,
+   2759715,
+   4664627,
+   7227467,
+   10121842,
+   13610672
   ],
   "capeColor": [
-   1318954,
-   1585206,
-   2183494,
-   3307870,
-   6858350,
-   11652736
+   2757148,
+   5053740,
+   7875390,
+   10370642,
+   12739443,
+   14916259
   ]
  },
  "slots": [
@@ -786,160 +786,6 @@
    ]
   },
   {
-   "path": "front/stowed-pickaxe",
-   "bone": "chest",
-   "z": 0,
-   "match": {
-    "toolStyle": "pickaxe",
-    "carry": "back"
-   },
-   "slot": "toolStyle",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/stowed-sword",
-   "bone": "chest",
-   "z": 0,
-   "match": {
-    "toolStyle": "sword",
-    "carry": "back"
-   },
-   "slot": "toolStyle",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/stowed-great",
-   "bone": "chest",
-   "z": 0,
-   "match": {
-    "toolStyle": "great",
-    "carry": "back"
-   },
-   "slot": "toolStyle",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/stowed-dagger",
-   "bone": "chest",
-   "z": 0,
-   "match": {
-    "toolStyle": "dagger",
-    "carry": "back"
-   },
-   "slot": "toolStyle",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/stowed-spear",
-   "bone": "chest",
-   "z": 0,
-   "match": {
-    "toolStyle": "spear",
-    "carry": "back"
-   },
-   "slot": "toolStyle",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/stowed-axe",
-   "bone": "chest",
-   "z": 0,
-   "match": {
-    "toolStyle": "axe",
-    "carry": "back"
-   },
-   "slot": "toolStyle",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/stowed-bow",
-   "bone": "chest",
-   "z": 0,
-   "match": {
-    "toolStyle": "bow",
-    "carry": "back"
-   },
-   "slot": "toolStyle",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/stowed-staff",
-   "bone": "chest",
-   "z": 0,
-   "match": {
-    "toolStyle": "staff",
-    "carry": "back"
-   },
-   "slot": "toolStyle",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/stowed-orb",
-   "bone": "chest",
-   "z": 0,
-   "match": {
-    "toolStyle": "orb",
-    "carry": "back"
-   },
-   "slot": "toolStyle",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/stowed-lantern",
-   "bone": "chest",
-   "z": 0,
-   "match": {
-    "toolStyle": "lantern",
-    "carry": "back"
-   },
-   "slot": "toolStyle",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
-   "path": "front/stowed-compass",
-   "bone": "chest",
-   "z": 0,
-   "match": {
-    "toolStyle": "compass",
-    "carry": "back"
-   },
-   "slot": "toolStyle",
-   "anchor": [
-    56,
-    55
-   ]
-  },
-  {
    "path": "side/female-long",
    "bone": "chest",
    "z": 0,
@@ -990,6 +836,160 @@
     "gender": "male"
    },
    "slot": "cape",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/stowed-pickaxe",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "toolStyle": "pickaxe",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/stowed-sword",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "toolStyle": "sword",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/stowed-great",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "toolStyle": "great",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/stowed-dagger",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "toolStyle": "dagger",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/stowed-spear",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "toolStyle": "spear",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/stowed-axe",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "toolStyle": "axe",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/stowed-bow",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "toolStyle": "bow",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/stowed-staff",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "toolStyle": "staff",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/stowed-orb",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "toolStyle": "orb",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/stowed-lantern",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "toolStyle": "lantern",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/stowed-compass",
+   "bone": "chest",
+   "z": 1,
+   "match": {
+    "toolStyle": "compass",
+    "carry": "back"
+   },
+   "slot": "toolStyle",
    "anchor": [
     56,
     55
@@ -1058,32 +1058,6 @@
    "anchor": [
     56,
     55
-   ]
-  },
-  {
-   "path": "front/female-legR",
-   "bone": "legR",
-   "z": 2,
-   "match": {
-    "gender": "female"
-   },
-   "slot": "gender",
-   "anchor": [
-    64,
-    92
-   ]
-  },
-  {
-   "path": "front/male-legR",
-   "bone": "legR",
-   "z": 2,
-   "match": {
-    "gender": "male"
-   },
-   "slot": "gender",
-   "anchor": [
-    64,
-    92
    ]
   },
   {
@@ -1224,118 +1198,6 @@
     "gender": "male"
    },
    "slot": "gender",
-   "anchor": [
-    64,
-    92
-   ]
-  },
-  {
-   "path": "front/female-lower-legR-trousers",
-   "bone": "legR",
-   "z": 3,
-   "match": {
-    "lower": "trousers",
-    "gender": "female"
-   },
-   "slot": "lower",
-   "anchor": [
-    64,
-    92
-   ]
-  },
-  {
-   "path": "front/female-lower-legR-skirt",
-   "bone": "legR",
-   "z": 3,
-   "match": {
-    "lower": "skirt",
-    "gender": "female"
-   },
-   "slot": "lower",
-   "anchor": [
-    64,
-    92
-   ]
-  },
-  {
-   "path": "front/female-lower-legR-shorts",
-   "bone": "legR",
-   "z": 3,
-   "match": {
-    "lower": "shorts",
-    "gender": "female"
-   },
-   "slot": "lower",
-   "anchor": [
-    64,
-    92
-   ]
-  },
-  {
-   "path": "front/female-lower-legR-armor",
-   "bone": "legR",
-   "z": 3,
-   "match": {
-    "lower": "armor",
-    "gender": "female"
-   },
-   "slot": "lower",
-   "anchor": [
-    64,
-    92
-   ]
-  },
-  {
-   "path": "front/male-lower-legR-trousers",
-   "bone": "legR",
-   "z": 3,
-   "match": {
-    "lower": "trousers",
-    "gender": "male"
-   },
-   "slot": "lower",
-   "anchor": [
-    64,
-    92
-   ]
-  },
-  {
-   "path": "front/male-lower-legR-skirt",
-   "bone": "legR",
-   "z": 3,
-   "match": {
-    "lower": "skirt",
-    "gender": "male"
-   },
-   "slot": "lower",
-   "anchor": [
-    64,
-    92
-   ]
-  },
-  {
-   "path": "front/male-lower-legR-shorts",
-   "bone": "legR",
-   "z": 3,
-   "match": {
-    "lower": "shorts",
-    "gender": "male"
-   },
-   "slot": "lower",
-   "anchor": [
-    64,
-    92
-   ]
-  },
-  {
-   "path": "front/male-lower-legR-armor",
-   "bone": "legR",
-   "z": 3,
-   "match": {
-    "lower": "armor",
-    "gender": "male"
-   },
-   "slot": "lower",
    "anchor": [
     64,
     92
@@ -1966,115 +1828,29 @@
    ]
   },
   {
-   "path": "front/female-shoeStyle-footR-boots",
-   "bone": "footR",
+   "path": "front/female-legR",
+   "bone": "legR",
    "z": 4,
    "match": {
-    "shoeStyle": "boots",
     "gender": "female"
    },
-   "slot": "shoeStyle",
+   "slot": "gender",
    "anchor": [
-    67,
-    124
+    64,
+    92
    ]
   },
   {
-   "path": "front/female-shoeStyle-footR-greaves",
-   "bone": "footR",
+   "path": "front/male-legR",
+   "bone": "legR",
    "z": 4,
    "match": {
-    "shoeStyle": "greaves",
-    "gender": "female"
-   },
-   "slot": "shoeStyle",
-   "anchor": [
-    67,
-    124
-   ]
-  },
-  {
-   "path": "front/female-shoeStyle-footR-loafer",
-   "bone": "footR",
-   "z": 4,
-   "match": {
-    "shoeStyle": "loafer",
-    "gender": "female"
-   },
-   "slot": "shoeStyle",
-   "anchor": [
-    67,
-    124
-   ]
-  },
-  {
-   "path": "front/female-shoeStyle-footR-sandal",
-   "bone": "footR",
-   "z": 4,
-   "match": {
-    "shoeStyle": "sandal",
-    "gender": "female"
-   },
-   "slot": "shoeStyle",
-   "anchor": [
-    67,
-    124
-   ]
-  },
-  {
-   "path": "front/male-shoeStyle-footR-boots",
-   "bone": "footR",
-   "z": 4,
-   "match": {
-    "shoeStyle": "boots",
     "gender": "male"
    },
-   "slot": "shoeStyle",
+   "slot": "gender",
    "anchor": [
-    67,
-    124
-   ]
-  },
-  {
-   "path": "front/male-shoeStyle-footR-greaves",
-   "bone": "footR",
-   "z": 4,
-   "match": {
-    "shoeStyle": "greaves",
-    "gender": "male"
-   },
-   "slot": "shoeStyle",
-   "anchor": [
-    67,
-    124
-   ]
-  },
-  {
-   "path": "front/male-shoeStyle-footR-loafer",
-   "bone": "footR",
-   "z": 4,
-   "match": {
-    "shoeStyle": "loafer",
-    "gender": "male"
-   },
-   "slot": "shoeStyle",
-   "anchor": [
-    67,
-    124
-   ]
-  },
-  {
-   "path": "front/male-shoeStyle-footR-sandal",
-   "bone": "footR",
-   "z": 4,
-   "match": {
-    "shoeStyle": "sandal",
-    "gender": "male"
-   },
-   "slot": "shoeStyle",
-   "anchor": [
-    67,
-    124
+    64,
+    92
    ]
   },
   {
@@ -2489,59 +2265,115 @@
    ]
   },
   {
-   "path": "front/female-shin-footR-steel",
-   "bone": "footR",
+   "path": "front/female-lower-legR-trousers",
+   "bone": "legR",
    "z": 5,
    "match": {
-    "shin": "steel",
+    "lower": "trousers",
     "gender": "female"
    },
-   "slot": "shin",
+   "slot": "lower",
    "anchor": [
-    67,
-    124
+    64,
+    92
    ]
   },
   {
-   "path": "front/female-shin-footR-gild",
-   "bone": "footR",
+   "path": "front/female-lower-legR-skirt",
+   "bone": "legR",
    "z": 5,
    "match": {
-    "shin": "gild",
+    "lower": "skirt",
     "gender": "female"
    },
-   "slot": "shin",
+   "slot": "lower",
    "anchor": [
-    67,
-    124
+    64,
+    92
    ]
   },
   {
-   "path": "front/male-shin-footR-steel",
-   "bone": "footR",
+   "path": "front/female-lower-legR-shorts",
+   "bone": "legR",
    "z": 5,
    "match": {
-    "shin": "steel",
-    "gender": "male"
+    "lower": "shorts",
+    "gender": "female"
    },
-   "slot": "shin",
+   "slot": "lower",
    "anchor": [
-    67,
-    124
+    64,
+    92
    ]
   },
   {
-   "path": "front/male-shin-footR-gild",
-   "bone": "footR",
+   "path": "front/female-lower-legR-armor",
+   "bone": "legR",
    "z": 5,
    "match": {
-    "shin": "gild",
+    "lower": "armor",
+    "gender": "female"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ]
+  },
+  {
+   "path": "front/male-lower-legR-trousers",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "trousers",
     "gender": "male"
    },
-   "slot": "shin",
+   "slot": "lower",
    "anchor": [
-    67,
-    124
+    64,
+    92
+   ]
+  },
+  {
+   "path": "front/male-lower-legR-skirt",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "skirt",
+    "gender": "male"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ]
+  },
+  {
+   "path": "front/male-lower-legR-shorts",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "shorts",
+    "gender": "male"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
+   ]
+  },
+  {
+   "path": "front/male-lower-legR-armor",
+   "bone": "legR",
+   "z": 5,
+   "match": {
+    "lower": "armor",
+    "gender": "male"
+   },
+   "slot": "lower",
+   "anchor": [
+    64,
+    92
    ]
   },
   {
@@ -2754,31 +2586,59 @@
    ]
   },
   {
-   "path": "front/female-knee-legR-steel",
-   "bone": "legR",
+   "path": "front/female-shoeStyle-footR-boots",
+   "bone": "footR",
    "z": 6,
    "match": {
-    "knee": "steel",
+    "shoeStyle": "boots",
     "gender": "female"
    },
-   "slot": "knee",
+   "slot": "shoeStyle",
    "anchor": [
-    64,
-    92
+    67,
+    124
    ]
   },
   {
-   "path": "front/female-knee-legR-leather",
-   "bone": "legR",
+   "path": "front/female-shoeStyle-footR-greaves",
+   "bone": "footR",
    "z": 6,
    "match": {
-    "knee": "leather",
+    "shoeStyle": "greaves",
     "gender": "female"
    },
-   "slot": "knee",
+   "slot": "shoeStyle",
    "anchor": [
-    64,
-    92
+    67,
+    124
+   ]
+  },
+  {
+   "path": "front/female-shoeStyle-footR-loafer",
+   "bone": "footR",
+   "z": 6,
+   "match": {
+    "shoeStyle": "loafer",
+    "gender": "female"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ]
+  },
+  {
+   "path": "front/female-shoeStyle-footR-sandal",
+   "bone": "footR",
+   "z": 6,
+   "match": {
+    "shoeStyle": "sandal",
+    "gender": "female"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
    ]
   },
   {
@@ -2795,31 +2655,59 @@
    ]
   },
   {
-   "path": "front/male-knee-legR-steel",
-   "bone": "legR",
+   "path": "front/male-shoeStyle-footR-boots",
+   "bone": "footR",
    "z": 6,
    "match": {
-    "knee": "steel",
+    "shoeStyle": "boots",
     "gender": "male"
    },
-   "slot": "knee",
+   "slot": "shoeStyle",
    "anchor": [
-    64,
-    92
+    67,
+    124
    ]
   },
   {
-   "path": "front/male-knee-legR-leather",
-   "bone": "legR",
+   "path": "front/male-shoeStyle-footR-greaves",
+   "bone": "footR",
    "z": 6,
    "match": {
-    "knee": "leather",
+    "shoeStyle": "greaves",
     "gender": "male"
    },
-   "slot": "knee",
+   "slot": "shoeStyle",
    "anchor": [
-    64,
-    92
+    67,
+    124
+   ]
+  },
+  {
+   "path": "front/male-shoeStyle-footR-loafer",
+   "bone": "footR",
+   "z": 6,
+   "match": {
+    "shoeStyle": "loafer",
+    "gender": "male"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
+   ]
+  },
+  {
+   "path": "front/male-shoeStyle-footR-sandal",
+   "bone": "footR",
+   "z": 6,
+   "match": {
+    "shoeStyle": "sandal",
+    "gender": "male"
+   },
+   "slot": "shoeStyle",
+   "anchor": [
+    67,
+    124
    ]
   },
   {
@@ -3043,6 +2931,34 @@
    ]
   },
   {
+   "path": "front/female-shin-footR-steel",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shin": "steel",
+    "gender": "female"
+   },
+   "slot": "shin",
+   "anchor": [
+    67,
+    124
+   ]
+  },
+  {
+   "path": "front/female-shin-footR-gild",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shin": "gild",
+    "gender": "female"
+   },
+   "slot": "shin",
+   "anchor": [
+    67,
+    124
+   ]
+  },
+  {
    "path": "front/male-lower-legL-trousers",
    "bone": "legL",
    "z": 7,
@@ -3096,6 +3012,34 @@
    "anchor": [
     48,
     92
+   ]
+  },
+  {
+   "path": "front/male-shin-footR-steel",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shin": "steel",
+    "gender": "male"
+   },
+   "slot": "shin",
+   "anchor": [
+    67,
+    124
+   ]
+  },
+  {
+   "path": "front/male-shin-footR-gild",
+   "bone": "footR",
+   "z": 7,
+   "match": {
+    "shin": "gild",
+    "gender": "male"
+   },
+   "slot": "shin",
+   "anchor": [
+    67,
+    124
    ]
   },
   {
@@ -3463,6 +3407,34 @@
    ]
   },
   {
+   "path": "front/female-knee-legR-steel",
+   "bone": "legR",
+   "z": 8,
+   "match": {
+    "knee": "steel",
+    "gender": "female"
+   },
+   "slot": "knee",
+   "anchor": [
+    64,
+    92
+   ]
+  },
+  {
+   "path": "front/female-knee-legR-leather",
+   "bone": "legR",
+   "z": 8,
+   "match": {
+    "knee": "leather",
+    "gender": "female"
+   },
+   "slot": "knee",
+   "anchor": [
+    64,
+    92
+   ]
+  },
+  {
    "path": "front/male-shoeStyle-footL-boots",
    "bone": "footL",
    "z": 8,
@@ -3516,6 +3488,34 @@
    "anchor": [
     45,
     124
+   ]
+  },
+  {
+   "path": "front/male-knee-legR-steel",
+   "bone": "legR",
+   "z": 8,
+   "match": {
+    "knee": "steel",
+    "gender": "male"
+   },
+   "slot": "knee",
+   "anchor": [
+    64,
+    92
+   ]
+  },
+  {
+   "path": "front/male-knee-legR-leather",
+   "bone": "legR",
+   "z": 8,
+   "match": {
+    "knee": "leather",
+    "gender": "male"
+   },
+   "slot": "knee",
+   "anchor": [
+    64,
+    92
    ]
   },
   {
@@ -5023,6 +5023,32 @@
    ]
   },
   {
+   "path": "front/offhand-shield",
+   "bone": "handL",
+   "z": 19,
+   "match": {
+    "offhand": "shield"
+   },
+   "slot": "offhand",
+   "anchor": [
+    34,
+    79
+   ]
+  },
+  {
+   "path": "front/offhand-buckler",
+   "bone": "handL",
+   "z": 19,
+   "match": {
+    "offhand": "buckler"
+   },
+   "slot": "offhand",
+   "anchor": [
+    34,
+    79
+   ]
+  },
+  {
    "path": "front/female-belt-chest-buckle",
    "bone": "chest",
    "z": 20,
@@ -5287,19 +5313,6 @@
    "z": 21,
    "match": {
     "hairStyle": "moon"
-   },
-   "slot": "hairStyle",
-   "anchor": [
-    56,
-    28
-   ]
-  },
-  {
-   "path": "front/tails-longbraid",
-   "bone": "head",
-   "z": 22,
-   "match": {
-    "hairStyle": "longbraid"
    },
    "slot": "hairStyle",
    "anchor": [
@@ -6947,26 +6960,56 @@
    ]
   },
   {
-   "path": "front/female-cowl",
+   "path": "front/female-cape-long-cowl",
    "bone": "chest",
    "z": 29,
    "match": {
+    "cape": "long",
     "gender": "female"
    },
-   "slot": "gender",
+   "slot": "cape",
    "anchor": [
     56,
     55
    ]
   },
   {
-   "path": "front/male-cowl",
+   "path": "front/female-cape-short-cowl",
    "bone": "chest",
    "z": 29,
    "match": {
+    "cape": "short",
+    "gender": "female"
+   },
+   "slot": "cape",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/male-cape-long-cowl",
+   "bone": "chest",
+   "z": 29,
+   "match": {
+    "cape": "long",
     "gender": "male"
    },
-   "slot": "gender",
+   "slot": "cape",
+   "anchor": [
+    56,
+    55
+   ]
+  },
+  {
+   "path": "front/male-cape-short-cowl",
+   "bone": "chest",
+   "z": 29,
+   "match": {
+    "cape": "short",
+    "gender": "male"
+   },
+   "slot": "cape",
    "anchor": [
     56,
     55
@@ -10212,6 +10255,19 @@
    ]
   },
   {
+   "path": "front/tails-longbraid",
+   "bone": "head",
+   "z": 42,
+   "match": {
+    "hairStyle": "longbraid"
+   },
+   "slot": "hairStyle",
+   "anchor": [
+    56,
+    28
+   ]
+  },
+  {
    "path": "front/locks-curls",
    "bone": "head",
    "z": 42,
@@ -11854,23 +11910,8 @@
    "z": 56,
    "match": {
     "gloves": "glove",
-    "grip": "closed",
-    "gender": "female"
-   },
-   "slot": "gloves",
-   "anchor": [
-    78,
-    79
-   ]
-  },
-  {
-   "path": "front/female-gloves-handR-glove-open",
-   "bone": "handR",
-   "z": 56,
-   "match": {
-    "gloves": "glove",
-    "grip": "open",
-    "gender": "female"
+    "gender": "female",
+    "grip": "closed"
    },
    "slot": "gloves",
    "anchor": [
@@ -11884,23 +11925,8 @@
    "z": 56,
    "match": {
     "gloves": "plate",
-    "grip": "closed",
-    "gender": "female"
-   },
-   "slot": "gloves",
-   "anchor": [
-    78,
-    79
-   ]
-  },
-  {
-   "path": "front/female-gloves-handR-plate-open",
-   "bone": "handR",
-   "z": 56,
-   "match": {
-    "gloves": "plate",
-    "grip": "open",
-    "gender": "female"
+    "gender": "female",
+    "grip": "closed"
    },
    "slot": "gloves",
    "anchor": [
@@ -11914,8 +11940,38 @@
    "z": 56,
    "match": {
     "gloves": "bare",
-    "grip": "closed",
-    "gender": "female"
+    "gender": "female",
+    "grip": "closed"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ]
+  },
+  {
+   "path": "front/female-gloves-handR-glove-open",
+   "bone": "handR",
+   "z": 56,
+   "match": {
+    "gloves": "glove",
+    "gender": "female",
+    "grip": "open"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ]
+  },
+  {
+   "path": "front/female-gloves-handR-plate-open",
+   "bone": "handR",
+   "z": 56,
+   "match": {
+    "gloves": "plate",
+    "gender": "female",
+    "grip": "open"
    },
    "slot": "gloves",
    "anchor": [
@@ -11929,8 +11985,8 @@
    "z": 56,
    "match": {
     "gloves": "bare",
-    "grip": "open",
-    "gender": "female"
+    "gender": "female",
+    "grip": "open"
    },
    "slot": "gloves",
    "anchor": [
@@ -11986,23 +12042,8 @@
    "z": 56,
    "match": {
     "gloves": "glove",
-    "grip": "closed",
-    "gender": "male"
-   },
-   "slot": "gloves",
-   "anchor": [
-    78,
-    79
-   ]
-  },
-  {
-   "path": "front/male-gloves-handR-glove-open",
-   "bone": "handR",
-   "z": 56,
-   "match": {
-    "gloves": "glove",
-    "grip": "open",
-    "gender": "male"
+    "gender": "male",
+    "grip": "closed"
    },
    "slot": "gloves",
    "anchor": [
@@ -12016,23 +12057,8 @@
    "z": 56,
    "match": {
     "gloves": "plate",
-    "grip": "closed",
-    "gender": "male"
-   },
-   "slot": "gloves",
-   "anchor": [
-    78,
-    79
-   ]
-  },
-  {
-   "path": "front/male-gloves-handR-plate-open",
-   "bone": "handR",
-   "z": 56,
-   "match": {
-    "gloves": "plate",
-    "grip": "open",
-    "gender": "male"
+    "gender": "male",
+    "grip": "closed"
    },
    "slot": "gloves",
    "anchor": [
@@ -12046,8 +12072,38 @@
    "z": 56,
    "match": {
     "gloves": "bare",
-    "grip": "closed",
-    "gender": "male"
+    "gender": "male",
+    "grip": "closed"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ]
+  },
+  {
+   "path": "front/male-gloves-handR-glove-open",
+   "bone": "handR",
+   "z": 56,
+   "match": {
+    "gloves": "glove",
+    "gender": "male",
+    "grip": "open"
+   },
+   "slot": "gloves",
+   "anchor": [
+    78,
+    79
+   ]
+  },
+  {
+   "path": "front/male-gloves-handR-plate-open",
+   "bone": "handR",
+   "z": 56,
+   "match": {
+    "gloves": "plate",
+    "gender": "male",
+    "grip": "open"
    },
    "slot": "gloves",
    "anchor": [
@@ -12061,8 +12117,8 @@
    "z": 56,
    "match": {
     "gloves": "bare",
-    "grip": "open",
-    "gender": "male"
+    "gender": "male",
+    "grip": "open"
    },
    "slot": "gloves",
    "anchor": [
@@ -12791,32 +12847,6 @@
    "slot": "ring",
    "anchor": [
     78,
-    79
-   ]
-  },
-  {
-   "path": "front/offhand-shield",
-   "bone": "handL",
-   "z": 58,
-   "match": {
-    "offhand": "shield"
-   },
-   "slot": "offhand",
-   "anchor": [
-    34,
-    79
-   ]
-  },
-  {
-   "path": "front/offhand-buckler",
-   "bone": "handL",
-   "z": 58,
-   "match": {
-    "offhand": "buckler"
-   },
-   "slot": "offhand",
-   "anchor": [
-    34,
     79
    ]
   },
