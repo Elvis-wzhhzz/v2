@@ -166,22 +166,40 @@ function tintCanvasLayer(
       const [nr, ng, nb] = remapLuminance(r, g, b, capeRgb, isMale ? 102 : 74);
       d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
     } else if (kind === 'hair') {
-      const inFace = px >= 182 && px <= 252 && py >= 86 && py <= 154;
-      const isSkin = inFace && r > 170 && g > 100 && r - b > 26;
-      const isEye =
-        inFace &&
-        py >= 100 &&
-        py <= 122 &&
-        ((px >= 192 && px <= 212) || (px >= 226 && px <= 246)) &&
-        light < 110 &&
-        light > 32;
-      if (isEye && eyeRgb) {
+      const inHeadBox = px >= 182 && px <= 258 && py >= 86 && py <= 164;
+      const isEyeArea =
+        py >= 98 &&
+        py <= 114 &&
+        (isMale
+          ? (px >= 190 && px <= 210) || (px >= 220 && px <= 241)
+          : (px >= 193 && px <= 214) || (px >= 223 && px <= 246));
+      const isEyeIris = isEyeArea && light < 110 && light > 32;
+      // Protect face features (lips, nose, jaw shadow, neck) and ears from hair dye bleed
+      const isFemaleFaceCore = !isMale && px >= 195 && px <= 243 && py >= 102 && py <= 162;
+      const isMaleFaceCore =
+        isMale &&
+        ((px >= 190 && px <= 245 && py >= 98 && py <= 122) ||
+          (px >= 198 && px <= 242 && py >= 152 && py <= 166));
+      const isEarSkin =
+        py >= 102 &&
+        py <= 126 &&
+        ((px >= 178 && px <= 194) || (px >= 244 && px <= 259)) &&
+        r > 135 &&
+        g > 75 &&
+        r - b > 16;
+      const isSkin =
+        (inHeadBox && r > 158 && g > 92 && r - b > 18) ||
+        (inHeadBox && py >= 88 && py <= 104 && px >= 194 && px <= 242 && r > 195 && g > 155 && r >= b) ||
+        isEarSkin;
+      const isProtectedFace = isEyeArea || isFemaleFaceCore || isMaleFaceCore || isSkin;
+
+      if (isEyeIris && eyeRgb) {
         const [nr, ng, nb] = remapLuminance(r, g, b, eyeRgb, 64);
         d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
-      } else if (isSkin && skinRgb) {
+      } else if (isSkin && !isEyeArea && skinRgb) {
         const [nr, ng, nb] = remapLuminance(r, g, b, skinRgb, 212);
         d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
-      } else if (!isSkin && hairRgb) {
+      } else if (!isProtectedFace && hairRgb) {
         // Bob hair base is silver-white (high luminance ~185); chestnut hairs are ~95
         const mid = hairId === 'bob' ? 185 : 96;
         const [nr, ng, nb] = remapLuminance(r, g, b, hairRgb, mid);
