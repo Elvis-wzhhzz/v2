@@ -37,7 +37,7 @@ export const groups = {
     earrings:'耳饰 none无 hoop金环 drop星坠',necklace:'项链 none无 pearl珍珠 jade翡翠',familiar:'浮饰 none无 wisp灵火 star星石'
   },
   背饰:{
-    cape:'披风 long长披风 short短斗篷 none无',back:'背具 none无 pack行囊 quiver箭囊 wings羽翼 banner战旗'
+    cape:'披风 long长披风 short短斗篷 none无',back:'背具 none无 pack行囊 quiver箭囊 wings羽翼 banner战旗 twin双剑'
   },
   武器:{
     toolStyle:'主手 pickaxe矿镐 sword长剑 great双手剑 dagger匕首 spear长矛 axe战斧 bow长弓 staff法杖 orb魔晶 lantern提灯 compass罗盘 none空手',

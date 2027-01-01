@@ -82,8 +82,13 @@ async function check(p) {
   await tap('#dockVeinBtn');
   assert.equal(await p.locator('.vm-orbit, [data-vm-look=bgAura]').count(),0);
   const portrait = '#vm2dStage canvas';
-  await p.waitForSelector(portrait+'[data-layers~="pickaxe"]');
+  await p.waitForSelector(portrait+'[data-layers~="ranger-head"][data-layers~="ranger-coat"]');
   const before=await p.locator('#vmHomeActor canvas').evaluate(c=>c.toDataURL());
+  await tap('[data-vm-val=pickaxe]');
+  await p.waitForSelector(portrait+'[data-layers~="ranger-scout-pickaxe"][data-layers~="ranger-head"]');
+  await p.locator('[data-ranger]').evaluate(el=>el.click());
+  await p.waitForSelector(portrait+'[data-layers~="ranger-right"]');
+  assert.equal(await p.locator(portrait).evaluate(c=>c.toDataURL()),before);
   await tap('[data-vm-val=male]');
   await tap('[data-vm-val=sword]');
   await tap('[data-vm-val=warden]');

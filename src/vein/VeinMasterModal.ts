@@ -1,12 +1,12 @@
+import { RANGER_LOOK, SCOUT_LOOK } from './veinMasterPersistence';
 import rig from '../assets/pixel/rig.json';
-import type {Direction} from './SurveyorPortrait';
 const sections=[...new Set(rig.slots.map(s=>s.group))];
 const palettes:Record<string,[string,string,string[]]>={
  gender:['肤色','skinTone',SKIN_SWATCHES],
- eyeShape:['瞳色','eyeColor',EYE_SWATCHES],
- hairStyle:['发色','hairColor',['#754b47','#b64c2a','#362922',...HAIR_SWATCHES]],
- outfitStyle:['衣料','outfitColor',['#494660',...OUTFIT_SWATCHES]],
- cape:['披肩','capeColor',['#465175','#388358','#86323c','#544085','#225580','#413b4c','#af782d']],
+ eyeShape:['瞳色','eyeColor',['#46333a',...EYE_SWATCHES]],
+ hairStyle:['发色','hairColor',['#703825','#9f4830','#754b47','#b64c2a','#362922',...HAIR_SWATCHES]],
+ outfitStyle:['衣料','outfitColor',['#424362','#f5efd8','#f8e0af','#494660',...OUTFIT_SWATCHES]],
+ cape:['披肩','capeColor',['#792c40','#676650','#32795e','#465175','#388358','#86323c','#544085','#225580','#413b4c','#af782d']],
  shoeStyle:['皮革','shoeColor',SHOE_SWATCHES]
 };
 import { reforgePoints, type CharacterLook } from './veinMasterSystem';
@@ -277,7 +277,7 @@ export class VeinMasterModal {
       <button class="vm-chip" data-random>随机</button>
       <button class="vm-chip" data-undo ${dirty?'':'disabled'}>还原</button>
       <button class="vm-chip active" data-commit ${dirty&&points?'':'disabled'}>确认重铸 −1</button>
-      </div><div class="doll-options" data-vm-scroll="custom"><p>预览免费。确认后保存，转生、飞升、返璞归真各增加 1 点。</p>
+      </div><div class="doll-options" data-vm-scroll="custom"><p><button type="button" class="vm-chip" data-ranger>双剑游侠</button> <button type="button" class="vm-chip" data-scout>绯羽斥候</button> 预览免费。确认后保存，转生、飞升、返璞归真各增加 1 点。</p>
       ${sections.map(title=>`<section data-part-section="${title}"><h4>${title}</h4>
         ${rig.slots.filter(s=>s.group===title).map(s=>{
           const palette=palettes[s.key];
@@ -296,7 +296,6 @@ export class VeinMasterModal {
           <div class="vm-2d-frame">
             <div id="vm2dStage" class="vm-2d-stage"></div>
             <button type="button" class="vm-chip vm-zoom" data-zoom>脸部特写</button>
-            <div class="doll-views">${rig.directions.map((v,i)=>`<button class="vm-chip${i?'':' active'}" data-view-doll="${v}">${['正面','侧面','背面'][i]}</button>`).join('')}</div>
           </div>
           <div id="vmResonanceBox">${this.renderResonanceHtml()}</div>
           <div id="vmStatTotals" class="vm-stat-totals">${this.renderStatTotalsHtml()}</div>
@@ -604,18 +603,19 @@ export class VeinMasterModal {
         zoom.textContent = zoom.parentElement?.classList.toggle('zoom-face') ? '全身' : '脸部特写';
         return;
       }
-      const view=t.closest<HTMLElement>('[data-view-doll]');
-      if(view){
-        this.view2d?.setDirection(view.dataset.viewDoll as Direction);
-        this.host.querySelectorAll('[data-view-doll]').forEach(el=>el.classList.toggle('active',el===view));
-        return;
-      }
       const section=t.closest<HTMLElement>('[data-section]');
       if(section){
         const panel=this.host.querySelector<HTMLElement>('.doll-options')!;
         const target=panel.querySelector<HTMLElement>(`[data-part-section="${section.dataset.section}"]`)!;
         panel.scrollTop+=target.getBoundingClientRect().top-panel.getBoundingClientRect().top-4;
         this.host.querySelectorAll('[data-section]').forEach(el=>el.classList.toggle('active',el===section));
+        return;
+      }
+      if(t.closest('[data-ranger], [data-scout]')){
+        this.original=getVeinMasterState().look;
+        this.draft=t.closest('[data-scout]')?{...SCOUT_LOOK}:{...RANGER_LOOK};
+        this.view2d?.updateLook(this.draft);
+        this.updateLookSummaryOnly();
         return;
       }
       if(t.closest('[data-random]')){
@@ -635,6 +635,17 @@ export class VeinMasterModal {
       const lookBtn = t.closest<HTMLElement>('[data-vm-look]');
       if (lookBtn?.dataset.vmLook && lookBtn.dataset.vmVal) {
         const next = { ...this.preview, [lookBtn.dataset.vmLook]: lookBtn.dataset.vmVal };
+        if(lookBtn.dataset.vmLook==='gender'&&this.preview.gender!==next.gender){
+          const current=this.preview;
+          const preset=current.gender==='female'?SCOUT_LOOK:RANGER_LOOK;
+          const equipment=['toolStyle','carry','back','offhand'];
+          if(Object.entries(preset).every(([key,value])=>equipment.includes(key)||current[key as keyof CharacterLook]===value)){
+            Object.assign(next,next.gender==='female'?SCOUT_LOOK:RANGER_LOOK);
+            for(const key of equipment as (keyof CharacterLook)[]){
+              if(current[key]!==preset[key])Object.assign(next,{[key]:current[key]});
+            }
+          }
+        }
         this.original = getVeinMasterState().look;
         this.draft = next;
         this.view2d?.updateLook(next);
