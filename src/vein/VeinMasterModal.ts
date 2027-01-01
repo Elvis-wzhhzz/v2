@@ -620,12 +620,26 @@ export class VeinMasterModal {
       }
       if(t.closest('[data-random]')){
         const pick=(values:string[])=>values[Math.floor(Math.random()*values.length)];
+        const sparse=new Set(['hat','faceAccessory','mark','pin','earrings','necklace','familiar','shin','ring','back']);
         const patch:Record<string,string>={};
         for(const s of rig.slots){
-          patch[s.key]=Object.hasOwn(s.options,'none')&&Math.random()<0.52?'none':pick(Object.keys(s.options));
+          const keys=Object.keys(s.options);
+          const noneRate=sparse.has(s.key)?0.76:s.key==='cape'?0.28:s.key==='offhand'?0.58:0.45;
+          if(Object.hasOwn(s.options,'none')&&Math.random()<noneRate)patch[s.key]='none';
+          else patch[s.key]=pick(keys.filter(k=>k!=='none'));
         }
         for(const [,key,swatches] of Object.values(palettes))patch[key]=pick(swatches);
-        if(patch.gender==='female')patch.beard='none';
+        if(Math.random()<0.78)patch.ears='human';
+        if(Math.random()<0.65)patch.build='regular';
+        if(Math.random()<0.65)patch.height='medium';
+        if(Math.random()<0.65)patch.pose='stand';
+        if(patch.gender==='female'){
+          patch.beard='none';
+        }else if(Math.random()<0.45){
+          patch.beard='none';
+        }
+        if(patch.lower==='shorts'&&patch.knee==='steel')patch.knee='none';
+        if(['great','bow','staff','spear'].includes(patch.toolStyle)&&patch.carry==='hand')patch.offhand='none';
         this.original=getVeinMasterState().look;
         this.draft={...this.original,...patch};
         this.view2d?.updateLook(this.draft);

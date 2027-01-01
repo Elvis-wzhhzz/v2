@@ -32,9 +32,10 @@ for(const part of resolve(DEFAULT_LOOK).layers)void load(part.path).catch(()=>{}
 
 function dyePixels(ctx: CanvasRenderingContext2D, look: CharacterLook) {
   const colors = new Map<number, number[]>();
+  const clamp = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
   for (const [key,ramp] of Object.entries(rig.dyes)) {
     const hex = look[key as keyof CharacterLook];
-    if (!hex || !/^#[a-f0-9]{6}$/i.test(hex) || hex === DEFAULT_LOOK[key as keyof CharacterLook]) continue;
+    if (!hex || !/^#[a-f0-9]{6}$/i.test(hex)) continue;
     const target = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16));
     const base = Math.max(...target,1);
     ramp.forEach((rgb,i) => {
@@ -42,8 +43,18 @@ function dyePixels(ctx: CanvasRenderingContext2D, look: CharacterLook) {
         colors.set(rgb,[[91,48,34],[143,78,38],[183,114,49],[220,155,70],[247,199,106],[255,232,164]][i]);
         return;
       }
+      if(key==='skinTone'){
+        const sl = [0.42,0.60,0.77,0.90,1.0,1.09][i];
+        colors.set(rgb,target.map((c,k) => clamp(c*sl + (k===0 ? (i<3?-4:4) : k===2 ? (i<3?2:-2) : 0))));
+        return;
+      }
+      if(key==='eyeColor'){
+        const el = [0.34,0.64,0.92,1.08,1.22,1.35][i];
+        colors.set(rgb,target.map((c,k) => clamp(c*el + (k===2 ? 6 : 2))));
+        return;
+      }
       const light = [0.27,0.48,0.74,1,1.17,1.32][i];
-      colors.set(rgb,target.map((c,k) => c*light + (k===2 ? 12 : 4) + Math.max(0,i-3)*(32-base/18)));
+      colors.set(rgb,target.map((c,k) => clamp(c*light + (k===2 ? 10 : 4) + Math.max(0,i-3)*(26-base/18))));
     });
   }
   if (!colors.size) return;
@@ -125,10 +136,6 @@ export function renderPortrait(host:HTMLElement,look:CharacterLook,label:string)
       const width=values.build==='strong'?6:values.build==='slim'?-4:0;
       const empty=values.toolStyle==='none'||values.carry==='back';
       const female=values.gender==='female';
-      const guard=values.pose==='guard';
-      const handShift=empty ? (guard ? 2 : 8) : 0;
-      const angled=!empty&&['pickaxe','sword','dagger','great'].includes(values.toolStyle);
-      const armSweep=empty?1:angled?(width>0?1:5):2;
       const breath=phase==='inhale'?1:0;
       const behind=document.createElement('canvas');
       behind.width=w;behind.height=h;
@@ -153,33 +160,28 @@ export function renderPortrait(host:HTMLElement,look:CharacterLook,label:string)
         const head=part.bone==='head';
         const forehead=part.slot==='fringe'?(values.forehead==='high'?-2:values.forehead==='low'?2:0):0;
         const held=part.bone==='handR';
-        // The two bodies have different grip spans. Tool sprites share a bind
-        // point with the broader hand, so only the tool needs the socket delta.
-        const toolOffset=part.slot==='toolStyle'&&held&&female?-4:0;
-        const shieldOffset=part.slot==='offhand'&&female?4:0;
+        // Male and female bodies differ by 2px at the wrist socket.
+        const toolOffset=part.slot==='toolStyle'&&held&&female?-2:0;
+        const shieldOffset=part.slot==='offhand'&&female?2:0;
         const lift=head||part.bone.startsWith('arm')||part.bone.startsWith('hand')||
           part.id.endsWith('cowl')||part.slot==='necklace'||part.slot==='chest';
-        const dx=jx+12-part.anchor[0]+px+toolOffset+shieldOffset+(held?armSweep:0);
-        const dy=jy+7-part.anchor[1]+py+forehead+(held?handShift:0)-(lift?breath:0);
+        const dx=jx+12-part.anchor[0]+px+toolOffset+shieldOffset;
+        const dy=jy+7-part.anchor[1]+py+forehead-(lift?breath:0);
         const wide=head?0:width;
         const bitmap=bitmaps[i];
-        // Interpolate between cuff and elbow instead of translating the entire
-        // arm. The shoulder stays seated while the hand takes the weight.
+        // Interpolate between cuff and elbow so the shoulder stays seated while the wrist follows the pose.
         if(part.bone==='armR'||part.bone==='armL'){
           const right=part.bone==='armR';
           const [wx,wy]=pose[right?'handR':'handL']||[0,0];
-          const endX=wx-px+(right&&!empty?armSweep:0);
-          const endY=wy-py+(right&&empty?handShift-8:0);
+          const endX=wx-px;
+          const endY=wy-py;
           if(endX||endY){
-            const top=right&&!empty?63:54,end=right&&!empty?74:81;
+            const top=65,end=83;
             ctx.drawImage(bitmap,0,0,w,top,dx-wide,dy-extra/2,w+wide*2,top);
             for(let y=top;y<end;y++){
               const a=(y-top)/(end-top),b=(y+1-top)/(end-top);
-              // Keep a soft bend at the elbow even when the wrist is at rest.
-              const bend=right&&angled?0:(right?1:-1);
-              const arc=Math.round(Math.sin(a*Math.PI)*bend);
               const from=Math.round(endY*a),to=Math.round(endY*b);
-              if(to-from+1>0)ctx.drawImage(bitmap,0,y,w,1,dx-wide+Math.round(a*endX)+arc,dy-extra/2+y+from,w+wide*2,1+to-from);
+              if(to-from+1>0)ctx.drawImage(bitmap,0,y,w,1,dx-wide+Math.round(a*endX),dy-extra/2+y+from,w+wide*2,1+to-from);
             }
             ctx.drawImage(bitmap,0,end,w,h-end,dx-wide+endX,dy-extra/2+end+endY,w+wide*2,h-end);
             return;
