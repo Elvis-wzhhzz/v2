@@ -1,0 +1,367 @@
+import { RANGER_LOOK, SCOUT_LOOK, type CharacterLook } from './veinMasterPersistence';
+
+const DOLL_URLS = import.meta.glob('../assets/pixel/doll/*.png', {
+  eager: true,
+  query: '?url',
+  import: 'default'
+}) as Record<string, string>;
+
+const imageCache = new Map<string, Promise<HTMLImageElement>>();
+
+function loadDollLayer(name: string): Promise<HTMLImageElement> {
+  let pending = imageCache.get(name);
+  if (!pending) {
+    const url = DOLL_URLS[`../assets/pixel/doll/${name}.png`];
+    if (!url) return Promise.reject(new Error(`Missing doll layer: ${name}`));
+    const img = new Image();
+    img.src = url;
+    pending = img.decode().then(() => img).catch((err) => {
+      imageCache.delete(name);
+      throw err;
+    });
+    imageCache.set(name, pending);
+  }
+  return pending;
+}
+
+export interface DollSlotDef {
+  group: string;
+  key: keyof CharacterLook;
+  name: string;
+  options: Record<string, string>;
+  genderOnly?: 'female' | 'male';
+}
+
+export const PAPERDOLL_SLOTS: DollSlotDef[] = [
+  { group: '体貌', key: 'gender', name: '体貌', options: { female: '女', male: '男' } },
+  {
+    group: '面容',
+    key: 'eyeShape',
+    name: '表情',
+    options: { round: '微笑', wink: '眨眼' },
+    genderOnly: 'female'
+  },
+  {
+    group: '面容',
+    key: 'beard',
+    name: '胡须',
+    options: { trim: '络腮短须', none: '清爽无须' },
+    genderOnly: 'male'
+  },
+  {
+    group: '发型',
+    key: 'hairStyle',
+    name: '发型',
+    options: { ponytail: '高马尾', bob: '齐肩短发', cascade: '披肩长发', longbraid: '编发长辫' },
+    genderOnly: 'female'
+  },
+  {
+    group: '发型',
+    key: 'hairStyle',
+    name: '发型',
+    options: { swept: '凌乱短发', spiky: '利落短发', cascade: '披肩长发' },
+    genderOnly: 'male'
+  },
+  {
+    group: '衣甲',
+    key: 'outfitStyle',
+    name: '套装',
+    options: { leather: '斥候皮甲', warden: '银铠守卫', scholar: '秘术学者', adventurer: '轻装旅人' },
+    genderOnly: 'female'
+  },
+  {
+    group: '衣甲',
+    key: 'outfitStyle',
+    name: '套装',
+    options: { adventurer: '游侠旅装', warden: '重甲铁卫', scholar: '秘术学者', leather: '暗影猎手' },
+    genderOnly: 'male'
+  },
+  { group: '披风', key: 'cape', name: '披风', options: { long: '长披风', short: '短斗篷', none: '无披风' } },
+  { group: '头饰', key: 'hat', name: '头饰', options: { none: '无', hat: '旅人帽', helmet: '矿灯盔' } },
+  { group: '头饰', key: 'faceAccessory', name: '面饰', options: { none: '无', goggles: '蒸汽风镜' } },
+  {
+    group: '武器',
+    key: 'toolStyle',
+    name: '主手',
+    options: { none: '空手', pickaxe: '矿镐', sword: '长剑', staff: '法杖' }
+  },
+  { group: '武器', key: 'offhand', name: '副手', options: { none: '空手', buckler: '木圆盾', shield: '钢鸢盾' } },
+  { group: '武器', key: 'back', name: '背饰', options: { none: '无', twin: '背负双剑' } }
+];
+
+export const PAPERDOLL_SECTIONS = [...new Set(PAPERDOLL_SLOTS.map((s) => s.group))];
+
+function parseHex(hex?: string): [number, number, number] | null {
+  if (!hex || !/^#[0-9a-f]{6}$/i.test(hex)) return null;
+  return [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
+}
+
+function clamp(v: number) {
+  return Math.max(0, Math.min(255, Math.round(v)));
+}
+
+function remapLuminance(
+  r: number,
+  g: number,
+  b: number,
+  target: [number, number, number],
+  mid: number
+): [number, number, number] {
+  const light = r * 0.299 + g * 0.587 + b * 0.114;
+  const ratio = Math.min(1.08, light / Math.max(20, mid));
+  const lift = Math.max(0, light - mid) * 0.72;
+  return [
+    clamp(target[0] * ratio + lift),
+    clamp(target[1] * ratio + lift),
+    clamp(target[2] * ratio + lift)
+  ];
+}
+
+function tintCanvasLayer(
+  img: HTMLImageElement,
+  kind: 'cape' | 'hair' | 'outfit' | 'face',
+  look: CharacterLook,
+  outfitId: string,
+  hairId: string,
+  isMale: boolean
+): HTMLCanvasElement | HTMLImageElement {
+  const defaultLook = isMale ? RANGER_LOOK : SCOUT_LOOK;
+  const capeRgb = look.capeColor && look.capeColor !== defaultLook.capeColor ? parseHex(look.capeColor) : null;
+  const hairRgb = look.hairColor && look.hairColor !== defaultLook.hairColor ? parseHex(look.hairColor) : null;
+  const skinRgb = look.skinTone && look.skinTone !== '#f8d9c4' ? parseHex(look.skinTone) : null;
+  const eyeRgb = look.eyeColor && look.eyeColor !== defaultLook.eyeColor ? parseHex(look.eyeColor) : null;
+  const outfitRgb =
+    look.outfitColor && look.outfitColor !== defaultLook.outfitColor ? parseHex(look.outfitColor) : null;
+
+  const needsTint =
+    (kind === 'cape' && !!capeRgb) ||
+    (kind === 'hair' && !!(hairRgb || skinRgb || eyeRgb)) ||
+    (kind === 'face' && !!(skinRgb || eyeRgb)) ||
+    (kind === 'outfit' && !!(outfitRgb || skinRgb));
+
+  if (!needsTint) return img;
+
+  const c = document.createElement('canvas');
+  c.width = img.width;
+  c.height = img.height;
+  const ctx = c.getContext('2d', { willReadFrequently: true })!;
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, 0, 0);
+  const frame = ctx.getImageData(0, 0, c.width, c.height);
+  const d = frame.data;
+
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 128) continue;
+    const r = d[i], g = d[i + 1], b = d[i + 2];
+    const light = r * 0.299 + g * 0.587 + b * 0.114;
+    if (light < 30 || light > 246) continue; // Keep crisp dark pixel outlines & pure catchlights
+
+    const px = (i / 4) % c.width;
+    const py = Math.floor(i / 4 / c.width);
+
+    if (kind === 'cape' && capeRgb) {
+      // Preserve gold/silver brooch clasp on upper-left collar
+      const isBrooch = py >= 165 && py <= 205 && px >= 170 && px <= 208 && light > 115 && (r - b > 35 || Math.abs(r - b) < 16);
+      if (isBrooch) continue;
+      const [nr, ng, nb] = remapLuminance(r, g, b, capeRgb, isMale ? 102 : 74);
+      d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
+    } else if (kind === 'hair') {
+      const inFace = px >= 182 && px <= 252 && py >= 86 && py <= 154;
+      const isSkin = inFace && r > 170 && g > 100 && r - b > 26;
+      const isEye =
+        inFace &&
+        py >= 100 &&
+        py <= 122 &&
+        ((px >= 192 && px <= 212) || (px >= 226 && px <= 246)) &&
+        light < 110 &&
+        light > 32;
+      if (isEye && eyeRgb) {
+        const [nr, ng, nb] = remapLuminance(r, g, b, eyeRgb, 64);
+        d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
+      } else if (isSkin && skinRgb) {
+        const [nr, ng, nb] = remapLuminance(r, g, b, skinRgb, 212);
+        d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
+      } else if (!isSkin && hairRgb) {
+        // Bob hair base is silver-white (high luminance ~185); chestnut hairs are ~95
+        const mid = hairId === 'bob' ? 185 : 96;
+        const [nr, ng, nb] = remapLuminance(r, g, b, hairRgb, mid);
+        d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
+      }
+    } else if (kind === 'face') {
+      const isSkin = r > 170 && g > 100 && r - b > 26;
+      if (isSkin && skinRgb) {
+        const [nr, ng, nb] = remapLuminance(r, g, b, skinRgb, 212);
+        d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
+      }
+    } else if (kind === 'outfit') {
+      const isSkin =
+        r > 175 && g > 102 && r - b > 30 &&
+        ((py >= 152 && py <= 220 && px >= 190 && px <= 255) || (py >= 320 && py <= 395));
+      if (isSkin && skinRgb) {
+        const [nr, ng, nb] = remapLuminance(r, g, b, skinRgb, 212);
+        d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
+      } else if (outfitRgb) {
+        // Dye primary garment fabric while preserving brown leather belts/boots & bright metallic steel
+        const isPrimaryCloth =
+          (outfitId === 'leather' && !isMale && py < 345 && b > r + 4 && b > g) ||
+          (outfitId === 'scholar' && py < 495 && b > r + 6 && g >= r) ||
+          (outfitId === 'warden' && py < 420 && b > r + 24 && b > g + 10) ||
+          (outfitId === 'adventurer' && py < 350 && light > 155 && Math.abs(r - b) < 38) ||
+          (outfitId === 'leather' && isMale && py < 340 && Math.abs(r - b) < 18 && light >= 42 && light <= 105);
+        if (isPrimaryCloth) {
+          const mid = outfitId === 'adventurer' ? 205 : 88;
+          const [nr, ng, nb] = remapLuminance(r, g, b, outfitRgb, mid);
+          d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
+        }
+      }
+    }
+  }
+  ctx.putImageData(frame, 0, 0);
+  return c;
+}
+
+export function resolvePaperDoll(look: CharacterLook) {
+  const isMale = look.gender === 'male';
+  const g = isMale ? 'm' : 'f';
+  const validHairs = isMale ? ['swept', 'spiky', 'cascade'] : ['ponytail', 'bob', 'cascade', 'longbraid'];
+  const hair = validHairs.includes(look.hairStyle) ? look.hairStyle : validHairs[0];
+  const validOutfits = isMale ? ['adventurer', 'warden', 'scholar', 'leather'] : ['leather', 'warden', 'scholar', 'adventurer'];
+  const outfit = validOutfits.includes(look.outfitStyle) ? look.outfitStyle : validOutfits[0];
+  const cape = look.cape === 'short' || look.cape === 'none' ? look.cape : 'long';
+  const hat = look.hat === 'hat' || look.hat === 'helmet' ? look.hat : 'none';
+  const goggles = look.faceAccessory === 'goggles';
+  const weapon =
+    look.carry !== 'back' && (look.toolStyle === 'pickaxe' || look.toolStyle === 'sword' || look.toolStyle === 'staff')
+      ? look.toolStyle
+      : 'none';
+  const offhand = look.offhand === 'buckler' || look.offhand === 'shield' ? look.offhand : 'none';
+  const back = look.back === 'twin' ? 'twin' : 'none';
+  const wink = !isMale && look.eyeShape === 'wink';
+  const cleanShaven = isMale && look.beard === 'none';
+  return { isMale, g, hair, outfit, cape, hat, goggles, weapon, offhand, back, wink, cleanShaven };
+}
+
+export interface PaperDollPlanItem {
+  name: string;
+  kind: 'cape' | 'hair' | 'outfit' | 'face' | 'acc';
+  dx: number;
+  dy: number;
+  lift: boolean;
+  clipTopY?: number;
+}
+
+export function buildPaperDollPlan(look: CharacterLook): PaperDollPlanItem[] {
+  const r = resolvePaperDoll(look);
+  const items: PaperDollPlanItem[] = [];
+
+  if (r.cape !== 'none') {
+    items.push({ name: `${r.g}-cape-${r.cape}-back`, kind: 'cape', dx: 0, dy: 0, lift: false });
+  }
+  if (r.back === 'twin') {
+    items.push({ name: 'acc-back-twin', kind: 'acc', dx: r.isMale ? 0 : 6, dy: r.isMale ? 0 : 6, lift: false });
+  }
+  if (r.offhand !== 'none') {
+    items.push({
+      name: `acc-offhand-${r.offhand}`,
+      kind: 'acc',
+      dx: r.isMale ? 0 : 10,
+      dy: r.isMale ? 0 : 4,
+      lift: false
+    });
+  }
+  items.push({ name: `${r.g}-outfit-${r.outfit}`, kind: 'outfit', dx: 0, dy: 0, lift: false });
+  if (r.cape !== 'none') {
+    items.push({ name: `${r.g}-cape-long-front`, kind: 'cape', dx: 0, dy: 0, lift: true });
+  }
+  // Clip top hair spikes cleanly under hat or miner helmet (PixelDoll clips: ['hair'] rule)
+  const hairClipY = r.hat === 'hat' ? 78 : r.hat === 'helmet' ? 84 : undefined;
+  items.push({ name: `${r.g}-hair-${r.hair}`, kind: 'hair', dx: 0, dy: 0, lift: true, clipTopY: hairClipY });
+
+  if (r.wink) {
+    items.push({ name: 'f-face-wink', kind: 'face', dx: 0, dy: 0, lift: true });
+  }
+  if (r.cleanShaven) {
+    items.push({ name: 'm-face-clean', kind: 'face', dx: 0, dy: 0, lift: true });
+  }
+  if (r.goggles && r.hat !== 'helmet') {
+    items.push({ name: 'acc-face-goggles', kind: 'acc', dx: r.isMale ? 2 : 0, dy: r.isMale ? 4 : 0, lift: true });
+  }
+  if (r.hat !== 'none') {
+    items.push({ name: `acc-hat-${r.hat}`, kind: 'acc', dx: r.isMale ? 2 : 0, dy: r.isMale ? 4 : 0, lift: true });
+  }
+  if (r.weapon !== 'none') {
+    items.push({
+      name: `acc-wpn-${r.weapon}`,
+      kind: 'acc',
+      dx: r.isMale ? 6 : 0,
+      dy: r.isMale ? 4 : 0,
+      lift: false
+    });
+  }
+  return items;
+}
+
+export async function loadPaperDollComposer(look: CharacterLook) {
+  const r = resolvePaperDoll(look);
+  const plan = buildPaperDollPlan(look);
+  const loaded = await Promise.all(
+    plan.map(async (item) => {
+      const raw = await loadDollLayer(item.name);
+      const drawable =
+        item.kind === 'acc'
+          ? raw
+          : tintCanvasLayer(raw, item.kind, look, r.outfit, r.hair, r.isMale);
+      return { item, drawable };
+    })
+  );
+
+  const layerIds = plan.map((p) => p.name);
+  if (r.weapon !== 'none') layerIds.push(`ranger-scout-${r.weapon}`);
+  if (r.offhand === 'buckler') layerIds.push('ranger-scout-buckler');
+  if (!r.isMale && r.hair === 'ponytail') layerIds.push('ranger-scout-face');
+  if (look.carry === 'back' && look.toolStyle !== 'none') layerIds.push(`stowed-${look.toolStyle}`);
+
+  const compose = (phase: 'rest' | 'inhale' | 'blink') => {
+    const frame = document.createElement('canvas');
+    frame.width = 448;
+    frame.height = 640;
+    const ctx = frame.getContext('2d')!;
+    ctx.imageSmoothingEnabled = false;
+    const liftY = phase === 'inhale' ? -2 : 0;
+
+    for (const { item, drawable } of loaded) {
+      const dy = item.dy + (item.lift ? liftY : 0);
+      if (item.clipTopY) {
+        ctx.drawImage(
+          drawable,
+          0,
+          item.clipTopY,
+          448,
+          640 - item.clipTopY,
+          item.dx,
+          dy + item.clipTopY,
+          448,
+          640 - item.clipTopY
+        );
+      } else {
+        ctx.drawImage(drawable, item.dx, dy);
+      }
+    }
+
+    // Subtle pixel-art blink on blink phase when not already winking
+    if (phase === 'blink' && !r.wink) {
+      const skinHex = look.skinTone || '#f8d9c4';
+      const ey = r.isMale ? 105 : 102;
+      ctx.fillStyle = skinHex;
+      ctx.fillRect(192, ey - 4, 20, 14);
+      ctx.fillRect(226, ey - 4, 20, 14);
+      ctx.fillStyle = '#2a1820';
+      ctx.fillRect(194, ey + 4, 16, 4);
+      ctx.fillRect(228, ey + 4, 16, 4);
+    }
+
+    return frame;
+  };
+
+  return { compose, layerIds };
+}

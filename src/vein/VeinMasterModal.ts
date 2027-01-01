@@ -1,13 +1,13 @@
 import { RANGER_LOOK, SCOUT_LOOK } from './veinMasterPersistence';
-import rig from '../assets/pixel/rig.json';
-const sections=[...new Set(rig.slots.map(s=>s.group))];
+import { PAPERDOLL_SECTIONS, PAPERDOLL_SLOTS } from './PaperDoll';
+const sections = PAPERDOLL_SECTIONS;
 const palettes:Record<string,[string,string,string[]]>={
  gender:['肤色','skinTone',SKIN_SWATCHES],
  eyeShape:['瞳色','eyeColor',['#46333a',...EYE_SWATCHES]],
+ beard:['瞳色','eyeColor',['#46333a',...EYE_SWATCHES]],
  hairStyle:['发色','hairColor',['#703825','#9f4830','#754b47','#b64c2a','#362922',...HAIR_SWATCHES]],
  outfitStyle:['衣料','outfitColor',['#424362','#f5efd8','#f8e0af','#494660',...OUTFIT_SWATCHES]],
- cape:['披肩','capeColor',['#792c40','#676650','#32795e','#465175','#388358','#86323c','#544085','#225580','#413b4c','#af782d']],
- shoeStyle:['皮革','shoeColor',SHOE_SWATCHES]
+ cape:['披风色','capeColor',['#792c40','#676650','#32795e','#465175','#388358','#86323c','#544085','#225580','#413b4c','#af782d']]
 };
 import { reforgePoints, type CharacterLook } from './veinMasterSystem';
 import {
@@ -22,7 +22,6 @@ import {
   SKIN_SWATCHES,
   EYE_SWATCHES,
   OUTFIT_SWATCHES,
-  SHOE_SWATCHES,
   getVeinMasterState,
   updateCharacterLook,
   setShowOnHome,
@@ -279,9 +278,9 @@ export class VeinMasterModal {
       <button class="vm-chip active" data-commit ${dirty&&points?'':'disabled'}>确认重铸 −1</button>
       </div><div class="doll-options" data-vm-scroll="custom"><p><button type="button" class="vm-chip" data-ranger>双剑游侠</button> <button type="button" class="vm-chip" data-scout>绯羽斥候</button> 预览免费。确认后保存，转生、飞升、返璞归真各增加 1 点。</p>
       ${sections.map(title=>`<section data-part-section="${title}"><h4>${title}</h4>
-        ${rig.slots.filter(s=>s.group===title).map(s=>{
+        ${PAPERDOLL_SLOTS.filter(s=>s.group===title&&(!s.genderOnly||s.genderOnly===look.gender)).map(s=>{
           const palette=palettes[s.key];
-          return group(s.name,s.key as keyof CharacterLook,s.options)+
+          return group(s.name,s.key,s.options)+
             (palette?colors(palette[0],palette[1] as keyof CharacterLook,palette[2]):'');
         }).join('')}
       </section>`).join('')}</div>`;
@@ -615,54 +614,55 @@ export class VeinMasterModal {
         this.original=getVeinMasterState().look;
         this.draft=t.closest('[data-scout]')?{...SCOUT_LOOK}:{...RANGER_LOOK};
         this.view2d?.updateLook(this.draft);
+        const customBox=this.host.querySelector<HTMLElement>('#vmCustomPanel');
+        if(customBox)customBox.innerHTML=this.renderCustomizerHtml();
         this.updateLookSummaryOnly();
         return;
       }
       if(t.closest('[data-random]')){
-        const pick=(values:string[])=>values[Math.floor(Math.random()*values.length)];
-        const sparse=new Set(['hat','faceAccessory','mark','pin','earrings','necklace','familiar','shin','ring','back']);
-        const patch:Record<string,string>={};
-        for(const s of rig.slots){
+        const pick=<T>(values:T[])=>values[Math.floor(Math.random()*values.length)];
+        const gender=Math.random()<0.5?'female':'male';
+        const base=gender==='female'?SCOUT_LOOK:RANGER_LOOK;
+        const patch:Record<string,string>={...base,gender};
+        for(const s of PAPERDOLL_SLOTS){
+          if(s.key==='gender'||(s.genderOnly&&s.genderOnly!==gender))continue;
           const keys=Object.keys(s.options);
-          const noneRate=sparse.has(s.key)?0.76:s.key==='cape'?0.28:s.key==='offhand'?0.58:0.45;
-          if(Object.hasOwn(s.options,'none')&&Math.random()<noneRate)patch[s.key]='none';
+          const noneRate=s.key==='hat'||s.key==='faceAccessory'||s.key==='back'?0.65:s.key==='offhand'?0.5:0.25;
+          if(keys.includes('none')&&Math.random()<noneRate)patch[s.key]='none';
           else patch[s.key]=pick(keys.filter(k=>k!=='none'));
         }
-        for(const [,key,swatches] of Object.values(palettes))patch[key]=pick(swatches);
-        if(Math.random()<0.78)patch.ears='human';
-        if(Math.random()<0.65)patch.build='regular';
-        if(Math.random()<0.65)patch.height='medium';
-        if(Math.random()<0.65)patch.pose='stand';
-        if(patch.gender==='female'){
-          patch.beard='none';
-        }else if(Math.random()<0.45){
-          patch.beard='none';
-        }
-        if(patch.lower==='shorts'&&patch.knee==='steel')patch.knee='none';
-        if(['great','bow','staff','spear'].includes(patch.toolStyle)&&patch.carry==='hand')patch.offhand='none';
+        patch.hairColor=pick(palettes.hairStyle[2]);
+        patch.capeColor=pick(palettes.cape[2]);
+        patch.outfitColor=pick(palettes.outfitStyle[2]);
+        patch.skinTone=pick(palettes.gender[2]);
+        patch.eyeColor=pick(palettes.eyeShape[2]);
+        patch.carry='hand';
         this.original=getVeinMasterState().look;
         this.draft={...this.original,...patch};
         this.view2d?.updateLook(this.draft);
+        const customBox=this.host.querySelector<HTMLElement>('#vmCustomPanel');
+        if(customBox)customBox.innerHTML=this.renderCustomizerHtml();
         this.updateLookSummaryOnly();
         return;
       }
       const lookBtn = t.closest<HTMLElement>('[data-vm-look]');
       if (lookBtn?.dataset.vmLook && lookBtn.dataset.vmVal) {
+        const genderChanged = lookBtn.dataset.vmLook === 'gender' && this.preview.gender !== lookBtn.dataset.vmVal;
         const next = { ...this.preview, [lookBtn.dataset.vmLook]: lookBtn.dataset.vmVal };
-        if(lookBtn.dataset.vmLook==='gender'&&this.preview.gender!==next.gender){
-          const current=this.preview;
-          const preset=current.gender==='female'?SCOUT_LOOK:RANGER_LOOK;
-          const equipment=['toolStyle','carry','back','offhand'];
-          if(Object.entries(preset).every(([key,value])=>equipment.includes(key)||current[key as keyof CharacterLook]===value)){
-            Object.assign(next,next.gender==='female'?SCOUT_LOOK:RANGER_LOOK);
-            for(const key of equipment as (keyof CharacterLook)[]){
-              if(current[key]!==preset[key])Object.assign(next,{[key]:current[key]});
-            }
-          }
+        if(genderChanged){
+          const targetBase = next.gender === 'female' ? SCOUT_LOOK : RANGER_LOOK;
+          next.hairStyle = targetBase.hairStyle;
+          next.outfitStyle = targetBase.outfitStyle;
+          next.beard = targetBase.beard;
+          next.eyeShape = targetBase.eyeShape;
         }
         this.original = getVeinMasterState().look;
         this.draft = next;
         this.view2d?.updateLook(next);
+        if (genderChanged) {
+          const customBox = this.host.querySelector<HTMLElement>('#vmCustomPanel');
+          if (customBox) customBox.innerHTML = this.renderCustomizerHtml();
+        }
         this.updateLookSummaryOnly();
         return;
       }
@@ -677,6 +677,8 @@ export class VeinMasterModal {
         }
         this.draft = undefined;
         this.view2d?.updateLook(this.preview);
+        const customBox = this.host.querySelector<HTMLElement>('#vmCustomPanel');
+        if (customBox) customBox.innerHTML = this.renderCustomizerHtml();
         this.updateLookSummaryOnly();
         return;
       }
