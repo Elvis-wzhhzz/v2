@@ -1,0 +1,20 @@
+-- 可选。前两个本地档无需执行。仅项目管理员在自己的 Supabase SQL Editor 中使用。
+-- 把 mail 那行单引号内的文字换成你本人已注册的游戏邮箱，保留单引号。请勿发送邮箱或密码到群里。
+do $test$
+declare
+  mail text := '替换为测试邮箱';
+  tester uuid;
+begin
+  if strpos(mail,'@')<2 then raise exception '请先在本地替换测试邮箱'; end if;
+  if (select live from miner22.release_control) is distinct from false then
+    raise exception '当前不是封闭内测状态，未修改名单';
+  end if;
+  select id into strict tester from auth.users where lower(email)=lower(btrim(mail))
+   and email_confirmed_at is not null and deleted_at is null and not coalesce(is_anonymous,false);
+  insert into miner22.testers(user_id) values(tester) on conflict do nothing;
+exception
+ when no_data_found then raise exception '没有找到已确认邮箱的游戏账号，请核对邮箱';
+ when too_many_rows then raise exception '匹配到多个账号，未修改名单';
+end $test$;
+select (select live from miner22.release_control) as "已全服开放",
+ (select count(*) from miner22.testers) as "已开通内测人数";

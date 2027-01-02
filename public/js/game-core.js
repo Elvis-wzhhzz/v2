@@ -2859,7 +2859,7 @@ function gapLocked(id){
 /* ================= 状态 ================= */
 function defaultState(){
   return {
-    v:SAVE_V,ver:GAME_VER,_timeBaseV:1,v173PatchDone:0,marketSeq:0,marketFreshStartSeq:0,marketAbandonedIds:[],marketTradeCooldownUntil:0, // V16.8：市集重置冷却必须进入顶层白名单
+    v:SAVE_V,ver:GAME_VER,_timeBaseV:1,v173PatchDone:1,marketSeq:0,marketFreshStartSeq:0,marketAbandonedIds:[],marketTradeCooldownUntil:0, // V16.8：市集重置冷却必须进入顶层白名单
     gold:50,ore:0,momentAmber:0,
     totalOre:0,totalGold:0,runGold:0,
     depth:1,maxDepth:1,
@@ -7366,7 +7366,7 @@ function applyV173Migration(s){
 }
 function normalizeStateAfterMigration(s){
   if(!s)return;
-  var _needsV173=!s.v173PatchDone;
+  var _needsV173=s.v!==22&&!s.v173PatchDone;
   s.marketSeq=Math.max(0,Math.floor(Number(s.marketSeq)||0));
   s.marketFreshStartSeq=Math.max(0,Math.floor(Number(s.marketFreshStartSeq)||0));
   if(!Array.isArray(s.marketAbandonedIds))s.marketAbandonedIds=[];

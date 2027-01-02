@@ -32,7 +32,17 @@ const {PGlite}=require('@electric-sql/pglite'),fs=require('node:fs'),assert=requ
  await db.exec('reset role; set role authenticated');await blocked(/LOGIN_REQUIRED/);
  await user(1);await blocked(/V22_CLOSED/);
  await assert.rejects(db.query('select * from miner22.cloud_saves'),/permission denied/);
- await db.exec("reset role; insert into miner22.testers values(auth.uid());set role authenticated;set fixture.guest='true'");
+ await db.exec(`reset role;
+ create table auth.users(id uuid,email text,email_confirmed_at timestamptz,deleted_at timestamptz,is_anonymous boolean);
+ insert into auth.users values(auth.uid(),'fixture@example.invalid',now(),null,false)`);
+ const script=fs.readFileSync(__dirname+'/../preview/仅云端内测需要.txt','utf8');
+ await assert.rejects(db.exec(script),/请先/);
+ await assert.rejects(db.exec(script.replace('替换为测试邮箱','unknown@example.invalid')),/没有找到/);
+ for(let i=0;i<2;i++){
+   const r=(await db.exec(script.replace('替换为测试邮箱','Fixture@example.invalid'))).at(-1).rows[0];
+   assert.deepEqual(Object.values(r).map(String),['false','1']);
+ }
+ await db.exec("set role authenticated;set fixture.guest='true'");
  await blocked(/LOGIN_REQUIRED/);
  await db.exec("set fixture.guest='false'");
  assert.equal(await rpc('get_game_version()'),'20');

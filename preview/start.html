@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>矿工传说 · V2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101720 url('/cover.jpg') center/cover fixed;color:#f4efda;font:15px/1.65 "Microsoft YaHei",sans-serif}
+main{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:6vh 8vw;background:linear-gradient(92deg,#080f19f7 0%,#0f1726d9 40%,#0c152144 80%),linear-gradient(0deg,#091020aa,transparent 75%)}
+small{font:bold 12px Consolas,monospace;color:#f3c579;letter-spacing:.26em}h1{font:900 clamp(42px,6vw,90px)/1.2 "Microsoft YaHei";margin:15px 0;letter-spacing:.05em}h1 b{font:italic bold .58em Georgia;color:#ffcf79}p{margin:0 0 30px;color:#c6d4df;letter-spacing:.04em}
+section{display:grid;gap:12px;width:min(550px,100%)}a{display:flex;align-items:center;gap:21px;background:#0e1b2ade;border:1px solid #96adbe55;color:inherit;padding:16px 22px;border-radius:12px;text-decoration:none;transition:.2s}
+a:hover,a:focus-visible{border-color:#ffe095;transform:translateX(5px);background:#203347}a:nth-child(2){border-color:#d39852b0;background:linear-gradient(105deg,#483320f5,#241f20df)}
+i{font:italic bold 25px Georgia;color:#e2bf84}strong{display:block;font-size:19px;letter-spacing:.1em}span{font-size:13px;color:#c9d5da}em{font:24px Georgia;margin-left:auto;color:#edce8f}footer{font-size:13px;margin-top:24px;color:#a6b6c7}
+</style><main><small>MINER LEGEND　/　PLAYTEST 01</small><h1>矿工传说 <b>V2</b></h1><p>选择一份进度，进入矿区。</p><section>
+<a href="/normal.html"><i>01</i><div><strong>本机试玩</strong><span>从第一镐开始 · 无需账号，自动保存在这台电脑</span></div><em>→</em></a>
+<a href="/lab.html"><i>02</i><div><strong>物资体验</strong><span>独立进度 · 120 张星酌邀约、六色宝石和 1 亿金币</span></div><em>→</em></a>
+<a href="/online.html"><i>03</i><div><strong>云端内测</strong><span>仅限获准账号 · 体验跨设备存档、市集和排行榜</span></div><em>→</em></a>
+</section><footer>三份进度相互独立，均不读取或覆盖 V17.3 的存档。重开窗口可切换模式。</footer></main>
+<script>
+for(const key of ['normal','lab']){try{if(localStorage.getItem('preview22.'+key))document.querySelector('a[href="/'+key+'.html"] strong').append(' · 继续')}catch{}}
+</script></html>
