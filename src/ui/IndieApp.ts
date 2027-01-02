@@ -1739,8 +1739,6 @@ export class IndieApp {
       window.render?.();
     } else if (hostId === 'pane-gem') {
       window.renderGem?.();
-    } else if (hostId === 'pane-workshop') {
-      if (this.archiveOpen) this.workshopPanel?.render();
     } else if (hostId === 'pane-market') {
       if (this.archiveOpen) this.openMarketPane();
     } else if (hostId === 'pane-bet') {

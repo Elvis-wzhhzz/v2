@@ -282,14 +282,14 @@ async function exercise(page) {
   await page.click('[data-random]');
   await page.click('[data-undo]');
   await page.click('[data-section=武器]');
-  await page.click('[data-vm-val=spear]');
-  await page.click('[data-vm-look=carry][data-vm-val=back]');
+  await page.click('[data-vm-val=staff]');
+  await page.click('[data-vm-look=back][data-vm-val=none]');
   assert.equal(await page.locator('[data-view-doll],.doll-views').count(),0);
-  await page.waitForSelector('#vm2dStage canvas[data-direction=front][data-layers~="stowed-spear"]');
+  await page.waitForSelector('#vm2dStage canvas[data-direction=front][data-layers~="acc-wpn-staff"]:not([data-layers~="acc-back-twin"])');
   await page.click('[data-undo]');
   assert.equal(await snapshot('rest'),original);
   assert.equal(await page.evaluate(()=>state.reforgePoints),balance);
-  await page.click('[data-scout]');
+  await page.click('[data-vm-look=gender][data-vm-val=female]');
   await page.click('[data-section=武器]');
   await page.click('[data-vm-look=toolStyle][data-vm-val=sword]');
   await page.waitForSelector('#vm2dStage canvas[data-layers~="ranger-scout-face"][data-layers~="ranger-scout-sword"]');
@@ -302,7 +302,7 @@ async function exercise(page) {
   await page.waitForSelector('#vm2dStage canvas[data-layers~="ranger-scout-face"][data-layers~="ranger-scout-staff"]');
   const staff=await snapshot('rest');
   assert.notEqual(staff,armed);
-  await page.click('[data-section=背饰]');
+  await page.click('[data-section=披风]');
   await page.click('[data-vm-look=capeColor][data-vm-val="#32795e"]');
   await page.waitForFunction(previous=>{
     const c=document.querySelector('#vm2dStage canvas[data-layers~="ranger-scout-staff"]');

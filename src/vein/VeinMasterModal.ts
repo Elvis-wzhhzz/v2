@@ -229,7 +229,7 @@ export class VeinMasterModal {
     if (!res.setName) {
       return `<div class="vm-res-card is-idle">
         <span>五件套共鸣未激活</span>
-        <span class="hud-info-dot" data-hud-tip="集齐 5 个部位同名称圣物触发套效果，数值按 5 件中最低等级 n 计算；全部 6 级时按相同前缀数 m 叠加总收益倍率：2/3/4/5 同前缀分别 ×10 / ×1,000 / ×100万 / ×1万亿。">?</span>
+        <span class="hud-info-dot" data-hud-tip="穿戴 5 个部位同套装圣物触发套效果，数值按 5 件中最低等级 n 计算；全部 6 级时按相同前缀数 m 叠加总收益倍率：2/3/4/5 同前缀分别 ×10 / ×1,000 / ×100万 / ×1万亿。">?</span>
       </div>`;
     }
     const sm = RELIC_SET_META[res.setName];
@@ -276,7 +276,7 @@ export class VeinMasterModal {
       <button class="vm-chip" data-random>随机</button>
       <button class="vm-chip" data-undo ${dirty?'':'disabled'}>还原</button>
       <button class="vm-chip active" data-commit ${dirty&&points?'':'disabled'}>确认重铸 −1</button>
-      </div><div class="doll-options" data-vm-scroll="custom"><p><button type="button" class="vm-chip" data-ranger>双剑游侠</button> <button type="button" class="vm-chip" data-scout>绯羽斥候</button> 预览免费。确认后保存，转生、飞升、返璞归真各增加 1 点。</p>
+      </div><div class="doll-options" data-vm-scroll="custom"><p>预览免费。确认后保存，转生、飞升、返璞归真各增加 1 点。</p>
       ${sections.map(title=>`<section data-part-section="${title}"><h4>${title}</h4>
         ${PAPERDOLL_SLOTS.filter(s=>s.group===title&&(!s.genderOnly||s.genderOnly===look.gender)).map(s=>{
           const palette=palettes[s.key];
@@ -328,7 +328,7 @@ export class VeinMasterModal {
             })
             .join('')}
         </div>`
-      : `<div class="vm-pull-empty">暂无破启结果 · 点击下方按钮开启封壤破启</div>`;
+      : `<div class="vm-pull-empty">暂无破启结果 · 点击上方按钮开启封壤破启</div>`;
 
     return `
       <div class="vm-gacha-wrap" data-vm-scroll="gacha">
@@ -523,6 +523,13 @@ export class VeinMasterModal {
     return `
       <div class="vm-relics-stage" data-vm-scroll="inventory">
         <aside class="vm-relics-worn-col" data-vm-scroll="worn">
+          <details class="vm-guide">
+            <summary>圣物指南 · 名称、套装与强化</summary>
+            <p><b>怎么看名称？</b> 以「${RELIC_PREFIXES[0]}辉耀之冠1级」为例，${RELIC_PREFIXES[0]}是前缀，辉耀是套装，之冠是部位，1 级是强化等级。可在封壤破启中抽取圣物，每件有 4 条属性，穿戴后生效。</p>
+            <p><b>怎么配套？</b> 冠、衣、裤、鞋、带各穿一件同套圣物即可共鸣，前缀可以不同。效果按五件中最低等级计算，优先升级等级最低的那件。例如辉耀套最低 2 级，每累计在线 1 小时可获 2 件随机奇点物品。</p>
+            <p><b>怎么强化？</b> 分解闲置圣物获得覆土圣骸，想保留的先锁定。点击卡片上的「升级」，从 1 级升到 6 级依次消耗 ${Object.values(RELIC_UPGRADE_COST).join('、')} 个圣骸，每次随机提升两条不同属性。分解无法全额返还材料。</p>
+            <p><b>满级后怎么选？</b> 同套五件全部 6 级后，看重复最多的前缀。相同前缀有 2、3、4、5 件时，总收益分别乘以 10、1,000、100 万、1 万亿。</p>
+          </details>
           <div class="vm-col-title">共鸣与加成</div>
           <div class="vm-worn-res">${this.renderResonanceHtml()}</div>
           <div class="vm-stat-totals">${this.renderStatTotalsHtml()}</div>
@@ -608,15 +615,6 @@ export class VeinMasterModal {
         const target=panel.querySelector<HTMLElement>(`[data-part-section="${section.dataset.section}"]`)!;
         panel.scrollTop+=target.getBoundingClientRect().top-panel.getBoundingClientRect().top-4;
         this.host.querySelectorAll('[data-section]').forEach(el=>el.classList.toggle('active',el===section));
-        return;
-      }
-      if(t.closest('[data-ranger], [data-scout]')){
-        this.original=getVeinMasterState().look;
-        this.draft=t.closest('[data-scout]')?{...SCOUT_LOOK}:{...RANGER_LOOK};
-        this.view2d?.updateLook(this.draft);
-        const customBox=this.host.querySelector<HTMLElement>('#vmCustomPanel');
-        if(customBox)customBox.innerHTML=this.renderCustomizerHtml();
-        this.updateLookSummaryOnly();
         return;
       }
       if(t.closest('[data-random]')){

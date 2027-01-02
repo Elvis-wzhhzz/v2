@@ -80,14 +80,12 @@
   body.archive-open :is(#topHudBar,#navHudBar,#bottomLeftDock,#logCornerCard,#vmHomeWrap) {visibility:hidden}
   #archiveDrawer .archive-head,#bottomDrawer .archive-head {padding:4px 10px}
   #archiveDrawer .archive-kicker {display:none}
-  #indieHud .archive-close-btn,#modalBox #mClose {width:44px;height:44px;flex:none}
   #archiveBody,#bottomDrawerBody,#modalBody,#hudModalBody {min-width:0;min-height:0;overscroll-behavior:contain;overflow:auto}
   #archiveBody :is(.vm-tab,.vm-chip,.vm-swatch,.vm-flip-btn,.vm-home-toggle),#boneMarketRoot button {min-height:40px;min-width:40px}
   #indieHud input:not([type=range]),#indieHud select,#modalBox input {font-size:16px}
   #archiveBody #gemBag .gem-cell {touch-action:pan-y pinch-zoom}
   #archiveBody .vm-topbar {gap:6px;overflow:auto;flex-wrap:nowrap}
   #archiveBody .vm-tabs,#archiveBody .vm-currencies {flex-wrap:nowrap;flex:none;white-space:nowrap}
-  #archiveBody .vm-shell:has(.vm-look-grid) {height:100%;min-height:0}
   #archiveBody .vm-look-grid {display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr)!important;grid-template-rows:100%;height:100%;gap:8px;min-height:0}
   #archiveBody .vm-look-grid .vm-stage-col {display:flex!important;overflow:auto;min-height:0}
   #archiveBody .vm-look-grid #vmCustomPanel {overflow:auto!important;height:100%!important;min-height:0;padding:6px}
@@ -135,7 +133,6 @@
   #archiveBody .vm-content {flex:1 1 0}
 }
 @media (max-width:960px), (max-height:560px) {
-  #modalBox .m-close {width:40px;height:40px;top:3px;right:5px}
   #logCornerCard:not(.expanded) .log-head-count {display:none}
   #vmHomeWrap {max-height:clamp(68px,calc(100dvh - 285px),38dvh);max-width:32vw}
   #vmHomeWrap:not(.is-custom-pos) {bottom:calc(98px + env(safe-area-inset-bottom));right:6vw}
@@ -207,4 +204,60 @@
  #vmCustomPanel .reforge-actions .vm-chip {flex:none;padding:3px 5px}
  #vmCustomPanel .reforge-actions b {font-size:11px}
  #archiveBody .vm-look-grid .vm-2d-frame:has(.vm-portrait) {min-height:100%}
+}
+
+.vm-guide, #normalShop #qtyBar, .wild-gear-row.wild-consumable-equipped {
+  color:#f8dc9c; border:1px solid #927342; border-radius:10px;
+  background:linear-gradient(135deg,#233539,#111e23); padding:10px;
+}
+.vm-guide { flex:none; font-size:13px; line-height:1.65 }
+.vm-guide summary { cursor:pointer; font-weight:bold }
+.vm-guide p { margin:8px 0 0; color:#e1e8e3 }
+.vm-guide b { color:#f8dc9c }
+#normalShop #qtyBar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px }
+#qtyBar small { color:#d0dcd9; font-size:12px; line-height:1.5; flex:1 1 245px }
+#normalShop #qtyBar button {
+  border:1px solid #667773; border-radius:8px; background:#142126; color:#c9d9d9;
+  font-size:14px; font-weight:bold; min-width:64px; min-height:40px; cursor:pointer;
+}
+#normalShop #qtyBar button.active { background:linear-gradient(#ffe4a2,#d4a455); color:#352205; border-color:#ffecb9 }
+.wild-gear-row.wild-consumable-equipped {
+  display:grid; grid-template-columns:1fr auto; gap:8px; margin:6px 0 12px;
+  box-shadow:inset 3px 0 #dfb566; align-items:center;
+}
+.wild-consumable-equipped > span:first-child { font-weight:800; letter-spacing:.08em }
+.wild-consumable-equipped > div {
+  grid-row:2; grid-column:1/-1; display:flex; align-items:center; justify-content:center;
+  gap:8px; min-height:52px; border:1px dashed #ceaf75; border-radius:8px; background:#0a171d;
+}
+.wild-consumable-equipped.is-filled > div { border:1px solid #69dabb; background:#10342f }
+.wild-consumable-equipped.is-empty .wild-muted { color:#f7d696 }
+.hud-help-dialog {
+  box-sizing:border-box; width:min(420px,92vw); margin:auto; padding:12px;
+  border:1px solid #ac8a51; border-radius:14px; background:#142327; color:#f3e6ca;
+  box-shadow:0 14px 44px #0009; font:14px/1.7 system-ui;
+}
+.hud-help-dialog::backdrop { background:#020909aa }
+.hud-help-dialog > div { white-space:pre-line; overflow:auto; max-height:65dvh; overscroll-behavior:contain; padding:0 8px 8px }
+.hud-help-dialog button { margin:0 0 4px auto; font-size:22px }
+@media (pointer:coarse), (max-width:960px), (max-height:560px) {
+  #indieHud .archive-head-title-row > :not(button), .hud-modal-head > :not(button) { min-width:0 }
+  #indieHud .archive-close-btn, #modalBox #mClose, .hud-help-dialog .archive-close-btn {
+    box-sizing:border-box; display:grid; place-items:center; padding:0; flex:none;
+    width:40px; height:40px; line-height:1; border-radius:12px; color:#ffdfab;
+    border:1px solid #95784e; background:linear-gradient(#394647,#192729);
+  }
+  #indieHud .archive-close-btn svg { width:17px; height:17px }
+  #modalBox:has(#mClose) > h3 { min-height:50px; padding-right:54px; flex:none; overflow-wrap:anywhere }
+  #modalBox #mClose { right:5px; top:4px }
+  body :is(.hud-info-dot,.help-dot) {
+    width:28px!important; height:28px!important; min-width:28px!important; min-height:28px!important;
+    font-size:14px!important; pointer-events:auto!important; touch-action:manipulation; cursor:pointer;
+  }
+  #archiveBody .vm-shell { height:100%; min-height:0 }
+  #archiveBody .vm-gacha-wrap { min-height:0; flex:1; overscroll-behavior:contain }
+  #archiveBody .vm-gacha-hero { flex:none; padding:10px; gap:8px }
+  #archiveBody .vm-pull-btn { min-width:0; padding-inline:2px }
+  #archiveBody .vm-shell:not(:has(.vm-look-grid)) :is(.vm-home-toggle,.vm-scale-ctl) { display:none }
+  #archiveBody .vm-shell:not(:has(.vm-look-grid)) .vm-topbar { flex-wrap:wrap }
 }

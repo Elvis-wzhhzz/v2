@@ -352,6 +352,6 @@ body.archive-open .mobile-rotate-pill, body:has(#bottomDrawer[aria-hidden="false
 @media(max-width: 760px), (max-height: 560px) {
   #archiveBody .vm-currencies, #archiveBody .vm-tabs { flex-wrap: wrap; }
   #archiveBody .vm-tab { padding-inline: 8px; }
-  #archiveBody .vm-shell { height: auto; }
+  #archiveBody .vm-shell { height: 100%; min-height: 0; }
   #archiveDrawer[data-layout="stage"]:has(.vm-shell) #archiveBody { overflow-y: auto; }
 }

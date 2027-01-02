@@ -117,6 +117,53 @@ function remapLuminance(
   ];
 }
 
+// Head sprites include face, ears and sometimes a piece of the collar.
+// Coordinates are in the shared 448×640 frame. Mask once per dye operation.
+function hairMask(width: number, height: number, male: boolean, style: string) {
+  const mask = document.createElement('canvas');
+  mask.width = width;
+  mask.height = height;
+  const ctx = mask.getContext('2d')!;
+  ctx.fillRect(0, 0, width, height);
+  ctx.globalCompositeOperation = 'destination-out';
+  const cut = (path: string) => ctx.fill(new Path2D(path));
+  if (male) {
+    const hairline = {
+      swept: 'M187 93H207V88H215V81H220V75H238V90H244',
+      spiky: 'M188 76H243V96',
+      cascade: 'M188 94H193V80H200V75H229V80H237V92H244'
+    }[style];
+    // Keep the beard dyeable, with the mouth and the neck cut out.
+    cut(hairline + ' V118L234 128H227V122H204V128H195L188 118Z');
+    cut('M201 130H222V137H201Z M178 105H188V124H178Z M249 104H266V124H249Z');
+    cut('M198 154H219L241 145V170H198Z');
+    ctx.clearRect(0, style === 'spiky' ? 141 : 145, 182, 100);
+    if (style === 'spiky') ctx.clearRect(241, 141, 100, 50);
+    ctx.clearRect(0, style === 'cascade' ? 157 : 156, width, height);
+  } else {
+    const bob = style === 'bob';
+    const jaw = style === 'ponytail' ? 158 : 152;
+    cut('M190 103H199V98H207V92H215V87H221V76H232V86H240V94H250V122L244 138L241 146V' +
+      jaw + 'H205V148L195 138Z');
+    ctx.clearRect(bob ? 260 : 262, 104, 11, 18);
+    ctx.clearRect(204, 148, 36, 17);
+    if (bob) ctx.clearRect(198, 154, 48, 16);
+  }
+  return ctx.getImageData(0, 0, width, height).data;
+}
+
+// Three female jackets were cropped under the cape at x=260, y=190.
+// Continue the already dyed sleeve up to a stepped shoulder seam.
+function completeShoulder(ctx: CanvasRenderingContext2D, sleeve: CanvasImageSource) {
+  const seam = [158, 158, 158, 162, 162, 166, 166, 170, 174, 178, 182];
+  seam.forEach((top, i) => {
+    const x = 256 + 4 * i;
+    ctx.fillStyle = '#251e2a';
+    ctx.fillRect(x, top, 4, 190 - top);
+    ctx.drawImage(sleeve, x, 191, 4, 7, x, top + 4, 4, 187 - top);
+  });
+}
+
 function tintCanvasLayer(
   img: HTMLImageElement,
   kind: 'cape' | 'hair' | 'outfit' | 'face',
@@ -127,7 +174,7 @@ function tintCanvasLayer(
 ): HTMLCanvasElement | HTMLImageElement {
   const defaultLook = isMale ? RANGER_LOOK : SCOUT_LOOK;
   const capeRgb = look.capeColor && look.capeColor !== defaultLook.capeColor ? parseHex(look.capeColor) : null;
-  const hairRgb = look.hairColor && look.hairColor !== defaultLook.hairColor ? parseHex(look.hairColor) : null;
+  const hairRgb = look.hairColor && (hairId === 'bob' || look.hairColor !== defaultLook.hairColor) ? parseHex(look.hairColor) : null;
   const skinRgb = look.skinTone && look.skinTone !== '#f8d9c4' ? parseHex(look.skinTone) : null;
   const eyeRgb = look.eyeColor && look.eyeColor !== defaultLook.eyeColor ? parseHex(look.eyeColor) : null;
   const outfitRgb =
@@ -149,12 +196,13 @@ function tintCanvasLayer(
   ctx.drawImage(img, 0, 0);
   const frame = ctx.getImageData(0, 0, c.width, c.height);
   const d = frame.data;
+  const mask = kind === 'hair' ? hairMask(c.width, c.height, isMale, hairId) : null;
 
   for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 128) continue;
     const r = d[i], g = d[i + 1], b = d[i + 2];
     const light = r * 0.299 + g * 0.587 + b * 0.114;
-    if (light < 30 || light > 246) continue; // Keep crisp dark pixel outlines & pure catchlights
+    if (light < (kind === 'hair' ? 12 : 30) || light > 246) continue; // Keep crisp dark pixel outlines & pure catchlights
 
     const px = (i / 4) % c.width;
     const py = Math.floor(i / 4 / c.width);
@@ -174,35 +222,22 @@ function tintCanvasLayer(
           ? (px >= 190 && px <= 210) || (px >= 220 && px <= 241)
           : (px >= 193 && px <= 214) || (px >= 223 && px <= 246));
       const isEyeIris = isEyeArea && light < 110 && light > 32;
-      // Protect face features (lips, nose, jaw shadow, neck) and ears from hair dye bleed
-      const isFemaleFaceCore = !isMale && px >= 195 && px <= 243 && py >= 102 && py <= 162;
-      const isMaleFaceCore =
-        isMale &&
-        ((px >= 190 && px <= 245 && py >= 98 && py <= 122) ||
-          (px >= 198 && px <= 242 && py >= 152 && py <= 166));
-      const isEarSkin =
-        py >= 102 &&
-        py <= 126 &&
-        ((px >= 178 && px <= 194) || (px >= 244 && px <= 259)) &&
-        r > 135 &&
-        g > 75 &&
-        r - b > 16;
-      const isSkin =
-        (inHeadBox && r > 158 && g > 92 && r - b > 18) ||
-        (inHeadBox && py >= 88 && py <= 104 && px >= 194 && px <= 242 && r > 195 && g > 155 && r >= b) ||
-        isEarSkin;
-      const isProtectedFace = isEyeArea || isFemaleFaceCore || isMaleFaceCore || isSkin;
-
-      if (isEyeIris && eyeRgb) {
+      // The JPEG-derived edges vary by a few pixels between frames.
+      const skinEdge = py >= 74 && py <= 162 && px >= 180 && px <= 266 &&
+        r > 211 && g > 136 && r - b > 42;
+      const isHair = mask![i + 3] >= 128 && !skinEdge;
+      const isSkin = inHeadBox && r > 158 && g > 92 && r - b > 18;
+      if (isHair && hairRgb) {
+        const mid = hairId === 'bob' ? 185 : 96;
+        const [nr, ng, nb] = remapLuminance(r, g, b, hairRgb, mid);
+        d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
+      } else if (isHair) {
+        continue;
+      } else if (isEyeIris && eyeRgb) {
         const [nr, ng, nb] = remapLuminance(r, g, b, eyeRgb, 64);
         d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
       } else if (isSkin && !isEyeArea && skinRgb) {
         const [nr, ng, nb] = remapLuminance(r, g, b, skinRgb, 212);
-        d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
-      } else if (!isProtectedFace && hairRgb) {
-        // Bob hair base is silver-white (high luminance ~185); chestnut hairs are ~95
-        const mid = hairId === 'bob' ? 185 : 96;
-        const [nr, ng, nb] = remapLuminance(r, g, b, hairRgb, mid);
         d[i] = nr; d[i + 1] = ng; d[i + 2] = nb;
       }
     } else if (kind === 'face') {
@@ -361,6 +396,11 @@ export async function loadPaperDollComposer(look: CharacterLook) {
 
     for (const { item, drawable } of loaded) {
       const dy = item.dy + (item.lift ? liftY : 0);
+      if (item.kind === 'outfit' && !r.isMale) {
+        // Join the cropped chin to the collar even on the raised idle frame.
+        ctx.drawImage(drawable, 207, 154, 33, 4, 207, 143, 33, 12);
+        if (r.cape === 'none' && r.outfit !== 'warden') completeShoulder(ctx, drawable);
+      }
       if (item.clipTopY) {
         ctx.drawImage(
           drawable,
