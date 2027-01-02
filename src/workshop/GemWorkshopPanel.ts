@@ -23,7 +23,6 @@ import {
   startWorkshopCraft,
   subscribeGemWorkshop
 } from './gemWorkshopSystem';
-import { withPreservedScroll } from '../ui/scrollGuard';
 
 const COLOR_META: Record<string, { name: string; hex: string }> = {
   r: { name: '红', hex: '#ff5c72' },
@@ -68,10 +67,14 @@ export class GemWorkshopPanel {
   private container: HTMLElement;
   private unsub: (() => void) | null = null;
   private tickTimer: number | null = null;
+  private readonly scroll = document.createElement('div');
   private lastBagSig = '';
+  private hadAmber = false;
 
   constructor(container: HTMLElement) {
     this.container = container;
+    this.scroll.className = 'gw-root gw-scroll';
+    this.container.replaceChildren(this.scroll);
     this.bindEvents();
     this.unsub = subscribeGemWorkshop(() => this.render());
     this.tickTimer = window.setInterval(() => this.onTick(), 1000);
@@ -133,7 +136,7 @@ export class GemWorkshopPanel {
     const curBagSig = this.getPlayerGems()
       .map((g) => `${g.c}${g.lv}:${g.lu}`)
       .join(',');
-    if (curBagSig !== this.lastBagSig) {
+    if (curBagSig !== this.lastBagSig || this.hadAmber !== (Number((window as any).state?.momentAmber) > 0)) {
       this.render();
     }
   }
@@ -291,6 +294,7 @@ export class GemWorkshopPanel {
       '• 槽位扩充：初始 2 格，最多 6 格；使用「灵光乍现」概率扩充（2→3: 50%，3→4: 25%，4→5: 12.5%，5→6: 6.25%）。';
 
     const amberCount = Math.max(0, Math.floor(Number((window as any).state?.momentAmber) || 0));
+    this.hadAmber = amberCount > 0;
     const lockedSlots = Math.max(0, MAX_WORKSHOP_SLOTS - st.maxSlots);
     const emptyActive = Math.max(0, st.maxSlots - st.jobs.length);
     const jobsHtml = [
@@ -303,9 +307,8 @@ export class GemWorkshopPanel {
       )
     ].join('');
 
-    withPreservedScroll(this.container, () => {
-      this.container.innerHTML = `
-        <div class="gw-root gw-scroll" data-preserve-scroll="gemWorkshop">
+    // Keep the scrolling element alive across inventory changes and job completion.
+    this.scroll.innerHTML = `
           <div class="gw-banner">
             <div class="gw-banner-left">
               <div class="gw-title">宝石工坊 <span class="hud-info-dot" data-hud-tip="${escapeHtml(ruleTip)}" aria-label="规则说明">?</span></div>
@@ -336,9 +339,7 @@ export class GemWorkshopPanel {
           <div class="gw-jobs-grid">
             ${jobsHtml}
           </div>
-        </div>
-      `;
-    });
+    `;
   }
 
   public dispose() {

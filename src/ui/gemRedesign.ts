@@ -282,17 +282,6 @@ function enhanceStoneAndExtras(pane: HTMLElement) {
     chessEntry.style.display = 'none';
   }
 
-  const converge = pane.querySelector<HTMLElement>('#gemConvergeEntry');
-  if (converge && !converge.dataset.cleaned) {
-    const tip = converge.querySelector<HTMLElement>('.gem-auto-tip');
-    if (tip) {
-      const txt = tip.textContent?.trim() || '';
-      tip.textContent = txt.replace(/→.*/, '').trim();
-      converge.setAttribute('data-hud-tip', txt);
-    }
-    converge.dataset.cleaned = '1';
-  }
-
   const autoRow = pane.querySelector<HTMLElement>('#gemAutoRow');
   if (autoRow && !autoRow.dataset.cleaned) {
     autoRow.dataset.cleaned = '1';

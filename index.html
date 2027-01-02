@@ -126,9 +126,11 @@
     <!-- Normal Shop (never hidden when Singularity unlocks) -->
     <div class="tabpane" id="pane-shop">
       <div id="normalShop">
-        <div class="qtybar" id="qtyBar">
+        <div class="qtybar" id="qtyBar" role="group" aria-label="购买数量">
+          <b>购买数量</b>
           <button class="active" data-q="1" type="button">×1</button>
           <button data-q="max" type="button">最大</button>
+          <small>×1 每次升 1 级，最大按金币和升级限制一次买满。</small>
         </div>
         <div class="alldimrow">
           <button class="buy alldimwide" id="btnAllDim" type="button"><span class="cost"></span><span class="bamt"></span></button>

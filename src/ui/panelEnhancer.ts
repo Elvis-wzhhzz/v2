@@ -148,6 +148,35 @@ export function initSmartTooltip() {
   if (tipInitialized) return;
   tipInitialized = true;
 
+  // Touch pointerout fires as soon as the finger lifts. Keep tapped rules
+  // readable independently of hover and of re-renders of the source panel.
+  document.addEventListener('click', (event) => {
+    const dot = event.target instanceof Element && event.target.closest<HTMLElement>('.hud-info-dot');
+    if (!dot) return;
+    const text = getTipTextForAnchor(dot).trim();
+    if (!text) return;
+    event.preventDefault();
+    event.stopPropagation();
+    hideSmartTip();
+    const dialog = document.createElement('dialog');
+    dialog.className = 'hud-help-dialog';
+    dialog.setAttribute('aria-label', dot.getAttribute('aria-label') || '玩法说明');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'archive-close-btn';
+    close.setAttribute('aria-label', '关闭说明');
+    close.textContent = '×';
+    const body = document.createElement('div');
+    body.textContent = text;
+    dialog.append(close, body);
+    dialog.onclick = e => {
+      if (e.target === close || e.target === dialog) dialog.close();
+    };
+    dialog.onclose = () => dialog.remove();
+    document.body.append(dialog);
+    dialog.showModal();
+  }, true);
+
   document.addEventListener('pointerover', (e) => {
     const raw = e.target as HTMLElement | null;
     if (!raw || typeof raw.closest !== 'function') return;

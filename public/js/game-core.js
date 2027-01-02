@@ -2729,7 +2729,7 @@ function gemConvergeSyncEntry(){
   if(!state.zenith){el.style.display='none';return;}
   el.style.display='';
   var pick=gemConvergePickIndices();
-  var html='<div><b>🌈 彩石汇</b><div class="gem-auto-tip">提交六色 Lv.10 宝石各 1 颗（已齐备 <b>'+pick.readyCount+' / 6</b> 色）→ 获得 10 瞬光珀 + 六种至宝杂物各 1 + 至高无上 ×6</div></div>'+
+  var html='<div><b>🌈 彩石汇</b><div class="gem-auto-tip">提交六色 Lv.10 宝石各 1 颗（已齐备 <b>'+pick.readyCount+' / 6</b> 色）→ 获得 瞬光珀 ×10 + 六种至宝杂物各 1 + 随机杂物 ×36 + 星酌邀约 ×36 + 至高无上 ×36</div></div>'+
     '<button type="button" class="gem-chess-go" id="btnGemConverge"'+(pick.ready?'':' disabled style="opacity:.45;cursor:not-allowed"')+'>'+(pick.ready?'🌈 触发彩石汇':'材料未齐 ('+pick.readyCount+'/6)')+'</button>';
   if(el.innerHTML!==html){
     el.innerHTML=html;
@@ -2754,7 +2754,9 @@ function gemConvergeModal(){
       '兑换后将一次性获得：<br>'+
       '· 💠 <b>瞬光珀 ×10</b><br>'+
       '· 🧩 <b>全部 6 种至宝杂物各 1 个</b>（红色喷漆、翡翠能源芯片、冰川蓝涂层、太阳金漆、梦境核心、时空核心）<br>'+
-      '· 👑 <b>奇点商品「至高无上」×6</b>',
+      '· 🧩 <b>随机杂物 ×36</b>（可重复）<br>'+
+      '· 🎫 <b>星酌邀约 ×36</b><br>'+
+      '· 👑 <b>奇点商品「至高无上」×36</b>',
     onConfirm:function(){return gemConvergeDo();}
   });
 }
@@ -2769,17 +2771,20 @@ function gemConvergeDo(){
   gemSel=[];
   state.momentAmber=Math.max(0,Math.floor(Number(state.momentAmber)||0))+10;
   var w=wildState();
-  WILD_JUNK_ITEMS.filter(function(x){return x.rarity==='artifact';}).forEach(function(j){
+  w.invites=(Number(w.invites)||0)+36;
+  var rewards=WILD_JUNK_ITEMS.filter(function(x){return x.rarity==='artifact';});
+  for(var i=0;i<36;i++)rewards.push(WILD_JUNK_ITEMS[Math.floor(Math.random()*WILD_JUNK_ITEMS.length)]);
+  rewards.forEach(function(j){
     w.junkInventory[j.id]=(Number(w.junkInventory[j.id])||0)+1;
     w.junkFound[j.id]=(Number(w.junkFound[j.id])||0)+1;
     w.junkReturned[j.id]=(Number(w.junkReturned[j.id])||0)+1;
   });
   state.sing=state.sing||{};state.sing.inv=state.sing.inv||{};
-  state.sing.inv.supreme=(Number(state.sing.inv.supreme)||0)+6;
+  state.sing.inv.supreme=(Number(state.sing.inv.supreme)||0)+36;
   gemHeadKey='';gemBagKey='';wildUiDirty=true;
   derived=calcDerived();
   beep(523,0.12,'triangle',0.05);setTimeout(function(){beep(659,0.14,'triangle',0.05);},110);setTimeout(function(){beep(880,0.2,'triangle',0.05);},230);
-  toast('🌈 彩石汇兑换成功！','#ffd54f','获得 10 瞬光珀 + 6 种至宝杂物各 1 + 至高无上 ×6');
+  toast('🌈 彩石汇兑换成功！','#ffd54f','获得 瞬光珀 ×10 + 六种至宝杂物各 1 + 随机杂物 ×36 + 星酌邀约 ×36 + 至高无上 ×36');
   render();renderGem();renderShop();renderWild();saveGame(false);
   return true;
 }
@@ -13330,7 +13335,7 @@ function wildRenderConsumables(w,locked){
  var canPreDrinkMenu=(wildHomeEffect('preDrinkPotion')>0);
  var canDrinkNow=!!(canPreDrinkMenu&&!locked&&w.explorer&&w.equippedConsumable&&w.equippedConsumable.type==='potion');
  var preDrunkStrip=(w.preDrunkPotion&&typeof w.preDrunkPotion==='object')?('<div class="wild-predrunk-bar">🧪 已在准备阶段饮用：<b>'+esc(w.preDrunkPotion.name)+'</b>（'+(WILD_LABEL[w.preDrunkPotion.stat]||'')+' +'+w.preDrunkPotion.amount+'）· 将在下一次普通探险中生效（可与槽位药剂叠加）</div>'):'';
- h+='<div class="wild-gear-row wild-consumable-equipped"><span>消耗品槽位</span><div>'+(w.equippedConsumable?'<span class="wild-equipped-consumable-icon">'+wildConsumableIcon(w.equippedConsumable)+'</span><b class="r-'+wildRarityCssClass(w.equippedConsumable.rarity)+'" data-wild-tip="'+esc(wildConsumableTip(w.equippedConsumable)).replace(/\n/g,'&#10;')+'">'+esc(wildConsumableDisplayName(w.equippedConsumable))+'</b>':'<span class="wild-muted">空槽位</span>')+'</div><span class="wild-consumable-actions">'+(canPreDrinkMenu?'<button class="wild-btn small" data-wcmd="drink-consumable" '+(canDrinkNow?'':'disabled')+' title="圣夜暖心：准备阶段直接饮用药剂，持续至下一次普通探险">饮用</button>':'')+'<button class="wild-btn small" data-wcmd="unuse" '+(!w.equippedConsumable||locked?'disabled':'')+'>卸下</button></span></div>'+preDrunkStrip+'<div class="wild-inventory">';
+ h+='<div class="wild-gear-row wild-consumable-equipped '+(w.equippedConsumable?'is-filled':'is-empty')+'"><span>消耗品槽位</span><div>'+(w.equippedConsumable?'<span class="wild-equipped-consumable-icon">'+wildConsumableIcon(w.equippedConsumable)+'</span><b class="r-'+wildRarityCssClass(w.equippedConsumable.rarity)+'" data-wild-tip="'+esc(wildConsumableTip(w.equippedConsumable)).replace(/\n/g,'&#10;')+'">'+esc(wildConsumableDisplayName(w.equippedConsumable))+'</b>':'<span class="wild-muted">＋ 待装入</span>')+'</div><span class="wild-consumable-actions">'+(canPreDrinkMenu?'<button class="wild-btn small" data-wcmd="drink-consumable" '+(canDrinkNow?'':'disabled')+' title="圣夜暖心：准备阶段直接饮用药剂，持续至下一次普通探险">饮用</button>':'')+'<button class="wild-btn small" data-wcmd="unuse" '+(!w.equippedConsumable||locked?'disabled':'')+'>卸下</button></span></div>'+preDrunkStrip+'<div class="wild-inventory">';
  items.forEach(function(c){var qty=Math.max(1,Number(c.qty)||1),id=esc(String(c.id)),rarityClass='r-'+wildRarityCssClass(c.rarity);h+='<div class="wild-consumable-stack"><button class="wild-item wild-item-with-icon'+(wildConsumableSelected===String(c.id)?' selected':'')+(locked?' wild-locked':'')+'" data-wcmd="usecons" data-id="'+id+'" data-wild-tip="'+esc(wildConsumableTip(c)).replace(/\n/g,'&#10;')+'" '+(locked?'aria-disabled="true"':'')+'><span class="wild-item-icon" aria-hidden="true">'+wildConsumableIcon(c)+'</span><span class="wild-item-copy"><b class="'+rarityClass+'">'+esc(wildConsumableDisplayName(c))+(qty>1?'<span class="wild-stack-count">×'+qty+'</span>':'')+'</b><small class="'+rarityClass+'">'+WILD_RNAME[c.rarity]+(c.type==='broken_dragon_key'?' · 需'+Math.max(1,Math.min(12,Math.floor(Number(c.repairCost)||12)))+'钟修复':'')+'</small></span></button><button class="wild-item-delete" type="button" data-wcmd="delete-consumable" data-id="'+id+'" '+(locked?'disabled':'')+' title="删除这一组消耗品" aria-label="删除 '+esc(c.name)+'">×</button></div>';});
  if(!items.length)h+='<div class="wild-muted">消耗品背包为空</div>';
  h+='</div>'+(items.length?'<div class="wild-muted">点击消耗品选中，再次点击同一件即可装入槽位。</div>':'');return h;
