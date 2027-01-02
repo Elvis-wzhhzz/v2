@@ -16,6 +16,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
     calls.push(name);
     if(name!=='server_now'&&name!=='get_announcements'&&!name.startsWith('v22_'))errors.push(name);
     let data={};
+    if(name==='v22_market_action'){
+      const {op,a}=req.postDataJSON();
+      if(op!=='ki_cancel_all'||!a.p_device)errors.push('market reset payload');
+      data={market_seq:0,revision:0,deliveries:[],pending_events:[]};
+    }
     if(name==='v22_pull_backup_saves')data=[];
     if(name==='v22_pull_save'){
       if(mode==='failed')return r.fulfill({status:500,json:{message:'failed'}});
@@ -46,6 +51,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.waitForTimeout(2700);
   if(mode==='empty'){
     assert.ok(await p.evaluate(()=>!_as.pulling&&state.v===22&&state.momentAmber!==777));
+    await p.evaluate(()=>marketRpc('market_ki_cancel_all',{p_device:DEVICE_ID}));
+    assert.ok(calls.includes('v22_market_action'));
     await p.evaluate(()=>cloudPush());
     assert.ok(calls.includes('v22_push_save'));
   }else if(mode==='current'){

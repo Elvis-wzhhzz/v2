@@ -4785,6 +4785,9 @@ function fmtLocalTime(iso){
 // Keep all game writes and recovery paths in the v22 namespace.
 function gameRpc(name,args){
   if(name==='server_now'||name==='get_announcements')return supabaseClient.rpc(name,args);
+  if(/^market_(publish|accept|cancel|bargain|bargain_decide|bargain_withdraw|claim|ki_cancel_all)$/.test(name)){
+    return supabaseClient.rpc('v22_market_action',{op:name.slice(7),a:args});
+  }
   return supabaseClient.rpc('v22_'+name.replace(/_v17$/,''),args);
 }
 function cloudEnabled(){ return !!supabaseClient; }
