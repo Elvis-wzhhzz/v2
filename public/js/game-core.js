@@ -6091,7 +6091,7 @@ async function lbPush(force){
   }
   if(!force&&Date.now()<_lb.failUntil)return false;           // 失败退避中
   try{
-    var {error}=await withTimeout(gameRpc('lb_push',{
+    var {error}=await withTimeout(gameRpc('lb_push',{p_device:DEVICE_ID,
       p_name:s.name,p_gold:s.gold,p_miner_lv:s.minerLv,p_spirit:s.spirit,
       p_unique:s.unique,p_playtime:s.playtime,p_spirit_at:s.spiritAt||null,
       p_stone_count:s.stoneCount,p_stone_enh_colors:s.stoneEnhColors,p_stone_enh2:s.stoneEnh2
@@ -6099,7 +6099,7 @@ async function lbPush(force){
     if(error){_lb.failUntil=Date.now()+LB_FAIL_RETRY;
       console.warn('[排行榜] 基础数据上报失败：',(error&&(error.message||error))||error);return false;}
     /* V16.6：重塔层数使用独立 RPC 和独立字段，保留旧 lb_push 的参数与旧榜数据。 */
-    var towerRes=await withTimeout(gameRpc('lb_tower_push',{
+    var towerRes=await withTimeout(gameRpc('lb_tower_push',{p_device:DEVICE_ID,
       p_best_floor:s.towerBestFloor
     }),AUTOSAVE_PUSH_TIMEOUT,'重塔排行榜上报');
     if(towerRes&&towerRes.error){
@@ -7249,11 +7249,7 @@ function _redeemNorm(c){
   s=s.replace(/I/g,'1').replace(/L/g,'1').replace(/O/g,'0');
   return s.replace(/[^0-9A-HJKMNP-TV-Z]/g,'');
 }
-/* v13.5 / V15.3：官方一次性兑换码兑换 · 服务端 redeem_code RPC。
- * 码结构：MC1 + base32(载荷) + base32(HMAC-SHA256 前16字节)。
- * V2 载荷 27 字节：金币尾数+十进制指数（上限 1e64＝游戏内「亿⁸」）、矿石、
- * 矿渣原石、奇点值、至宝、无上；V1 的 17 字节旧码仍可正常兑换。
- * 网络失败 = RPC 未执行 = 未消耗次数，可放心重试。 */
+/* 新版仅接受在新版独立登记的 MC2 码，历史码不向旧服发起请求。 */
 async function redeemOfficial(code,box,msg){
   var fail=function(t){ if(msg)msg.innerHTML='<span style="color:#ff5c5c">'+esc(t)+'</span>'; };
   if(saveBlocked){ fail('🚫 原存档来自更高版本，已停止保存——请更新游戏版本后再兑换'); return; }
@@ -7262,7 +7258,7 @@ async function redeemOfficial(code,box,msg){
   if(msg)msg.innerHTML='<span style="color:#a89a86">⏳ 正在验证兑换码…</span>';
   var r=null;
   try{
-    var res=await withTimeout(gameRpc('redeem_code',{p_code:code}),AUTOSAVE_PUSH_TIMEOUT,'兑换验证');
+    var res=await withTimeout(gameRpc('redeem_code',{p_code:code,p_device:DEVICE_ID}),AUTOSAVE_PUSH_TIMEOUT,'兑换验证');
     if(res&&res.error)r={ok:false,err:_friendlyErr(res.error)};
     else r=(res&&res.data)||{ok:false,err:'验证失败'};
   }catch(e){ r={ok:false,err:_friendlyErr(e)}; }
@@ -13880,7 +13876,7 @@ function marketSetEntryLabel(label,showDot){
 function marketUpdateDot(show){marketSetEntryLabel(show?'有提醒':'矿骨市集',show);}
 function marketMarkSeenFromSnapshot(snap,forceMsg,forceEvent){
   snap=snap||{};var uid=String(cloudUser&&cloudUser.id||'guest');
-  var eventKey='minerIdleMarketSeenEvent:'+uid,messageKey='minerIdleMarketSeenMessage:'+uid;
+  var eventKey='minerIdleV22MarketSeenEvent:'+uid,messageKey='minerIdleV22MarketSeenMessage:'+uid;
   if((boneMarket.open&&boneMarket.tab==='messages')||forceMsg){
     var mr=Array.isArray(snap.messages)?snap.messages:[];
     if(mr.length&&mr[0].id!=null){
@@ -13898,7 +13894,7 @@ function marketUpdateEntryFromStatus(d){
   boneMarket.unreadMentionCount=Math.max(0,Math.floor(Number(d.unreadMentionCount)||0));
   marketUpdateMentionTabDot();
   var uid=String(cloudUser&&cloudUser.id||'guest');
-  var eventKey='minerIdleMarketSeenEvent:'+uid,messageKey='minerIdleMarketSeenMessage:'+uid;
+  var eventKey='minerIdleV22MarketSeenEvent:'+uid,messageKey='minerIdleV22MarketSeenMessage:'+uid;
   var eventId=String(d.latestEventId||''),eventKind=String(d.latestEventKind||''),seenEvent=null;
   var messageId=String(d.latestMessageId==null?'0':d.latestMessageId),seenMessage=null;
   try{seenEvent=localStorage.getItem(eventKey);seenMessage=localStorage.getItem(messageKey);}catch(e){}
@@ -14863,7 +14859,7 @@ async function marketPostMessage(){
     var r=await marketRpc('market_post_message',{p_miner_name:marketName(),p_body:body,p_device:DEVICE_ID});
     if(r.error)throw r.error;
     boneMarket.lastSelfMsgAt=Date.now();
-    if(r.data&&r.data.id!=null){try{localStorage.setItem('minerIdleMarketSeenMessage:'+String(cloudUser&&cloudUser.id||'guest'),String(r.data.id));}catch(_e){}}
+    if(r.data&&r.data.id!=null){try{localStorage.setItem('minerIdleV22MarketSeenMessage:'+String(cloudUser&&cloudUser.id||'guest'),String(r.data.id));}catch(_e){}}
     if(input)input.value='';
     toast('留言已发布','#8fd19e');
     await marketRefreshForce();
@@ -14931,8 +14927,8 @@ function marketHandleClick(e){
   if(b.dataset.marketTab){boneMarket.tab=b.dataset.marketTab;boneMarket.picker=null;
     var scroller=b.closest('.archive-body');if(scroller)scroller.scrollTop=0;
     var evr=boneMarket.cache&&boneMarket.cache.events||[],evl=evr.slice().sort(function(a,b){return new Date(b.created_at||0)-new Date(a.created_at||0);})[0];
-    if(evl&&evl.id){try{localStorage.setItem('minerIdleMarketSeenEvent:'+String(cloudUser&&cloudUser.id||'guest'),String(evl.id));}catch(e){}}
-    if(boneMarket.tab==='messages'){var mr=boneMarket.cache&&boneMarket.cache.messages||[],mid=mr.length?String(mr[0].id||''):'';if(mid){try{localStorage.setItem('minerIdleMarketSeenMessage:'+String(cloudUser&&cloudUser.id||'guest'),mid);}catch(e){}}}
+    if(evl&&evl.id){try{localStorage.setItem('minerIdleV22MarketSeenEvent:'+String(cloudUser&&cloudUser.id||'guest'),String(evl.id));}catch(e){}}
+    if(boneMarket.tab==='messages'){var mr=boneMarket.cache&&boneMarket.cache.messages||[],mid=mr.length?String(mr[0].id||''):'';if(mid){try{localStorage.setItem('minerIdleV22MarketSeenMessage:'+String(cloudUser&&cloudUser.id||'guest'),mid);}catch(e){}}}
     marketUpdateEntryFromSnapshot(boneMarket.cache||{});marketRender();return;}
   if(b.dataset.marketPick!==undefined){marketOpenPicker(b.dataset.marketPick,Number(b.dataset.index));return;}
   if(b.dataset.marketClear){var clearArr=b.dataset.marketClear==='offer'?boneMarket.offerSlots:b.dataset.marketClear==='bargain'?boneMarket.bargainSlots:boneMarket.requestSlots;clearArr[Number(b.dataset.index)]=null;marketRender();return;}
