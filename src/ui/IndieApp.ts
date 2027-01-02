@@ -73,10 +73,6 @@ declare global {
     marketRefreshCountdown?: () => number;
     marketTradeIsLocked?: () => boolean;
     marketTradeCooldownLabel?: () => string;
-    gemChess?: any;
-    gemChessRenderModal?: () => void;
-    gemChessRefresh?: (silent?: boolean) => void;
-    showGemChessModal?: () => void;
     showCheckinModal?: () => void;
     showLeaderboard?: () => void;
     showHelp?: () => void;
@@ -321,7 +317,6 @@ export class IndieApp {
     const installOverrides = () => {
       window.__indieOpenWildDex = () => this.openArchive('wildDex', true);
       window.showBoneMarket = () => this.openArchive('market', true);
-      window.showGemChessModal = () => this.openArchive('workshop', true);
       this.installToastRecorder();
       this.installSyncRenderHooks();
       this.installSaveConfirmHook();

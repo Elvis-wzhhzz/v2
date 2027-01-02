@@ -1894,7 +1894,6 @@ body.clean-mode .bottom-drawer {
 :is(.archive-body, .bottom-drawer-body, .hud-modal-body) .set-help-btn,
 :is(.archive-body, .bottom-drawer-body, .hud-modal-body) .wild-dismiss-btn,
 :is(.archive-body, .bottom-drawer-body, .hud-modal-body) .wild-kit-toggle,
-:is(.archive-body, .bottom-drawer-body, .hud-modal-body) #btnGemChess,
 :is(.archive-body, .bottom-drawer-body, .hud-modal-body) #btnStoneDraw {
   padding: 5px 10px;
   border-radius: 7px;
@@ -1928,7 +1927,6 @@ body.clean-mode .bottom-drawer {
 :is(.archive-body, .bottom-drawer-body, .hud-modal-body) .set-help-btn:hover:not(:disabled),
 :is(.archive-body, .bottom-drawer-body, .hud-modal-body) .wild-dismiss-btn:hover:not(:disabled),
 :is(.archive-body, .bottom-drawer-body, .hud-modal-body) .wild-kit-toggle:hover:not(:disabled),
-:is(.archive-body, .bottom-drawer-body, .hud-modal-body) #btnGemChess:hover:not(:disabled),
 :is(.archive-body, .bottom-drawer-body, .hud-modal-body) #btnStoneDraw:hover:not(:disabled) {
   background: linear-gradient(180deg, rgba(66, 76, 52, 0.96), rgba(38, 48, 34, 0.98));
   border-color: rgba(242, 212, 134, 0.78);
@@ -3845,10 +3843,6 @@ body.clean-mode .bottom-drawer {
   line-height: 1.4;
 }
 
-#pane-gem #gemChessEntry {
-  display: none !important;
-}
-
 .archive-body #gemConvergeEntry {
   display: flex;
   flex-direction: column;
@@ -3860,7 +3854,6 @@ body.clean-mode .bottom-drawer {
   margin-top: 7px;
 }
 
-.archive-body #btnGemChess,
 .archive-body #btnStoneDraw,
 .archive-body #btnGemConverge { width: 100%; }
 
@@ -9184,14 +9177,14 @@ body.clean-mode .bottom-drawer {
 }
 
 /* 11. Unified 封壤破启 Design Language Across Market, Chess, Bet & Shops */
-:is(#boneMarketPane, #gemChessPane, #betPane, #pane-shop, #pane-sing) :is(.bone-card, .chess-card, .betcard, .sing-card, .card) {
+:is(#boneMarketPane, #betPane, #pane-shop, #pane-sing) :is(.bone-card, .chess-card, .betcard, .sing-card, .card) {
   border-radius: 11px !important;
   border: 1px solid rgba(226, 194, 114, 0.28) !important;
   background: linear-gradient(155deg, rgba(22, 30, 32, 0.92), rgba(13, 18, 20, 0.95)) !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
 }
 
-:is(#boneMarketPane, #gemChessPane, #betPane) :is(.bone-summary, .bone-note, .chess-note, .chess-status) {
+:is(#boneMarketPane, #betPane) :is(.bone-summary, .bone-note, .chess-note, .chess-status) {
   padding: 8px 12px !important;
   border-radius: 9px !important;
   border: 1px solid rgba(226, 194, 114, 0.2) !important;
@@ -9200,15 +9193,15 @@ body.clean-mode .bottom-drawer {
   line-height: 1.5 !important;
 }
 
-:is(#boneMarketPane, #gemChessPane, #betPane) button:not(.hud-info-dot):not(.help-dot) {
+:is(#boneMarketPane, #betPane) button:not(.hud-info-dot):not(.help-dot) {
   border-radius: 8px !important;
   border-color: rgba(226, 194, 114, 0.34) !important;
   font-weight: 700 !important;
   transition: border-color 0.14s ease, background-color 0.14s ease !important;
 }
 
-:is(#boneMarketPane, #gemChessPane) button.primary,
-:is(#boneMarketPane, #gemChessPane) button.is-primary {
+:is(#boneMarketPane) button.primary,
+:is(#boneMarketPane) button.is-primary {
   background: linear-gradient(180deg, #e5c16c, #a98130) !important;
   border-color: #fff0b8 !important;
   color: #161108 !important;
@@ -10676,11 +10669,6 @@ body.clean-mode .bottom-drawer {
   }
 }
 
-/* Hide legacy Gem Chess modal entry cleanly */
-.gem-chess-entry,
-#btnGemChessEntry {
-  display: none !important;
-}
 
 /* 3. Gem Workshop (宝石工坊) */
 .pane-workshop {

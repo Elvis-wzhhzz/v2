@@ -277,11 +277,6 @@ function enhanceStoneAndExtras(pane: HTMLElement) {
     });
   }
 
-  const chessEntry = pane.querySelector<HTMLElement>('#gemChessEntry');
-  if (chessEntry) {
-    chessEntry.style.display = 'none';
-  }
-
   const autoRow = pane.querySelector<HTMLElement>('#gemAutoRow');
   if (autoRow && !autoRow.dataset.cleaned) {
     autoRow.dataset.cleaned = '1';
