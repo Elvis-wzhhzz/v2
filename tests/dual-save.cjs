@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--disable-gpu']});
  const origin=process.env.ORIGIN||'http://127.0.0.1:4282';
  try{
- for(const mode of ['empty','old','current','failed']){
+ for(const mode of ['closed','empty','old','current','failed']){
   const p=await b.newPage();p.setDefaultTimeout(6500);
   const errors=[],calls=[];
   let dataRow;
@@ -15,6 +15,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
     const name=url.pathname.split('/').pop();
     calls.push(name);
     if(name!=='server_now'&&name!=='get_announcements'&&!name.startsWith('v22_'))errors.push(name);
+    if(mode==='closed'&&name==='v22_session_claim')return r.fulfill({status:403,json:{code:'42501',message:'V22_CLOSED'}});
     let data={};
     if(name==='v22_market_action'){
       const {op,a}=req.postDataJSON();
@@ -37,6 +38,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.goto(origin);await p.waitForSelector('#archiveDrawer',{state:'attached'});
   await p.waitForTimeout(500);
   dataRow=await p.evaluate(mode=>{
+    const key='minerRememberLogin_v22';
+    localStorage.setItem(key,JSON.stringify({e:'fixture',p:'remove-me'}));
+    if(_rememberLoad().e!=='fixture'||'p' in JSON.parse(localStorage.getItem(key)))throw Error('old password retained');
+    _rememberSave('fixture','ignored');
+    if('p' in JSON.parse(localStorage.getItem(key)))throw Error('password retained');
+    _rememberClear();
     const old=saveEncode({...defaultState(),ver:'17.3',v:21,momentAmber:777});
     const current=saveEncode({...defaultState(),momentAmber:333});
     if(saveDecode(old)||saveDecode(old.replace('V22.','S3.'))||saveDecode(current).v!==22)throw Error('save boundary');
@@ -49,7 +56,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
     await afterLogin();
   });
   await p.waitForTimeout(2700);
-  if(mode==='empty'){
+  if(mode==='closed'){
+    assert.equal(calls.filter(c=>c==='v22_session_claim').length,1);
+    assert.ok(!calls.includes('v22_pull_save')&&!calls.includes('v22_push_save'));
+    assert.match(await p.locator('#floginMsg').innerText(),/暂未向此账号开放/);
+  }else if(mode==='empty'){
     assert.ok(await p.evaluate(()=>!_as.pulling&&state.v===22&&state.momentAmber!==777));
     await p.evaluate(()=>marketRpc('market_ki_cancel_all',{p_device:DEVICE_ID}));
     assert.ok(calls.includes('v22_market_action'));

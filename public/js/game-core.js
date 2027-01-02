@@ -4846,24 +4846,19 @@ function _showLoginDiag(html){
 function _lockBlockLogin(isNet,errText){
   if(_sessionWatchdogId){clearInterval(_sessionWatchdogId);_sessionWatchdogId=null;}
   try{ supabaseClient.auth.signOut({scope:'local'}).catch(function(){}); }catch(e){}
-  if(!isNet)_loginNetFails++;
-  toast(isNet?'⚠️ 服务器连接异常，请重试':'⚠️ 多端互斥锁未启用，已阻止进入',
-    '#ff5c5c',
-    isNet?'网络恢复后再登录 · 未登录无法游戏':
-      ('云端缺少互斥锁函数/字段或权限未就绪：'+esc(errText||'未知错误')+
-       ' · 请到 Supabase → SQL Editor 执行 supabase-v15.2-patch.sql 与 supabase-v13-multi-device-lock.sql 后重试'));
+  var closed=errText==='V22_CLOSED';
+  if(!isNet&&!closed)_loginNetFails++;
+  var message=closed?'新版暂未向此账号开放，旧版进度不受影响。':
+    (isNet?'服务器连接异常，请稍后重试。':'暂时无法验证登录设备，请稍后重试或联系管理员。');
+  toast(message,'#ffcf5c');
   _forceLoggedOut(_lastLoginEmail||'');
-  _showLoginDiag(isNet
-    ? '服务器连接异常，云端暂不可用，请稍后重试。'
-    : ('云端多端互斥锁未就绪，已阻止进入。<br>原因：'+esc(errText||'未知错误')+
-       '<br>请在 Supabase → SQL Editor 执行 supabase-v15.2-patch.sql 与 supabase-v13-multi-device-lock.sql 后重试。'));
-  try{ console.error('[V15.2.1][拒入]', errText||'unknown'); }catch(e){}
+  _showLoginDiag(message);
 }
-// v13.1：登录凭据本地记忆（仅当玩家勾选"记住我"才写入 localStorage）
-function _rememberSave(email,pwd){
+// 只保留邮箱。旧测试版留下的本地记录在读取时去掉密码。
+function _rememberSave(email){
   try{
-    if(email&&pwd)localStorage.setItem('minerRememberLogin_v22',JSON.stringify({e:email,p:pwd}));
-    else localStorage.removeItem('minerRememberLogin_v22');
+    if(email)localStorage.setItem('minerRememberLogin_v22',JSON.stringify({e:email}));
+    else _rememberClear();
   }catch(e){}
 }
 function _rememberLoad(){
@@ -4871,8 +4866,10 @@ function _rememberLoad(){
     var raw=localStorage.getItem('minerRememberLogin_v22');
     if(!raw)return null;
     var o=JSON.parse(raw);
-    return (o&&o.e&&o.p)?o:null;
-  }catch(e){return null;}
+    if(!o||typeof o.e!=='string'||!o.e){_rememberClear();return null;}
+    if('p' in o)_rememberSave(o.e);
+    return {e:o.e};
+  }catch(e){_rememberClear();return null;}
 }
 function _rememberClear(){ try{localStorage.removeItem('minerRememberLogin_v22');}catch(e){} }
 /* v13.3：移除"离线试玩"入口——作者明确要求：无登录就不能玩 · 红线。
@@ -5269,7 +5266,7 @@ async function afterLogin(){
       var _cr=await withTimeout(gameRpc('session_claim',{p_device:DEVICE_ID}),10000,'抢占互斥锁');
       if(_cr&&_cr.error)_claimErr=_cr.error;
     }catch(e){ _claimErr=e; }
-    if(!_claimErr)break;
+    if(!_claimErr||_claimErr.message==='V22_CLOSED')break;
     if(_ci<2)await new Promise(function(r){setTimeout(r,800);});
   }
   cloudLockMissing=!!_claimErr;
@@ -5369,15 +5366,14 @@ function cloudInit(){
 function forceLoginModal(resumeEmail,first){
   var remembered=_rememberLoad();
   var preEmail=(remembered&&remembered.e)||resumeEmail||'';
-  var prePwd=(remembered&&remembered.p)||'';
   var body='<div class="cloud-modal">'+
     '<div class="guild-intro">MINER LEGEND &nbsp; / &nbsp; 探脉公会</div>'+
     '<p>'+(first?'登录后可跨设备继续探矿。':'已退出，进度已暂停。')+'同一时间仅限一台设备登录。</p>'+
     (resumeEmail&&!remembered?('<div style="margin-bottom:10px;padding:8px 10px;background:rgba(224,64,251,.08);border:1px solid rgba(224,64,251,.3);border-radius:9px;font-size:12.5px">💡 检测到上次登录：<b>'+esc(resumeEmail)+'</b>，已预填邮箱。输入密码点「登录」继续 · 不会自动登录。</div>'):'')+
     '<label>邮箱</label><input id="floginEmail" inputmode="email" autocomplete="username" placeholder="your@email.com">'+
-    '<label>密码 · ≥6 位</label><input id="floginPwd" type="password" autocomplete="off" placeholder="••••••">'+
+    '<label>密码 · ≥6 位</label><input id="floginPwd" type="password" autocomplete="current-password" placeholder="••••••">'+
     '<label class="remember-row">'+
-      '<input type="checkbox" id="floginRemember"'+(remembered?' checked':'')+'> <span>记住用户名密码</span></label>'+
+      '<input type="checkbox" id="floginRemember"'+(remembered?' checked':'')+'> <span>记住邮箱</span></label>'+
     '<div class="row" style="margin-top:10px"><button id="floginBtn" class="btn-primary">登录</button>'+
          '<button id="fsignupBtn" class="btn-sec">注册新账号</button></div>'+
     '<div id="floginMsg" class="cloud-status" style="margin-top:10px"></div>'+
@@ -5386,7 +5382,6 @@ function forceLoginModal(resumeEmail,first){
   showModal({_login:true,locked:true,hideActions:true,title:'矿工传说 · 云端登录',body:body});
   var msg=$('floginMsg');
   if(preEmail&&$('floginEmail'))$('floginEmail').value=preEmail;
-  if(prePwd&&$('floginPwd'))$('floginPwd').value=prePwd;
   /* v13.3：请求处理期间禁用操作按钮，防止等待结果时反复点击 */
   function setBusy(b){
     var lb=$('floginBtn'),sb=$('fsignupBtn');
@@ -5413,8 +5408,8 @@ function forceLoginModal(resumeEmail,first){
       if(error){onFail(error);return;}
       _loginNetFails=0;
       cloudUser=data.user; renderCloudBanner();
-      // 记住我：勾选才把账号密码存本机 localStorage
-      var rm=$('floginRemember'); if(rm&&rm.checked)_rememberSave(em,pw); else _rememberClear();
+      // 记住我：选中后仅保存邮箱
+      var rm=$('floginRemember'); if(rm&&rm.checked)_rememberSave(em); else _rememberClear();
       _lastLoginEmail=em;
       msg.innerHTML='<span style="color:#7ed321">✅ 登录成功</span>';
       _loginModalUp=false;              // 登录框即将关闭：解除霸体
@@ -5446,7 +5441,7 @@ function forceLoginModal(resumeEmail,first){
         msg.innerHTML='<span style="color:#ffcf5c">📬 注册成功 · 请查收验证邮件完成激活后再登录</span>';
       }else{
         cloudUser=data.user; renderCloudBanner();
-        var rm=$('floginRemember'); if(rm&&rm.checked)_rememberSave(em,pw); else _rememberClear();
+        var rm=$('floginRemember'); if(rm&&rm.checked)_rememberSave(em); else _rememberClear();
         _lastLoginEmail=em;
         msg.innerHTML='<span style="color:#7ed321">✅ 注册并登录成功</span>';
         _loginModalUp=false;              // 登录框即将关闭：解除霸体
@@ -6358,12 +6353,12 @@ function showCloudPanel(){
         : '<b style="color:#7ed321">已启用</b> · 同一账号同时只能一个设备/窗口在线') +
       '</div>';
   }else{
-    // v13.1：勾选过"记住我"则预填账号密码，下次一键登录
+    // v13.1：勾选过"记住我"则预填邮箱
     var _rm=_rememberLoad();
-    body+='<label>邮箱</label><input id="cloudEmail" autocomplete="off" placeholder="your@email.com">'+
-          '<label>密码 · ≥6 位</label><input id="cloudPwd" type="password" autocomplete="off" placeholder="••••••">'+
+    body+='<label>邮箱</label><input id="cloudEmail" autocomplete="username" placeholder="your@email.com">'+
+          '<label>密码 · ≥6 位</label><input id="cloudPwd" type="password" autocomplete="current-password" placeholder="••••••">'+
           '<label class="remember-row" style="margin-top:8px">'+
-            '<input type="checkbox" id="cloudRemember"'+(_rm?' checked':'')+'> <span>记住用户名密码</span></label>'+
+            '<input type="checkbox" id="cloudRemember"'+(_rm?' checked':'')+'> <span>记住邮箱</span></label>'+
           '<div class="row"><button id="cloudBtnLogin" class="btn-primary">登录</button>'+
           '<button id="cloudBtnSignup" class="btn-sec">注册新账号</button></div>'+
           '<div id="cloudMsg" class="cloud-status"></div>';
@@ -6371,7 +6366,6 @@ function showCloudPanel(){
       // 预填放到 showModal 之后做 · DOM 已生成
       setTimeout(function(){
         if($('cloudEmail'))$('cloudEmail').value=_rm.e;
-        if($('cloudPwd'))$('cloudPwd').value=_rm.p;
       },0);
     }
   }
@@ -6465,8 +6459,8 @@ function showCloudPanel(){
         if(error){ msg.innerHTML='<span style="color:#ff5c5c">❌ '+esc(error.message)+'</span>'+netErrHint(error.message); return; }
         cloudUser=data.user; renderCloudBanner();
         // 单设备登录：revoke 同账号其他设备的 refresh token
-        // 记住我：勾选才把账号密码存本机 localStorage
-        var rm=$('cloudRemember'); if(rm&&rm.checked)_rememberSave(em,pw); else _rememberClear();
+        // 记住我：选中后仅保存邮箱
+        var rm=$('cloudRemember'); if(rm&&rm.checked)_rememberSave(em); else _rememberClear();
         _lastLoginEmail=em;
         msg.innerHTML='<span style="color:#7ed321">✅ 登录成功 · 正在同步存档</span>';
         // 600ms 后关闭面板——但仅当面板仍是当前模态框时才关
@@ -6489,7 +6483,7 @@ function showCloudPanel(){
         }else{
           cloudUser=data.user; renderCloudBanner();
           // 注册即登录：踢掉其他设备的会话
-          var rm=$('cloudRemember'); if(rm&&rm.checked)_rememberSave(em,pw); else _rememberClear();
+          var rm=$('cloudRemember'); if(rm&&rm.checked)_rememberSave(em); else _rememberClear();
           _lastLoginEmail=em;
           msg.innerHTML='<span style="color:#7ed321">✅ 注册并登录成功</span>';
           // 同登录：仅当面板仍是当前模态框时才关闭
