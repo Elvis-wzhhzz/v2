@@ -22,7 +22,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
       data=mode==='empty'?{}:dataRow;
     }
     if(name==='server_now')data=Date.now();
-    if(name==='v22_push_save'&&req.postDataJSON().p_version!==22)errors.push('wrong save version');
+    if(name==='v22_push_save'){
+      const body=req.postDataJSON();
+      if(body.p_version!==22||!body.p_data.startsWith('V22.'))errors.push('wrong save version');
+      if(process.env.SAVE_FIXTURE)require('node:fs').writeFileSync(process.env.SAVE_FIXTURE,body.p_data);
+    }
     return r.fulfill({json:data});
   });
   await p.goto(origin);await p.waitForSelector('#archiveDrawer',{state:'attached'});
@@ -30,7 +34,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   dataRow=await p.evaluate(mode=>{
     const old=saveEncode({...defaultState(),ver:'17.3',v:21,momentAmber:777});
     const current=saveEncode({...defaultState(),momentAmber:333});
-    if(saveDecode(old)||saveDecode(current).v!==22)throw Error('save boundary');
+    if(saveDecode(old)||saveDecode(old.replace('V22.','S3.'))||saveDecode(current).v!==22)throw Error('save boundary');
     localStorage.setItem('minerLocalBuf_v1_fixture',JSON.stringify({uid:'fixture',v:21,data:old}));
     return {save_data:mode==='old'?old:current,save_version:22};
   },mode);

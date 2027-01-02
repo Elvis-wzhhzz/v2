@@ -218,10 +218,10 @@ function latin1ToUtf8(s){
   return out;
 }
 /* ================= V15.2 · 存档压缩（P2-4） =================
- * 新格式 S3.<base64(xor(lzw(utf8json)))>.<md5(utf8json+salt)>：先压缩再混淆。
+ * 新格式 V22.<base64(xor(lzw(utf8json)))>.<md5(utf8json+salt)>：先压缩再混淆。
  * 纯同步、零外部依赖；S2 与 v12 裸格式仍可正常读入，读档后自动以 S3 重存。
  * 推送频率保持 30 秒不变（按 V2 决策：只压缩、不降频）。 */
-var SAVE_FMT3='S3.';
+var SAVE_FMT3='V22.';
 function bytesToLatin1(a){var s='',i;for(i=0;i<a.length;i++)s+=String.fromCharCode(a[i]&255);return s;}
 function latin1ToBytes(s){var a=[],i;for(i=0;i<s.length;i++)a.push(s.charCodeAt(i)&255);return a;}
 /* LZW · 12 位码，4095 为结束码；输入 latin1 串，输出 0~255 字节数组 */
@@ -349,7 +349,7 @@ function restoreEquipSaveFields(item){
   if(typeof item.score!=='number'||!isFinite(item.score))item.score=v*(TYPE_WEIGHT[type]||1);
   if((!item.name||typeof item.name!=='string')&&item.word)item.name='['+item.word+']'+T.name;
 }
-/* 编码：state → S3.<base64(xor(lzw))>.<md5> */
+/* 编码：state → V22.<base64(xor(lzw))>.<md5> */
 function saveEncode(obj){
   var snapshot=compactSaveSnapshot(obj);
   var json=JSON.stringify(snapshot);
@@ -362,10 +362,10 @@ function saveEncode(obj){
 function saveDecode(raw){
   if(typeof raw!=='string')return null;
   var fmt=0;
-  if(raw.indexOf(SAVE_FMT3)===0)fmt=3;
+  if(raw.indexOf(SAVE_FMT3)===0||raw.indexOf('S3.')===0)fmt=3;
   else if(raw.indexOf(SAVE_FMT)===0)fmt=2;
   else return null;
-  var rest=raw.slice(3); // 'S3.' / 'S2.' 均为 3 字符
+  var rest=raw.slice(raw.indexOf('.')+1);
   var di=rest.lastIndexOf('.'); // base64 字母表不含 '.'，最后一个 '.' 即分隔
   if(di<=0)return null;
   var b64=rest.slice(0,di),hash=rest.slice(di+1);
@@ -5878,7 +5878,7 @@ async function bakRestore(slot,rotate,done){
     var curMain=rotate?saveEncode(state):null;
     // 1) 保底档 → 主存档 · 仍受互斥锁校验，别的设备持锁时会被拒
     var _restoreDecoded=saveDecode(slot.data);if(!_restoreDecoded)throw Error('仅可恢复新版存档');var _restoreSeq=Math.max(0,Math.floor(Number(_restoreDecoded&&_restoreDecoded.marketSeq)||0));
-    var pr=await withTimeout(gameRpc('push_save_v17',{p_device:DEVICE_ID,p_data:slot.data,p_version:SAVE_V,p_market_seq:_restoreSeq,p_recovery_revision:Math.max(0,Math.floor(Number(_as.marketRecoveryRevision)||0))}),AUTOSAVE_PUSH_TIMEOUT,'恢复存档');
+    var pr=await withTimeout(gameRpc('push_save_v17',{p_device:DEVICE_ID,p_data:saveEncode(_restoreDecoded),p_version:SAVE_V,p_market_seq:_restoreSeq,p_recovery_revision:Math.max(0,Math.floor(Number(_as.marketRecoveryRevision)||0))}),AUTOSAVE_PUSH_TIMEOUT,'恢复存档');
     if(pr&&pr.error){ toast('❌ 恢复失败：'+_friendlyErr(pr.error),'#ff5c5c'); _fin(false); return; }
     // 2) 被覆盖前的主存档 → 保底轮转（失败不影响恢复结果，仅失去"撤销恢复"能力）
     if(curMain){
