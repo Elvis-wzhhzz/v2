@@ -5368,7 +5368,7 @@ function forceLoginModal(resumeEmail,first){
   var preEmail=(remembered&&remembered.e)||resumeEmail||'';
   var body='<div class="cloud-modal">'+
     '<div class="guild-intro">MINER LEGEND &nbsp; / &nbsp; 探脉公会</div>'+
-    '<p>'+(first?'登录后可跨设备继续探矿。':'已退出，进度已暂停。')+'同一时间仅限一台设备登录。</p>'+
+    '<p style="margin:6px 0 12px;line-height:1.55">'+(first?'原账号可以直接登录，首次进入 V2 将从零开始。':'进度已暂停，重新登录可继续。')+'新旧存档独立，旧档不会被覆盖。<br><a id="legacyHome" href="https://kgcs.top/" target="_blank" rel="noopener noreferrer" style="color:#ffd18a">返回旧版 · V17.3 ↗</a></p>'+
     (resumeEmail&&!remembered?('<div style="margin-bottom:10px;padding:8px 10px;background:rgba(224,64,251,.08);border:1px solid rgba(224,64,251,.3);border-radius:9px;font-size:12.5px">💡 检测到上次登录：<b>'+esc(resumeEmail)+'</b>，已预填邮箱。输入密码点「登录」继续 · 不会自动登录。</div>'):'')+
     '<label>邮箱</label><input id="floginEmail" inputmode="email" autocomplete="username" placeholder="your@email.com">'+
     '<label>密码 · ≥6 位</label><input id="floginPwd" type="password" autocomplete="current-password" placeholder="••••••">'+
@@ -5379,7 +5379,7 @@ function forceLoginModal(resumeEmail,first){
     '<div id="floginMsg" class="cloud-status" style="margin-top:10px"></div>'+
     '</div>';
   // v13.3：hideActions——底部按钮整块不渲染（红线：没有"离线试玩"出口）
-  showModal({_login:true,locked:true,hideActions:true,title:'矿工传说 · 云端登录',body:body});
+  showModal({_login:true,locked:true,hideActions:true,title:'矿工传说 V2 · 云端登录',body:body});
   var msg=$('floginMsg');
   if(preEmail&&$('floginEmail'))$('floginEmail').value=preEmail;
   /* v13.3：请求处理期间禁用操作按钮，防止等待结果时反复点击 */

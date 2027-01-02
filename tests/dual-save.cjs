@@ -59,6 +59,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   if(mode==='closed'){
     assert.equal(calls.filter(c=>c==='v22_session_claim').length,1);
     assert.ok(!calls.includes('v22_pull_save')&&!calls.includes('v22_push_save'));
+    assert.equal(await p.locator('#legacyHome').getAttribute('href'),'https://kgcs.top/');
     assert.match(await p.locator('#floginMsg').innerText(),/暂未向此账号开放/);
   }else if(mode==='empty'){
     assert.ok(await p.evaluate(()=>!_as.pulling&&state.v===22&&state.momentAmber!==777));

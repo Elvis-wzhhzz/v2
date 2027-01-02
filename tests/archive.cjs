@@ -14,9 +14,15 @@ const {PGlite}=require('@electric-sql/pglite'),fs=require('fs'),assert=require('
  insert into cloud_saves_bak select *,1 from cloud_saves;`);
  const dir=__dirname+'/../ops/cutover-only/';
  const sql=fs.readFileSync(dir+fs.readdirSync(dir).find(x=>x.endsWith('_archive_download.sql')),'utf8');
- await pg.exec(sql);
+ await pg.exec("insert into cloud_saves_snapshot values(gen_random_uuid(),'S3.orphan',21,now())");
+ await assert.rejects(pg.exec(sql),/missing primary/);
+ await pg.exec("rollback; delete from cloud_saves_snapshot; update cloud_saves set updated_at=now()");
+ const stats=(await pg.exec(sql)).at(-1).rows[0];
+ assert.deepEqual(Object.values(stats).map(String),['2','2','5']);
  const old=await pg.query("select user_id from cloud_saves where save_data='S3.fixture'");
- await pg.exec("update cloud_saves set save_data='changed';set role anon");
+ await assert.rejects(pg.exec("update cloud_saves set save_data='changed'"),/已停止写档/);
+ await assert.rejects(pg.exec("delete from cloud_saves_bak"),/已停止写档/);
+ await pg.exec("set role anon");
  const read=()=>pg.query('select * from public.miner17_download()');
  await assert.rejects(read());
  await pg.exec('set role authenticated');
