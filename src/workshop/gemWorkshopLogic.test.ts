@@ -193,7 +193,7 @@ test('normalizeWorkshopSave clamps maxSlots safely and preserves stats', () => {
 
 test('game-core.js static wiring checks for SAVE_V, GAME_VER, gemWorkshop, inspire, achievements', () => {
   const core = fs.readFileSync(path.resolve(process.cwd(), 'public/js/game-core.js'), 'utf8');
-  assert.match(core, /SAVE_V\s*=\s*21\b/);
+  assert.match(core, /SAVE_V\s*=\s*22\b/);
   assert.match(core, /GAME_VER\s*=\s*'20'/);
   assert.match(core, /gemWorkshop\s*:\s*null/);
   assert.match(core, /__gemWorkshopSyncFromState/);

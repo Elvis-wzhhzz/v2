@@ -417,9 +417,9 @@ describe('public/js/game-core.js static integration checks', () => {
   const corePath = path.resolve(process.cwd(), 'public/js/game-core.js');
   const core = fs.readFileSync(corePath, 'utf8');
 
-  it('keeps SAVE_V=21 untouched and uses GAME_VER=\'20\'', () => {
+  it('requires isolated SAVE_V=22 and uses GAME_VER=\'20\'', () => {
     assert.match(core, /var GAME_VER='20';/);
-    assert.match(core, /var SAVE_V=21;/);
+    assert.match(core, /var SAVE_V=22;/);
   });
 
   it('declares veinMaster:null in defaultState and guards it in normalizeStateAfterMigration', () => {

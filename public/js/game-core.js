@@ -5,7 +5,7 @@ var SAVE_KEY='minerLegendSave_v3';
 var GAME_VER='20'; // 页面/云端游戏版本标识。V20 宝石工坊、常驻矿野全解锁与界面精修。
 // V16.5：存档 schema 保持 V21；冲突只按累计在线时长整档择优，禁止字段级合并。
 // SAVE_V 单独管理存档结构兼容性；升级游戏版本时不要随意递增。
-var SAVE_V=21;         // V21：矿野叠加消耗品、携带优先级与奇点商品；兼容读取 V18-V20
+var SAVE_V=22; // 新版独立存档。旧站 v17.3 的 v21 进度仅在留存页领取。
 var MIN_SAVE_VER='13.0'; // v13 起拒绝更早版本存档 · 本地存档完全废弃
 /* ================= V15.2 · 服务器时间基准（P1-4） =================
  * 登录后由 public.server_now() 取一次服务器时钟，算出与本机时钟的差值；
@@ -40,13 +40,13 @@ function renderFooterCountdown(){
 function _settleKey(ts){
   var uid='anon';
   try{ uid=(cloudUser&&cloudUser.id)||'anon'; }catch(e){}
-  return ts?('minerSettled_v152_'+uid+'_'+Math.floor(ts)):null;
+  return ts?('minerSettled_v152_v22_'+uid+'_'+Math.floor(ts)):null;
 }
 function _settleAlreadyDone(key){
   if(!key)return false;
   try{
     var hit=localStorage.getItem(key)==='1';
-    var prefix='minerSettled_v152_'+((cloudUser&&cloudUser.id)||'anon')+'_';
+    var prefix='minerSettled_v152_v22_'+((cloudUser&&cloudUser.id)||'anon')+'_';
     /* V15.2.6：旧版无条件删除其它 key，导致 A→B→A 来回切档可重复领离线收益。
      * 改为按时间戳保留最近 8 个，既防无限增长又不互相抹掉。 */
     var keys=[];
@@ -74,10 +74,10 @@ var _supabaseConfigured = _hasSupabaseSdk && SUPABASE_URL.indexOf('REPLACE')<0 &
 // v13：设备唯一标识——用于多端互斥锁 · 数据库层 trigger 检查 device_id 是否匹配当前活跃设备
 var DEVICE_ID = (function(){
   try{
-    var id=localStorage.getItem('minerDeviceId');
+    var id=localStorage.getItem('minerDeviceId_v22');
     if(!id){
       id=('crypto' in window&&'randomUUID' in crypto)?crypto.randomUUID():'dev-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);
-      localStorage.setItem('minerDeviceId',id);
+      localStorage.setItem('minerDeviceId_v22',id);
     }
     return id;
   }catch(e){return 'dev-anon-'+Math.random().toString(36).slice(2,10);}
@@ -96,6 +96,7 @@ var TAB_ID = (function(){
 var supabaseClient = null;
 try{
   if(_supabaseConfigured) supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth:{storageKey:'miner-v22-auth'},
     global:{ headers:{ 'x-device-id': DEVICE_ID } }
   });
 }catch(e){supabaseClient=null;}
@@ -104,10 +105,6 @@ var cloudUser = null, cloudSync = {ok:false, busy:false, lastErr:'', lastPushAt:
 /* v13.3：多端互斥锁的可用性标志——session_claim 失败时置位，界面如实告知"互斥未启用"，
  * 不再像旧版那样静默失效 · 旧版 try/catch 全吞，玩家以为开了其实没开。 */
 var cloudLockMissing=false, cloudLockErr='';
-/* V15.2.1 热修：登录流程保护窗口。登录成功后会异步调用
- * auth.signOut({scope:'others'}) 撤销其他设备，个别 supabase-js 版本会顺带
- * emit 一次 SIGNED_OUT；旧代码不分场合直接 _forceLoggedOut()，表现为
- * "登录成功 → 读取存档 → 被踢回登录框"。真正的退出/踢出走主动调用，不依赖事件。 */
 var _loginFlowUntil=0;
 /* v13.3：同浏览器多窗口即时互踢 · BroadcastChannel。
  * 服务端 session_ping 有最长 10 秒的检测空窗，做不到"秒级"；
@@ -120,7 +117,7 @@ function bcInit(){
   try{
     if(typeof BroadcastChannel==='undefined')return;
     if(_bc)return;
-    _bc=new BroadcastChannel('miner_legend_session');
+    _bc=new BroadcastChannel('miner_legend_session_v22');
     _bc.onmessage=function(ev){
       var d=ev.data||{};
       if(d.t!=='claim')return;
@@ -383,7 +380,7 @@ function saveDecode(raw){
   }catch(e){return null;}
   var obj;
   try{obj=JSON.parse(json);}catch(e){return null;}
-  if(!obj||typeof obj!=='object')return null;
+  if(!obj||typeof obj!=='object'||obj.v!==SAVE_V||obj.ver!==GAME_VER)return null;
   if(!/^[0-9a-f]{32}$/.test(hash)||md5hex(json+SAVE_HASH_SALT)!==hash)return null;
   return obj;
 }
@@ -4326,7 +4323,7 @@ function fmtDur(s){
 /* ================= v13.4 自动存档 · 三层，互不阻塞 =================
  * 目标：玩家随时关页面/掉网/崩页都不丢进度；云同步开销可控；网络抖动可重试恢复。
  *   第 1 层 本地缓冲：localSave() 把整份 state 编码后写 localStorage（key 按 uid 隔离，
- *     minerLocalBuf_v1_<uid>）。任何状态改动后 debounce 1.5s 写一次 · scheduleLocalSave，
+ *     minerLocalBuf_v1_v22_<uid>）。任何状态改动后 debounce 1.5s 写一次 · scheduleLocalSave，
  *     零网络零成本。仅作崩溃保险——未登录绝不写本地 · 红线：无登录不能玩。
  *   第 2 层 节流云同步：dirty 标记 + 30s 节流包住现有 cloudPush() · scheduleCloudPush；
  *     失败按 5s→15s→45s→2min 指数退避重试 · 复用 withTimeout 10s 超时。
@@ -4375,7 +4372,7 @@ var _lastPullErr=''; // v14.9：最近一次 cloudPull 的错误，恢复入口�
  * V16.2：runMaxMinerLvEver 同样不在此列；它只记录当前轮次，返璞归真后必须归零。 */
 /* 本地缓冲 key 按 uid 隔离——绝不把 A 的缓冲露给 B；未登录返回 null · 守红线 */
 function _asLocalKey(){
-  try{ return (cloudUser&&cloudUser.id)?('minerLocalBuf_v1_'+cloudUser.id):null; }
+  try{ return (cloudUser&&cloudUser.id)?('minerLocalBuf_v1_v22_'+cloudUser.id):null; }
   catch(e){ return null; }
 }
 /* 第 1 层：本地缓冲写入（整份 state 编码后存 localStorage；写前刷新 lastSeen，
@@ -4406,7 +4403,7 @@ function localLoad(){
     var o=JSON.parse(raw);
     if(!o||!o.data)return null;
     if(cloudUser&&o.uid!==cloudUser.id)return null; // 归属校验：不是本账号的缓冲不读
-    if(typeof o.v!=='number'||o.v<18||o.v>SAVE_V)return null; // V16 单向迁移：允许 V18 老缓冲，拒绝未来版本；
+    if(o.v!==SAVE_V)return null;
     o.v=SAVE_V;
     var decoded=saveDecode(o.data);
     if(!decoded)return null;
@@ -4786,6 +4783,11 @@ function fmtLocalTime(iso){
   var p=function(x){return (x<10?'0':'')+x;};
   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
 }
+// Keep all game writes and recovery paths in the v22 namespace.
+function gameRpc(name,args){
+  if(name==='server_now'||name==='get_announcements')return supabaseClient.rpc(name,args);
+  return supabaseClient.rpc('v22_'+name.replace(/_v17$/,''),args);
+}
 function cloudEnabled(){ return !!supabaseClient; }
 // v13.1：退出/被踢后的统一处理——清云端状态 + 凝固游戏 + 强制回锁定登录框
 // 退出后游戏界面不可再操作：主循环停转，必须重新登录才恢复
@@ -4858,19 +4860,19 @@ function _lockBlockLogin(isNet,errText){
 // v13.1：登录凭据本地记忆（仅当玩家勾选"记住我"才写入 localStorage）
 function _rememberSave(email,pwd){
   try{
-    if(email&&pwd)localStorage.setItem('minerRememberLogin',JSON.stringify({e:email,p:pwd}));
-    else localStorage.removeItem('minerRememberLogin');
+    if(email&&pwd)localStorage.setItem('minerRememberLogin_v22',JSON.stringify({e:email,p:pwd}));
+    else localStorage.removeItem('minerRememberLogin_v22');
   }catch(e){}
 }
 function _rememberLoad(){
   try{
-    var raw=localStorage.getItem('minerRememberLogin');
+    var raw=localStorage.getItem('minerRememberLogin_v22');
     if(!raw)return null;
     var o=JSON.parse(raw);
     return (o&&o.e&&o.p)?o:null;
   }catch(e){return null;}
 }
-function _rememberClear(){ try{localStorage.removeItem('minerRememberLogin');}catch(e){} }
+function _rememberClear(){ try{localStorage.removeItem('minerRememberLogin_v22');}catch(e){} }
 /* v13.3：移除"离线试玩"入口——作者明确要求：无登录就不能玩 · 红线。
  * 云端不可用时玩家看到的只有"服务器连接异常，请重试"/"服务器维护中，请稍后再试"，
  * 以及可反复点击的登录/注册按钮；不再提供任何免登录游玩路径。 */
@@ -4999,7 +5001,7 @@ function _svcRenderChoices(){
     _svcCard('bak','保底存档',_svcDefault(c)==='bak'?'推荐':'回滚',c.bak.st,c.bak.ts,c.bak.extra,c.bak.off)+
     _svcCard('local','本地存档',_svcDefault(c)==='local'?'推荐':'本机恢复',c.local.st,c.local.ts,c.local.extra,c.local.off)+
     '<div class="svc-actions"><button id="svcLoadBtn"'+loadOff+'>'+esc(title)+'</button></div>'+
-    '<div class="svc-new">不想沿用旧进度？<button id="svcNewBtn">开新档 ▸</button></div>'+
+    '<div class="svc-new">重置本服进度？<button id="svcNewBtn">开新档 ▸</button></div>'+
     '<div class="svc-foot">默认高亮累计在线时长最长的有效存档 · 请确认后载入 · 不同存档之间不会合并</div>';
   _svcEl().classList.add('show');
   _svc.open=true;
@@ -5078,12 +5080,12 @@ function _maybeDailySnapshot(){
     var _day=_d.getFullYear()+'-'+(_d.getMonth()+1)+'-'+_d.getDate();
     if(localStorage.getItem(_k)===_day)return;
     localStorage.setItem(_k,_day);
-    supabaseClient.rpc('snapshot_my_save',{}).then(function(res){
+    gameRpc('snapshot_my_save',{}).then(function(res){
       if(res&&res.error)localStorage.removeItem(_k);
     }).catch(function(){ localStorage.removeItem(_k); });
   }catch(e){}
 }
-/* 开新档：两次确认 · 不立即覆盖服务器旧档 */
+/* 开新档：两次确认 · 不立即覆盖本服原存档 */
 function _svcNewConfirm(step){
   var box=_svcBox();
   if(step===1){
@@ -5097,8 +5099,8 @@ function _svcNewConfirm(step){
   }else{
     box.innerHTML='<h3>⚠️ 最终确认</h3>'+
       '<div class="svc-sub">即将清空当前进度并开始<b>全新存档</b>。<br>'+
-      '服务器旧档在开始后 '+Math.round(NEWGAME_CLOUD_GRACE/60000)+' 分钟内不会被自动覆盖，'+
-      '但新档一旦开始，旧进度与当前账号的关联即解除。</div>'+
+      '本服原存档在开始后 '+Math.round(NEWGAME_CLOUD_GRACE/60000)+' 分钟内不会被自动覆盖，'+
+      '此操作仅影响新版进度，旧版留存档不受影响。</div>'+
       '<div class="svc-actions"><button id="svcNewCancel" style="background:var(--panel2);color:var(--text);border:1px solid var(--line)">再想想</button>'+
       '<button id="svcNewFinal" style="background:#ff5c5c;color:#fff">确认开新档</button></div>'+
       '<div class="svc-foot">此操作不可撤销</div>';
@@ -5114,6 +5116,10 @@ async function _svcApplyNew(){
     catch(_me){toast('无法安全开新档：市集托管资产尚未完成撤回','#ff5c5c',String(_me.message||_me));return;}
   }else{var _newSeq=0;}
 
+  _startNewV22(ask,_newSeq,_abandonedIds);
+}
+
+function _startNewV22(ask,_newSeq,_abandonedIds){
   _svcClose();
   state=defaultState();
   state.v=SAVE_V; state.ver=GAME_VER;
@@ -5139,8 +5145,8 @@ async function _svcApplyNew(){
   rebuildAll(); render(); checkVictory();
   if(ask)ask();
   toast('🆕 已开始新档','#7ed321',_hadAuto
-    ?('服务器旧档 '+Math.round(NEWGAME_CLOUD_GRACE/60000)+' 分钟内不会被覆盖')
-    :'新进度将立即开始自动同步到云端');
+    ?('本服原存档 '+Math.round(NEWGAME_CLOUD_GRACE/60000)+' 分钟内不会被覆盖')
+    :'旧版留存档不受影响，新进度将自动同步');
 }
 /* 组装三个候选存档并展示选择界面。所有有效来源均交由玩家选择，不自动裁决。 */
 function svcShowChoices(r,localBuf,askName){
@@ -5219,6 +5225,11 @@ function svcShowChoices(r,localBuf,askName){
   _svc.openedAt=Date.now();
   _svc.clampAway=0;
   _svc.selected=_svcDefault(c);
+  if(r&&r.err==='empty'&&!r.row&&!r.recoveryPending&&!r.marketSeq&&!localBuf&&_bak.ok&&!_bak.slots.length&&!_bak.lastErr){
+    _startNewV22(askName,0,[]);
+    scheduleCloudPush(true);
+    return;
+  }
   _svcRenderChoices();
   _svcArmIdle();
 }
@@ -5227,7 +5238,7 @@ function svcShowChoices(r,localBuf,askName){
 // 用户名询问改为幂等接力：等离线收益弹窗关闭后再问 · 已有账号不问，新账号必问
 async function afterLogin(){
   try{marketStopNotificationPolling();}catch(e){}
-  _loginFlowUntil=Date.now()+5000; // V15.2.6：只覆盖 signOut({scope:'others'}) 的异步窗口
+  _loginFlowUntil=0;
   /* v15.1：登录成功先冻结 + 全屏「正在读取存档」遮罩——存档未就绪前禁止进入游戏、
    * 禁止点击任何游戏功能。拉档写锁同时上锁，禁止一切存档写入。 */
   _as.pulling=true;
@@ -5253,7 +5264,7 @@ async function afterLogin(){
     _claimErr=null;
     try{
       // v13.3：加 10s 超时——挂死的请求会让 afterLogin 整个卡住 · 拉存档/问名字全都不做
-      var _cr=await withTimeout(supabaseClient.rpc('session_claim',{p_device:DEVICE_ID}),10000,'抢占互斥锁');
+      var _cr=await withTimeout(gameRpc('session_claim',{p_device:DEVICE_ID}),10000,'抢占互斥锁');
       if(_cr&&_cr.error)_claimErr=_cr.error;
     }catch(e){ _claimErr=e; }
     if(!_claimErr)break;
@@ -5273,7 +5284,7 @@ async function afterLogin(){
   /* V15.2 · P1-4：登录后取一次服务器时间，算出本机时钟偏移。
    * 补丁未执行 / 网络异常时 offset 保持 0，游戏照常可玩（只是时间口径仍是本机）。 */
   try{
-    var _sr=await withTimeout(supabaseClient.rpc('server_now'),5000,'服务器校时');
+    var _sr=await withTimeout(gameRpc('server_now'),5000,'服务器校时');
     if(_sr&&!_sr.error){ var _t=Number(_sr.data); if(isFinite(_t)&&_t>0)_serverOffset=_t-Date.now(); }
   }catch(e){ _serverOffset=0; }
   startSessionWatchdog();
@@ -5308,6 +5319,11 @@ async function afterLogin(){
   }
   /* 存档已就绪（成功 / 空档 / 非网络类读取失败）→ 展示三选项，由玩家决定载入哪一份。
    * 此刻仍保持 pulling 写锁与游戏冻结；选择确认后 svcApplySelected 才解锁并开始游戏。 */
+  if(!_svc.loading)return;
+  if(!_r||(!_r.ok&&_r.err!=='empty')||(_r.err==='empty'&&(!_bak.ok||_bak.lastErr))){
+    _abortLogin();_forceLoggedOut(_lastLoginEmail);
+    toast('未能核对新版存档，已停止载入和保存','#ffcf5c');return;
+  }
   svcShowChoices(_r,_localBuf,askName);
   try{marketCheckNotifications();}catch(e){}
 }
@@ -5326,8 +5342,6 @@ function cloudInit(){
         renderCloudBanner();
       }
       else if(ev==='SIGNED_OUT'){
-        /* V15.2.1：登录流程中 scope:'others' 的签退不是真退出，忽略其事件。
-         * 真实退出/踢出由 _forceLoggedOut / _kickOutUser 主动调用，仍然生效。 */
         if(Date.now()<_loginFlowUntil)return;
         _forceLoggedOut(_lastLoginEmail);
       }
@@ -5403,11 +5417,8 @@ function forceLoginModal(resumeEmail,first){
       msg.innerHTML='<span style="color:#7ed321">✅ 登录成功</span>';
       _loginModalUp=false;              // 登录框即将关闭：解除霸体
       $('overlay').classList.remove('show');
-      toast('☁️ 云端已登录 · 其他设备已下线','#e040fb');
+      toast('☁️ 新版已登录','#e040fb');
       afterLogin(); // 恢复游戏 → 抢占锁 → 拉取云端存档 → 按需询问用户名 → 启动看门狗
-      // v13.3：撤销其他设备会话改为不阻塞——旧代码 await 它才关弹窗，网络慢时玩家
-      // 要多等一个完整往返才进得了游戏（"登录花非常久"的体感来源之一）
-      setTimeout(function(){ try{ supabaseClient.auth.signOut({scope:'others'}).catch(function(){}); }catch(e){} },0);
     }catch(e){ onFail(e); }
   };
   // 注册：同样禁用按钮 + 超时 + 短提示
@@ -5438,9 +5449,8 @@ function forceLoginModal(resumeEmail,first){
         msg.innerHTML='<span style="color:#7ed321">✅ 注册并登录成功</span>';
         _loginModalUp=false;              // 登录框即将关闭：解除霸体
         $('overlay').classList.remove('show');
-        toast('☁️ 云端已登录 · 其他设备已下线','#e040fb');
+        toast('☁️ 新版已登录','#e040fb');
         afterLogin(); // 注册的是全新账号，云端无存档 → 会询问用户名
-        setTimeout(function(){ try{ supabaseClient.auth.signOut({scope:'others'}).catch(function(){}); }catch(e){} },0);
       }
     }catch(e){ onFail(e); }
   };
@@ -5472,7 +5482,7 @@ function sessionPingOnce(){
   /* V15.2.5：固定每 45 秒查一次设备码，不再因"刚存档成功"而跳过。
    * 旧代码用 _lastLockVerifiedAt 豁免，两台设备都在正常存档 → 看门狗永不运行。 */
   try{
-    withTimeout(supabaseClient.rpc('session_ping',{p_device:DEVICE_ID}),8000,'设备检查').then(function(res){
+    withTimeout(gameRpc('session_ping',{p_device:DEVICE_ID}),8000,'设备检查').then(function(res){
       if(res&&res.error&&_isDeviceKickError(res.error))_kickOutUser();
     }).catch(function(e){
       if(_isDeviceKickError(e))_kickOutUser();
@@ -5617,7 +5627,7 @@ function _versionKick(serverVer){
 }
 async function _versionGateBlocked(){
   try{
-    var r=await withTimeout(supabaseClient.rpc('get_game_version'),4000,'版本检查');
+    var r=await withTimeout(gameRpc('get_game_version'),4000,'版本检查');
     if(!r||r.error)return false;                 // 检查不可用 → 放行，不阻断存档
     var d=r.data;if(Array.isArray(d))d=d[0];
     var sv=(typeof d==='string')?d:((d&&(d.ver||d.game_ver))||'');
@@ -5637,7 +5647,7 @@ async function cloudPush(){
   var data = saveEncode(state);
   cloudSync.ok=false; cloudSync.lastErr='';
   try{
-    var {error} = await supabaseClient.rpc('push_save_v17',{p_device:DEVICE_ID,p_data:data,p_version:SAVE_V,p_market_seq:Math.max(0,Math.floor(Number(state.marketSeq)||0)),p_recovery_revision:Math.max(0,Math.floor(Number(_as.marketRecoveryRevision)||0))});
+    var {error} = await gameRpc('push_save_v17',{p_device:DEVICE_ID,p_data:data,p_version:SAVE_V,p_market_seq:Math.max(0,Math.floor(Number(state.marketSeq)||0)),p_recovery_revision:Math.max(0,Math.floor(Number(_as.marketRecoveryRevision)||0))});
     if(error){
       /* V15.2.5：服务端判定设备码不符＝账号已在别处登录。
        * 直接弹窗并退出到登录界面，绝不抢写设备码、绝不静默重试。 */
@@ -5672,7 +5682,7 @@ async function cloudFetch(){
   try{
     /* V15.2.5：登录时 session_claim 已把本机设备码写进存档行，
      * 拉档不再做任何抢锁动作；设备码不符一律按异地登录退出。 */
-    var {data,error} = await withTimeout(supabaseClient.rpc('pull_save_v17',{p_device:DEVICE_ID}),AUTOSAVE_PUSH_TIMEOUT,'拉取存档');
+    var {data,error} = await withTimeout(gameRpc('pull_save_v17',{p_device:DEVICE_ID}),AUTOSAVE_PUSH_TIMEOUT,'拉取存档');
     if(error){
       if(_isDeviceKickError(error)){ _kickOutUser(); return {ok:false,err:'',kicked:true}; }
       return {ok:false,err:_friendlyErr(error),net:_isConnErr(error)};
@@ -5683,8 +5693,8 @@ async function cloudFetch(){
     var decoded=null;
     try{ decoded=saveDecode(row.save_data); }catch(e){}
     if(!decoded)return {ok:false,err:'云端存档损坏，无法解码',row:true,marketSeq:Math.max(0,Math.floor(Number(row.market_seq)||0)),marketFloorSeq:Math.max(0,Math.floor(Number(row.market_floor_seq)||0)),recoveryPending:!!row.recovery_pending};
-    if(Number(row.save_version)<18||Number(row.save_version)>SAVE_V){
-      return {ok:false,err:'云端存档版本不受支持 · '+(decoded.ver||'未知版本')+'，当前 V16 仅接受 V18 及以上存档',row:true,marketSeq:Math.max(0,Math.floor(Number(row.market_seq)||0)),marketFloorSeq:Math.max(0,Math.floor(Number(row.market_floor_seq)||0)),recoveryPending:!!row.recovery_pending};
+    if(Number(row.save_version)!==SAVE_V){
+      return {ok:false,err:'云端存档版本不受支持 · '+(decoded.ver||'未知版本')+'，新版仅读取 V22 存档',row:true,marketSeq:Math.max(0,Math.floor(Number(row.market_seq)||0)),marketFloorSeq:Math.max(0,Math.floor(Number(row.market_floor_seq)||0)),recoveryPending:!!row.recovery_pending};
     }
     var _mseq=Math.max(0,Math.floor(Number(row.market_seq)||0));
     var _saveSeq=Math.max(0,Math.floor(Number(decoded.marketSeq)||0));
@@ -5868,12 +5878,12 @@ async function bakRestore(slot,rotate,done){
   try{
     var curMain=rotate?saveEncode(state):null;
     // 1) 保底档 → 主存档 · 仍受互斥锁校验，别的设备持锁时会被拒
-    var _restoreDecoded=saveDecode(slot.data);var _restoreSeq=Math.max(0,Math.floor(Number(_restoreDecoded&&_restoreDecoded.marketSeq)||0));
-    var pr=await withTimeout(supabaseClient.rpc('push_save_v17',{p_device:DEVICE_ID,p_data:slot.data,p_version:SAVE_V,p_market_seq:_restoreSeq,p_recovery_revision:Math.max(0,Math.floor(Number(_as.marketRecoveryRevision)||0))}),AUTOSAVE_PUSH_TIMEOUT,'恢复存档');
+    var _restoreDecoded=saveDecode(slot.data);if(!_restoreDecoded)throw Error('仅可恢复新版存档');var _restoreSeq=Math.max(0,Math.floor(Number(_restoreDecoded&&_restoreDecoded.marketSeq)||0));
+    var pr=await withTimeout(gameRpc('push_save_v17',{p_device:DEVICE_ID,p_data:slot.data,p_version:SAVE_V,p_market_seq:_restoreSeq,p_recovery_revision:Math.max(0,Math.floor(Number(_as.marketRecoveryRevision)||0))}),AUTOSAVE_PUSH_TIMEOUT,'恢复存档');
     if(pr&&pr.error){ toast('❌ 恢复失败：'+_friendlyErr(pr.error),'#ff5c5c'); _fin(false); return; }
     // 2) 被覆盖前的主存档 → 保底轮转（失败不影响恢复结果，仅失去"撤销恢复"能力）
     if(curMain){
-      try{ await supabaseClient.rpc('push_backup_save_v17',{p_device:DEVICE_ID,p_data:curMain,p_version:SAVE_V,p_playtime:state.playtime||0,p_market_seq:Math.max(0,Math.floor(Number(state.marketSeq)||0))}); }catch(e){}
+      try{ await gameRpc('push_backup_save_v17',{p_device:DEVICE_ID,p_data:curMain,p_version:SAVE_V,p_playtime:state.playtime||0,p_market_seq:Math.max(0,Math.floor(Number(state.marketSeq)||0))}); }catch(e){}
     }
     // 3) 本地应用恢复档 · 离线结算从保底档保存时刻算起
     var decoded=null;
@@ -5939,7 +5949,7 @@ async function bakPush(){
   _bak.busy=true;
   try{
     var data=saveEncode(state);
-    var r=await withTimeout(supabaseClient.rpc('push_backup_save_v17',{p_device:DEVICE_ID,p_data:data,p_version:SAVE_V,p_playtime:(pt>0?pt:null),p_market_seq:Math.max(0,Math.floor(Number(state.marketSeq)||0))}),AUTOSAVE_PUSH_TIMEOUT,'保底存档');
+    var r=await withTimeout(gameRpc('push_backup_save_v17',{p_device:DEVICE_ID,p_data:data,p_version:SAVE_V,p_playtime:(pt>0?pt:null),p_market_seq:Math.max(0,Math.floor(Number(state.marketSeq)||0))}),AUTOSAVE_PUSH_TIMEOUT,'保底存档');
     if(r&&r.error){
       /* 只有真正缺函数（没执行 SQL）才禁用本层；网络/权限/playtime 等临时失败一律重试。
        * disabled 在每次登录时重置，不会永久关闭保底层。 */
@@ -5978,7 +5988,7 @@ async function bakPush(){
 async function bakPullSlots(){
   if(!cloudEnabled()||!cloudUser)return;
   try{
-    var r=await withTimeout(supabaseClient.rpc('pull_backup_saves',{p_device:DEVICE_ID}),AUTOSAVE_PUSH_TIMEOUT,'读取保底存档');
+    var r=await withTimeout(gameRpc('pull_backup_saves',{p_device:DEVICE_ID}),AUTOSAVE_PUSH_TIMEOUT,'读取保底存档');
     if(r&&r.error){
       _bak.slots=[];
       if(_bakIsPgrst202(r.error)){
@@ -6082,7 +6092,7 @@ async function lbPush(force){
   }
   if(!force&&Date.now()<_lb.failUntil)return false;           // 失败退避中
   try{
-    var {error}=await withTimeout(supabaseClient.rpc('lb_push',{
+    var {error}=await withTimeout(gameRpc('lb_push',{
       p_name:s.name,p_gold:s.gold,p_miner_lv:s.minerLv,p_spirit:s.spirit,
       p_unique:s.unique,p_playtime:s.playtime,p_spirit_at:s.spiritAt||null,
       p_stone_count:s.stoneCount,p_stone_enh_colors:s.stoneEnhColors,p_stone_enh2:s.stoneEnh2
@@ -6090,7 +6100,7 @@ async function lbPush(force){
     if(error){_lb.failUntil=Date.now()+LB_FAIL_RETRY;
       console.warn('[排行榜] 基础数据上报失败：',(error&&(error.message||error))||error);return false;}
     /* V16.6：重塔层数使用独立 RPC 和独立字段，保留旧 lb_push 的参数与旧榜数据。 */
-    var towerRes=await withTimeout(supabaseClient.rpc('lb_tower_push',{
+    var towerRes=await withTimeout(gameRpc('lb_tower_push',{
       p_best_floor:s.towerBestFloor
     }),AUTOSAVE_PUSH_TIMEOUT,'重塔排行榜上报');
     if(towerRes&&towerRes.error){
@@ -6178,13 +6188,13 @@ async function lbFetch(){
   if(!cloudEnabled()||!cloudUser){lbRenderErr('未登录云端，无法查看排行榜');return;}
   _lb.fetching=true;
   try{
-    var {data,error}=await withTimeout(supabaseClient.rpc('lb_board',{p_limit:LB_TOP}),AUTOSAVE_PUSH_TIMEOUT,'排行榜');
+    var {data,error}=await withTimeout(gameRpc('lb_board',{p_limit:LB_TOP}),AUTOSAVE_PUSH_TIMEOUT,'排行榜');
     if(error){lbRenderErr('加载失败：'+(error.message||'未知错误'));return;}
     var merged=(data&&typeof data==='object')?Object.assign({},data):{};
     /* 不再向玩家展示旧 spirit/「極」榜。旧表和旧 RPC 保留，避免破坏已有数据。 */
     delete merged.spirit;
     try{
-      var towerRes=await withTimeout(supabaseClient.rpc('lb_tower_board',{p_limit:LB_TOP}),AUTOSAVE_PUSH_TIMEOUT,'野径重塔排行榜');
+      var towerRes=await withTimeout(gameRpc('lb_tower_board',{p_limit:LB_TOP}),AUTOSAVE_PUSH_TIMEOUT,'野径重塔排行榜');
       if(towerRes&&towerRes.error)throw towerRes.error;
       var towerRows=towerRes?towerRes.data:[];
       if(typeof towerRows==='string'){try{towerRows=JSON.parse(towerRows);}catch(_e){towerRows=[];}}
@@ -6423,7 +6433,7 @@ function showCloudPanel(){
           cloudPush();
           setTimeout(function(){ // 等 push 完成 · 1.2s 足够
             // 释放互斥锁 · 避免残留的锁把其他设备挡在外面
-            try{ supabaseClient.rpc('session_release',{p_device:DEVICE_ID}).catch(function(){}); }catch(e){}
+            try{ gameRpc('session_release',{p_device:DEVICE_ID}).catch(function(){}); }catch(e){}
             supabaseClient.auth.signOut({scope:'local'}).then(function(){
               toast('☁️ 已退出云端登录 · 进度已上传','#7ed321');
               // 凝固游戏 + 强制回锁定登录框 · SIGNED_OUT 事件也会兜底触发一次
@@ -6433,7 +6443,7 @@ function showCloudPanel(){
         },
         onCancel:function(){
           // 直接退出
-          try{ supabaseClient.rpc('session_release',{p_device:DEVICE_ID}).catch(function(){}); }catch(e){}
+          try{ gameRpc('session_release',{p_device:DEVICE_ID}).catch(function(){}); }catch(e){}
           supabaseClient.auth.signOut({scope:'local'}).then(function(){
             toast('☁️ 已退出云端登录 · 云端未更新','#a89a86');
             _forceLoggedOut(_lastLoginEmail);
@@ -6453,7 +6463,6 @@ function showCloudPanel(){
         if(error){ msg.innerHTML='<span style="color:#ff5c5c">❌ '+esc(error.message)+'</span>'+netErrHint(error.message); return; }
         cloudUser=data.user; renderCloudBanner();
         // 单设备登录：revoke 同账号其他设备的 refresh token
-        try{supabaseClient.auth.signOut({scope:'others'}).catch(function(){});}catch(e){}
         // 记住我：勾选才把账号密码存本机 localStorage
         var rm=$('cloudRemember'); if(rm&&rm.checked)_rememberSave(em,pw); else _rememberClear();
         _lastLoginEmail=em;
@@ -6478,7 +6487,6 @@ function showCloudPanel(){
         }else{
           cloudUser=data.user; renderCloudBanner();
           // 注册即登录：踢掉其他设备的会话
-          try{supabaseClient.auth.signOut({scope:'others'}).catch(function(){});}catch(e){}
           var rm=$('cloudRemember'); if(rm&&rm.checked)_rememberSave(em,pw); else _rememberClear();
           _lastLoginEmail=em;
           msg.innerHTML='<span style="color:#7ed321">✅ 注册并登录成功</span>';
@@ -6809,7 +6817,7 @@ async function fetchAnnouncements(kind,force){
   var list=[],ok=false;
   try{
     if(cloudEnabled()&&cloudUser){
-      var r=await withTimeout(supabaseClient.rpc("get_announcements",{p_kind:kind}),6000,"公告读取");
+      var r=await withTimeout(gameRpc("get_announcements",{p_kind:kind}),6000,"公告读取");
       if(r&&!r.error){ list=_announceNormalize(r.data); ok=true; }
     }
   }catch(e){}
@@ -7255,7 +7263,7 @@ async function redeemOfficial(code,box,msg){
   if(msg)msg.innerHTML='<span style="color:#a89a86">⏳ 正在验证兑换码…</span>';
   var r=null;
   try{
-    var res=await withTimeout(supabaseClient.rpc('redeem_code',{p_code:code}),AUTOSAVE_PUSH_TIMEOUT,'兑换验证');
+    var res=await withTimeout(gameRpc('redeem_code',{p_code:code}),AUTOSAVE_PUSH_TIMEOUT,'兑换验证');
     if(res&&res.error)r={ok:false,err:_friendlyErr(res.error)};
     else r=(res&&res.data)||{ok:false,err:'验证失败'};
   }catch(e){ r={ok:false,err:_friendlyErr(e)}; }
@@ -10134,7 +10142,7 @@ function bindUI(){
         try{
           if(_sessionWatchdogId){clearInterval(_sessionWatchdogId);_sessionWatchdogId=null;}
           // 先撤回本人挂单与还价，退款留在服务器待领取，再删除游戏主档。
-          var _marketReset=await supabaseClient.rpc('market_ki_cancel_all',{p_device:DEVICE_ID});
+          var _marketReset=await gameRpc('market_ki_cancel_all',{p_device:DEVICE_ID});
           if(_marketReset&&_marketReset.error)throw _marketReset.error;
           // V16.7 不再调用旧 reset_save：保留云端主档，交由登录后的存档选择界面决定是否开新档。
           // v13.4 自动存档：重置必须同时清掉本机崩溃缓冲——否则重新登录时
@@ -10649,7 +10657,7 @@ function showCheckinModal(){
 var gemChess={open:false,snap:null,selOpt:'A',selColor:'r',busy:false,loading:false,timer:null,_triedInit:false,showRules:false,localBets:null};
 function gemChessLocalData(){
  if(gemChess.localBets)return gemChess.localBets;
- try{var raw=localStorage.getItem('minerIdleGemChessLocalBetsV1');gemChess.localBets=raw?JSON.parse(raw):{};}catch(e){gemChess.localBets={};}
+ try{var raw=localStorage.getItem('minerIdleGemChessLocalBetsV1_v22');gemChess.localBets=raw?JSON.parse(raw):{};}catch(e){gemChess.localBets={};}
  if(!gemChess.localBets||typeof gemChess.localBets!=='object')gemChess.localBets={};
  return gemChess.localBets;
 }
@@ -10665,7 +10673,7 @@ function gemChessLocalAdd(roundKey,opt,qty){
  if(!root[uid][String(roundKey)]||typeof root[uid][String(roundKey)]!=='object')root[uid][String(roundKey)]={A:0,B:0,C:0};
  root[uid][String(roundKey)][opt]=Math.max(0,Number(root[uid][String(roundKey)][opt])||0)+Math.floor(qty);
  var rounds=Object.keys(root[uid]).sort();while(rounds.length>12)delete root[uid][rounds.shift()];
- gemChess.localBets=root;try{localStorage.setItem('minerIdleGemChessLocalBetsV1',JSON.stringify(root));}catch(e){}
+ gemChess.localBets=root;try{localStorage.setItem('minerIdleGemChessLocalBetsV1_v22',JSON.stringify(root));}catch(e){}
 }
 function gemChessRulesHtml(){
   return '<div style="font-size:12px;line-height:1.75;color:var(--dim)">'+
@@ -10720,7 +10728,7 @@ async function gemChessRefresh(silent){
   if(gemChess.loading)return gemChess.snap;
   gemChess.loading=true;
   try{
-    var r=await withTimeout(supabaseClient.rpc('gem_chess_snapshot'),10000,'读取宝石巧弈');
+    var r=await withTimeout(gameRpc('gem_chess_snapshot'),10000,'读取宝石巧弈');
     if(r&&r.error)throw r.error;
     gemChess.snap=r.data||null;
     gemChessSyncEntry();
@@ -10857,7 +10865,7 @@ async function gemChessCommitWithSave(rpcName,extraArgs,nextState){
       p_device:DEVICE_ID,p_save_data:payload,p_version:SAVE_V,
       p_market_seq:Math.max(0,Math.floor(Number(nextState.marketSeq)||0))
     });
-    var r=await withTimeout(supabaseClient.rpc(rpcName,args),12000,'宝石巧弈');
+    var r=await withTimeout(gameRpc(rpcName,args),12000,'宝石巧弈');
     if(r&&r.error)throw r.error;
     state=nextState;
     derived=calcDerived();
@@ -14145,7 +14153,7 @@ function marketConsumableEntry(id){
 function marketCopy(o){return JSON.parse(JSON.stringify(o));}
 function marketRpc(name,args){
   if(!cloudEnabled()||!cloudUser||!supabaseClient) return Promise.reject(new Error('请先登录云端账号'));
-  return withTimeout(supabaseClient.rpc(name,args||{}),12000,'矿骨市集');
+  return withTimeout(gameRpc(name,args||{}),12000,'矿骨市集');
 }
 var marketNotifyTimer=null,marketNotifyActive=false;
 function marketSetEntryLabel(label,showDot){
@@ -14972,7 +14980,7 @@ async function marketCommitSave(rpcName,baseArgs,nextState){
     }catch(commitErr){
       // RPC 超时可能发生在数据库已提交之后。用服务器序号核对，防止玩家重试时重复扣资产或重复成交。
       var check=null;
-      try{check=await withTimeout(supabaseClient.rpc('pull_save_v17',{p_device:DEVICE_ID}),AUTOSAVE_PUSH_TIMEOUT,'核对市集提交结果');}catch(_verifyErr){}
+      try{check=await withTimeout(gameRpc('pull_save_v17',{p_device:DEVICE_ID}),AUTOSAVE_PUSH_TIMEOUT,'核对市集提交结果');}catch(_verifyErr){}
       var serverRow=check&&check.data,serverSeq=serverRow?Math.max(0,Math.floor(Number(serverRow.market_seq)||0)):-1;
       if(!check||check.error||!serverRow){throw commitErr;}
       if(serverRow.recovery_pending||serverSeq>nextState.marketSeq||serverSeq<oldSeq){

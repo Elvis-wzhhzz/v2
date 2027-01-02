@@ -1,0 +1,57 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+(async()=>{
+ const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--disable-gpu']});
+ const origin=process.env.ORIGIN||'http://127.0.0.1:4282';
+ try{
+ for(const mode of ['empty','old','current','failed']){
+  const p=await b.newPage();p.setDefaultTimeout(6500);
+  const errors=[],calls=[];
+  let dataRow;
+  p.on('pageerror',e=>errors.push(e.message));
+  await p.route('**/*',r=>{
+    const req=r.request(),url=new URL(req.url());
+    if(url.origin===origin)return r.continue();
+    if(!url.pathname.includes('/rpc/'))return r.abort();
+    const name=url.pathname.split('/').pop();
+    calls.push(name);
+    if(name!=='server_now'&&name!=='get_announcements'&&!name.startsWith('v22_'))errors.push(name);
+    let data={};
+    if(name==='v22_pull_backup_saves')data=[];
+    if(name==='v22_pull_save'){
+      if(mode==='failed')return r.fulfill({status:500,json:{message:'failed'}});
+      data=mode==='empty'?{}:dataRow;
+    }
+    if(name==='server_now')data=Date.now();
+    if(name==='v22_push_save'&&req.postDataJSON().p_version!==22)errors.push('wrong save version');
+    return r.fulfill({json:data});
+  });
+  await p.goto(origin);await p.waitForSelector('#archiveDrawer',{state:'attached'});
+  await p.waitForTimeout(500);
+  dataRow=await p.evaluate(mode=>{
+    const old=saveEncode({...defaultState(),ver:'17.3',v:21,momentAmber:777});
+    const current=saveEncode({...defaultState(),momentAmber:333});
+    if(saveDecode(old)||saveDecode(current).v!==22)throw Error('save boundary');
+    localStorage.setItem('minerLocalBuf_v1_fixture',JSON.stringify({uid:'fixture',v:21,data:old}));
+    return {save_data:mode==='old'?old:current,save_version:22};
+  },mode);
+  await p.evaluate(async()=>{
+    document.querySelector('#overlay').classList.remove('show');_loginModalUp=false;
+    cloudUser={id:'fixture',email:'user@example.invalid'};if(localLoad())throw Error('legacy buffer');
+    await afterLogin();
+  });
+  await p.waitForTimeout(2700);
+  if(mode==='empty'){
+    assert.ok(await p.evaluate(()=>!_as.pulling&&state.v===22&&state.momentAmber!==777));
+    await p.evaluate(()=>cloudPush());
+    assert.ok(calls.includes('v22_push_save'));
+  }else if(mode==='current'){
+    assert.ok(await p.evaluate(()=>_svc.cands.auto.st.momentAmber===333));
+  }else{
+    assert.ok(await p.evaluate(()=>_gameFrozen&&!cloudUser));
+    assert.ok(!calls.includes('v22_push_save'));
+  }
+  assert.ok(await p.evaluate(()=>!!localStorage.getItem('minerLocalBuf_v1_fixture')));
+  assert.deepEqual(errors,[]);console.log(mode,'passed');await p.close();
+ }
+ }finally{await b.close()}
+})().catch(e=>{console.error(e.message.slice(0,220));process.exitCode=1});
